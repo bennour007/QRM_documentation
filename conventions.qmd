@@ -1,0 +1,19 @@
+# Conventions {-}
+
+**Question ID.** `CC.QQ.Difficulty`: chapter, question number, difficulty (Easy / Medium / Hard). The ID is also the Moodle category name: one question = one category, filled with randomised versions.
+
+**Types.** Only questions with one unambiguous right answer:
+
+- **SC**: single choice (one correct option; true/false is SC with two options).
+- **MC**: multiple choice (unless stated otherwise, 5 options shown, 2–3 of them correct).
+- **NUM**: numeric answer, with a stated tolerance.
+
+**Randomisation patterns.**
+
+- **A, statement pool**: each version draws its options from a pool of correct statements and distractors. For SC: 1 correct + 3 distractors, unless stated otherwise.
+- **B, scenario pool**: each version draws one scenario; the options are tied to that scenario.
+- **C, generated data**: each version draws numbers (or a small table) from the stated ranges; the answer is computed from them.
+
+**Sources.** S = slide number (chapter slides v3.1); PQ = book practice question; DE = book data exercise.
+
+**How to read an entry.** Each entry gives the question (with wording variants), the full pool or template, the correct answer(s), and the feedback students see after answering. For pattern C, one worked example is shown.

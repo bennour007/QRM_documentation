@@ -1,0 +1,979 @@
+# Chapter 1: Origins of Data
+
+## Summary
+
+| ID | Diff. | Type | Pat. | Topic | Source |
+|:---|:---|:---|:---|:---|:---|
+| 01.01 | Easy | SC | A | Rows and columns of a data table | S3, PQ1 |
+| 01.02 | Easy | SC | A | What an ID variable is | S6, PQ1 |
+| 01.03 | Easy | SC | A | Synonyms: cases, features, covariates | S3 |
+| 01.04 | Easy | SC | A | Data table vs dataset | S3 |
+| 01.05 | Easy | SC | A | Storing data: csv and delimiters | S3 |
+| 01.06 | Easy | NUM | C | Count observations / variables in a table excerpt | S3, S8 |
+| 01.07 | Medium | SC | B | Identify the data structure (xsec / tseries / xt) | S5, PQ2 |
+| 01.08 | Medium | SC | B | What is one observation in this data? | S5–6, PQ2 |
+| 01.09 | Medium | NUM | C | Rows in a balanced panel | S6, DE5 |
+| 01.10 | Medium | SC | C | Balanced or unbalanced panel? | S6 |
+| 01.11 | Hard | NUM | C | Rows in an unbalanced panel | S6, DE5 |
+| 01.12 | Medium | NUM | C | Number of units from rows and periods | S6 |
+| 01.13 | Easy | SC | A | Garbage in, garbage out | S9–10, S12 |
+| 01.14 | Medium | SC | B | Which data-quality dimension is at stake? | S11 |
+| 01.15 | Medium | SC | B | Validity or reliability? | S11, PQ3 |
+| 01.16 | Medium | SC | B | Which variable has the highest validity? | S11, PQ3 |
+| 01.17 | Medium | NUM | C | Coverage in percent | S11, PQ13 |
+| 01.18 | Hard | MC | A | True statements about quality dimensions | S11 |
+| 01.19 | Hard | SC | B | Billion Prices Project: quality issues | S21–23 |
+| 01.20 | Easy | SC | A | What an API is | S17 |
+| 01.21 | Medium | MC | A | Web scraping: properties | S18 |
+| 01.22 | Medium | MC | A | Administrative data: pros or cons | S19, PQ5 |
+| 01.23 | Medium | SC | A | Existing sources: advantage or quality problem | S16 |
+| 01.24 | Medium | SC | B | Identify the data collection method | S15–19, S25 |
+| 01.25 | Medium | SC | A | Case study: hotels-vienna data collection | S7, S20 |
+| 01.26 | Hard | MC | A | World Management Survey: design for unbiased answers | S31–34 |
+| 01.27 | Easy | SC | A | Survey basics | S25, PQ10 |
+| 01.28 | Medium | MC | A | Self-administered surveys vs interviews | S25, PQ10 |
+| 01.29 | Easy | SC | B | Population vs sample | S26, PQ14 |
+| 01.30 | Medium | MC | A | How to tell whether a sample is representative | S28, PQ6 |
+| 01.31 | Medium | SC | B | Does this sampling rule give a representative sample? | S29, PQ7, PQ12, PQ15 |
+| 01.32 | Easy | NUM | C | Required sample size from a sampling fraction | PQ15 |
+| 01.33 | Hard | SC | C | Sample size vs sampling fraction | S30 |
+| 01.34 | Medium | SC | C | Sample size and variation of the sample average | S30, DE1 |
+| 01.35 | Medium | MC | A | Features of Big Data | S35, PQ8 |
+| 01.36 | Hard | SC | C | Big biased data vs small random sample | S36 |
+| 01.37 | Medium | SC | B | Is there selection bias? | S37, PQ4 |
+| 01.38 | Medium | SC | A | Literary Digest 1936 / Chicago Tribune 1948 | S37 |
+| 01.39 | Hard | MC | C | Friendship network: Facebook data vs survey | PQ11 |
+| 01.40 | Medium | MC | A | Confidentiality in survey data | S38, PQ9 |
+| 01.41 | Hard | MC | A | Coverage of stock-exchange-listed firms | PQ13 |
+| 01.42 | Easy | MC | A | AI in data collection and wrangling | S40 |
+
+: Chapter 1 questions. 12 Easy, 22 Medium, 8 Hard; 25 SC, 11 MC, 6 NUM. {tbl-colwidths="[8,9,7,6,52,18]"}
+
+\newpage
+
+## A. Data tables and data structures
+
+### 01.01.Easy: Rows and columns of a data table {-}
+
+**Type:** SC · **Pattern:** A (1 correct + 3 distractors) · **Source:** S3, PQ1
+
+**Question variants**
+
+- What are in the rows and columns of a data table?
+- In a data table, what do the rows and the columns represent?
+- Which statement correctly describes the structure of a data table?
+
+**Correct statements**
+
+- Rows are observations, columns are variables.
+- Rows are cases, columns are features.
+
+**Distractors**
+
+- Rows are variables, columns are observations.
+- Rows are ID variables, columns are other variables.
+- Both rows and columns are observations.
+- Both rows and columns are variables.
+- Rows are data tables, columns are datasets.
+
+**Feedback.** In a data table, each row is an observation (also called a case) and each column is a variable (also called a feature or covariate). ID variables are columns: they identify the rows.
+
+### 01.02.Easy: What an ID variable is {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S6, PQ1
+
+**Question variants**
+
+- What is an ID variable in a data table?
+- What role does an ID variable play in a data table?
+
+**Correct statements**
+
+- A variable that identifies each observation (row) of the data table.
+- A variable whose values tell us which observation a row refers to.
+
+**Distractors**
+
+- Any variable that takes numeric values.
+- The variable whose values the analysis aims to explain.
+- A column that lists the names of the other variables.
+- A variable that takes the same value for all observations.
+- The variable that stores the file name of the data table.
+
+**Feedback.** An ID variable identifies observations; for example, `hotel_id` in the hotels-vienna data. In xt (panel) data, observations are identified by two ID variables: one for the cross-sectional unit and one for time.
+
+### 01.03.Easy: Synonyms for observations and variables {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which options are correct) · **Source:** S3
+
+**Variant (a):** Observations in a data table are also known as:
+
+- Correct: *cases*
+- Distractors: *features*, *covariates*, *datasets*, *delimiters*
+
+**Variant (b):** Variables in a data table are sometimes called:
+
+- Correct (one drawn): *features*, *covariates*
+- Distractors: *cases*, *rows*, *datasets*, *delimiters*
+
+**Feedback.** Observations are also known as cases (or rows). Variables are sometimes called features or covariates.
+
+### 01.04.Easy: Data table vs dataset {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S3
+
+**Question variants**
+
+- What is a dataset?
+- Which statement best describes the difference between a data table and a dataset?
+
+**Correct statements**
+
+- A dataset is a collection of data tables, typically related or used together in a project.
+- A data table consists of observations and variables; a dataset is a collection of related data tables.
+
+**Distractors**
+
+- A dataset is a single column of a data table.
+- A dataset is one row of a data table.
+- A data table and a dataset are two names for exactly the same thing.
+- A dataset is the file format (.csv or .txt) used to store a data table.
+- A data table is a collection of datasets.
+
+**Feedback.** A dataset is a collection of data tables used in a project; for example, ten data tables on the same topic, one for each of ten years.
+
+### 01.05.Easy: Storing a data table {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S3
+
+**Question:** Which statement about storing a data table is correct?
+
+**Correct statements**
+
+- Comma-separated values (.csv) is the simplest storage format for a data table.
+- In a delimited text file, the delimiter can be a comma, a semicolon, or another character such as a vertical bar.
+
+**Distractors**
+
+- A data table can only be stored as an .xls file.
+- In a delimited file, only the comma may be used as the delimiter.
+- A .csv file stores each variable in a separate file.
+- Plain text files (.txt) cannot hold data tables.
+- The delimiter is the variable that identifies the observations.
+
+**Feedback.** The simplest storage format is comma-separated values (.csv or .txt). The delimiter separating values can be a comma, a semicolon, a vertical bar or another character.
+
+### 01.06.Easy: Counting observations and variables {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S3, S8
+
+**Template.** The table below shows an excerpt from the hotels-vienna data (Vienna, a November 2017 weekday). How many **[observations | variables]** are shown in this excerpt?
+
+**Parameters**
+
+- Rows $r \in \{3, \dots, 8\}$, generated hotels:
+  - `hotel_id`: 5-digit number
+  - `accom_type`: Hotel / Apartment / Hostel
+  - `dist`: 0.1–6.0
+  - `stars`: 1–5
+  - `rating`: 2.5–5.0
+  - `price`: 50–300
+- Columns $c \in \{4, \dots, 9\}$, drawn from `hotel_id`, `accom_type`, `country`, `city`, `city_actual`, `dist`, `stars`, `rating`, `price`; `hotel_id` is always first.
+- What is asked (observations or variables): coin flip.
+
+**Answer.** $r$ if observations are asked, $c$ if variables are asked.
+
+**Worked example** (asking for observations):
+
+| hotel_id | accom_type | dist | stars | price |
+|---:|:---|---:|---:|---:|
+| 21894 | Apartment | 2.7 | 4 | 81 |
+| 21897 | Hotel | 1.7 | 4 | 81 |
+| 21901 | Hotel | 1.4 | 4 | 85 |
+| 21902 | Hotel | 1.7 | 3 | 83 |
+
+Answer: **4** observations (the same excerpt has 5 variables).
+
+**Feedback.** Each row is one observation (here: one hotel); each column is one variable.
+
+### 01.07.Medium: Identify the data structure {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S5, PQ2
+
+**Template.** A data table contains *[scenario]*. What is the structure of this data?
+
+**Options (fixed):** Cross-sectional (xsec) data · Time series (tseries) data · Multi-dimensional / panel (xt) data
+
+**Scenario pool (correct answer in brackets)**
+
+1. Price, rating and stars of 428 hotels in Vienna on one November 2017 weekday. [xsec]
+2. The monthly unemployment rate of Germany from 2000 to 2023. [tseries]
+3. GDP per capita of 150 countries, every year from 2000 to 2020. [xt]
+4. The daily closing price of one company's stock over five years. [tseries]
+5. Management scores of 10,000 firms, all surveyed in 2014. [xsec]
+6. Quarterly sales of 200 stores over three years. [xt]
+7. Job satisfaction of 2,000 employees, surveyed in March 2024. [xsec]
+8. The annual inflation rate of the euro area from 1999 to 2024. [tseries]
+9. The same 500 households, interviewed every year from 2015 to 2022. [xt]
+10. The weekly price of milk at 30 supermarkets during one year. [xt]
+
+**Feedback.** Cross-sectional data observe many units at the same time; time series data observe a single unit many times; xt (panel) data observe many units many times.
+
+### 01.08.Medium: What is one observation? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S5–6, PQ2
+
+**Template.** A data table contains *[scenario]*. What is one observation in this data table?
+
+**Scenario pool (correct option first, then distractors)**
+
+1. GDP per capita of 150 countries in 2019. ✓ a country · ✗ a year · ✗ a country in a year · ✗ GDP per capita
+2. The monthly unemployment rate of Germany, 2000–2023. ✓ a month · ✗ Germany · ✗ a year · ✗ the unemployment rate
+3. GDP per capita of 150 countries, every year 2000–2020. ✓ a country in a year · ✗ a country · ✗ a year · ✗ GDP per capita
+4. Quarterly sales of 200 stores over three years. ✓ a store in a quarter · ✗ a store · ✗ a quarter · ✗ sales
+5. Price, rating and stars of 428 hotels in Vienna on one day. ✓ a hotel · ✗ Vienna · ✗ the price · ✗ the price comparison website
+6. The weekly price of milk at 30 supermarkets during one year. ✓ a supermarket in a week · ✗ a supermarket · ✗ a week · ✗ the price of milk
+
+**Feedback.** In xsec data an observation is a unit; in tseries data it is a time period; in xt data it is a unit in a time period, identified by two ID variables.
+
+### 01.09.Medium: Rows in a balanced panel {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S6, DE5
+
+**Template.** A researcher collects xt data on $N$ *[units]*, each observed once per *[period]* over $T$ consecutive *[periods]*. The data table is balanced and has one row per observation. How many rows does the data table have?
+
+**Parameters**
+
+- Pairs of units and periods: countries–years, firms–quarters, stores–months, regions–years, hotels–weeks.
+- $N \in \{8, \dots, 40\}$ and $T \in \{4, \dots, 15\}$.
+
+**Answer.** $N \times T$.
+
+**Worked example.** 25 countries observed every year for 12 years: $25 \times 12 =$ **300** rows.
+
+**Feedback.** In xt data each observation is a unit in a period. A balanced panel observes every unit in every period, so the number of rows is the number of units times the number of periods.
+
+### 01.10.Medium: Balanced or unbalanced? {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S6
+
+**Template.** An xt data table covers the following units and years. What kind of data is this?
+
+**Parameters**
+
+- 3–5 units (countries A, B, C, ...), each with a first and last year between 2005 and 2020.
+- With probability 1/2 all units share the same span (balanced); otherwise at least one unit's span differs (unbalanced).
+
+**Options (fixed):** Balanced panel · Unbalanced panel · Cross-sectional data · Time series data
+
+**Worked example.** A: 2015–2020; B: 2015–2020; C: 2017–2020. Answer: **Unbalanced panel**.
+
+**Feedback.** xt data are balanced if all cross-sectional units are observed in the very same time periods, and unbalanced if some units are observed more times than others.
+
+### 01.11.Hard: Rows in an unbalanced panel {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S6, DE5
+
+**Template.** An xt data table contains annual observations for the following *[units]*, with one row per unit per year and no gaps within each span. How many rows does the data table have?
+
+**Parameters.** 3–5 units; for each, a first year $s_i$ and a last year $e_i$ between 2005 and 2020, with $e_i - s_i \ge 2$. At least two spans differ.
+
+**Answer.** $\sum_i (e_i - s_i + 1)$.
+
+**Worked example.** A: 2010–2019 (10 years); B: 2012–2019 (8); C: 2010–2015 (6); D: 2014–2019 (6). Answer: **30** rows.
+
+**Feedback.** Each row is a unit in a year. Count the years per unit, remembering that both the first and the last year are included ($e - s + 1$), then add them up.
+
+### 01.12.Medium: Number of units from rows and periods {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S6
+
+**Template.** A balanced xt data table has $R$ rows. Every *[unit]* is observed in each of $T$ *[periods]*. How many *[units]* are in the data?
+
+**Parameters.** Draw $N \in \{8, \dots, 40\}$ and $T \in \{4, \dots, 15\}$; show $R = N \times T$.
+
+**Answer.** $R / T$.
+
+**Worked example.** 360 rows, 12 years: $360/12 =$ **30** units.
+
+**Feedback.** In a balanced panel, rows = units $\times$ periods, so units = rows / periods.
+
+\newpage
+
+## B. Data quality
+
+### 01.13.Easy: Garbage in, garbage out {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S9–10, S12
+
+**Question variants**
+
+- Which statement about data quality is correct?
+- What does "garbage in, garbage out" mean for data analysis?
+
+**Correct statements**
+
+- If the data cannot answer our question, the results will be useless no matter how sophisticated the method.
+- Data quality is determined largely by how the data was born, that is, how it was collected.
+- Whether data is of good quality depends on the question we want to answer.
+
+**Distractors**
+
+- A sufficiently advanced method can make up for poor-quality data.
+- Data quality is a purely objective property that does not depend on the research question.
+- Large datasets are always of high quality.
+- Once data is stored in a clean data table, its quality is guaranteed.
+
+**Feedback.** If our data is useless for answering our question, the results are bound to be useless, however fancy the method. Data quality is partly subjective (it depends on the question) and is determined by how the data was collected.
+
+### 01.14.Medium: Which data-quality dimension is at stake? {-}
+
+**Type:** SC · **Pattern:** B (correct dimension + 3 other dimensions) · **Source:** S11
+
+**Template.** *[Scenario]*. Which data-quality dimension does this concern most?
+
+**Dimensions:** Content · Validity · Reliability · Comparability of measurement · Coverage · Unbiased selection
+
+**Scenario pool (correct answer in brackets)**
+
+1. Before using a variable named "socio-economic status", an analyst checks what exactly it records. [Content]
+2. An analyst reads the documentation to learn whether `price` in the hotels data includes taxes and breakfast. [Content]
+3. A survey measures employees' "job satisfaction" by the number of hours they work. [Validity]
+4. A firm's "product quality" is measured by its advertising spending. [Validity]
+5. Weighing the same person twice within a minute on the same scale gives 70 kg and 74 kg. [Reliability]
+6. Asking the same respondent the same question twice in one interview gives different answers, although nothing changed. [Reliability]
+7. Countries compute their unemployment rates with different definitions, so values differ partly because of measurement. [Comparability of measurement]
+8. In a management survey, one interviewer scores practices strictly and another leniently. [Comparability of measurement]
+9. The analysis targets all 10,000 firms in a region, but the data contains 7,000 of them. [Coverage]
+10. Of the hotels in Vienna, about three quarters appear in the data. [Coverage]
+11. The firms missing from a register are mostly the very small ones. [Unbiased selection]
+12. Survey respondents who replied turn out to be much wealthier than those who did not reply. [Unbiased selection]
+
+**Feedback.**
+
+- **Content:** what a variable actually captures.
+- **Validity:** how close that content is to the intended content.
+- **Reliability:** whether repeated measurement gives the same result.
+- **Comparability:** whether the variable is measured the same way across observations.
+- **Coverage:** what share of the intended observations is in the data.
+- **Unbiased selection:** whether the included observations resemble all intended ones.
+
+### 01.15.Medium: Validity or reliability? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S11, PQ3
+
+**Template.** *[Scenario]*. Is this mainly a problem of validity or of reliability?
+
+**Options (fixed):** Validity · Reliability
+
+**Scenario pool (correct answer in brackets)**
+
+1. The number of library books a student borrows is used to measure how much the student learns. [Validity]
+2. Hours spent online are used to measure how socially isolated a person is. [Validity]
+3. Hotel stars are used to measure customer satisfaction with the hotel. [Validity]
+4. Advertising spending is used to measure a firm's product quality. [Validity]
+5. Repeated readings of the same thermometer in the same room differ by several degrees. [Reliability]
+6. Two scraping runs one minute apart record different prices for the same product page. [Reliability]
+7. The same essay, graded twice by the same grader, gets very different marks. [Reliability]
+8. A respondent answers the same question differently when asked twice in the same interview. [Reliability]
+
+**Feedback.** Validity is how close the actual content of a variable is to the intended content. Reliability means that measuring the same variable several times for the same observation gives the same result.
+
+### 01.16.Medium: Which variable has the highest validity? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S11, PQ3
+
+**Template.** You want to measure *[concept]*. Which variable has the highest validity?
+
+**Scenario pool (correct option first, then distractors)**
+
+1. *The price of a hotel room for a given night.* ✓ the price for that night listed on the booking site · ✗ hotel stars · ✗ distance to the city centre · ✗ average customer rating
+2. *A household's income.* ✓ total household income reported in tax records · ✗ the size of the house · ✗ the number of cars · ✗ the average income in the neighbourhood
+3. *The size of a firm.* ✓ the number of employees · ✗ the age of the firm · ✗ the number of patents · ✗ the CEO's salary
+4. *How much students learned in a course.* ✓ the score on a well-designed exam on the course material · ✗ attendance · ✗ hours spent in the library · ✗ number of pages of notes
+5. *The quality of a firm's management practices.* ✓ a score from a structured interview on monitoring, targets and incentives · ✗ the firm's profit · ✗ the number of managers · ✗ the managers' average age
+
+**Feedback.** A variable has high validity if its actual content is close to the concept we intend to measure. The distractors may be related to the concept, but they measure something else.
+
+### 01.17.Medium: Coverage in percent {-}
+
+**Type:** NUM (tolerance 0.1) · **Pattern:** C · **Source:** S11, PQ13
+
+**Template.** The analysis targets all $N$ *[units]*. The data contains $n$ of them. What is the coverage of the data, in percent? Round to one decimal.
+
+**Parameters.** Contexts: hotels in a city ($N$: 400–700); manufacturing firms in a region ($N$: 2,000–9,000); students at a university ($N$: 3,000–30,000). Share between 55% and 98%; $n$ is an integer.
+
+**Answer.** $100 \times n / N$, rounded to one decimal.
+
+**Worked example.** 428 of 560 hotels: $100 \times 428/560 =$ **76.4**%.
+
+**Feedback.** Coverage is the proportion of the observations in focus that are in the data. Complete coverage is rare; incomplete coverage is almost always the case.
+
+### 01.18.Hard: True statements about data-quality dimensions {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S11
+
+**Question:** Which of the following statements are correct?
+
+**Correct statements**
+
+- Reliability means that measuring the same variable several times for the same observation gives the same result.
+- Validity is how close the actual content of a variable is to its intended content.
+- Coverage is the proportion of the observations in focus that are in the data.
+- A variable's name does not guarantee what it actually measures.
+- Comparability of measurement concerns how similarly a variable is measured across observations.
+- Unbiased selection becomes a concern when coverage is incomplete.
+
+**Distractors**
+
+- A reliable variable is necessarily valid.
+- Complete coverage is the typical situation in practice.
+- Unbiased selection means that no variable has missing values.
+- Validity means that repeated measurement gives the same result.
+- Comparability of measurement refers to the share of observations that are covered.
+
+**Feedback.** See the definitions in 01.14. Note that reliability does not imply validity: a measure can give the same result every time and still measure the wrong thing.
+
+### 01.19.Hard: Billion Prices Project, quality issues {-}
+
+**Type:** SC (correct dimension + 3 other dimensions) · **Pattern:** B · **Source:** S21–23
+
+**Template.** The Billion Prices Project compared online and offline prices of the same products at large multi-channel retailers. *[Issue]*. Which data-quality dimension does this issue concern most?
+
+**Issue pool (correct answer in brackets)**
+
+1. It must be clear what product, and what price (e.g. with or without discount), a variable records. [Content]
+2. A collector records the price of a similar product in a different package size instead of the target product. [Validity]
+3. Some prices change several times a day, so the offline collector and the scraper may record them at different moments. [Reliability]
+4. A laptop can be identified exactly by its model number, but a type of cheese is much harder to match across channels. [Comparability of measurement]
+5. Only 56 large retailers in 10 countries were included, not all retailers. [Coverage]
+6. For electronics, the project needed a typical set of TVs, phones and other products, which required careful planning. [Unbiased selection]
+
+**Feedback.** The six data-quality dimensions apply to any data collection. In the BPP, timing makes reliability hard; product identification affects comparability; coverage is limited by design, so the selection of products has to be planned carefully to avoid bias.
+
+\newpage
+
+## C. Data collection
+
+### 01.20.Easy: What an API is {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S17
+
+**Question variants**
+
+- What is an API (Application Programming Interface) in data collection?
+- Which statement describes collecting data through an API?
+
+**Correct statements**
+
+- A software intermediary that lets programs talk to each other, so data can be loaded directly into statistical software.
+- An interface through which a script requests data from a provider (e.g. FRED) and loads it directly.
+
+**Distractors**
+
+- Copying data from the html code of web pages by hand.
+- A type of survey conducted by telephone.
+- A government register that contains records on the whole population.
+- A file format for storing data tables, like .csv.
+- A sampling rule that guarantees a representative sample.
+
+**Feedback.** An API is a software intermediary that allows programs or scripts to talk to each other. Examples are FRED (St. Louis Fed) and the World Bank for macro data, and openweathermap for weather data.
+
+### 01.21.Medium: Web scraping {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S18
+
+**Question:** Which statements about collecting data by web scraping are correct?
+
+**Correct statements**
+
+- Data contained in the html code of web pages can be found and collected by code.
+- Scraped data usually needs extensive cleaning.
+- Once the scraping code is ready, the data collection can be repeated.
+- The data collected is limited to what is on the site.
+- It can be done with tools such as rvest (R), Beautiful Soup (Python) or Selenium.
+
+**Distractors**
+
+- Scraped data is ready for analysis without cleaning.
+- Scraping gives access to information that the website does not show.
+- Each new round of collection must be done by hand from scratch.
+- Scraping a website guarantees full coverage of the population of interest.
+- Scraping is the same as downloading data through an API offered by the data owner.
+
+**Feedback.** Web scraping collects the data embedded in a website's html code. It is repeatable once the code exists, but it is limited to what the site shows and the result usually needs a lot of cleaning.
+
+### 01.22.Medium: Administrative data, pros or cons {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S19, PQ5
+
+**Question variants**
+
+- (a) Which of the following are typical **advantages** of administrative data?
+- (b) Which of the following are typical **disadvantages** of administrative data?
+
+**Advantages** (correct in variant a)
+
+- Often great coverage.
+- Few missing values.
+- High-quality content.
+- Many well-defined and documented variables.
+
+**Disadvantages** (correct in variant b)
+
+- Variables are defined for business or government purposes and may not fit the analysis.
+- Variables are often not detailed or specific enough.
+- Access is often very limited.
+
+**Always wrong**
+
+- Respondents can be asked exactly what the analyst wants to know.
+- The data is collected by the analyst specifically for the analysis.
+
+**Feedback.** Administrative data (business transactions, government records, censuses) often have great coverage, few missing values and well-documented variables. Their variables serve administrative purposes, may lack detail, and access is often the biggest problem.
+
+### 01.23.Medium: Data from existing sources {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S16
+
+**Question variants**
+
+- (a) You use data that someone else collected for a different purpose. Which is a frequent **advantage** of such data?
+- (b) You use data that someone else collected for a different purpose. Which is a potential **data-quality problem** of such data?
+
+**Advantages** (correct in variant a)
+
+- It is inexpensive.
+- It often has many observations.
+- It can have complete coverage.
+
+**Quality problems** (correct in variant b)
+
+- It may not contain the variables we need.
+- The validity of the main variables may be low.
+- There may be selection bias if coverage is incomplete.
+
+**Rule.** Draw 1 statement of the kind asked and 3 of the other kind. The other kind is wrong for the question asked.
+
+**Feedback.** Data collected by someone else is often cheap, large and sometimes complete. Because it was collected for another purpose, it may lack the variables we need, have low validity, or suffer from selection bias.
+
+### 01.24.Medium: Identify the data collection method {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S15–19, S25
+
+**Template.** *[Scenario]*. Which data collection method is this?
+
+**Options (fixed):** API · Web scraping · Survey · Administrative data
+
+**Scenario pool (correct answer in brackets)**
+
+1. A script downloads monthly US inflation from the St. Louis Fed's FRED service directly into R. [API]
+2. A script requests hourly weather data for 50 cities from openweathermap. [API]
+3. Code collects hotel prices from the html pages of a price comparison website. [Web scraping]
+4. Code reads used-car ads from a classified-ads website. [Web scraping]
+5. Plant managers are interviewed by phone about their management practices. [Survey]
+6. Students fill in an online questionnaire about how much time they spend studying. [Survey]
+7. Researchers use social security records on all employees in a country. [Administrative data]
+8. A retailer analyses its own records of all transactions in 2023. [Administrative data]
+9. An analyst uses tax authority records on the revenues of all firms. [Administrative data]
+
+**Feedback.** APIs let scripts load data directly from a provider. Web scraping collects data from web pages. Surveys ask respondents and record their answers. Administrative data come from business or government records.
+
+### 01.25.Medium: Case study, hotels-vienna data {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S7, S20
+
+**Question:** Which statement about the hotels-vienna data is correct?
+
+**Correct statements**
+
+- It was collected by web scraping a price comparison website on a specific date.
+- Its coverage is good but not full: hotels that do not advertise on the website are missing.
+- The hotels left out are unlikely to be a random subset of all hotels.
+
+**Distractors**
+
+- It is a census of all hotels in Vienna, taken from an official register.
+- It was collected through a survey of hotel managers.
+- Because the website lists hotels, its coverage of Vienna's hotels is complete.
+- The website exists to facilitate data analysis, so no cleaning was needed.
+- It contains each hotel's price for every night of 2017.
+
+**Feedback.** The data were scraped from a price comparison website for one November 2017 weekday. The website does not exist to serve data analysis, so cleaning was needed. Coverage is good but not full, and hotels advertising on such sites are not a random subset.
+
+### 01.26.Hard: World Management Survey design {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S31–34
+
+**Question:** The World Management Survey aimed to obtain unbiased and comparable responses. Which features of its design serve this goal?
+
+**Correct statements**
+
+- Interviewers did not know the firm's performance.
+- Managers were not told in advance that they were being scored.
+- Interviews were run from one location, with the same training for all interviewers and rotation across countries.
+- Interviewers translated answers into scores using standardised rules.
+
+**Distractors**
+
+- Managers received the questions in advance so they could prepare.
+- Each firm's own staff scored its management practices.
+- Interviewers were shown the firm's financial results before the interview.
+- Scoring rules were adapted to each country's local practices.
+
+**Feedback.** The survey was "double-blind": interviewers did not know the firm's performance, and managers did not know they were being scored. Standardised training, scoring rules and country rotation support comparability.
+
+\newpage
+
+## D. Surveys and sampling
+
+### 01.27.Easy: Survey basics {-}
+
+**Type:** SC · **Pattern:** A (each question variant has its own options) · **Source:** S25, PQ10
+
+**Variant (a):** What is a major advantage of collecting data with a survey?
+
+- Correct: You can ask exactly what you want to know.
+- Distractors: Coverage is always complete. · It is the cheapest way to collect data. · Answers never need cleaning or coding. · Selection bias cannot occur.
+
+**Variant (b):** What are the two major kinds of surveys?
+
+- Correct: Self-administered surveys and interviews.
+- Distractors: Censuses and administrative records. · APIs and web scraping. · Cross-sectional and time series surveys. · Random and representative surveys.
+
+**Feedback.** Surveys collect data by asking respondents and recording their answers. Their major advantage is that you can ask exactly what you want to know. The two major kinds are self-administered surveys and interviews (web, telephone, in person, or a mix).
+
+### 01.28.Medium: Self-administered surveys vs interviews {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S25, PQ10
+
+**Question variants**
+
+- (a) Which are typical advantages of **self-administered surveys** (e.g. web questionnaires) compared with interviews?
+- (b) Which are typical advantages of **interviews** (by phone or in person) compared with self-administered surveys?
+
+**Self-administered advantages** (correct in a)
+
+- Cheap and efficient to run.
+- Can use visual aids.
+- Can reach many respondents at little extra cost.
+
+**Interview advantages** (correct in b)
+
+- The interviewer can clarify questions that respondents misunderstand.
+- Interviewers can keep respondents engaged, which helps response rates.
+- Complex questions can be followed up with probing questions.
+
+**Always wrong**
+
+- Selection bias is impossible.
+- No questionnaire design is needed.
+
+**Feedback.** Self-administered surveys are cheap and efficient and can use visual aids, but respondents may misunderstand questions or not respond. Interviews cost more but let interviewers clarify and probe. The choice of approach matters a great deal.
+
+### 01.29.Easy: Population vs sample {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S26, PQ14
+
+**Template.** $n$ *[units]* are randomly selected from all *[population]*. Variant (a): What is the population? Variant (b): What is the sample?
+
+**Contexts ($n$ from 200 to 2,000)**
+
+1. SMEs, selected from all SMEs in a country.
+2. Employees, selected from all employees of a large firm.
+3. Students, selected from all students of a university.
+4. Households, selected from all households in a city.
+
+**Options**
+
+- All *[population]* (correct in a)
+- The $n$ selected *[units]* (correct in b)
+- The random selection procedure
+- A broader group (e.g. all firms in the world; all employees in the country)
+
+**Feedback.** The population is all the observations we are interested in. A sample is a subset of the population, and sampling is the process that selects that subset.
+
+### 01.30.Medium: How to tell whether a sample is representative {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S28, PQ6
+
+**Question:** How can we tell whether a sample is representative of the population? Select all correct statements.
+
+**Correct statements**
+
+- We can never be completely sure.
+- We can benchmark: compare the few distributions we know for the population (e.g. the share of female employees) with the same distributions in the sample.
+- We can use what we know about the sampling process: random sampling leads to representative samples with high likelihood.
+
+**Distractors**
+
+- A sample is representative if it covers at least 10% of the population.
+- We compare the distributions of all variables in the sample and in the population.
+- A large enough sample is always representative, whatever the selection.
+- A sample is representative if the respondents volunteered to take part.
+
+**Feedback.** We know the sample's distributions but not the population's; if we knew everything about the population, we would not need a sample. Benchmarking against the few known population facts, and knowing how the sample was selected, are the two tools.
+
+### 01.31.Medium: Does this sampling rule give a representative sample? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S29, PQ7, PQ12, PQ15
+
+**Template.** You want a representative sample of *[the employees of a large firm | the students of your university]*. Would the following sampling rule likely lead to a representative sample? *[Rule]*
+
+**Options (fixed):** Yes · No
+
+**Rules: Yes**
+
+1. Select people with odd-numbered birth dates.
+2. Sort the list by a computer-generated random number and select the first half.
+3. Sort the list by a computer-generated random number and select the first fifth.
+4. Simulate a fair coin flip for each person and select those with heads.
+
+**Rules: No**
+
+5. Select the first half of the list in alphabetical order.
+6. Select the first fifth of the list in alphabetical order.
+7. Stand at the main entrance and select every fifth person who enters.
+8. Send an email invitation and select those who reply.
+9. Select only people working or studying at the main site.
+10. Select those sitting in the front rows during a lecture.
+
+**Feedback.** Random sampling is a selection rule that is independent of any important variable. Rules based on names, location, timing or volunteering may be related to the variables we study (e.g. through nationality, schedules, motivation), so they risk biased selection.
+
+### 01.32.Easy: Required sample size {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** PQ15
+
+**Template.** You survey *[topic]* among the $N$ students of your university and want a $p$% sample. How many students do you need to select?
+
+**Parameters.** $N \in \{4{,}000, \dots, 40{,}000\}$ in steps of 100; $p \in \{5, 10, 20, 25\}$; topic from smoking habits / study time / commuting.
+
+**Answer.** $N \times p / 100$.
+
+**Worked example.** A 20% sample of 12,300 students: **2,460**.
+
+**Feedback.** The sample size is the sampling fraction times the population size.
+
+### 01.33.Hard: Sample size vs sampling fraction {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S30
+
+**Template.** Two random samples of $n$ people each are drawn: one from a population of $P_1$ and one from a population of $P_2$. Which sample is likely to represent its population better?
+
+**Parameters.**
+
+- $n \in \{1{,}000, 2{,}000, 3{,}000, 5{,}000\}$.
+- $P_1, P_2$ are two distinct values from {50,000; 10 million; 300 million}, labelled as a town, a country, a large country.
+
+**Correct option**
+
+- Both about equally well: what matters is the sample size, not the fraction of the population it covers.
+
+**Distractors**
+
+- The sample from the smaller population, because it covers a much larger fraction of it.
+- The sample from the larger population, because a larger population is more diverse.
+- Neither: a sample must cover at least 10% of its population.
+- Neither: only a census can represent a population.
+
+**Feedback.** It is the sample size that matters, not its fraction of the population. A random sample of a few thousand can represent populations of fifty thousand, ten million or three hundred million equally well.
+
+### 01.34.Medium: Sample size and the sample average {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S30, DE1
+
+**Template.** From the hotels-vienna data ($N = 428$), you draw random samples of sizes $a < b < c$ and compute the average price in each. Variant (a): Which sample's average is most likely to be **farthest from** the average in the entire data? Variant (b): Which sample's average is most likely to be **closest to** it?
+
+**Parameters.** $a, b, c$ are three distinct values from {10, 25, 50, 100, 200, 300}.
+
+**Options**
+
+- The sample of size $a$ (correct in a)
+- The sample of size $b$
+- The sample of size $c$ (correct in b)
+- All are equally likely to be closest, because all samples are random.
+
+**Worked example.** Sizes 25, 50, 200, variant (a): **the sample of size 25**.
+
+**Feedback.** In small samples almost anything can happen; larger random samples tend to give averages closer to the population value.
+
+\newpage
+
+## E. Big Data, selection bias and ethics
+
+### 01.35.Medium: Features of Big Data {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S35, PQ8
+
+**Question:** Which of the following are common features of Big Data?
+
+**Correct statements**
+
+- Massive size: often billions of observations, more than fits into a regular computer.
+- Automatic and continuous collection and storage, e.g. by apps and sensors.
+- Complex nature: text, video, sound, networks, maps.
+- It is usually collected for purposes other than your analysis.
+
+**Distractors**
+
+- It is always representative because it is so large.
+- It is collected for the purpose of your analysis, like a survey.
+- It is always stored as simple tables of numbers.
+- Its size removes the need to think about selection bias.
+
+**Feedback.** Big Data are massive, collected automatically and continuously, and may be complex. Each feature brings challenges: size is a practical computing problem, automatic collection means the data were not designed for your question, and complexity needs special methods. A large sample is not necessarily representative.
+
+### 01.36.Hard: Big biased data vs a small random sample {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S36
+
+**Template.** You want to estimate the average *[weekly spending | hours of sleep]* of the $N$ million adults in a country. Option 1: data from a popular app covering $c$% of adults; app users chose to install it and are younger and more urban than average. Option 2: a random sample of $s$% of all adults. Which data is more likely to give an estimate close to the population average?
+
+**Parameters.** $c \in \{60, \dots, 90\}$; $s \in \{0.5, 1, 2\}$; $N \in \{5, \dots, 60\}$. The random sample then has at least 25,000 people.
+
+**Correct option**
+
+- The random sample, because it is representative, while the app data suffer from selection bias.
+
+**Distractors**
+
+- The app data, because they cover many more people.
+- Both are equally good, because both are large.
+- The app data, because they are collected automatically and continuously.
+- Neither: only a census can give a good estimate.
+
+**Feedback.** Big Data still need to represent the population if coverage is incomplete. Data with 75% coverage and selection bias give biased results, while a 1% random sample from the same population gives good results.
+
+### 01.37.Medium: Is there selection bias? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S37, PQ4
+
+**Template.** *[Data and purpose]*. Is this data likely to suffer from selection bias for the stated purpose?
+
+**Options (fixed):** Yes · No
+
+**Pool: Yes**
+
+1. Predicting an election with a poll of people listed in the telephone registry (1948).
+2. Studying the growth of all manufacturing firms using only firms listed on the stock exchange.
+3. Measuring customer satisfaction from voluntary online reviews.
+4. Studying students' study time from those who chose to answer an email survey.
+
+**Pool: No**
+
+5. Estimating the average wage from a random sample of social security records.
+6. Computing the average age of a firm's employees from the complete list of all its employees.
+7. Estimating the share of smokers among students from a sample of students with odd-numbered birth dates.
+
+**Feedback.** Selection bias occurs when the sample differs from the population in ways that matter for the question. Self-selection and incomplete coverage of a non-random subset are typical causes; random samples and complete data avoid it.
+
+### 01.38.Medium: Famous polling failures {-}
+
+**Type:** SC · **Pattern:** A (each question variant has its own correct answer) · **Source:** S37
+
+**Variant (a).** In 1936, the *Literary Digest* asked 10 million people about the US presidential election; 2 million replied. It predicted that Landon would win with 57%, but Roosevelt won. What most likely went wrong?
+
+- Correct: Those who were asked, and especially those who replied, were not representative of voters (selection bias).
+
+**Variant (b).** In 1948, the *Chicago Tribune* predicted that Dewey would beat Truman, using people from the telephone registry. What most likely went wrong?
+
+- Correct: People with telephones were not representative of all voters (selection bias).
+
+**Distractors (both variants)**
+
+- The sample was too small to be informative.
+- Unavoidable random sampling error.
+- The votes were miscounted after the election.
+- The sample was too large to analyse properly.
+
+**Feedback.** In both cases the sample differed systematically from the voting population. A huge sample does not fix selection bias.
+
+### 01.39.Hard: Friendship network, Facebook data vs survey {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** C (share $f$ randomised) + A · **Source:** PQ11
+
+**Template.** You want data on the friendship network of students in a class. Option 1: use Facebook data ($f$% of the students are on Facebook). Option 2: an online survey in which students mark their friends on a list of all students. Which statements are correct?
+
+**Parameters.** $f \in \{60, 65, \dots, 90\}$.
+
+**Correct statements**
+
+- The Facebook data miss $100 - f$% of the students, and the missing students are unlikely to be a random subset.
+- Using students' Facebook data raises ethical and legal issues (consent, data protection such as GDPR).
+- The survey can, in principle, cover all students, because the list contains everyone.
+- The survey is more costly in students' time and in organisation.
+- Facebook friendships may not capture the real friendships we want to measure (validity).
+
+**Distractors**
+
+- Because $f$% is a large share, the Facebook data is representative.
+- The survey cannot suffer from non-response.
+- Facebook data raise no ethical issues, because they are already online.
+- The coverage of the Facebook data is complete.
+
+**Feedback.** Facebook data are cheap but cover only some students, who are not randomly selected; they may have low validity and raise ethical issues. The survey can cover everyone and measure exactly what we want, but it is costlier and may suffer from non-response.
+
+### 01.40.Medium: Confidentiality in survey data {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S38, PQ9
+
+**Question:** How can we maintain confidentiality when collecting survey data? Select all correct statements.
+
+**Correct statements**
+
+- Do not record names, or replace them with codes.
+- Store identifying information separately from the answers.
+- Report only aggregated results.
+- Restrict access to the raw data.
+
+**Distractors**
+
+- Publish the individual answers with names, for transparency.
+- Share the raw answers with the respondents' employer.
+- Use respondents' email addresses as IDs in the published data.
+- Confidentiality only matters for medical data.
+
+**Feedback.** Data collection has ethical and legal constraints (e.g. GDPR), especially with sensitive information. Separate identities from answers, limit access, and publish only aggregates. If in doubt, consult the data owner or a legal professional.
+
+### 01.41.Hard: Coverage of listed firms {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ13
+
+**Question:** You want to examine the growth of manufacturing firms in a country, and you have data on all firms listed on the stock exchange. Which statements are correct?
+
+**Correct statements**
+
+- Coverage is incomplete: firms that are not listed are missing.
+- Listed firms tend to be larger and older, so their growth may differ from other firms' (selection bias).
+- How serious the problem is depends on the country, e.g. on how many firms are listed there.
+
+**Distractors**
+
+- All listed firms are included, so coverage of manufacturing firms is complete.
+- The country does not matter for coverage problems.
+- Selection bias disappears if many years are observed.
+- Listed firms are a random sample of all firms.
+
+**Feedback.** Data on all listed firms are complete for listed firms but not for all manufacturing firms. Listed firms are a selected group, so results may not apply to all firms. The size of the problem depends on how common listing is in the country.
+
+### 01.42.Easy: AI in data collection and wrangling {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S40
+
+**Question:** Which statements about using AI in data collection and wrangling are correct?
+
+**Correct statements**
+
+- AI can help write code, e.g. for web scraping.
+- AI can give a first impression of a dataset, including its quality and structure.
+- AI can help discuss sampling ideas.
+- AI needs context and supervision.
+
+**Distractors**
+
+- AI has proper domain knowledge even without context.
+- AI output can be used without supervision.
+- With AI, analysts no longer need to know how their data was born.
+- AI guarantees representative samples.
+
+**Feedback.** AI is a useful assistant for code, first looks at data and sampling ideas. It needs context, lacks domain knowledge and must be supervised.

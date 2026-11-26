@@ -1,0 +1,6 @@
+# Introductory details {.unnumbered}
+
+This material documents the question bank for the QRM course. It contains the details of the question, how they are formulated, which chapter or slide the questions are inspired from, the level of difficulty and the response method. 
+
+
+You can download the pdf format of this book by clicking on the pdf icon next to the title on the top left corner. Similarly you can also check the github repo in case you want to fork this book, post an issue or fill a pull request. Feedback is welcome.
