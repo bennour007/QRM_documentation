@@ -68,4 +68,36 @@ Items to check, decide or fix before the questions go into Moodle. Tick them off
 
 ## Chapter 3: Exploratory Data Analysis
 
-- [ ] To be added together with `ch03.qmd`.
+
+**Pools smaller than 20 versions**
+
+- [ ] Add scenarios or lower the version count for: 03.13 (11), 03.14 (8), 03.30 (10), 03.38 (12), 03.40 (8).
+
+**Wording and correctness**
+
+- [ ] **03.30:** "Median and mode only" for ordinal variables and "all three" for binary variables follow the textbook's logic, but the slides say a mean of hotel stars "can be calculated, but its meaning is less straightforward". Check that this matches how you teach it. Hotel stars were left out of the pool for this reason.
+- [ ] **03.32, 03.33, 03.34:** follow the book's simplified rule that whiskers end at 1.5 × IQR beyond the quartiles. Strictly, they end at the most extreme observation within that limit.
+- [ ] **03.08, 03.09:** check that the noise added to the frequency templates never changes the shape or the uniqueness of the mode.
+- [ ] **03.26:** 30 surface versions, but only 10 distinct z-values.
+
+**Errors in the source (avoided in the questions)**
+
+- [ ] **Book 3.B1** gives the Vienna price range as 383 − 50 = 343. The correct value is 333. 03.22 uses 333.
+- [ ] **Book 3.9** says 0.3% of a normal variable lies more than three standard deviations above the mean. That is about 0.13% above, or 0.27% in both tails. No question uses this figure.
+- [ ] **Slide 17** uses "8 km" and "below 1000 euros", whereas the book uses "8 miles" and "below 400 dollars". 03.13 and 03.16 follow the book.
+
+**Content beyond the source (check)**
+
+- [ ] **03.20:** quintiles; the book's text does not define them, though PQ4 asks about them.
+- [ ] **03.24:** "deviations from the mean sum to zero". Standard, and the point of PQ5, but not stated in the text.
+- [ ] **03.19:** the median uses only odd numbers of values; the book does not cover the even case.
+
+**Calculator needed**
+
+- [ ] 03.04, 03.23, 03.25, 03.27, 03.33, 03.36, 03.46.
+
+**Excluded on purpose**
+
+- DE1–DE5 are hands-on. Their principles appear in 03.13 and 03.16 (DE1–2), 03.36 and 03.41 (DE3–4), and 03.48 (DE5).
+- No numeric question on normal tail shares, because the book's figure is imprecise.
+- No question on the slides' violin-plot labels ("95% confidence interval"), which the book does not explain.

@@ -1,0 +1,1171 @@
+# Exploratory Data Analysis
+
+## Summary
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source |
+|:---|:---|:---|:---|:---|:---|:---|
+| 03.01 | Easy | SC | A | 50 | Reasons to do EDA | S3, Bk 3.1 |
+| 03.02 | Medium | MC | A | 200 | Steps of EDA | S57, Bk 3.10 |
+| 03.03 | Easy | SC | A | 40 | Absolute vs relative frequency | S6, Bk 3.2 |
+| 03.04 | Medium | NUM | C | many | Relative frequency, excluding missing values | S6, Bk 3.A1 |
+| 03.05 | Easy | SC | A | 40 | Properties of probabilities | S7, Bk 3.2 |
+| 03.06 | Easy | SC | A | 40 | Distribution and histogram | S8–9, Bk 3.3 |
+| 03.07 | Medium | SC | A | 40 | Choosing the bin width | S13, Bk 3.3 |
+| 03.08 | Medium | SC | C | many | Shape of a distribution from a frequency table | S9, Bk 3.3 |
+| 03.09 | Easy | NUM | C | many | Modal bin | S9, S23 |
+| 03.10 | Medium | MC | A | 200 | Histogram vs density plot | S33, S36, PQ1 |
+| 03.11 | Medium | SC | A | 30 | Making two histograms comparable | S35, Bk 3.B1 |
+| 03.12 | Easy | SC | A | 20 | What extreme values are | S10, Bk 3.4 |
+| 03.13 | Medium | SC | B | 11 | What to do with an extreme value | S10, Bk 3.4, Bk 3.A2 |
+| 03.14 | Hard | SC | B | 8 | Extreme values of y vs x | Bk 3.4, Bk 3.A2 |
+| 03.15 | Medium | MC | A | 100 | Why extreme values are a challenge | PQ7, Bk 3.4 |
+| 03.16 | Easy | NUM | C | many | Observations left after the cleaning steps | S17, Bk 3.A2 |
+| 03.17 | Easy | SC | A | 120 | Mean, median and mode | S20–24, PQ2 |
+| 03.18 | Easy | NUM | C | many | Computing the mean | S20 |
+| 03.19 | Easy | NUM | C | many | Computing the median | S22 |
+| 03.20 | Medium | SC | A | 40 | Percentiles, quartiles and quintiles | S22, PQ4 |
+| 03.21 | Medium | MC | A | 200 | Measures of spread | S25–27, PQ3 |
+| 03.22 | Easy | NUM | C | many | Range and inter-quartile range | S25, PQ3 |
+| 03.23 | Hard | NUM | C | many | Computing the standard deviation | S26, PQ3 |
+| 03.24 | Hard | SC | A | 20 | Why squared deviations? | PQ5 |
+| 03.25 | Medium | NUM | C | many | Standardized value (z-score) | S28 |
+| 03.26 | Easy | SC | C | 30 | Interpreting a standardized value | S28 |
+| 03.27 | Medium | NUM | C | many | Mean–median measure of skewness | S30, Bk 3.B1 |
+| 03.28 | Medium | SC | C | many | Direction of skew from mean and median | S30, PQ6 |
+| 03.29 | Hard | SC | A | 20 | Why the mean exceeds the median | S30, PQ6 |
+| 03.30 | Medium | SC | B | 10 | Which statistics make sense for this variable? | S21, PQ10 |
+| 03.31 | Easy | SC | C | 51 | Mean of a binary variable | S21, Bk 3.6 |
+| 03.32 | Medium | MC | A | 200 | Box plots and violin plots | S31–32, PQ9 |
+| 03.33 | Medium | NUM | C | many | Adjacent values of a box plot | Bk 3.7 |
+| 03.34 | Medium | SC | C | many | Is this observation drawn as a dot? | Bk 3.7 |
+| 03.35 | Medium | SC | A | 40 | Case study: Vienna vs London prices | S37–38, Bk 3.B1 |
+| 03.36 | Medium | NUM | C | many | Case study: home vs away wins | Bk 3.C1, DE3 |
+| 03.37 | Medium | SC | A | 20 | Case study: interpreting the goal difference | Bk 3.C1 |
+| 03.38 | Medium | SC | B | 12 | Usage, encoding, scaffolding or annotation? | S48–53, Bk 3.5 |
+| 03.39 | Easy | SC | A | 40 | Principles of good graphs | S48–50, Bk 3.5 |
+| 03.40 | Medium | SC | B | 8 | Results table or documentation table? | Bk 3.8 |
+| 03.41 | Medium | MC | A | 200 | Principles of good tables | Bk 3.8, DE4 |
+| 03.42 | Medium | SC | A | 40 | Anatomy of a graph and a table | PQ11, PQ12, Bk 3.A3, Bk 3.C2 |
+| 03.43 | Easy | SC | A | 40 | The normal distribution | S42, Bk 3.9 |
+| 03.44 | Medium | SC | B | 44 | Which theoretical distribution fits? | S42–46, PQ8, PQ13–15 |
+| 03.45 | Hard | MC | A | 350 | Normal vs lognormal | S43–44, Bk 3.9 |
+| 03.46 | Hard | NUM | C | many | Standard deviation of a binomial variable | Bk 3.U1, PQ14 |
+| 03.47 | Hard | MC | A | 200 | Properties of the power-law distribution | S46, Bk 3.U1, PQ15 |
+| 03.48 | Medium | NUM | C | many | Scale invariance of a power law | Bk 3.U1, DE5 |
+| 03.49 | Easy | MC | A | 48 | Generative AI in data exploration | S55–56 |
+
+: Chapter 3 questions. 16 Easy, 26 Medium, 7 Hard; 27 SC, 9 MC, 13 NUM. Vers. = number of distinct versions the pool can generate ("many" = generated numbers). {tbl-colwidths="[7,8,6,5,6,48,20]"}
+
+\newpage
+
+## A. Why and how to do EDA
+
+### 03.01.Easy: Reasons to do EDA {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S3, Bk 3.1
+
+**Question:** Which of the following is a reason to do exploratory data analysis (EDA)?
+
+**Correct statements**
+
+- To check whether the data is clean and ready for analysis.
+- To guide the subsequent analysis.
+- To give context to the results of the subsequent analysis.
+- To answer simple questions directly.
+- To raise additional questions for further analysis.
+
+**Distractors**
+
+- To replace data cleaning altogether.
+- To prove that one variable causes another.
+- To make the dataset larger.
+- To impute all missing values automatically.
+- To hide extreme values from decision makers.
+
+**Feedback.** EDA describes the most important variables. It serves five purposes: checking the cleaning, guiding further analysis, giving context, sometimes answering simple questions, and raising new ones.
+
+### 03.02.Medium: Steps of EDA {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S57, Bk 3.10
+
+**Question:** Which statements describe the recommended steps of EDA?
+
+**Correct statements**
+
+- Start with the most important variables, and come back to others later if needed.
+- For qualitative variables, list relative frequencies.
+- For quantitative variables, look at histograms.
+- Check for extreme values and decide what to do with them.
+- Look at summary statistics.
+
+**Distractors**
+
+- Give all variables equal attention from the start.
+- For qualitative variables, start with density plots.
+- Drop all extreme values before looking at any graph.
+- EDA is done once; later steps never send you back to it.
+- Skip histograms whenever summary statistics are available.
+
+**Feedback.** EDA starts with the key variables: frequencies for qualitative ones, histograms for quantitative ones, then extreme values and summary statistics. It is iterative and may send us back to data cleaning.
+
+\newpage
+
+## B. Frequencies and probabilities
+
+### 03.03.Easy: Absolute vs relative frequency {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S6, Bk 3.2
+
+**Question variants**
+
+- (a) What is the **absolute frequency** of a value?
+- (b) What is the **relative frequency** of a value?
+
+**Absolute frequency** (correct in a, wrong in b)
+
+- The number of observations with that particular value.
+- The count of that value in the data.
+
+**Relative frequency** (correct in b, wrong in a)
+
+- The proportion of observations with that value among all observations.
+- The frequency of that value expressed as a percentage of the observations.
+
+**Always wrong**
+
+- The value with the highest frequency in the data.
+- The difference between the largest and the smallest value.
+- The probability of the value in a dataset that cannot exist.
+
+**Feedback.** The absolute frequency is a count; the relative frequency is a proportion or percentage. With missing values, proportions are usually computed among the non-missing observations.
+
+### 03.04.Medium: Relative frequency with missing values {-}
+
+**Type:** NUM (tolerance 0.1) · **Pattern:** C · **Source:** S6, Bk 3.A1
+
+**Template.** A data table has $N$ hotels. The variable *stars* is missing for $m$ of them. $c$ hotels have 3 stars. What percentage of the hotels with non-missing stars have 3 stars? Round to one decimal.
+
+**Parameters.**
+
+- $N \in [150, 600]$
+- $m \in [1, 15]$
+- $c$: between 20% and 50% of $N - m$
+
+**Answer.** $100 \times c/(N - m)$.
+
+**Worked example.** $N = 270$, $m = 6$, $c = 88$: $100 \times 88/264 =$ **33.3**%.
+
+**Feedback.** Relative frequencies are usually computed among observations with non-missing values. The trap is to divide by all observations.
+
+### 03.05.Easy: Properties of probabilities {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S7, Bk 3.2
+
+**Question:** Which statement about probabilities is correct?
+
+**Correct statements**
+
+- A probability is always between 0 and 1.
+- The probability that an event both happens and does not happen is zero.
+- In data, the probability of an event is its relative frequency.
+- Subjective probabilities can describe events for which no data exists.
+
+**Distractors**
+
+- A probability can exceed 1 if the event happens often.
+- The probability that an event both happens and does not happen is one.
+- Probabilities can only be defined when data exists.
+- A probability is the number of times an event occurs.
+- Unlikely events have negative probabilities.
+
+**Feedback.** A probability measures the likelihood of an event, so $0 \le P(event) \le 1$. In data it equals the relative frequency, but probabilities can also describe events without data, such as subjective probabilities.
+
+\newpage
+
+## C. Distributions and histograms
+
+### 03.06.Easy: Distribution and histogram {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S8–9, Bk 3.3
+
+**Question variants**
+
+- (a) What does the **distribution** of a variable show?
+- (b) What does a **histogram** show?
+
+**Distribution** (correct in a)
+
+- The frequency, absolute or relative, of each value of the variable in the data.
+- How often the variable takes each of its values in the data.
+
+**Histogram** (correct in b)
+
+- A bar chart showing the frequency of each value, or of each bin of values.
+- Bars whose heights show the absolute or relative frequency of values or bins.
+
+**Distractors (both variants)**
+
+- How the variable is related to other variables in the data.
+- Only the mean and the standard deviation of the variable.
+- The order in which the observations were collected.
+- The number of variables in the data table.
+- The values of the variable after removing extreme values.
+
+**Feedback.** A distribution gives the frequency of each value and completely describes the variable on its own. The histogram visualizes it with bars, one per value or per bin.
+
+### 03.07.Medium: Choosing the bin width {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S13, Bk 3.3
+
+**Question variants**
+
+- (a) What may happen if the bins of a histogram are **very wide**?
+- (b) What may happen if the bins of a histogram are **very narrow**?
+
+**Wide bins** (correct in a, wrong in b)
+
+- Several modes may be lumped together into one bar.
+- The histogram shows fewer details, so features of the distribution may stay hidden.
+
+**Narrow bins** (correct in b, wrong in a)
+
+- Many ups and downs appear for random reasons, blurring important features.
+- The histogram becomes so detailed that key properties are hard to see.
+
+**Always wrong**
+
+- The number of observations in the data changes.
+- The mean of the variable changes.
+- Extreme values disappear from the data.
+
+**Feedback.** Bin size is a trade-off: wide bins hide details (and can merge modes), narrow bins show noise. It is good practice to try several bin widths and choose one for the purpose and audience.
+
+### 03.08.Medium: Shape of a distribution {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S9, Bk 3.3
+
+**Template.** The table shows the number of hotels in each price bin (100 hotels). Which best describes the shape of the distribution?
+
+**Parameters.** Eight bins of 20 dollars (50–70, 70–90, ..., 190–210). Draw one shape, then add noise of at most $\pm 2$ per bin, keeping the shape and a total of 100:
+
+| Shape | Bin frequencies |
+|:---|:---|
+| Long right tail | 5, 25, 30, 18, 10, 6, 4, 2 |
+| Long left tail | 2, 4, 6, 10, 18, 30, 25, 5 |
+| Roughly symmetric, one mode | 3, 8, 17, 22, 22, 17, 8, 3 |
+| Two modes | 4, 18, 25, 8, 6, 22, 13, 4 |
+
+**Options (fixed):** Skewed with a long right tail · Skewed with a long left tail · Roughly symmetric with one mode · Two modes
+
+**Feedback.**
+
+- A **long right tail** means a few observations with values far above the centre.
+- A **long left tail** is the mirror image.
+- **Modes** are peaks that stand out from their neighbourhood.
+
+### 03.09.Easy: Modal bin {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S9, S23
+
+**Template.** Using a frequency table as in 03.08, what is the lower edge (in dollars) of the modal bin?
+
+**Parameters.** Use only the one-mode shapes from 03.08, and make the largest frequency unique.
+
+**Answer.** The lower edge of the bin with the highest frequency.
+
+**Worked example.** Frequencies 5, 25, 30, 18, 10, 6, 4, 2: the mode is the 90–110 bin, so the answer is **90**.
+
+**Feedback.** The mode is the value, or bin, with the highest frequency.
+
+### 03.10.Medium: Histogram vs density plot {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S33, S36, PQ1
+
+**Question:** Which statements about histograms and density plots are correct?
+
+**Correct statements**
+
+- Density plots are continuous curves that can be thought of as wrapped around a histogram.
+- The bandwidth of a density plot plays a role similar to the bin size of a histogram.
+- Histograms are more precise, and are preferable when possible.
+- Density plots make it easier to compare several distributions on one graph.
+- For a qualitative variable with few values, a histogram shows one bar per value.
+
+**Distractors**
+
+- Density plots show the exact range of the data more precisely than histograms.
+- Density plots have no settings that change how they look.
+- Histograms cannot show relative frequencies.
+- Density plots are the best choice for qualitative variables with few values.
+- Histograms and density plots look the same whatever their settings.
+
+**Feedback.**
+
+- **Histograms** are more precise; they show the range and extreme values clearly.
+- **Density plots** (kernel density estimates) are smooth curves and are easier to overlay when comparing groups. They depend on the bandwidth.
+- **Qualitative variables with few values** are best shown as bars, one per value.
+
+### 03.11.Medium: Making two histograms comparable {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S35, Bk 3.B1
+
+**Question:** You want to compare the price distributions of hotels in two cities with histograms side by side. The two cities have very different numbers of hotels. What should you do?
+
+**Correct statements**
+
+- Use the same bin width in both histograms.
+- Use the same range on the axes in both histograms.
+- Show relative frequencies, because the cities have different numbers of hotels.
+
+**Distractors**
+
+- Use a different bin width for each city, fitted to its own data.
+- Show absolute frequencies, so that the larger city stands out.
+- Let each histogram choose its own axis ranges.
+- Use a different colour for each bar within a histogram.
+- Sort the bars by frequency instead of by price.
+
+**Feedback.** Histograms are comparable only with the same bin size, the same axis ranges and, when group sizes differ, relative frequencies.
+
+\newpage
+
+## D. Extreme values
+
+### 03.12.Easy: What extreme values are {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S10, Bk 3.4
+
+**Question:** What are extreme values?
+
+**Correct statements**
+
+- Values substantially larger or smaller than the rest, for one or a handful of observations.
+- Values far away from the rest of the distribution, which may be genuine or errors.
+
+**Distractors**
+
+- All values above the mean.
+- Values that are errors by definition and must be dropped.
+- The most frequent values of the variable.
+- Values that are missing.
+- Any value in the top 10% of the distribution.
+
+**Feedback.** Extreme values differ substantially from the rest. They may be errors or genuine parts of the distribution. The textbook avoids the term "outliers", because it suggests the values do not belong in the distribution.
+
+### 03.13.Medium: What to do with an extreme value {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S10, Bk 3.4, Bk 3.A2
+
+**Template.** *[Scenario, including the question of the analysis]*. What should be done with this extreme value?
+
+**Options (fixed)**
+
+- Treat it as an error: correct it or set it to missing.
+- It is genuine, but outside the scope of the question: drop it and state the restriction.
+- It is genuine and relevant: keep it.
+- Replace it with the mean of the variable.
+
+**Scenario pool (correct answer in brackets)**
+
+1. A worker reports 200 working hours in one week. [Error]
+2. A 3-star hotel costs 1012 dollars on one night, but around 100 dollars on all other dates. [Error]
+3. Earnings a thousand times the average in a low-skilled occupation. [Error]
+4. One firm's revenue is in dollars, while all others are in millions of dollars. [Error]
+5. A respondent's age is recorded as 340 years. [Error]
+6. CEO salaries, in a study of how pay helps keep regular employees at the firm. [Out of scope]
+7. The largest cities, in a study of how distance to highways affects commercial real estate prices in small towns. [Out of scope]
+8. Hotels 11 and 13 miles from the centre, when looking for good deals for a city visit. [Out of scope]
+9. The largest daily losses, when assessing the risk of an investment. [Keep]
+10. The largest flood damages, when estimating the damage to expect from floods. [Keep]
+11. A 383-dollar price for a 3-star hotel, with a similarly high price on another date. [Keep]
+
+**Feedback.** The decision depends on why the extreme value occurs and on the question. Errors are corrected or set to missing. Genuine values are kept, unless the question is about the other observations; then the restriction is stated explicitly.
+
+### 03.14.Hard: Extreme values of y vs x {-}
+
+**Type:** SC · **Pattern:** B · **Source:** Bk 3.4, Bk 3.A2
+
+**Template.** An analysis studies how *[y]* differs by *[x]*. A few observations have genuine (not erroneous) extreme values of *[the y variable | the x variable]*. What does the textbook recommend?
+
+**Contexts ($y$ | $x$):** hotel price | distance to the centre · wage | firm size · sales | advertising spending · test score | class size. Each context is used with both roles: 8 versions.
+
+**Options (fixed)**
+
+- Keep them, because dropping them would change the results of the comparisons. (correct for y)
+- They may be dropped to narrow the scope of the comparisons, stating this explicitly. (correct for x)
+- Drop them in every case, because extreme values distort any analysis.
+- Replace them with the mean of the variable.
+
+**Feedback.**
+
+- **Extreme $x$:** dropping them narrows the range of comparisons. That is a transparent choice about scope.
+- **Extreme $y$:** dropping them changes the results of the comparisons themselves, so analysts keep them unless they are errors.
+
+### 03.15.Medium: Why extreme values are a challenge {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ7, Bk 3.4
+
+**Question:** Why are extreme values a challenge when they are relevant for the question of the analysis?
+
+**Correct statements**
+
+- They may not show up in the data, even if they are part of the distribution, because they are rare.
+- A few extreme events may determine the overall result, such as the total gain or loss of an investment.
+- A few extreme values can pull the mean away from the median.
+- Deciding what to do requires knowing why they occur and what the question is.
+
+**Distractors**
+
+- Extreme values are always errors.
+- The normal distribution makes extreme values very likely.
+- Extreme values never affect the mean.
+- Extreme values can always be dropped without consequences.
+- Extreme values only occur in qualitative variables.
+
+**Feedback.** Extreme values can dominate outcomes (losses, damages), yet data may not contain them because they are rare. They also affect statistics such as the mean. What to do depends on their source and on the question.
+
+### 03.16.Easy: Observations left after cleaning {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S17, Bk 3.A2
+
+**Template.** You start with $N_0$ accommodation listings and take these steps in order:
+
+1. Keep hotels only, dropping $d_1$ listings.
+2. Keep 3–4 star hotels, dropping $d_2$.
+3. Drop $d_3$ erroneous prices.
+4. Drop $d_4$ hotels beyond the distance cut-off.
+5. Drop $d_5$ hotels outside the city proper.
+
+How many observations remain?
+
+**Parameters.**
+
+- $N_0 \in [300, 800]$
+- $d_1$: 20–40% of $N_0$
+- $d_2$: 10–20% of what remains after step 1
+- $d_3 \in [1, 3]$
+- $d_4, d_5 \in [1, 10]$
+
+**Answer.** $N_0 - d_1 - d_2 - d_3 - d_4 - d_5$.
+
+**Worked example.** $428 - 164 - 46 - 1 - 3 - 7 =$ **207**.
+
+**Feedback.** EDA and cleaning go together. Each decision on qualitative variables and extreme values changes the sample, and documenting the counts after each step makes the process transparent.
+
+\newpage
+
+## E. Summary statistics
+
+### 03.17.Easy: Mean, median and mode {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S20–24, PQ2
+
+**Question variants:** What is the (a) **mean**, (b) **median**, (c) **mode** of a variable?
+
+**Mean** (correct in a)
+
+- The sum of the values divided by the number of observations.
+- The value we can expect for a randomly chosen observation.
+
+**Median** (correct in b)
+
+- The middle value: half of the observations have lower values, half higher.
+- The 50th percentile of the distribution.
+
+**Mode** (correct in c)
+
+- The value with the highest frequency in the data.
+- The value, or bin, that occurs most often.
+
+**Always wrong**
+
+- The difference between the largest and the smallest value.
+- The typical distance between the observations and the mean.
+
+**Rule.** Draw 1 statement of the asked statistic, then 3 from the other two statistics and the always-wrong list.
+
+**Feedback.** The mean, median and mode are measures of central tendency. They may coincide (in a symmetric distribution) or differ.
+
+### 03.18.Easy: Computing the mean {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S20
+
+**Template.** The prices (in dollars) of *[n]* hotels are: *[values]*. What is the mean price? Round to two decimals.
+
+**Parameters.** $n \in [5, 7]$; integer values from 50 to 300.
+
+**Answer.** $\bar{x} = \sum x_i / n$.
+
+**Worked example.** 80, 95, 110, 120, 250: $655/5 =$ **131.00**.
+
+**Feedback.** The mean is the sum of the values divided by the number of observations.
+
+### 03.19.Easy: Computing the median {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S22
+
+**Template.** The prices (in dollars) of *[n]* hotels, in random order, are: *[values]*. What is the median price?
+
+**Parameters.** $n \in \{5, 7, 9\}$; distinct integers from 50 to 300, shown unsorted.
+
+**Answer.** The middle value after sorting.
+
+**Worked example.** 120, 80, 250, 95, 110: sorted 80, 95, 110, 120, 250, so the median is **110**.
+
+**Feedback.** The median is the middle value: half the observations are below it, half above. Sort the values first.
+
+### 03.20.Medium: Percentiles, quartiles and quintiles {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S22, PQ4
+
+**Question:** Which statement about quantiles is correct?
+
+**Correct statements**
+
+- The median is the 50th percentile.
+- The first quartile is the 25th percentile.
+- Quintiles divide the observations into five equal parts.
+- 90 percent of the observations are below the 90th percentile.
+
+**Distractors**
+
+- The median is the 25th percentile.
+- The third quartile is the 30th percentile.
+- Quintiles divide the observations into fifteen equal parts.
+- 99 percent of the observations are below the first percentile.
+- A percentile is the percentage of observations equal to the mode.
+
+**Feedback.** A quantile divides the observations into two parts in given proportions. Percentiles use hundredths, quartiles fourths and quintiles fifths. The median is the 50th percentile, which is also the second quartile.
+
+### 03.21.Medium: Measures of spread {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S25–27, PQ3
+
+**Question:** Which statements about measures of spread are correct?
+
+**Correct statements**
+
+- The range is the maximum minus the minimum.
+- The inter-quartile range is the third quartile minus the first quartile.
+- The variance is the average squared difference from the mean.
+- The standard deviation is the square root of the variance, in the same unit as the variable.
+- The standard deviation captures the typical difference between an observation and the mean.
+
+**Distractors**
+
+- The variance is measured in the same unit as the variable.
+- The inter-quartile range is the maximum minus the minimum.
+- The range is not affected by extreme values.
+- The variance is the square root of the standard deviation.
+- The standard deviation is exactly the average absolute difference from the mean.
+
+**Feedback.**
+
+- **Range:** $\max - \min$.
+- **Inter-quartile range (IQR):** $q_{75} - q_{25}$.
+- **Variance:** $\sum (x_i - \bar{x})^2 / n$.
+- **Standard deviation:** the square root of the variance, in the variable's own unit. It is similar to, but not exactly, the average distance from the mean.
+
+### 03.22.Easy: Range and inter-quartile range {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S25, PQ3
+
+**Template.** A summary table of hotel prices shows: minimum $a$, first quartile $q_1$, median $m$, third quartile $q_3$, maximum $b$. Variant (a): What is the **range**? Variant (b): What is the **inter-quartile range**?
+
+**Parameters.**
+
+- Integers $a < q_1 < m < q_3 < b$
+- $a \in [40, 80]$
+- $b \in [250, 500]$
+
+**Answer.** (a) $b - a$. (b) $q_3 - q_1$.
+
+**Worked example.** Minimum 50, maximum 383: (a) range **333**.
+
+**Feedback.** The range uses the two most extreme values, so it is very sensitive to extreme values. The IQR covers the middle half of the observations.
+
+### 03.23.Hard: Computing the standard deviation {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S26, PQ3
+
+**Template.** A variable takes the values *[values]*. Compute its standard deviation, dividing by $n$ as in the textbook. Round to two decimals.
+
+**Parameters.** $n \in [4, 8]$; integers from 0 to 20, chosen so the mean is an integer.
+
+**Answer.** $\sqrt{\sum (x_i - \bar{x})^2 / n}$.
+
+**Worked example.** 2, 4, 4, 4, 5, 5, 7, 9: mean 5; squared deviations sum to 32; $\sqrt{32/8} =$ **2.00**.
+
+**Feedback.** Subtract the mean, square, average, then take the square root. The textbook divides by $n$; dividing by $n - 1$ gives a slightly different number, which matters little in large datasets.
+
+### 03.24.Hard: Why squared deviations? {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ5
+
+**Question:** Why do we measure spread with the sum of squared deviations from the mean, rather than the sum of the deviations themselves?
+
+**Correct statements**
+
+- The deviations from the mean always sum to zero, so their sum cannot measure spread.
+- Positive and negative deviations cancel out exactly; squaring makes every deviation count.
+
+**Distractors**
+
+- Squaring makes the measure insensitive to extreme values.
+- Squaring keeps the measure in the same unit as the variable.
+- The sum of the deviations is always negative.
+- The sum of the deviations equals the range.
+- Squaring is needed because the mean can be negative.
+
+**Feedback.** By the definition of the mean, deviations above and below it cancel, so their sum is zero for any distribution. Squaring makes all deviations positive. It also gives more weight to large deviations, and changes the unit, which the square root in the standard deviation restores.
+
+### 03.25.Medium: Standardized value {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S28
+
+**Template.** Hotel prices have mean $\bar{x}$ and standard deviation $s$. One hotel costs $x$ dollars. What is its standardized value (z-score)? Round to two decimals.
+
+**Parameters.**
+
+- $\bar{x} \in [80, 220]$
+- $s \in [30, 90]$
+- $x$ such that $|z| \le 3$
+
+**Answer.** $(x - \bar{x})/s$.
+
+**Worked example.** $\bar{x} = 110$, $s = 42$, $x = 194$: $84/42 =$ **2.00**.
+
+**Feedback.** The standardized value expresses the difference from the mean in units of the standard deviation.
+
+### 03.26.Easy: Interpreting a standardized value {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S28
+
+**Template.** An observation's standardized *[price | height | income]* is $z$. What does this mean?
+
+**Parameters.** $z \in \{-2.5, -2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2, 2.5\}$.
+
+**Options**
+
+- Its value is $|z|$ standard deviations [above / below] the mean. (correct)
+- Its value is $|z|$ units of the variable [above / below] the mean.
+- Its value is $|z|$ percent [above / below] the mean.
+- There are $|z|$ observations [above / below] it.
+
+**Feedback.** A standardized value of 1 means one standard deviation above the mean; $-1$ means one standard deviation below it.
+
+### 03.27.Medium: Mean–median skewness {-}
+
+**Type:** NUM (tolerance 0.005) · **Pattern:** C · **Source:** S30, Bk 3.B1
+
+**Template.** A price distribution has mean $\bar{x}$, median $m$ and standard deviation $s$. Compute the mean–median measure of skewness. Round to three decimals.
+
+**Parameters.**
+
+- $m \in [80, 200]$
+- $\bar{x} - m \in [-30, 30]$, excluding 0
+- $s \in [30, 100]$
+
+**Answer.** $(\bar{x} - m)/s$.
+
+**Worked example.** London: $(202.36 - 186)/88.13 =$ **0.186**.
+
+**Feedback.** The difference between the mean and the median, standardized by the standard deviation, makes skewness comparable across distributions. Positive values signal a long right tail.
+
+### 03.28.Medium: Direction of skew {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S30, PQ6
+
+**Template.** A distribution has mean $\bar{x}$ and median $m$. What does this suggest about its shape?
+
+**Parameters.** $\bar{x} \ne m$, both drawn from 20–500, with $|\bar{x} - m| \ge 5\%$ of $m$.
+
+**Options (fixed):** Skewed with a long right tail · Skewed with a long left tail · Symmetric · It cannot be skewed, because the mean is a central value
+
+**Answer.** Long right tail if $\bar{x} > m$; long left tail if $\bar{x} < m$.
+
+**Feedback.** In a symmetric distribution the mean and median are the same. A mean above the median signals a long right tail; a mean below the median, a long left tail.
+
+### 03.29.Hard: Why the mean exceeds the median {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S30, PQ6
+
+**Question:** In a distribution with a long right tail, the mean is larger than the median. Why?
+
+**Correct statements**
+
+- The few very large values in the right tail pull the mean up, but barely move the median.
+- The median depends only on the middle of the distribution, while the mean uses all values, including the very large ones.
+
+**Distractors**
+
+- Large values pull the median up more than they pull the mean.
+- More than half of the observations lie above the mean.
+- Skewness changes the median, but never the mean.
+- The mode is always larger than the median in such distributions.
+- The mean ignores values in the tails.
+
+**Feedback.** The median only depends on which value is in the middle. The mean adds up all values, so a few very large values tilt it to the right. That is why mean minus median measures skewness.
+
+### 03.30.Medium: Which statistics make sense? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S21, PQ10
+
+**Template.** Data on employees includes *[variable]*. Which of the mean, median and mode can be meaningfully calculated?
+
+**Options (fixed):** Mean, median and mode · Median and mode only · Mode only · None of them
+
+**Scenario pool (correct answer in brackets)**
+
+1. Number of years spent in higher education. [All three]
+2. Monthly salary in dollars. [All three]
+3. Age in years. [All three]
+4. Level of education: high school, undergraduate, graduate, doctoral. [Median and mode]
+5. Self-rated job satisfaction: low, medium, high. [Median and mode]
+6. Field of education (IT, engineering, business, ...). [Mode only]
+7. Department (sales, finance, IT, ...). [Mode only]
+8. Country of birth. [Mode only]
+9. A binary variable showing whether the employee has a university degree. [All three]
+10. A binary variable showing whether the employee works part time. [All three]
+
+**Feedback.** Nominal variables only have a mode. Ordered variables also have a median, but no meaningful mean, because differences between their values are not comparable. Quantitative variables have all three. A 0/1 variable has all three; its mean is the share of ones.
+
+### 03.31.Easy: Mean of a binary variable {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S21, Bk 3.6
+
+**Template.** A 0/1 variable showing whether *[a customer made a purchase | a firm's manager is female | an employee quit within a year]* has mean $p$. What does this mean?
+
+**Parameters.** $p \in \{0.10, 0.15, \dots, 0.90\}$.
+
+**Options**
+
+- $100p$% of the observations have value 1. (correct)
+- $100p$% of the observations have value 0.
+- A typical observation has value $p$.
+- Exactly $p$ observations have value 1.
+
+**Feedback.** The mean of a 0/1 variable is the proportion of observations with value 1. No observation has the value $p$ itself.
+
+\newpage
+
+## F. Visualizing summary statistics
+
+### 03.32.Medium: Box plots and violin plots {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S31–32, PQ9
+
+**Question:** Which statements about box plots and violin plots are correct?
+
+**Correct statements**
+
+- The line inside the box of a box plot is at the median.
+- The box of a box plot spans from the 25th to the 75th percentile.
+- The whiskers usually end at 1.5 times the inter-quartile range beyond the quartiles.
+- In a box plot, observations beyond the whiskers are shown as separate dots.
+- A violin plot overlays a density plot on a box plot, giving a better feel for the shape of the distribution.
+
+**Distractors**
+
+- The line inside the box of a box plot is at the mean.
+- The box of a box plot spans from the minimum to the maximum.
+- A basic violin plot shows extreme values as separate dots.
+- The two sides of a violin plot show two different groups.
+- The whiskers of a box plot end at the minimum and the maximum in every case.
+
+**Feedback.**
+
+- **Box plot:** shows the median, the quartiles, the adjacent values and the extreme observations.
+- **Violin plot:** adds the density shape, mirrored on both sides purely for looks, but shows fewer statistics.
+
+The two complement each other.
+
+### 03.33.Medium: Adjacent values of a box plot {-}
+
+**Type:** NUM (tolerance 0.1) · **Pattern:** C · **Source:** Bk 3.7
+
+**Template.** A variable has first quartile $q_1$ and third quartile $q_3$. Following the usual box-plot rule, where does the *[upper | lower]* adjacent value lie?
+
+**Parameters.** $q_1 \in [20, 150]$; $q_3 - q_1 \in [10, 100]$.
+
+**Answer.** Upper: $q_3 + 1.5(q_3 - q_1)$. Lower: $q_1 - 1.5(q_3 - q_1)$.
+
+**Worked example.** $q_1 = 80$, $q_3 = 130$: IQR 50, so upper **205** and lower **5**.
+
+**Feedback.** The whiskers are usually drawn to 1.5 times the IQR beyond the quartiles. These end points are the adjacent values.
+
+### 03.34.Medium: Is this observation a dot? {-}
+
+**Type:** SC (2 options) · **Pattern:** C · **Source:** Bk 3.7
+
+**Template.** A variable has first quartile $q_1$ and third quartile $q_3$. In a box plot following the usual rule, is an observation with value $x$ drawn as a separate dot?
+
+**Parameters.**
+
+- $q_1$, $q_3$ as in 03.33.
+- $x$ is drawn with probability 1/2 from one of two regions, with a margin of at least 10% of the IQR from the adjacent value:
+  - clearly outside the adjacent values (above or below);
+  - clearly between a quartile and its adjacent value.
+
+**Options (fixed):** Yes, it is shown as a separate dot · No, it is within the whiskers
+
+**Feedback.** Compute the adjacent values ($q_3 + 1.5 \cdot IQR$ and $q_1 - 1.5 \cdot IQR$). Observations beyond them are drawn as dots.
+
+\newpage
+
+## G. Case studies
+
+### 03.35.Medium: Vienna vs London hotel prices {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S37–38, Bk 3.B1
+
+**Question.** Hotel prices (3–4 star hotels, one November 2017 weekday):
+
+| City | N | Mean | Median | Min | Max | Std | Skew |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| London | 435 | 202.36 | 186 | 49 | 491 | 88.13 | 0.186 |
+| Vienna | 207 | 109.98 | 100 | 50 | 383 | 42.22 | 0.236 |
+
+Which statement is supported by the table?
+
+**Correct statements**
+
+- Hotel prices are higher on average in London than in Vienna.
+- Prices are more spread out in London than in Vienna.
+- In both cities the mean is above the median, suggesting a long right tail.
+- By the mean–median measure, prices in Vienna are more skewed than in London.
+
+**Distractors**
+
+- Prices are more spread out in Vienna than in London.
+- Both distributions have a long left tail.
+- The Vienna data has more observations than the London data.
+- In London, the median price is above the mean price.
+- The cheapest hotel in London is far more expensive than the cheapest in Vienna.
+
+**Feedback.** London prices are higher and more spread out (SD 88 vs 42), with a similar minimum. Both distributions have a long right tail. The standardized skewness is larger in Vienna (0.236 vs 0.186).
+
+### 03.36.Medium: Home vs away wins {-}
+
+**Type:** NUM (tolerance 0.1) · **Pattern:** C · **Source:** Bk 3.C1, DE3
+
+**Template.** In a football season, home teams won $h$% of the games, and away teams won $a$%; the rest were draws. By what percentage do home wins exceed away wins? Round to one decimal.
+
+**Parameters.** $h \in [40, 55]$; $a \in [20, 35]$; draws $= 100 - h - a$.
+
+**Answer.** $(h/a - 1) \times 100$.
+
+**Worked example.** $h = 49$, $a = 29$: **69.0**%, about two thirds more.
+
+**Feedback.** Comparing the shares of home wins and away wins shows the home team advantage from the point of view that matters most: who wins.
+
+### 03.37.Medium: Interpreting the goal difference {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 3.C1
+
+**Question.** In one Premier League season, the home-minus-away goal difference has mean 0.4 and standard deviation 1.9 (380 games). Which statement is correct?
+
+**Correct statements**
+
+- On average, the home team scores 0.4 more goals per game than the away team.
+- The average goal difference is about one fifth of its typical deviation across games.
+
+**Distractors**
+
+- Home teams win 40% of the games.
+- Home teams score 0.4 goals per game.
+- Every game is won by about 0.4 goals.
+- The home team advantage is 1.9 goals per game.
+- A goal difference of 1.9 is the most common result.
+
+**Feedback.** The mean of the goal difference measures home team advantage in goals. Comparing it with the standard deviation (0.4 vs 1.9) puts its size in context: not negligible, but not huge either.
+
+\newpage
+
+## H. Good graphs and good tables
+
+### 03.38.Medium: Usage, encoding, scaffolding or annotation? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S48–53, Bk 3.5
+
+**Template.** *[Decision about a graph]*. Which layer of graph design does this decision belong to?
+
+**Options (fixed):** Usage · Geometric object and encoding · Scaffolding · Annotation
+
+**Scenario pool (correct answer in brackets)**
+
+1. Deciding that the graph is for decision makers, not fellow analysts. [Usage]
+2. Deciding that the graph should convey a single message. [Usage]
+3. Choosing a set of bars as the main object of the graph. [Geometric object and encoding]
+4. Showing frequencies by the height of the bars. [Geometric object and encoding]
+5. Choosing a 0.5-mile bin width for a histogram of distance. [Geometric object and encoding]
+6. Adding axis titles with units, such as "Distance to city center (miles)". [Scaffolding]
+7. Adding horizontal and vertical gridlines. [Scaffolding]
+8. Placing a legend next to each line of a time series graph. [Scaffolding]
+9. Choosing a font size the audience can read. [Scaffolding]
+10. Drawing a coloured rectangle around hotels beyond 8 miles. [Annotation]
+11. Adding an arrow pointing to one observation on a scatterplot. [Annotation]
+12. Adding a note with the data source and the number of observations. [Annotation]
+
+**Feedback.**
+
+- **Usage:** purpose, focus, audience.
+- **Geometric object and encoding:** how the information is shown.
+- **Scaffolding:** axes, labels, legends, fonts.
+- **Annotation:** notes and visual emphasis.
+
+### 03.39.Easy: Principles of good graphs {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S48–50, Bk 3.5
+
+**Question:** Which statement reflects the textbook's advice on good graphs?
+
+**Correct statements**
+
+- One graph should convey one message.
+- Use one encoding only for a piece of information.
+- Make conscious decisions instead of letting default settings decide.
+- Axis titles should name the variable and its unit of measurement.
+
+**Distractors**
+
+- Use several colours and shades to encode the same information.
+- Let the software's default settings determine the look of the graph.
+- The graph title should list every detail about the data.
+- Avoid gridlines, as they distract from the data.
+- The same design fits every audience.
+
+**Feedback.** Good graphs follow from their usage. One message per graph; one encoding; scaffolding (titles, units, gridlines) that helps reading; notes for the details; conscious choices throughout.
+
+### 03.40.Medium: Results table or documentation table? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** Bk 3.8
+
+**Template.** *[Table and audience]*. What type of table is this?
+
+**Options (fixed):** Results (communication) table · Documentation table
+
+**Scenario pool (correct answer in brackets)**
+
+1. The churn rate for four job ranks, for the firm's managers. [Results]
+2. Home team advantage summarized in six numbers, for football fans. [Results]
+3. Average hotel prices in two cities, for a travel company's directors. [Results]
+4. The share of customers who made a purchase, by region, for the sales director. [Results]
+5. The number of observations and key statistics before and after each cleaning step, for fellow analysts. [Documentation]
+6. Missing values and value ranges of all variables, for analysts who will reproduce the work. [Documentation]
+7. Churn by many job categories and years, with the numbers of leavers and stayers. [Documentation]
+8. Summary statistics of every variable in the data, as a reminder for your future self. [Documentation]
+
+**Feedback.** Results tables communicate a main finding to its users and should be simple and focused. Documentation tables record the details of the data and the cleaning for analysts, so they are larger and more detailed.
+
+### 03.41.Medium: Principles of good tables {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** Bk 3.8, DE4
+
+**Question:** Which statements reflect good practice for tables?
+
+**Correct statements**
+
+- Show totals together with their components, e.g. 100% at the bottom of a column of percentages.
+- Include the number of observations.
+- Communication tables should have few decimals.
+- Titles and headings should be short; the details go in the notes.
+- Notes should give the data source and how variables or groups were built.
+
+**Distractors**
+
+- Show as many decimals as possible, to be precise.
+- Communication tables should include every statistic available.
+- Leave out the number of observations, to keep the table simple.
+- Row and column headings should be long and fully detailed.
+- Notes are unnecessary when the title is clear.
+
+**Feedback.** Like graphs, tables follow from their usage. Choose the numbers and their precision for the audience; always include the number of observations and totals; keep titles and headings short; put the details in the notes.
+
+### 03.42.Medium: Anatomy of a graph and a table {-}
+
+**Type:** SC · **Pattern:** A (four question variants, each with its own correct statement) · **Source:** PQ11, PQ12, Bk 3.A3, Bk 3.C2
+
+**Setting (shown in all variants).**
+
+- **Graph:** a histogram of the home-minus-away goal difference in one football season. Bars show the percentage of games at each goal difference, from $-6$ to $+6$; it has gridlines.
+- **Table:** for hotel prices in two cities, it shows N, mean, median, minimum, maximum, standard deviation and skewness, with a title and a source note.
+
+**Question variants (correct statement in brackets)**
+
+- (a) How does the graph encode information? [With the height of the bars: the share of games at each goal difference.]
+- (b) What is the graph's scaffolding? [The x axis with the goal differences, the y axis with the share of games in percent, and the gridlines.]
+- (c) What is the table's encoding? [The statistics shown: N, mean, median, minimum, maximum, standard deviation and skewness for each city.]
+- (d) What is the table's scaffolding? [The title, the row and column headings, and the source note.]
+
+**Distractors.** The correct statements of the other three variants, plus:
+
+- The colour of the bars, which changes with each goal difference.
+- A coloured rectangle highlighting the draws.
+
+**Feedback.** The same layers apply to graphs and tables:
+
+- **Usage:** what the graph or table is for, and for whom.
+- **Encoding:** what is shown, and how.
+- **Scaffolding:** axes, headings, titles.
+- **Annotation:** optional emphasis.
+
+\newpage
+
+## I. Theoretical distributions
+
+### 03.43.Easy: The normal distribution {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S42, Bk 3.9
+
+**Question:** Which statement about the normal distribution is correct?
+
+**Correct statements**
+
+- Its histogram is bell-shaped and symmetric.
+- It has two parameters: the mean $\mu$ and the standard deviation $\sigma$.
+- Its mean, median and mode are the same.
+- The standard normal distribution has mean 0 and standard deviation 1.
+
+**Distractors**
+
+- It only takes positive values.
+- It has a long right tail.
+- It has a single parameter, the mean.
+- Extreme values are very likely in it.
+- Its median is larger than its mean.
+
+**Feedback.** The normal (Gaussian) distribution is bell-shaped and symmetric, defined by $\mu$ and $\sigma$. It can take any value, and extreme values are very unlikely in it.
+
+### 03.44.Medium: Which theoretical distribution fits? {-}
+
+**Type:** SC (correct option + 3 others) · **Pattern:** B · **Source:** S42–46, PQ8, PQ13–15
+
+**Template.** Which theoretical distribution is likely to approximate *[variable]* well?
+
+**Options:** Normal · Lognormal · Power-law · Bernoulli · Binomial
+
+**Scenario pool (correct answer in brackets)**
+
+1. The height of adult women in a country. [Normal]
+2. IQ scores in a population. [Normal]
+3. Household income. [Lognormal]
+4. Hotel room prices. [Lognormal]
+5. The population of cities in a country (larger cities). [Power-law]
+6. The frequency of words in texts. [Power-law]
+7. Individuals' wealth (upper part of the distribution). [Power-law]
+8. Whether a customer makes a purchase (yes/no). [Bernoulli]
+9. Whether a firm's CEO is young (yes/no). [Bernoulli]
+10. The number of times a portfolio has a large loss over a given number of independent days. [Binomial]
+11. The number of correct predictions an expert makes about whether new films will be profitable. [Binomial]
+
+**Feedback.**
+
+- **Normal:** suits variables that are sums of many small things.
+- **Lognormal:** suits products of many things; long right tail.
+- **Power-law:** suits variables with very extreme large values.
+- **Bernoulli:** describes any 0/1 variable.
+- **Binomial:** describes a sum of independent Bernoulli variables with the same $p$.
+
+### 03.45.Hard: Normal vs lognormal {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S43–44, Bk 3.9
+
+**Question:** Which statements about the normal and lognormal distributions are correct?
+
+**Correct statements**
+
+- If $x$ is normally distributed, then $e^x$ is lognormally distributed.
+- A lognormal variable only takes positive values.
+- The lognormal distribution has a long right tail.
+- Variables that are the product of many factors tend to be lognormal.
+- Variables that are the sum of many small factors tend to be normal.
+- The normal is a poor approximation when extreme values are important.
+
+**Distractors**
+
+- The lognormal distribution is symmetric.
+- A normal variable never takes negative values.
+- If $x$ is normally distributed, then $\ln(x)$ is lognormally distributed.
+- Extreme values are very likely under the normal distribution.
+- Variables that are the product of many factors tend to be normal.
+
+**Feedback.** The log of a lognormal variable is normal. Lognormal variables are positive and right-skewed (income, prices); normal variables are symmetric with rare extreme values (height).
+
+### 03.46.Hard: Standard deviation of a binomial variable {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** Bk 3.U1, PQ14
+
+**Template.** Over $n$ independent trading days, a portfolio has a large loss on each day with probability $p$. The number of large-loss days is binomial. What is its standard deviation? Round to two decimals.
+
+**Parameters.** $n \in \{10, 20, \dots, 100\}$; $p \in \{0.1, 0.2, \dots, 0.9\}$.
+
+**Answer.** $\sqrt{np(1-p)}$.
+
+**Worked example.** $n = 100$, $p = 0.2$: $\sqrt{16} =$ **4.00**.
+
+**Feedback.** A binomial variable is the sum of $n$ independent Bernoulli variables with the same $p$. Its mean is $np$, its variance $np(1-p)$, and its standard deviation $\sqrt{np(1-p)}$.
+
+### 03.47.Hard: The power-law distribution {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S46, Bk 3.U1, PQ15
+
+**Question:** Which statements about the power-law distribution are correct?
+
+**Correct statements**
+
+- How many observations there are around one value, relative to around another, depends only on the ratio of the two values (scale invariance).
+- A plot of log rank against log value is approximately a straight line.
+- It has a fatter right tail than the lognormal distribution.
+- Its histogram decreases continuously, unlike the up-then-down lognormal.
+- The share of the total held by the top $x$% (e.g. 80–20) is an informative statistic.
+
+**Distractors**
+
+- It is symmetric around its mean.
+- It has a thinner right tail than the lognormal distribution.
+- Its histogram first rises, then falls, like the lognormal.
+- A plot of log rank against log value is bell-shaped.
+- Very large values are less likely than under the normal distribution.
+
+**Feedback.** The power-law (Pareto, scale-free) distribution has very extreme large values, and scale invariance. Its log rank–log value plot is a straight line. It often describes the upper part of city sizes, wealth or word frequencies.
+
+### 03.48.Medium: Scale invariance {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** Bk 3.U1, DE5
+
+**Template.** City populations in a country follow a power law. There are $r$ times as many cities around 200 thousand inhabitants as around 100 thousand. There are $N$ cities around $B$ thousand inhabitants. About how many cities are there around $2B$ thousand?
+
+**Parameters.** $r \in \{0.4, 0.5, 0.6, 0.7, 0.8\}$; $N \in \{50, 60, \dots, 500\}$; $B \in \{150, 300, 500\}$.
+
+**Answer.** $r \times N$.
+
+**Worked example.** $r = 0.6$, $N = 200$, $B = 300$: **120** cities around 600 thousand.
+
+**Feedback.** With scale invariance, the relative frequency of values with the same ratio (here 2:1) is the same everywhere in the distribution.
+
+\newpage
+
+## J. Generative AI
+
+### 03.49.Easy: Generative AI in data exploration {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S55–56
+
+**Question:** Which statements about using generative AI for data exploration are correct?
+
+**Correct statements**
+
+- It can create histograms and add scaffolding.
+- It can iterate on bin size, colours and font size.
+- It can simulate data from theoretical distributions with chosen parameters.
+- It can provide the code behind a graph.
+
+**Distractors**
+
+- It knows which extreme values are errors without being told about the data.
+- Its graphs need no review.
+- It removes the need to decide on the usage of a graph.
+- It can only produce tables, not graphs.
+
+**Feedback.** Generative AI helps produce and refine graphs, and simulate distributions, with code. Decisions about usage, extreme values and interpretation remain the analyst's.

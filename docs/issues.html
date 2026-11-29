@@ -261,8 +261,38 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="chapter-3-exploratory-data-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-3-exploratory-data-analysis">Chapter 3: Exploratory Data Analysis</h2>
+<p><strong>Pools smaller than 20 versions</strong></p>
 <ul class="task-list">
-<li><label><input type="checkbox">To be added together with <code>ch03.qmd</code>.</label></li>
+<li><label><input type="checkbox">Add scenarios or lower the version count for: 03.13 (11), 03.14 (8), 03.30 (10), 03.38 (12), 03.40 (8).</label></li>
+</ul>
+<p><strong>Wording and correctness</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>03.30:</strong> “Median and mode only” for ordinal variables and “all three” for binary variables follow the textbook’s logic, but the slides say a mean of hotel stars “can be calculated, but its meaning is less straightforward”. Check that this matches how you teach it. Hotel stars were left out of the pool for this reason.</label></li>
+<li><label><input type="checkbox"><strong>03.32, 03.33, 03.34:</strong> follow the book’s simplified rule that whiskers end at 1.5 × IQR beyond the quartiles. Strictly, they end at the most extreme observation within that limit.</label></li>
+<li><label><input type="checkbox"><strong>03.08, 03.09:</strong> check that the noise added to the frequency templates never changes the shape or the uniqueness of the mode.</label></li>
+<li><label><input type="checkbox"><strong>03.26:</strong> 30 surface versions, but only 10 distinct z-values.</label></li>
+</ul>
+<p><strong>Errors in the source (avoided in the questions)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Book 3.B1</strong> gives the Vienna price range as 383 − 50 = 343. The correct value is 333. 03.22 uses 333.</label></li>
+<li><label><input type="checkbox"><strong>Book 3.9</strong> says 0.3% of a normal variable lies more than three standard deviations above the mean. That is about 0.13% above, or 0.27% in both tails. No question uses this figure.</label></li>
+<li><label><input type="checkbox"><strong>Slide 17</strong> uses “8 km” and “below 1000 euros”, whereas the book uses “8 miles” and “below 400 dollars”. 03.13 and 03.16 follow the book.</label></li>
+</ul>
+<p><strong>Content beyond the source (check)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>03.20:</strong> quintiles; the book’s text does not define them, though PQ4 asks about them.</label></li>
+<li><label><input type="checkbox"><strong>03.24:</strong> “deviations from the mean sum to zero”. Standard, and the point of PQ5, but not stated in the text.</label></li>
+<li><label><input type="checkbox"><strong>03.19:</strong> the median uses only odd numbers of values; the book does not cover the even case.</label></li>
+</ul>
+<p><strong>Calculator needed</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">03.04, 03.23, 03.25, 03.27, 03.33, 03.36, 03.46.</label></li>
+</ul>
+<p><strong>Excluded on purpose</strong></p>
+<ul>
+<li>DE1–DE5 are hands-on. Their principles appear in 03.13 and 03.16 (DE1–2), 03.36 and 03.41 (DE3–4), and 03.48 (DE5).</li>
+<li>No numeric question on normal tail shares, because the book’s figure is imprecise.</li>
+<li>No question on the slides’ violin-plot labels (“95% confidence interval”), which the book does not explain.</li>
 </ul>
 
 
