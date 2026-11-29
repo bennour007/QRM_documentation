@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Preparing Data for Analysis – Quantitative Research Methods: Question Bank</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../issues.html" rel="next">
+<link href="../chapters/ch01.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-66c9649715f74f1e4324758aa2390964.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ch02.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparing Data for Analysis</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Quantitative Research Methods: Question Bank</a> 
+        <div class="sidebar-tools-main">
+    <a href="../Quantitative-Research-Methods--Question-Bank.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introductory details</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conventions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1: Origins of Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparing Data for Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../issues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Open Issues to check and rectify</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary"><span class="header-section-number">2.1</span> Summary</a></li>
+  <li><a href="#a.-types-of-variables" id="toc-a.-types-of-variables" class="nav-link" data-scroll-target="#a.-types-of-variables"><span class="header-section-number">2.2</span> A. Types of variables</a>
+  <ul class="collapse">
+  <li><a href="#easy-quantitative-vs-qualitative-variables" id="toc-easy-quantitative-vs-qualitative-variables" class="nav-link" data-scroll-target="#easy-quantitative-vs-qualitative-variables">02.01.Easy: Quantitative vs qualitative variables</a></li>
+  <li><a href="#easy-binary-variables-and-flags" id="toc-easy-binary-variables-and-flags" class="nav-link" data-scroll-target="#easy-binary-variables-and-flags">02.02.Easy: Binary variables and flags</a></li>
+  <li><a href="#medium-classify-the-variable" id="toc-medium-classify-the-variable" class="nav-link" data-scroll-target="#medium-classify-the-variable">02.03.Medium: Classify the variable</a></li>
+  <li><a href="#medium-interval-or-ratio-scale" id="toc-medium-interval-or-ratio-scale" class="nav-link" data-scroll-target="#medium-interval-or-ratio-scale">02.04.Medium: Interval or ratio scale?</a></li>
+  <li><a href="#hard-measurement-scales" id="toc-hard-measurement-scales" class="nav-link" data-scroll-target="#hard-measurement-scales">02.05.Hard: Measurement scales</a></li>
+  <li><a href="#medium-variable-types-in-the-hotels-vienna-data" id="toc-medium-variable-types-in-the-hotels-vienna-data" class="nav-link" data-scroll-target="#medium-variable-types-in-the-hotels-vienna-data">02.06.Medium: Variable types in the hotels-vienna data</a></li>
+  <li><a href="#medium-stock-flow-or-neither" id="toc-medium-stock-flow-or-neither" class="nav-link" data-scroll-target="#medium-stock-flow-or-neither">02.07.Medium: Stock, flow, or neither?</a></li>
+  <li><a href="#hard-aggregating-stocks-and-flows" id="toc-hard-aggregating-stocks-and-flows" class="nav-link" data-scroll-target="#hard-aggregating-stocks-and-flows">02.08.Hard: Aggregating stocks and flows</a></li>
+  <li><a href="#medium-linking-stocks-and-flows" id="toc-medium-linking-stocks-and-flows" class="nav-link" data-scroll-target="#medium-linking-stocks-and-flows">02.09.Medium: Linking stocks and flows</a></li>
+  </ul></li>
+  <li><a href="#b.-observations-and-tidy-data" id="toc-b.-observations-and-tidy-data" class="nav-link" data-scroll-target="#b.-observations-and-tidy-data"><span class="header-section-number">2.3</span> B. Observations and tidy data</a>
+  <ul class="collapse">
+  <li><a href="#medium-time-series-frequency" id="toc-medium-time-series-frequency" class="nav-link" data-scroll-target="#medium-time-series-frequency">02.10.Medium: Time series frequency</a></li>
+  <li><a href="#medium-xt-panel-or-other-multi-dimensional-data" id="toc-medium-xt-panel-or-other-multi-dimensional-data" class="nav-link" data-scroll-target="#medium-xt-panel-or-other-multi-dimensional-data">02.11.Medium: xt panel or other multi-dimensional data?</a></li>
+  <li><a href="#easy-principles-of-tidy-data" id="toc-easy-principles-of-tidy-data" class="nav-link" data-scroll-target="#easy-principles-of-tidy-data">02.12.Easy: Principles of tidy data</a></li>
+  <li><a href="#medium-is-this-data-table-tidy" id="toc-medium-is-this-data-table-tidy" class="nav-link" data-scroll-target="#medium-is-this-data-table-tidy">02.13.Medium: Is this data table tidy?</a></li>
+  <li><a href="#easy-dataset-data-table-and-workfile" id="toc-easy-dataset-data-table-and-workfile" class="nav-link" data-scroll-target="#easy-dataset-data-table-and-workfile">02.14.Easy: Dataset, data table and workfile</a></li>
+  <li><a href="#medium-how-many-id-variables" id="toc-medium-how-many-id-variables" class="nav-link" data-scroll-target="#medium-how-many-id-variables">02.15.Medium: How many ID variables?</a></li>
+  <li><a href="#easy-long-vs-wide-format" id="toc-easy-long-vs-wide-format" class="nav-link" data-scroll-target="#easy-long-vs-wide-format">02.16.Easy: Long vs wide format</a></li>
+  <li><a href="#medium-rows-and-columns-in-long-and-wide-tables" id="toc-medium-rows-and-columns-in-long-and-wide-tables" class="nav-link" data-scroll-target="#medium-rows-and-columns-in-long-and-wide-tables">02.17.Medium: Rows and columns in long and wide tables</a></li>
+  <li><a href="#hard-making-a-dataset-tidy" id="toc-hard-making-a-dataset-tidy" class="nav-link" data-scroll-target="#hard-making-a-dataset-tidy">02.18.Hard: Making a dataset tidy</a></li>
+  <li><a href="#hard-rows-in-a-teamgame-table" id="toc-hard-rows-in-a-teamgame-table" class="nav-link" data-scroll-target="#hard-rows-in-a-teamgame-table">02.19.Hard: Rows in a team–game table</a></li>
+  </ul></li>
+  <li><a href="#c.-relational-data-and-linking" id="toc-c.-relational-data-and-linking" class="nav-link" data-scroll-target="#c.-relational-data-and-linking"><span class="header-section-number">2.4</span> C. Relational data and linking</a>
+  <ul class="collapse">
+  <li><a href="#easy-merging-data-tables" id="toc-easy-merging-data-tables" class="nav-link" data-scroll-target="#easy-merging-data-tables">02.20.Easy: Merging data tables</a></li>
+  <li><a href="#medium-type-of-matching" id="toc-medium-type-of-matching" class="nav-link" data-scroll-target="#medium-type-of-matching">02.21.Medium: Type of matching</a></li>
+  <li><a href="#hard-building-a-workfile-from-two-tables" id="toc-hard-building-a-workfile-from-two-tables" class="nav-link" data-scroll-target="#hard-building-a-workfile-from-two-tables">02.22.Hard: Building a workfile from two tables</a></li>
+  <li><a href="#medium-statements-about-merging" id="toc-medium-statements-about-merging" class="nav-link" data-scroll-target="#medium-statements-about-merging">02.23.Medium: Statements about merging</a></li>
+  </ul></li>
+  <li><a href="#d.-entity-resolution" id="toc-d.-entity-resolution" class="nav-link" data-scroll-target="#d.-entity-resolution"><span class="header-section-number">2.5</span> D. Entity resolution</a>
+  <ul class="collapse">
+  <li><a href="#easy-what-entity-resolution-is" id="toc-easy-what-entity-resolution-is" class="nav-link" data-scroll-target="#easy-what-entity-resolution-is">02.24.Easy: What entity resolution is</a></li>
+  <li><a href="#medium-which-data-issue-is-this" id="toc-medium-which-data-issue-is-this" class="nav-link" data-scroll-target="#medium-which-data-issue-is-this">02.25.Medium: Which data issue is this?</a></li>
+  <li><a href="#easy-counting-duplicates" id="toc-easy-counting-duplicates" class="nav-link" data-scroll-target="#easy-counting-duplicates">02.26.Easy: Counting duplicates</a></li>
+  <li><a href="#medium-good-practice-for-id-variables" id="toc-medium-good-practice-for-id-variables" class="nav-link" data-scroll-target="#medium-good-practice-for-id-variables">02.27.Medium: Good practice for ID variables</a></li>
+  <li><a href="#medium-duplicates-with-conflicting-values" id="toc-medium-duplicates-with-conflicting-values" class="nav-link" data-scroll-target="#medium-duplicates-with-conflicting-values">02.28.Medium: Duplicates with conflicting values</a></li>
+  </ul></li>
+  <li><a href="#e.-missing-values" id="toc-e.-missing-values" class="nav-link" data-scroll-target="#e.-missing-values"><span class="header-section-number">2.6</span> E. Missing values</a>
+  <ul class="collapse">
+  <li><a href="#easy-spotting-a-coded-missing-value" id="toc-easy-spotting-a-coded-missing-value" class="nav-link" data-scroll-target="#easy-spotting-a-coded-missing-value">02.29.Easy: Spotting a coded missing value</a></li>
+  <li><a href="#medium-missing-rate" id="toc-medium-missing-rate" class="nav-link" data-scroll-target="#medium-missing-rate">02.30.Medium: Missing rate</a></li>
+  <li><a href="#hard-small-missing-rates-across-many-variables" id="toc-hard-small-missing-rates-across-many-variables" class="nav-link" data-scroll-target="#hard-small-missing-rates-across-many-variables">02.31.Hard: Small missing rates across many variables</a></li>
+  <li><a href="#medium-why-missing-values-are-a-problem" id="toc-medium-why-missing-values-are-a-problem" class="nav-link" data-scroll-target="#medium-why-missing-values-are-a-problem">02.32.Medium: Why missing values are a problem</a></li>
+  <li><a href="#medium-handling-missing-values-by-variable-type" id="toc-medium-handling-missing-values-by-variable-type" class="nav-link" data-scroll-target="#medium-handling-missing-values-by-variable-type">02.33.Medium: Handling missing values by variable type</a></li>
+  <li><a href="#medium-missing-at-random-and-benchmarking" id="toc-medium-missing-at-random-and-benchmarking" class="nav-link" data-scroll-target="#medium-missing-at-random-and-benchmarking">02.34.Medium: Missing at random and benchmarking</a></li>
+  <li><a href="#hard-is-this-variable-missing-at-random" id="toc-hard-is-this-variable-missing-at-random" class="nav-link" data-scroll-target="#hard-is-this-variable-missing-at-random">02.35.Hard: Is this variable missing at random?</a></li>
+  <li><a href="#medium-managing-missing-values" id="toc-medium-managing-missing-values" class="nav-link" data-scroll-target="#medium-managing-missing-values">02.36.Medium: Managing missing values</a></li>
+  </ul></li>
+  <li><a href="#f.-the-cleaning-process-and-documentation" id="toc-f.-the-cleaning-process-and-documentation" class="nav-link" data-scroll-target="#f.-the-cleaning-process-and-documentation"><span class="header-section-number">2.7</span> F. The cleaning process and documentation</a>
+  <ul class="collapse">
+  <li><a href="#easy-what-data-wrangling-is" id="toc-easy-what-data-wrangling-is" class="nav-link" data-scroll-target="#easy-what-data-wrangling-is">02.37.Easy: What data wrangling is</a></li>
+  <li><a href="#medium-steps-of-data-cleaning" id="toc-medium-steps-of-data-cleaning" class="nav-link" data-scroll-target="#medium-steps-of-data-cleaning">02.38.Medium: Steps of data cleaning</a></li>
+  <li><a href="#medium-robustness-checking" id="toc-medium-robustness-checking" class="nav-link" data-scroll-target="#medium-robustness-checking">02.39.Medium: Robustness checking</a></li>
+  <li><a href="#easy-benefits-of-writing-code" id="toc-easy-benefits-of-writing-code" class="nav-link" data-scroll-target="#easy-benefits-of-writing-code">02.40.Easy: Benefits of writing code</a></li>
+  <li><a href="#medium-what-data-documentation-should-cover" id="toc-medium-what-data-documentation-should-cover" class="nav-link" data-scroll-target="#medium-what-data-documentation-should-cover">02.41.Medium: What data documentation should cover</a></li>
+  <li><a href="#easy-three-levels-of-data-files" id="toc-easy-three-levels-of-data-files" class="nav-link" data-scroll-target="#easy-three-levels-of-data-files">02.42.Easy: Three levels of data files</a></li>
+  <li><a href="#medium-naming-files" id="toc-medium-naming-files" class="nav-link" data-scroll-target="#medium-naming-files">02.43.Medium: Naming files</a></li>
+  <li><a href="#easy-generative-ai-in-data-wrangling" id="toc-easy-generative-ai-in-data-wrangling" class="nav-link" data-scroll-target="#easy-generative-ai-in-data-wrangling">02.44.Easy: Generative AI in data wrangling</a></li>
+  </ul></li>
+  <li><a href="#g.-case-study-calculations" id="toc-g.-case-study-calculations" class="nav-link" data-scroll-target="#g.-case-study-calculations"><span class="header-section-number">2.8</span> G. Case-study calculations</a>
+  <ul class="collapse">
+  <li><a href="#medium-points-per-game" id="toc-medium-points-per-game" class="nav-link" data-scroll-target="#medium-points-per-game">02.45.Medium: Points per game</a></li>
+  <li><a href="#medium-growth-rate-from-panel-data" id="toc-medium-growth-rate-from-panel-data" class="nav-link" data-scroll-target="#medium-growth-rate-from-panel-data">02.46.Medium: Growth rate from panel data</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparing Data for Analysis</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="summary" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="summary"><span class="header-section-number">2.1</span> Summary</h2>
+<table class="caption-top table">
+<caption>Chapter 2 questions. 13 Easy, 26 Medium, 7 Hard; 28 SC, 9 MC, 9 NUM. Vers. = number of distinct versions the pool can generate (“many” = generated numbers).</caption>
+<colgroup>
+<col style="width: 7%">
+<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 50%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Diff.</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Pat.</th>
+<th style="text-align: left;">Vers.</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">02.01</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Quantitative vs qualitative variables</td>
+<td style="text-align: left;">S4, Bk 2.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.02</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Binary (dummy) variables and flags</td>
+<td style="text-align: left;">S5, PQ3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.03</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">Classify a variable: quantitative / nominal / ordinal / binary</td>
+<td style="text-align: left;">S4–6, PQ3, PQ4, PQ13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.04</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">Interval or ratio scale?</td>
+<td style="text-align: left;">S6, PQ5, PQ13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.05</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">350</td>
+<td style="text-align: left;">True statements about measurement scales</td>
+<td style="text-align: left;">S6, Bk 2.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.06</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: variable types in hotels-vienna</td>
+<td style="text-align: left;">Bk 2.A1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.07</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">Stock, flow, or neither?</td>
+<td style="text-align: left;">PQ6, Bk 2.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.08</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Aggregating stock vs flow variables</td>
+<td style="text-align: left;">Bk 2.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.09</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Linking stocks and flows</td>
+<td style="text-align: left;">Bk 2.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.10</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Higher or lower time series frequency</td>
+<td style="text-align: left;">Bk 2.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.11</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">xt panel vs other multi-dimensional data</td>
+<td style="text-align: left;">PQ2, Bk 2.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.12</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Principles of tidy data</td>
+<td style="text-align: left;">S10, Bk 2.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.13</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Is this data table tidy?</td>
+<td style="text-align: left;">S10, S19–24, PQ14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.14</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">Dataset, data table and workfile</td>
+<td style="text-align: left;">PQ1, Bk 2.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.15</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">How many ID variables identify an observation?</td>
+<td style="text-align: left;">S12, S24, Bk 2.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.16</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Long vs wide format</td>
+<td style="text-align: left;">S12, PQ7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.17</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Rows and columns in long and wide tables</td>
+<td style="text-align: left;">S14–15, PQ7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.18</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Turning a non-tidy dataset into a tidy one</td>
+<td style="text-align: left;">PQ14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.19</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">60</td>
+<td style="text-align: left;">Rows in a team-game table</td>
+<td style="text-align: left;">S24, S30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.20</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">What merging (linking) data tables means</td>
+<td style="text-align: left;">S16, S28, PQ12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.21</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">1:1, m:1, 1:m or m:m matching?</td>
+<td style="text-align: left;">S29, PQ12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.22</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Building a workfile from two tables</td>
+<td style="text-align: left;">PQ15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.23</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Statements about merging</td>
+<td style="text-align: left;">S29, Bk 2.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.24</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">What entity resolution is</td>
+<td style="text-align: left;">S34, PQ9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.25</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">Duplicate, ambiguous ID, non-entity row or missing value?</td>
+<td style="text-align: left;">S35–40, PQ9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.26</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Counting duplicates to drop</td>
+<td style="text-align: left;">S35, Bk 2.A2, DE1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.27</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Good practice for ID variables</td>
+<td style="text-align: left;">S36, Bk 2.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.28</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">80</td>
+<td style="text-align: left;">Duplicates with conflicting values</td>
+<td style="text-align: left;">S35, Bk 2.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.29</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Spotting a coded missing value</td>
+<td style="text-align: left;">S40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.30</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Missing rate in percent</td>
+<td style="text-align: left;">Bk 2.A2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.31</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">Small missing rates across many variables</td>
+<td style="text-align: left;">Bk 2.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.32</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">Why missing values are a problem</td>
+<td style="text-align: left;">S40, PQ8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.33</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Handling missing values by variable type</td>
+<td style="text-align: left;">S41, S43–44, PQ8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.34</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">Missing at random and benchmarking</td>
+<td style="text-align: left;">S40–41, PQ8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.35</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Is this variable missing at random?</td>
+<td style="text-align: left;">Bk 2.8, Bk 2.A2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.36</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Managing missing values: practical advice</td>
+<td style="text-align: left;">S42–44, PQ8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.37</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">What data wrangling is</td>
+<td style="text-align: left;">S9, Bk 2.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.38</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Steps of data cleaning</td>
+<td style="text-align: left;">S45, Bk 2.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.39</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">Robustness checking</td>
+<td style="text-align: left;">Bk 2.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.40</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Benefits of writing code</td>
+<td style="text-align: left;">PQ11, Bk 2.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.41</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">350</td>
+<td style="text-align: left;">What data documentation should cover</td>
+<td style="text-align: left;">PQ10, Bk 2.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.42</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Three levels of data files</td>
+<td style="text-align: left;">S49, Bk 2.12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.43</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">80</td>
+<td style="text-align: left;">Naming files</td>
+<td style="text-align: left;">S48, Bk 2.U1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.44</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Generative AI in data wrangling</td>
+<td style="text-align: left;">S46–47</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">02.45</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Points per game for a manager spell</td>
+<td style="text-align: left;">S31, Bk 2.C4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">02.46</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Growth rate from panel data</td>
+<td style="text-align: left;">DE4</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a.-types-of-variables" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="a.-types-of-variables"><span class="header-section-number">2.2</span> A. Types of variables</h2>
+<section id="easy-quantitative-vs-qualitative-variables" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-quantitative-vs-qualitative-variables">02.01.Easy: Quantitative vs qualitative variables</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A (the question variant decides which statements are correct) · <strong>Source:</strong> S4, Bk 2.1</p>
+<p><strong>Question variants</strong></p>
+<ul>
+<li><ol type="a">
+<li>Which statement describes a <strong>quantitative</strong> variable?</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Which statement describes a <strong>qualitative</strong> variable?</li>
+</ol></li>
+</ul>
+<p><strong>Quantitative statements</strong> (correct in a, wrong in b)</p>
+<ul>
+<li>It is born as a number and stored in numeric format.</li>
+<li>It typically takes many values, such as price, age or distance.</li>
+</ul>
+<p><strong>Qualitative statements</strong> (correct in b, wrong in a)</p>
+<ul>
+<li>Its values denote categories, such as a product brand or a country name.</li>
+<li>It is also called a categorical or factor variable.</li>
+</ul>
+<p><strong>Always wrong</strong></p>
+<ul>
+<li>Its values are always stored as text.</li>
+<li>It can only take two values.</li>
+<li>It is the same thing as an ID variable.</li>
+</ul>
+<p><strong>Rule.</strong> Draw 1 statement of the asked kind, then 3 from the other kind and the always-wrong list.</p>
+<p><strong>Feedback.</strong> Quantitative variables are born as numbers and typically take many values. Qualitative (categorical, factor) variables denote categories. Qualitative variables may be stored as text or as numbers with value labels, so storage format alone does not decide the type.</p>
+</section>
+<section id="easy-binary-variables-and-flags" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-binary-variables-and-flags">02.02.Easy: Binary variables and flags</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S5, PQ3</p>
+<p><strong>Question:</strong> Which statement about binary variables is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A binary variable can take exactly two values.</li>
+<li>Binary variables are best stored as 0 and 1, with 1 meaning yes.</li>
+<li>A binary variable with 0/1 values is also called a dummy or indicator variable.</li>
+<li>A flag is a binary variable showing whether some issue exists, such as a missing value in another variable.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A binary variable is a special case of a quantitative variable.</li>
+<li>Binary variables are best stored as 1 for no and 2 for yes.</li>
+<li>A dummy variable is any variable that has missing values.</li>
+<li>A binary variable can take any value between 0 and 1.</li>
+<li>A flag is an ID variable that marks the first row of a table.</li>
+</ul>
+<p><strong>Feedback.</strong> A binary variable is a special case of a qualitative variable with two values, usually answering a yes/no question. It is best coded 0 for no and 1 for yes; such variables are called dummy or indicator variables. A flag is a binary variable that signals an issue, such as an originally missing value.</p>
+</section>
+<section id="medium-classify-the-variable" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-classify-the-variable">02.03.Medium: Classify the variable</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> S4–6, PQ3, PQ4, PQ13</p>
+<p><strong>Template.</strong> What type of variable is <em>[variable]</em>?</p>
+<p><strong>Options (fixed):</strong> Quantitative · Qualitative, nominal (more than two values) · Qualitative, ordinal (more than two values) · Binary</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>The price of a hotel room in dollars. [Quantitative]</li>
+<li>The number of years a person spent in higher education. [Quantitative]</li>
+<li>A person’s IQ score. [Quantitative]</li>
+<li>The distance of a hotel to the city centre in miles. [Quantitative]</li>
+<li>A person’s age in years. [Quantitative]</li>
+<li>A person’s country of origin. [Nominal]</li>
+<li>A person’s eye colour. [Nominal]</li>
+<li>The brand of chocolate a customer bought. [Nominal]</li>
+<li>The industry of a firm (manufacturing, retail, services, …). [Nominal]</li>
+<li>Agreement with a statement on a five-point scale, from “fully disagree” to “fully agree”. [Ordinal]</li>
+<li>Self-rated health: poor, fair, good, very good, excellent. [Ordinal]</li>
+<li>Highest level of education: high school, undergraduate, graduate, doctoral. [Ordinal]</li>
+<li>The star rating of a hotel. [Ordinal]</li>
+<li>A variable that is 1 if the person bought a car in the given month and 0 otherwise. [Binary]</li>
+<li>Whether a firm is in the manufacturing sector (yes/no). [Binary]</li>
+<li>Whether a survey respondent is female (yes/no). [Binary]</li>
+</ol>
+<p><strong>Feedback.</strong></p>
+<ul>
+<li><strong>Quantitative</strong> variables are born as numbers.</li>
+<li><strong>Nominal</strong> variables are qualitative with no unambiguous order.</li>
+<li><strong>Ordinal</strong> variables are qualitative with an unambiguous order, even when stored as numbers (e.g.&nbsp;1–5).</li>
+<li><strong>Binary</strong> variables have exactly two values.</li>
+</ul>
+</section>
+<section id="medium-interval-or-ratio-scale" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interval-or-ratio-scale">02.04.Medium: Interval or ratio scale?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> S6, PQ5, PQ13</p>
+<p><strong>Template.</strong> On which scale is <em>[variable]</em> measured?</p>
+<p><strong>Options (fixed):</strong> Interval, but not ratio · Ratio</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Temperature in degrees Celsius. [Interval]</li>
+<li>Temperature in degrees Fahrenheit. [Interval]</li>
+<li>Calendar year (e.g.&nbsp;1990, 2020). [Interval]</li>
+<li>IQ score. [Interval]</li>
+<li>Time of day on a 24-hour clock. [Interval]</li>
+<li>Distance in kilometres. [Ratio]</li>
+<li>Age in years. [Ratio]</li>
+<li>The price of a used car in dollars. [Ratio]</li>
+<li>Elapsed time of a run in minutes. [Ratio]</li>
+<li>The number of customer ratings of a hotel. [Ratio]</li>
+<li>A firm’s annual revenue. [Ratio]</li>
+<li>A person’s weight in kilograms. [Ratio]</li>
+<li>The number of employees of a firm. [Ratio]</li>
+</ol>
+<p><strong>Feedback.</strong> On an interval scale, a difference means the same at any magnitude. A ratio scale also has a meaningful zero, so ratios make sense: a 10 km run is twice as long as a 5 km run, but 20 degrees is not twice as warm as 10 degrees.</p>
+</section>
+<section id="hard-measurement-scales" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-measurement-scales">02.05.Hard: Measurement scales</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S6, Bk 2.1</p>
+<p><strong>Question:</strong> Which statements about measurement scales are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Ratio variables have a meaningful zero in their scale.</li>
+<li>All quantitative variables are interval variables.</li>
+<li>Some qualitative variables can be ordered unambiguously.</li>
+<li>A 10 km run is twice as long as a 5 km run, because distance is a ratio variable.</li>
+<li>20 degrees Celsius is not twice as warm as 10 degrees Celsius.</li>
+<li>For qualitative variables, a difference between values does not mean the same at all magnitudes.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>All quantitative variables are ratio variables.</li>
+<li>Nominal variables can be ordered unambiguously.</li>
+<li>Ordinal variables have equally meaningful differences between all adjacent values.</li>
+<li>Temperature in degrees Celsius is a ratio variable.</li>
+<li>Interval variables are a special case of ratio variables.</li>
+</ul>
+<p><strong>Feedback.</strong> Nominal, ordinal, interval and ratio are increasingly demanding scales. All quantitative variables are interval variables; many, but not all, are also ratio variables. Ratio variables are the interval variables with a meaningful zero, not the other way round.</p>
+</section>
+<section id="medium-variable-types-in-the-hotels-vienna-data" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-variable-types-in-the-hotels-vienna-data">02.06.Medium: Variable types in the hotels-vienna data</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> Bk 2.A1</p>
+<p><strong>Question:</strong> Which statement about the variables in the hotels-vienna data is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The hotel ID is a qualitative, nominal variable that is stored as a number.</li>
+<li>Hotel stars is a qualitative, ordinal variable.</li>
+<li>Price and distance are quantitative variables measured on a ratio scale.</li>
+<li>The number of customer ratings is a quantitative variable with a meaningful zero.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Hotel stars is a ratio variable, so a 4-star hotel is twice as good as a 2-star hotel.</li>
+<li>The hotel ID is quantitative, because it is stored as a number.</li>
+<li>Accommodation type is an ordinal variable.</li>
+<li>The average customer rating was originally collected as a quantitative variable.</li>
+<li>A rating difference of 4.2 vs 4.0 means exactly the same as 3.2 vs 3.0.</li>
+</ul>
+<p><strong>Feedback.</strong> Storage format does not decide the type: the ID is a number, but it only identifies hotels. Stars are ordered categories. The average rating is treated as quantitative, but it is built from an ordered qualitative 1–5 rating, so equal differences may mean different things at different levels.</p>
+</section>
+<section id="medium-stock-flow-or-neither" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-stock-flow-or-neither">02.07.Medium: Stock, flow, or neither?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ6, Bk 2.2</p>
+<p><strong>Template.</strong> Is <em>[variable]</em> a stock variable, a flow variable, or neither?</p>
+<p><strong>Options (fixed):</strong> Stock · Flow · Neither</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Sales of chocolate last month. [Flow]</li>
+<li>The government deficit last year. [Flow]</li>
+<li>The amount of water that flowed through a reservoir gate yesterday. [Flow]</li>
+<li>A firm’s revenue in 2023. [Flow]</li>
+<li>The number of cars a factory produced last week. [Flow]</li>
+<li>A household’s income last year. [Flow]</li>
+<li>The inventory of chocolate in a shop at the end of last month. [Stock]</li>
+<li>Government debt at the end of last year. [Stock]</li>
+<li>The amount of water in a reservoir at 8 a.m. this morning. [Stock]</li>
+<li>The number of employees of a firm on 31 December. [Stock]</li>
+<li>The balance of a bank account on 1 June. [Stock]</li>
+<li>The population of a country on 1 January. [Stock]</li>
+<li>The price of a hotel room for a given night. [Neither]</li>
+<li>The distance of a hotel from the city centre. [Neither]</li>
+<li>The euro–dollar exchange rate on a given day. [Neither]</li>
+</ol>
+<p><strong>Feedback.</strong> Flow variables are the result of processes during a period of time; stock variables are quantities at a point in time. Not every quantitative variable is either: prices and distances are counterexamples.</p>
+</section>
+<section id="hard-aggregating-stocks-and-flows" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-aggregating-stocks-and-flows">02.08.Hard: Aggregating stocks and flows</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.1) · <strong>Pattern:</strong> C · <strong>Source:</strong> Bk 2.2</p>
+<p><strong>Template.</strong> A firm reports <em>[variable]</em> for each quarter of a year: <span class="math inline">\(q_1\)</span>, <span class="math inline">\(q_2\)</span>, <span class="math inline">\(q_3\)</span>, <span class="math inline">\(q_4\)</span> (thousand dollars). Following the textbook’s convention for aggregating this type of variable, what is the yearly figure? Round to one decimal.</p>
+<p><strong>Parameters.</strong></p>
+<ul>
+<li>Variable, drawn with probability 1/2 each:
+<ul>
+<li>flow: <em>sales during the quarter</em></li>
+<li>stock: <em>inventory at the end of the quarter</em></li>
+</ul></li>
+<li>Values <span class="math inline">\(q_1, \dots, q_4\)</span>: integers from 20 to 200.</li>
+</ul>
+<p><strong>Answer.</strong> Flow: <span class="math inline">\(q_1 + q_2 + q_3 + q_4\)</span>. Stock: <span class="math inline">\((q_1 + q_2 + q_3 + q_4)/4\)</span>.</p>
+<p><strong>Worked examples.</strong></p>
+<ul>
+<li>Sales 120, 135, 150, 95: <strong>500</strong>.</li>
+<li>Inventory 40, 55, 35, 50: <strong>45.0</strong>.</li>
+</ul>
+<p><strong>Feedback.</strong> Flows add up over time (quarterly sales sum to annual sales). Stocks are snapshots, so adding them is meaningless; they are usually averaged (e.g.&nbsp;average end-of-quarter inventory). The trap is to treat both the same way.</p>
+</section>
+<section id="medium-linking-stocks-and-flows" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-linking-stocks-and-flows">02.09.Medium: Linking stocks and flows</h3>
+<p><strong>Type:</strong> NUM (tolerance 0) · <strong>Pattern:</strong> C · <strong>Source:</strong> Bk 2.2</p>
+<p><strong>Template.</strong> A chocolate factory had <span class="math inline">\(S_0\)</span> kg of chocolate in stock at the end of last month. This month it produced <span class="math inline">\(P\)</span> kg and sold <span class="math inline">\(Q\)</span> kg. How much chocolate is in stock at the end of this month?</p>
+<p><strong>Parameters.</strong></p>
+<ul>
+<li>Starting stock: <span class="math inline">\(S_0 \in [100, 500]\)</span>.</li>
+<li>Production and sales: <span class="math inline">\(P, Q \in [200, 800]\)</span>.</li>
+<li>Constraint: <span class="math inline">\(S_0 + P - Q \ge 0\)</span>.</li>
+</ul>
+<p><strong>Answer.</strong> <span class="math inline">\(S_0 + P - Q\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(300 + 450 - 520 =\)</span> <strong>230</strong> kg.</p>
+<p><strong>Feedback.</strong> The change in a stock between two points in time equals the related flows during that period: here, production minus sales.</p>
+</section>
+</section>
+<section id="b.-observations-and-tidy-data" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="b.-observations-and-tidy-data"><span class="header-section-number">2.3</span> B. Observations and tidy data</h2>
+<section id="medium-time-series-frequency" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-time-series-frequency">02.10.Medium: Time series frequency</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> Bk 2.3</p>
+<p><strong>Template.</strong> Dataset A records <em>[variable]</em> at a <em>[f1]</em> frequency; dataset B records it at a <em>[f2]</em> frequency. Which dataset has the higher time series frequency?</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(f_1 \ne f_2\)</span>, drawn from the ordered list hourly &gt; daily &gt; weekly &gt; monthly &gt; quarterly &gt; yearly. Variable from: a stock price, a firm’s sales, the unemployment rate.</p>
+<p><strong>Options (fixed):</strong> Dataset A · Dataset B · They have the same frequency · Frequency cannot be compared across datasets</p>
+<p><strong>Answer.</strong> The dataset with the more frequent observations (earlier in the list).</p>
+<p><strong>Worked example.</strong> A: monthly, B: weekly. Answer: <strong>Dataset B</strong>.</p>
+<p><strong>Feedback.</strong> Time series frequency is the time difference between observations. It is higher when observations are more frequent: weekly data has a higher frequency than monthly data.</p>
+</section>
+<section id="medium-xt-panel-or-other-multi-dimensional-data" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-xt-panel-or-other-multi-dimensional-data">02.11.Medium: xt panel or other multi-dimensional data?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ2, Bk 2.3</p>
+<p><strong>Template.</strong> A data table contains <em>[scenario]</em>. What kind of data is it?</p>
+<p><strong>Options (fixed):</strong> xt panel data · Multi-dimensional, but not xt · Cross-sectional data · Time series data</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>GDP per capita of 150 countries, every year from 2000 to 2020. [xt]</li>
+<li>Weekly sales of 40 retail stores over two years. [xt]</li>
+<li>Yearly financial data on all companies in a country, 2010–2020. [xt]</li>
+<li>Prices of 200 products in each of 15 stores, all on the same day. [Multi-dimensional, not xt]</li>
+<li>Trade flows between every pair of 50 countries in 2019. [Multi-dimensional, not xt]</li>
+<li>Ratings of 30 films by 500 users, all collected in the same month. [Multi-dimensional, not xt]</li>
+<li>GDP per capita of 150 countries in 2019. [Cross-sectional]</li>
+<li>The daily closing price of one stock over five years. [Time series]</li>
+<li>Quarterly unemployment rates of 30 countries, 2000–2020. [xt]</li>
+<li>Prices of 50 hotels on each of 10 booking websites, all for the same night. [Multi-dimensional, not xt]</li>
+</ol>
+<p><strong>Feedback.</strong> Multi-dimensional data have observations across several dimensions. xt (panel) data is the most common case, with a cross-sectional and a time dimension. Other dimensions, such as product and store, or country pairs, also make data multi-dimensional, but not xt.</p>
+</section>
+<section id="easy-principles-of-tidy-data" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-principles-of-tidy-data">02.12.Easy: Principles of tidy data</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S10, Bk 2.4</p>
+<p><strong>Question:</strong> Which of the following is a principle of the tidy data approach?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>In a data table, each observation forms a row.</li>
+<li>In a data table, each variable forms a column.</li>
+<li>Each kind of observation forms its own data table.</li>
+<li>Each observation has a unique identifier (ID).</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Each time period forms its own column.</li>
+<li>All kinds of observations are stored together in one data table.</li>
+<li>Each data table contains exactly one variable.</li>
+<li>Summary rows with totals are kept at the bottom of each table.</li>
+<li>Each variable is stored in a separate file.</li>
+</ul>
+<p><strong>Feedback.</strong> Tidy data tables have one observation per row and one variable per column, store each kind of observation in its own table, and give each observation a unique ID. Tidy tables are transparent, easy to work with and easy to extend.</p>
+</section>
+<section id="medium-is-this-data-table-tidy" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-is-this-data-table-tidy">02.13.Medium: Is this data table tidy?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> S10, S19–24, PQ14</p>
+<p><strong>Template.</strong> <em>[Description of a data table]</em>. Is this data table tidy?</p>
+<p><strong>Options (fixed):</strong> Tidy · Not tidy</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>One row per hotel, with columns hotel ID, price and distance. [Tidy]</li>
+<li>One row per country per year, with columns country, year, immunization rate and GDP per capita. [Tidy]</li>
+<li>One row per football game, with date, home team, away team, home goals and away goals. [Tidy]</li>
+<li>One row per team per game, with each game appearing once for each team. [Tidy]</li>
+<li>One row per job spell of a manager at a team, with name, club, start date and end date. [Tidy]</li>
+<li>One row per purchase event, with purchase ID, customer ID, product ID and date. [Tidy]</li>
+<li>One row per country, with columns gdppc2015, gdppc2016 and gdppc2017. [Not tidy]</li>
+<li>One row per country, plus a final row “World” with totals over all countries. [Not tidy]</li>
+<li>One table that mixes rows on customers (age, income) with rows on products (brand, price). [Not tidy]</li>
+<li>A column “height/weight” with values such as “180/75”. [Not tidy]</li>
+<li>The first two rows contain notes on the data source; the observations start in row three. [Not tidy]</li>
+<li>One row per store, with columns sales_jan, sales_feb, …, sales_dec. [Not tidy]</li>
+</ol>
+<p><strong>Feedback.</strong> A table is tidy if each observation is one row, each variable is one column, and it holds one kind of observation. Wide formats, summary or note rows, mixed kinds of observations, and two variables squeezed into one column all break these rules. The same data may be stored tidily in more than one way (scenarios 3 and 4).</p>
+</section>
+<section id="easy-dataset-data-table-and-workfile" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-dataset-data-table-and-workfile">02.14.Easy: Dataset, data table and workfile</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ1, Bk 2.4</p>
+<p><strong>Question variants</strong></p>
+<ul>
+<li>What is the difference between a dataset and a data table, and which one is used for the analysis?</li>
+<li>What is a workfile?</li>
+</ul>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A dataset may consist of one or more related data tables; the analysis is done on a single data table, the workfile.</li>
+<li>The workfile is a single data table created for the analysis, often by combining variables from several tidy tables via ID variables.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A data table is a collection of datasets, and the analysis uses all datasets at once.</li>
+<li>A dataset and a data table are the same thing, and the analysis is done on the raw files.</li>
+<li>The workfile is the raw data as it was first downloaded.</li>
+<li>The analysis is done directly on the raw data tables, never on a new table.</li>
+<li>A workfile must contain every variable from every data table in the dataset.</li>
+</ul>
+<p><strong>Feedback.</strong> Data tables hold observations and variables; a dataset may consist of several related tables. For the analysis, analysts create a new data table, the workfile, by pulling the variables they need from the tidy tables using ID variables.</p>
+</section>
+<section id="medium-how-many-id-variables" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-how-many-id-variables">02.15.Medium: How many ID variables?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> S12, S24, Bk 2.4</p>
+<p><strong>Template.</strong> How many ID variables are needed to identify each observation in <em>[data table]</em>?</p>
+<p><strong>Options (fixed):</strong> 1 · 2 · 3 · 4</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Prices of hotels in Vienna on one night, one row per hotel. [1]</li>
+<li>The daily closing price of one stock, one row per day. [1]</li>
+<li>A country–year table in long format. [2]</li>
+<li>A team–game football table, one row per team per game. [2]</li>
+<li>Weekly sales of stores, one row per store per week. [2]</li>
+<li>Yearly financial data of firms, one row per firm per year. [2]</li>
+<li>A table of customers with their age and income. [1]</li>
+<li>A table of countries with their area and access to the sea. [1]</li>
+</ol>
+<p><strong>Feedback.</strong> Cross-sectional observations are identified by the unit ID; time series observations by the time ID. In xt data, an observation is a unit in a period, so it needs two ID variables: one for the unit and one for time.</p>
+</section>
+<section id="easy-long-vs-wide-format" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-long-vs-wide-format">02.16.Easy: Long vs wide format</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S12, PQ7</p>
+<p><strong>Question:</strong> Which statement about long and wide format xt data is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>In long format, one row is one cross-sectional unit in one time period.</li>
+<li>In wide format, one row is one cross-sectional unit, and each time period has its own columns.</li>
+<li>The tidy approach stores xt data in long format and reshapes it to wide only when needed.</li>
+<li>Adding a new variable to a long table means adding just one new column.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>In long format, each time period is stored in a separate column.</li>
+<li>The tidy approach recommends storing xt data in wide format.</li>
+<li>In wide format, two ID variables are needed to identify each row.</li>
+<li>In wide format, one row is one time period for all units.</li>
+<li>The long and the wide format of the same data contain different information.</li>
+</ul>
+<p><strong>Feedback.</strong> Long format is tidy: one row per unit and period, identified by two IDs. Wide format puts periods into columns, which can help presentation but is harder to manage. The tidy approach stores data long and reshapes for analysis when needed.</p>
+</section>
+<section id="medium-rows-and-columns-in-long-and-wide-tables" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-rows-and-columns-in-long-and-wide-tables">02.17.Medium: Rows and columns in long and wide tables</h3>
+<p><strong>Type:</strong> NUM (tolerance 0) · <strong>Pattern:</strong> C · <strong>Source:</strong> S14–15, PQ7</p>
+<p><strong>Template.</strong> A balanced xt dataset covers <span class="math inline">\(N\)</span> <em>[units]</em> over <span class="math inline">\(T\)</span> years, with <span class="math inline">\(K\)</span> variables besides the IDs. Variant (a): How many <strong>rows</strong> does the long-format table have? Variant (b): How many <strong>columns</strong> does the wide-format table have, counting the unit ID column?</p>
+<p><strong>Parameters.</strong></p>
+<ul>
+<li><span class="math inline">\(N \in [20, 200]\)</span></li>
+<li><span class="math inline">\(T \in [3, 10]\)</span></li>
+<li><span class="math inline">\(K \in [2, 6]\)</span></li>
+<li>Units: countries, firms, stores</li>
+</ul>
+<p><strong>Answer.</strong> (a) <span class="math inline">\(N \times T\)</span>. (b) <span class="math inline">\(1 + K \times T\)</span>.</p>
+<p><strong>Worked example.</strong> 50 countries, 3 years, 2 variables: (a) <strong>150</strong> rows; (b) <span class="math inline">\(1 + 2 \times 3 =\)</span> <strong>7</strong> columns.</p>
+<p><strong>Feedback.</strong> In long format each unit–year is a row. In wide format each unit is a row, and every variable gets one column per year, plus the unit ID column.</p>
+</section>
+<section id="hard-making-a-dataset-tidy" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-making-a-dataset-tidy">02.18.Hard: Making a dataset tidy</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ14</p>
+<p><strong>Template.</strong> Table 1 has one row per <em>[unit]</em>, with <em>[time-invariant variables]</em>. Table 2 has one row per <em>[unit]</em>, with <em>[time-varying variables]</em> for several years, each year in a separate column. Is this a tidy dataset, and if not, how can it be made tidy?</p>
+<p><strong>Contexts</strong></p>
+<ol type="1">
+<li>Countries: area and access to the sea | GDP and population by year.</li>
+<li>Firms: industry and founding year | revenue and employment by year.</li>
+<li>Stores: floor size and city | sales and number of visitors by year.</li>
+</ol>
+<p><strong>Correct option</strong></p>
+<ul>
+<li>Not tidy: reshape Table 2 into long format, one row per <em>[unit]</em>–year with <em>[unit]</em> and year as IDs; keep Table 1 as it is.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Tidy: each table has one kind of observation, so nothing needs to change.</li>
+<li>Not tidy: reshape Table 1 into long format, and keep Table 2 as it is.</li>
+<li>Not tidy: merge both tables into a single wide table with one row per <em>[unit]</em>.</li>
+<li>Not tidy: split Table 2 into one separate table per year.</li>
+<li>Not tidy: keep only the most recent year in Table 2 and drop the others.</li>
+</ul>
+<p><strong>Feedback.</strong> Table 1 is tidy: it holds time-invariant information on units. Table 2 is wide, with years in column names; the tidy version has one row per unit–year. The two tables are then linked by the unit ID when building a workfile.</p>
+</section>
+<section id="hard-rows-in-a-teamgame-table" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-rows-in-a-teamgame-table">02.19.Hard: Rows in a team–game table</h3>
+<p><strong>Type:</strong> NUM (tolerance 0) · <strong>Pattern:</strong> C · <strong>Source:</strong> S24, S30</p>
+<p><strong>Template.</strong> A football league has <span class="math inline">\(n\)</span> teams. In each season, every team plays every other team twice (once at home, once away). The data cover <span class="math inline">\(S\)</span> seasons. How many rows does the team–game table have, with one row per team per game?</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(n \in \{16, 18, 20, 22, 24\}\)</span>; <span class="math inline">\(S \in [1, 12]\)</span>.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(S \times n \times (n - 1) \times 2\)</span>.</p>
+<p><strong>Worked example.</strong> 20 teams, 11 seasons: each team plays 38 games, so <span class="math inline">\(11 \times 20 \times 38 =\)</span> <strong>8360</strong> rows.</p>
+<p><strong>Feedback.</strong> Each team plays <span class="math inline">\(2(n-1)\)</span> games per season. The game-level table has <span class="math inline">\(n(n-1)\)</span> rows per season, and the team–game table has twice as many, because each game appears once for each team. Forgetting this doubling is the most common mistake.</p>
+</section>
+</section>
+<section id="c.-relational-data-and-linking" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="c.-relational-data-and-linking"><span class="header-section-number">2.4</span> C. Relational data and linking</h2>
+<section id="easy-merging-data-tables" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-merging-data-tables">02.20.Easy: Merging data tables</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S16, S28, PQ12</p>
+<p><strong>Question:</strong> What does linking (also called joining, merging or matching) two data tables mean?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Pulling variables from different data tables for the same, well-identified entities into a new data table.</li>
+<li>Combining tables with the help of ID variables that identify the same entities in each table.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Stacking the rows of two tables with the same variables on top of each other.</li>
+<li>Sorting a data table by its ID variable.</li>
+<li>Removing duplicate rows from a data table.</li>
+<li>Converting a table from long to wide format.</li>
+<li>Replacing missing values with values from another variable.</li>
+</ul>
+<p><strong>Feedback.</strong> In a relational dataset, tables on different kinds of observations are linked through ID variables. Linking pulls the variables we need for well-identified entities into a single table, the workfile.</p>
+</section>
+<section id="medium-type-of-matching" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-type-of-matching">02.21.Medium: Type of matching</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> S29, PQ12</p>
+<p><strong>Template.</strong> You start with Table 1 and merge Table 2 into it: <em>[scenario]</em>. What type of matching is this?</p>
+<p><strong>Options (fixed):</strong> 1:1 · m:1 · 1:m · m:m</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Table 1: customers with age and income. Table 2: the same customers with their rating of their last store visit. [1:1]</li>
+<li>Table 1: country–year data with population. Table 2: country–year data with GDP per capita. [1:1]</li>
+<li>Table 1: football teams. Table 2: each team’s current stadium. [1:1]</li>
+<li>Table 1: customers, with their zip code as a variable. Table 2: zip codes with average family income. [m:1]</li>
+<li>Table 1: country–year macro data. Table 2: countries with their area. [m:1]</li>
+<li>Table 1: current players, with their team as a variable. Table 2: teams with their stadium. [m:1]</li>
+<li>Table 1: single-plant firms with the zip code of their plant. Table 2: zip codes with average house prices. [m:1]</li>
+<li>Table 1: zip codes with average family income. Table 2: customers with their zip code. [1:m]</li>
+<li>Table 1: countries with their area. Table 2: country–year macro data. [1:m]</li>
+<li>Table 1: football teams. Table 2: their current players. [1:m]</li>
+<li>Table 1: companies. Table 2: managers, where companies had several managers over time and managers worked for several companies. [m:m]</li>
+<li>Table 1: football teams. Table 2: every manager who ever coached them, some of whom coached several teams. [m:m]</li>
+<li>Table 1: hotels with their price. Table 2: the same hotels with their average rating. [1:1]</li>
+</ol>
+<p><strong>Feedback.</strong></p>
+<ul>
+<li><strong>1:1</strong> merges tables with the same kind of observation.</li>
+<li><strong>m:1</strong> attaches information on a more aggregated unit to many observations.</li>
+<li><strong>1:m</strong> is the same, with the order of tables reversed.</li>
+<li><strong>m:m</strong> allows many matches on both sides and is often best rephrased as a set of 1:m and m:1 matches.</li>
+</ul>
+</section>
+<section id="hard-building-a-workfile-from-two-tables" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-building-a-workfile-from-two-tables">02.22.Hard: Building a workfile from two tables</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ15</p>
+<p><strong>Template.</strong> Table 1 has one row per <em>[unit]</em>, including <em>[key]</em> and <em>[unit variable]</em>. Table 2 has one row per <em>[area]</em>, with <em>[area variable]</em>. You want to analyse how <em>[unit variable]</em> is related to <em>[area variable]</em>. How should you create the workfile?</p>
+<p><strong>Contexts</strong></p>
+<ol type="1">
+<li>Single-plant firms (zip code of the plant; average wage) | zip codes (average house prices).</li>
+<li>Customers (zip code of residence; spending) | zip codes (average family income).</li>
+<li>Country–years (country; GDP per capita) | countries (access to the sea).</li>
+<li>Students (school ID; test score) | schools (average class size).</li>
+</ol>
+<p><strong>Correct option</strong></p>
+<ul>
+<li>Start with the <em>[unit]</em> table and merge the <em>[area]</em> variables onto it by <em>[key]</em> (m:1 matching); the workfile has one row per <em>[unit]</em>.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Start with the <em>[area]</em> table, keep one row per <em>[area]</em>, and drop the <em>[unit]</em> information.</li>
+<li>Merge the two tables 1:1 by the name of the <em>[unit]</em>.</li>
+<li>Append the rows of the <em>[area]</em> table below the rows of the <em>[unit]</em> table.</li>
+<li>Merge them m:m, matching every <em>[unit]</em> with every <em>[area]</em>.</li>
+<li>No merge is needed: analyse each table separately.</li>
+</ul>
+<p><strong>Feedback.</strong> The analysis is about <em>[units]</em>, so the workfile has one row per <em>[unit]</em>. Each <em>[area]</em> row is linked to every <em>[unit]</em> in that <em>[area]</em> through the shared ID: an m:1 match.</p>
+</section>
+<section id="medium-statements-about-merging" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-statements-about-merging">02.23.Medium: Statements about merging</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S29, Bk 2.6</p>
+<p><strong>Question:</strong> Which statements about merging data tables are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>In 1:m matching, one observation in the first table can be matched with many observations in the second.</li>
+<li>m:m problems are often best rephrased as a set of 1:m and m:1 matches.</li>
+<li>After a merge, some observations may remain unmatched in either table.</li>
+<li>Depending on the goal, analysts may keep all observations or only the matched ones.</li>
+<li>Linking requires ID variables that identify the same entities in both tables.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A merge always links every observation in both tables.</li>
+<li>1:m and m:1 matching are fundamentally different operations.</li>
+<li>m:1 matching is only possible with time series data.</li>
+<li>Names are the most reliable IDs for linking tables.</li>
+<li>Unmatched observations must always be deleted.</li>
+</ul>
+<p><strong>Feedback.</strong> Merges may leave unmatched observations on either side, and keeping or dropping them is the analyst’s choice. 1:m is m:1 with the order of tables reversed. Reliable IDs, preferably numeric, are what make linking work.</p>
+</section>
+</section>
+<section id="d.-entity-resolution" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="d.-entity-resolution"><span class="header-section-number">2.5</span> D. Entity resolution</h2>
+<section id="easy-what-entity-resolution-is" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-what-entity-resolution-is">02.24.Easy: What entity resolution is</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S34, PQ9</p>
+<p><strong>Question:</strong> What is entity resolution?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Resolving issues with the entities in a data table, such as duplicates, ambiguous identification and non-entity rows.</li>
+<li>Making sure each real-world entity appears in the data with one, unambiguous ID.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Replacing missing values with the mean of the variable.</li>
+<li>Reshaping a data table from wide to long format.</li>
+<li>Converting qualitative variables to numbers with value labels.</li>
+<li>Choosing which variables to keep in the workfile.</li>
+<li>Correcting values that fall outside the admissible range.</li>
+</ul>
+<p><strong>Feedback.</strong> Entity resolution deals with the entities, not the values of variables: removing duplicates, giving the same entity the same ID across tables (disambiguation), and dropping rows that are not entities.</p>
+</section>
+<section id="medium-which-data-issue-is-this" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-which-data-issue-is-this">02.25.Medium: Which data issue is this?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> S35–40, PQ9</p>
+<p><strong>Template.</strong> <em>[Scenario]</em>. Which issue is this?</p>
+<p><strong>Options (fixed):</strong> Duplicates · Ambiguous identification · Non-entity row · Missing value</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>The same hotel appears twice in the data, with identical values for all variables. [Duplicates]</li>
+<li>A used-car ad was posted twice and appears twice in the scraped data. [Duplicates]</li>
+<li>A customer was entered twice by hand in a sign-up sheet, with the same details. [Duplicates]</li>
+<li>A stock appears twice for the same day in a table of daily quotes. [Duplicates]</li>
+<li>One table calls a team “Man City”, another “Manchester City F.C.”. [Ambiguous identification]</li>
+<li>One table lists “Ronald Fisher”, another “Sir Ronald Aylmer Fisher”, for the same person. [Ambiguous identification]</li>
+<li>A manager’s name appears as “Arsene Wenger” in one table and “Arsène Wenger” in another. [Ambiguous identification]</li>
+<li>A firm is “ACME Ltd.” in one source and “Acme Limited” in another. [Ambiguous identification]</li>
+<li>A country table downloaded from the World Bank includes a row for “Sub-Saharan Africa”. [Non-entity row]</li>
+<li>A country table includes a row for the “World”. [Non-entity row]</li>
+<li>A store table ends with a “Total” row that sums sales over all stores. [Non-entity row]</li>
+<li>A country table includes a row for the “European Union”. [Non-entity row]</li>
+<li>The average customer rating is empty for some hotels. [Missing value]</li>
+<li>Export revenue is blank for some firms. [Missing value]</li>
+<li>Income is recorded as 9999999 for respondents who refused to answer. [Missing value]</li>
+</ol>
+<p><strong>Feedback.</strong></p>
+<ul>
+<li><strong>Duplicates:</strong> the same entity appears more than once.</li>
+<li><strong>Ambiguous identification:</strong> the same entity has different IDs or names across tables.</li>
+<li><strong>Non-entity rows:</strong> rows such as regions or totals that are not the kind of entity the table is about.</li>
+<li><strong>Missing values:</strong> a problem with a variable’s values, not with the entities.</li>
+</ul>
+</section>
+<section id="easy-counting-duplicates" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-counting-duplicates">02.26.Easy: Counting duplicates</h3>
+<p><strong>Type:</strong> NUM (tolerance 0) · <strong>Pattern:</strong> C · <strong>Source:</strong> S35, Bk 2.A2, DE1</p>
+<p><strong>Template.</strong> A raw <em>[unit]</em> data table has <span class="math inline">\(R\)</span> rows, but only <span class="math inline">\(D\)</span> distinct ID values. All repeated rows are perfect duplicates, each appearing exactly twice. How many rows must be dropped?</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(D \in [100, 2000]\)</span>; <span class="math inline">\(R - D \in [1, 10]\)</span>; units: hotels, used cars, firms.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(R - D\)</span>.</p>
+<p><strong>Worked example.</strong> 430 rows, 428 distinct IDs: <strong>2</strong> rows to drop.</p>
+<p><strong>Feedback.</strong> Perfect duplicates have the same values for all variables, so all but one copy is deleted. The clean table has one row per distinct ID.</p>
+</section>
+<section id="medium-good-practice-for-id-variables" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-good-practice-for-id-variables">02.27.Medium: Good practice for ID variables</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S36, Bk 2.7</p>
+<p><strong>Question:</strong> Which statements describe good practice for ID variables?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Each kind of entity should have its own ID variable.</li>
+<li>An entity’s ID should be stored in every data table that has information on that entity.</li>
+<li>Numerical IDs are good practice.</li>
+<li>An ID should identify each entity uniquely, within and across data tables.</li>
+<li>Names make poor IDs, because they are not unique and may be spelled differently.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Names are the best IDs, because they are easy to read.</li>
+<li>In a cross-sectional table, the same ID may appear in several rows.</li>
+<li>Each data table should use its own ID for the same entity.</li>
+<li>ID variables are only needed when a dataset has a single table.</li>
+<li>An ID variable should be quantitative, so that it can be averaged.</li>
+</ul>
+<p><strong>Feedback.</strong> Unique, unambiguous IDs are essential, especially for linking tables. The same entity should carry the same ID in every table. Names are not unique (more than one John Smith) and come in many spellings, so numerical IDs are preferred.</p>
+</section>
+<section id="medium-duplicates-with-conflicting-values" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-duplicates-with-conflicting-values">02.28.Medium: Duplicates with conflicting values</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S35, Bk 2.7</p>
+<p><strong>Template.</strong> Two rows in a <em>[table]</em> have the same ID, but different values of <em>[variable]</em>. What should the analyst do?</p>
+<p><strong>Contexts:</strong> hotel table (price) · daily stock quotes (closing price) · customer table (income) · firm table (number of employees)</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Decide whether to keep one row, and which value to keep, or create a new value such as the average; document the choice.</li>
+<li>Make a conscious, documented decision: keep one of the values or create a new one, such as their average.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Keep both rows, since their values differ.</li>
+<li>Delete both rows, without documenting it.</li>
+<li>Treat them as two different entities by giving the second row a new ID.</li>
+<li>Leave the rows as they are; duplicates do not affect the analysis.</li>
+<li>Automatically set the variable to missing in both rows, without investigating.</li>
+</ul>
+<p><strong>Feedback.</strong> When apparent duplicates disagree, there is often no single best solution. The analyst investigates, makes a conscious choice and documents it. If the issue is small, the choice rarely matters for the results.</p>
+</section>
+</section>
+<section id="e.-missing-values" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="e.-missing-values"><span class="header-section-number">2.6</span> E. Missing values</h2>
+<section id="easy-spotting-a-coded-missing-value" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-spotting-a-coded-missing-value">02.29.Easy: Spotting a coded missing value</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> S40</p>
+<p><strong>Template.</strong> <em>[Variable]</em> takes the following values in the data. Which value most likely codes a missing value?</p>
+<p><strong>Scenario pool (options listed; correct in brackets)</strong></p>
+<ol type="1">
+<li>A yes/no variable: 0, 1, 9. [9]</li>
+<li>A percentage between 0 and 100: 12, 45, 87, 9999. [9999]</li>
+<li>Annual income in dollars: 3500, 42000, 87000, 9999999999. [9999999999]</li>
+<li>Age in years: 23, 41, 67, 999. [999]</li>
+<li>Number of children: 0, 2, 3, -1. [-1]</li>
+<li>A rating from 1 to 5: 2, 4, 5, 99. [99]</li>
+</ol>
+<p><strong>Feedback.</strong> Missing values are sometimes stored as numbers outside the admissible range (9, 9999, …). They must be found and replaced with a marker the software recognises; otherwise they are treated as real, often extreme, values. Note that 0 can be a valid value.</p>
+</section>
+<section id="medium-missing-rate" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-missing-rate">02.30.Medium: Missing rate</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.1) · <strong>Pattern:</strong> C · <strong>Source:</strong> Bk 2.A2</p>
+<p><strong>Template.</strong> <em>[Variable]</em> is missing for <span class="math inline">\(m\)</span> of the <span class="math inline">\(N\)</span> observations. What is the missing rate, in percent? Round to one decimal.</p>
+<p><strong>Parameters.</strong></p>
+<ul>
+<li>Contexts: average customer rating of hotels; export revenue of firms; reported income in a survey.</li>
+<li><span class="math inline">\(N \in [200, 2000]\)</span>.</li>
+<li><span class="math inline">\(m\)</span> gives a missing rate between 2% and 30%.</li>
+</ul>
+<p><strong>Answer.</strong> <span class="math inline">\(100 \times m / N\)</span>.</p>
+<p><strong>Worked example.</strong> 35 of 428 hotels: <strong>8.2</strong>%.</p>
+<p><strong>Feedback.</strong> The missing rate shows how many observations have no valid information on the variable.</p>
+</section>
+<section id="hard-small-missing-rates-across-many-variables" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-small-missing-rates-across-many-variables">02.31.Hard: Small missing rates across many variables</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.1) · <strong>Pattern:</strong> C · <strong>Source:</strong> Bk 2.8</p>
+<p><strong>Template.</strong> A survey of 1000 people has <span class="math inline">\(K\)</span> variables. Each variable has <span class="math inline">\(p\)</span>% missing values, and missing values occur independently across variables. What percentage of people have valid values for all <span class="math inline">\(K\)</span> variables? Round to one decimal.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(p \in \{1, 2, 3, 5\}\)</span>; <span class="math inline">\(K \in \{10, 20, 30, 40, 50\}\)</span>.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(100 \times (1 - p/100)^K\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(p = 2\)</span>, <span class="math inline">\(K = 50\)</span>: <span class="math inline">\(100 \times 0.98^{50} =\)</span> <strong>36.4</strong>%.</p>
+<p><strong>Feedback.</strong> Each variable alone loses only a few percent, but the losses compound across variables. The share of complete observations can drop dramatically, even though each missing rate is tiny.</p>
+</section>
+<section id="medium-why-missing-values-are-a-problem" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-why-missing-values-are-a-problem">02.32.Medium: Why missing values are a problem</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S40, PQ8</p>
+<p><strong>Question:</strong> Why can missing values be a problem? Select all correct statements.</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>They may be mistaken for valid values, e.g.&nbsp;when coded as 9 or 9999.</li>
+<li>They leave fewer observations with valid information.</li>
+<li>Observations with missing values may differ from the rest, causing selection bias.</li>
+<li>Identifying missing values and storing them in a format the software recognises is always a must.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>They are only a problem when more than half of the observations are affected.</li>
+<li>Missing values always mean zero.</li>
+<li>They increase the number of observations we can use.</li>
+<li>Statistical software always detects numeric missing codes such as 9999 by itself.</li>
+<li>They cannot cause selection bias, because missing values are random by definition.</li>
+</ul>
+<p><strong>Feedback.</strong> Missing values can be misread as values (often extreme ones), they reduce the number of usable observations, and they may cause selection bias if observations with missing values differ from the others.</p>
+</section>
+<section id="medium-handling-missing-values-by-variable-type" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-handling-missing-values-by-variable-type">02.33.Medium: Handling missing values by variable type</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> S41, S43–44, PQ8</p>
+<p><strong>Template.</strong> <em>[Variable]</em> has missing values. What is the appropriate way to handle them?</p>
+<p><strong>Scenario pool (correct option first, then distractors)</strong></p>
+<ol type="1">
+<li><em>Export revenue of firms, left empty for firms that do not export.</em>
+<ul>
+<li>Correct: Replace the missing values with zero.</li>
+<li>Wrong: Replace them with the mean export revenue and add a flag. · Add a new category “missing”. · Drop these firms from the analysis.</li>
+</ul></li>
+<li><em>The district of a hotel within the city (nominal).</em>
+<ul>
+<li>Correct: Add “missing” as a new district category.</li>
+<li>Wrong: Replace it with the average district. · Replace it with zero. · Replace it with the most common district, without a flag.</li>
+</ul></li>
+<li><em>Household income, missing for respondents who refused to answer (quantitative).</em>
+<ul>
+<li>Correct: Impute the mean or median and add a flag variable marking the imputed values.</li>
+<li>Wrong: Replace it with zero. · Add a new category “missing”. · Impute the mean without recording which values were imputed.</li>
+</ul></li>
+<li><em>Self-rated health: poor, fair, good, very good, excellent (ordinal).</em>
+<ul>
+<li>Correct: Impute the median category and add a flag variable.</li>
+<li>Wrong: Replace it with zero. · Impute the mean of the category codes, without a flag. · Replace it with “excellent”.</li>
+</ul></li>
+<li><em>A person’s Twitter handle, missing for people without an account.</em>
+<ul>
+<li>Correct: Create a binary flag that is 1 if the person has an account and 0 otherwise.</li>
+<li>Wrong: Impute the most common handle. · Replace missing handles with zero. · Drop people without an account.</li>
+</ul></li>
+</ol>
+<p><strong>Feedback.</strong> First ask what a missing value means. If it means zero, recode it. If you impute, follow the variable type: a new category for nominal variables, the median category for ordinal ones, the mean or median for quantitative ones. Always add a flag when values are replaced.</p>
+</section>
+<section id="medium-missing-at-random-and-benchmarking" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-missing-at-random-and-benchmarking">02.34.Medium: Missing at random and benchmarking</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A (the question variant decides which statement is correct) · <strong>Source:</strong> S40–41, PQ8</p>
+<p><strong>Variant (a):</strong> What does it mean that values are missing at random?</p>
+<ul>
+<li>Correct: Observations with missing values are very similar to those with valid values, so there is no selection bias.</li>
+</ul>
+<p><strong>Variant (b):</strong> How can we check whether values of <span class="math inline">\(y\)</span> are missing at random?</p>
+<ul>
+<li>Correct: Compare statistics, such as means, of related variables between observations with missing and non-missing <span class="math inline">\(y\)</span> (benchmarking).</li>
+</ul>
+<p><strong>Distractors (both variants)</strong></p>
+<ul>
+<li>The missing values sit in randomly chosen rows of the data table.</li>
+<li>The missing values were replaced with random numbers.</li>
+<li>Count the missing values: below 10%, they are missing at random.</li>
+<li>Impute the missing values and check whether the mean changes.</li>
+<li>Every variable has the same number of missing values.</li>
+</ul>
+<p><strong>Feedback.</strong> Missing at random means no selection bias. We can assess it the same way we assess whether a sample is representative: benchmarking, comparing related variables across observations with and without missing values, and understanding how the data was born.</p>
+</section>
+<section id="hard-is-this-variable-missing-at-random" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-is-this-variable-missing-at-random">02.35.Hard: Is this variable missing at random?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> Bk 2.8, Bk 2.A2</p>
+<p><strong>Template.</strong> <em>[Variable]</em> is missing for some observations. Group A has <span class="math inline">\(n_A\)</span> observations, <span class="math inline">\(m_A\)</span> of them with missing values; group B has <span class="math inline">\(n_B\)</span> observations, <span class="math inline">\(m_B\)</span> of them with missing values. What do these numbers suggest?</p>
+<p><strong>Parameters.</strong> Contexts: hotel rating by accommodation type (hotels vs apartments); income by employment status; export revenue by firm size. Draw one pattern with probability 1/2:</p>
+<ul>
+<li><strong>Concentrated:</strong> one group’s missing rate is at least 5 times the other’s, and the two rates differ by at least 10 percentage points.</li>
+<li><strong>Similar:</strong> the two rates differ by less than 1 percentage point.</li>
+</ul>
+<p><strong>Options (fixed)</strong></p>
+<ul>
+<li>Missing values are concentrated in one group, so they are probably not missing at random. (correct for “concentrated”)</li>
+<li>Missing rates are similar across the groups, which is consistent with values missing at random. (correct for “similar”)</li>
+<li>Nothing can be said before the missing values are imputed.</li>
+<li>Missing values only matter if they exceed half of the observations.</li>
+</ul>
+<p><strong>Worked example.</strong> Hotels: 1 missing of 264. Other accommodation: 34 missing of 164. Answer: <strong>concentrated, probably not missing at random</strong>.</p>
+<p><strong>Feedback.</strong> Benchmarking compares observations with and without missing values. Very different missing rates across groups signal possible selection bias. Similar rates are consistent with missing at random, though they do not prove it.</p>
+</section>
+<section id="medium-managing-missing-values" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-managing-missing-values">02.36.Medium: Managing missing values</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S42–44, PQ8</p>
+<p><strong>Question:</strong> Which statements about managing missing values are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Working only with observations that have no missing values is the most common approach.</li>
+<li>Imputation does not add information to the data.</li>
+<li>When missing values are replaced, a binary flag should mark the originally missing values.</li>
+<li>When the best variable has many missing values, a more fully filled variable may serve better.</li>
+<li>Whatever we do with missing values, the choice should be conscious and documented.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Imputation adds new information to the data.</li>
+<li>Imputation is advised especially for the most important variables of the analysis.</li>
+<li>Qualitative variables should be imputed with their average value.</li>
+<li>Once missing values are imputed, there is no need to document it.</li>
+<li>Restricting the analysis to a well-defined subsample makes results less transparent.</li>
+</ul>
+<p><strong>Feedback.</strong> The two main options are dropping observations with missing values and imputation. Imputation adds no information and is not advised for the key variables. Flags, more fully filled variables, and documented choices are the practical rules.</p>
+</section>
+</section>
+<section id="f.-the-cleaning-process-and-documentation" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="f.-the-cleaning-process-and-documentation"><span class="header-section-number">2.7</span> F. The cleaning process and documentation</h2>
+<section id="easy-what-data-wrangling-is" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-what-data-wrangling-is">02.37.Easy: What data wrangling is</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S9, Bk 2.0</p>
+<p><strong>Question:</strong> What is data wrangling?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Organizing, managing and cleaning data to prepare it for analysis; also called data munging.</li>
+<li>An iterative process: we clean, start the analysis, and go back to cleaning as problems emerge.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The final step of an analysis, done once all results are in.</li>
+<li>Collecting new data through surveys.</li>
+<li>Running regressions to test hypotheses.</li>
+<li>A one-off task: once the data is cleaned, it never needs revisiting.</li>
+<li>Choosing colours and fonts for graphs.</li>
+</ul>
+<p><strong>Feedback.</strong> Data wrangling turns raw data into tidy tables ready for analysis. It is iterative: issues found during the analysis send us back to cleaning.</p>
+</section>
+<section id="medium-steps-of-data-cleaning" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-steps-of-data-cleaning">02.38.Medium: Steps of data cleaning</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S45, Bk 2.10</p>
+<p><strong>Question:</strong> Which statements describe good data cleaning practice?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Values outside the admissible range are best set to missing, unless the intended value is obvious.</li>
+<li>Units of measurement should always be indicated with the variables.</li>
+<li>When qualitative variables are stored as numbers, value labels should record what each number means.</li>
+<li>It is good practice to keep the tidy data file lean, with only the variables you need.</li>
+<li>Binary variables are best stored as 0 or 1.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Values outside the admissible range should be kept unchanged.</li>
+<li>Every variable in the raw data should be cleaned, even those you will not use.</li>
+<li>Variable labels are unnecessary if variable names are short.</li>
+<li>Units of measurement only need to be noted in the final report.</li>
+<li>Raw data can be deleted once a clean version exists.</li>
+</ul>
+<p><strong>Feedback.</strong> Cleaning gets each variable into an appropriate format with variable and value labels, checks admissible ranges, and records units. Time is better spent on the variables you need; raw data is kept, so you can always come back to the others.</p>
+</section>
+<section id="medium-robustness-checking" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-robustness-checking">02.39.Medium: Robustness checking</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> Bk 2.10</p>
+<p><strong>Question:</strong> What is a robustness check in the context of data cleaning?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Trying different solutions to a cleaning issue and checking whether and how the results of the analysis change.</li>
+<li>Re-running the analysis under alternative cleaning decisions to see whether the conclusions hold.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Checking that the cleaning code runs without errors.</li>
+<li>Removing all extreme values to make the results stable.</li>
+<li>Checking that the data file is not corrupted.</li>
+<li>Asking a colleague to approve the final results.</li>
+<li>Using the most widely used software for cleaning.</li>
+</ul>
+<p><strong>Feedback.</strong> When a cleaning issue affects many observations and has no single best solution (e.g.&nbsp;conflicting duplicates or missing values), analysts try several solutions and check whether the results depend on the choice.</p>
+</section>
+<section id="easy-benefits-of-writing-code" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-benefits-of-writing-code">02.40.Easy: Benefits of writing code</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ11, Bk 2.11</p>
+<p><strong>Question:</strong> What are benefits of writing code for data cleaning?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Part of the procedure can be changed and the whole procedure re-run from start to end.</li>
+<li>The process can be repeated when the raw data changes.</li>
+<li>Others can reproduce the procedure, which makes the analysis more credible.</li>
+<li>The code becomes the skeleton of the documentation.</li>
+<li>Platforms such as GitHub help collaboration on code.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Writing code is always faster than editing a spreadsheet.</li>
+<li>Code removes the need for any written documentation.</li>
+<li>Code guarantees that the data has no errors.</li>
+<li>Code is only useful for Big Data.</li>
+<li>Once written, cleaning code never needs to change.</li>
+</ul>
+<p><strong>Feedback.</strong> Code takes more time to write than spreadsheet edits, but it pays off: cleaning is iterative and often has to be redone, and code makes this easy, reproducible and transparent.</p>
+</section>
+<section id="medium-what-data-documentation-should-cover" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-what-data-documentation-should-cover">02.41.Medium: What data documentation should cover</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ10, Bk 2.11</p>
+<p><strong>Question:</strong> Which topics should the description of a dataset (e.g.&nbsp;a README) cover?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>When, how, by whom and for what purpose the data was collected.</li>
+<li>What an observation is, how it is identified, and the number of observations.</li>
+<li>The list of variables, with their type, content and range of values.</li>
+<li>The number or percentage of missing values.</li>
+<li>How generated variables were created.</li>
+<li>The steps of the data cleaning process.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The conclusions of the final analysis.</li>
+<li>The regression results of the analysis.</li>
+<li>The names and contact details of survey respondents.</li>
+<li>The analyst’s opinion on which result is most interesting.</li>
+<li>Only the file name of the raw data.</li>
+</ul>
+<p><strong>Feedback.</strong> Documentation covers the birth of the data, the observations, the variables and the cleaning steps. It lets others, and our future selves, check, replicate and build on the work.</p>
+</section>
+<section id="easy-three-levels-of-data-files" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-three-levels-of-data-files">02.42.Easy: Three levels of data files</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S49, Bk 2.12</p>
+<p><strong>Question:</strong> How should the data files of a project be organized?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>At three levels: raw data, clean and tidy data tables, and workfile(s) for analysis.</li>
+<li>Raw data should always be stored in its original format, before anything is done to it.</li>
+<li>Data with different kinds of observations should be stored in different tidy data tables.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Only the workfile needs to be kept; raw data can be deleted after cleaning.</li>
+<li>Raw data should be edited in place, so only one version exists.</li>
+<li>All tidy tables should be merged into one table and the originals deleted.</li>
+<li>The workfile must always be in tidy format.</li>
+<li>Raw data should be saved only after the first cleaning steps.</li>
+</ul>
+<p><strong>Feedback.</strong> Keeping raw data unchanged lets us redo or modify the cleaning and replicate the analysis. Tidy tables are transparent. The workfile is built from them for a specific analysis and may or may not be tidy.</p>
+</section>
+<section id="medium-naming-files" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-naming-files">02.43.Medium: Naming files</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S48, Bk 2.U1</p>
+<p><strong>Question:</strong> Which file name follows the textbook’s naming guidelines?</p>
+<p><strong>Correct file names</strong></p>
+<ul>
+<li><code>ch02_tidy-data_hotels_2019-03-15.csv</code></li>
+<li><code>ch11_wage-regression_2020-01-05.R</code></li>
+<li><code>fig03_price-histogram_vienna.png</code></li>
+<li><code>ch05_survey-cleaner_draft.R</code></li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li><code>Chapter 2 Tidy Data.csv</code></li>
+<li><code>ch2_tidy-data_15.03.2019.csv</code></li>
+<li><code>Gabor's-final_work.R</code></li>
+<li><code>data.csv</code></li>
+<li><code>CH02_TidyData.csv</code></li>
+<li><code>ch02.tidy.data.csv</code></li>
+</ul>
+<p><strong>Feedback.</strong> Good file names are:</p>
+<ul>
+<li><strong>machine readable:</strong> no spaces, no punctuation, no accents, no capital letters;</li>
+<li><strong>human readable:</strong> they say what is in the file;</li>
+<li><strong>sorted sensibly by default:</strong> numbers early, left-padded (02, not 2), with ISO dates (YYYY-MM-DD).</li>
+</ul>
+</section>
+<section id="easy-generative-ai-in-data-wrangling" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-generative-ai-in-data-wrangling">02.44.Easy: Generative AI in data wrangling</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S46–47</p>
+<p><strong>Question:</strong> Which statements about using generative AI for data wrangling are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>It can help understand the structure of your data.</li>
+<li>It can help combine datasets and summarize the data.</li>
+<li>It can help find potential problems in the data.</li>
+<li>Its output must be reviewed, because it does not know what you want.</li>
+<li>Code it produces should be copied and re-run, to keep the work reproducible.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>It knows your analysis goals without being told.</li>
+<li>Its cleaning steps can be accepted without review.</li>
+<li>Using it removes the need for reproducible code.</li>
+<li>It knows more about your data than you do.</li>
+<li>It makes documenting the cleaning steps unnecessary.</li>
+</ul>
+<p><strong>Feedback.</strong> Generative AI helps with structure, merging, summaries and spotting problems. The analyst still knows more about the goal, must review and control its steps, and keeps the work reproducible.</p>
+</section>
+</section>
+<section id="g.-case-study-calculations" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="g.-case-study-calculations"><span class="header-section-number">2.8</span> G. Case-study calculations</h2>
+<section id="medium-points-per-game" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-points-per-game">02.45.Medium: Points per game</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> S31, Bk 2.C4</p>
+<p><strong>Template.</strong> During a spell at a team, a manager’s team won <span class="math inline">\(W\)</span> games, drew <span class="math inline">\(D\)</span> and lost <span class="math inline">\(L\)</span>. A win gives 3 points, a draw 1 point, a loss 0. What is the manager’s average number of points per game? Round to two decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(W + D + L \in [10, 200]\)</span>, with <span class="math inline">\(W, D, L \ge 1\)</span>.</p>
+<p><strong>Answer.</strong> <span class="math inline">\((3W + D)/(W + D + L)\)</span>.</p>
+<p><strong>Worked example.</strong> 88 wins, 12 draws, 14 losses: <span class="math inline">\((264 + 12)/114 =\)</span> <strong>2.42</strong>.</p>
+<p><strong>Feedback.</strong> Success is measured as total points divided by games managed. Short spells, such as caretakers’, can produce extreme values from just a few games.</p>
+</section>
+<section id="medium-growth-rate-from-panel-data" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-growth-rate-from-panel-data">02.46.Medium: Growth rate from panel data</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.1) · <strong>Pattern:</strong> C · <strong>Source:</strong> DE4</p>
+<p><strong>Template.</strong> In a country–year table, <em>[country]</em> has GDP per capita <span class="math inline">\(g_{t-1}\)</span> in year <span class="math inline">\(t-1\)</span> and <span class="math inline">\(g_t\)</span> in year <span class="math inline">\(t\)</span>. What is the growth rate of GDP per capita in year <span class="math inline">\(t\)</span>, in percent? Round to one decimal.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(g_{t-1} \in [1000, 60000]\)</span>; growth between <span class="math inline">\(-5\%\)</span> and <span class="math inline">\(12\%\)</span>; <span class="math inline">\(g_t\)</span> rounded to an integer.</p>
+<p><strong>Answer.</strong> <span class="math inline">\((g_t / g_{t-1} - 1) \times 100\)</span>.</p>
+<p><strong>Worked example.</strong> India: 5743 in 2015, 6145 in 2016: <span class="math inline">\((6145/5743 - 1) \times 100 =\)</span> <strong>7.0</strong>%.</p>
+<p><strong>Feedback.</strong> The growth rate compares each year’s value with the previous year’s value for the same unit. In long format, that is the previous row of the same country.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/ch01.html" class="pagination-link" aria-label="Chapter 1: Origins of Data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1: Origins of Data</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../issues.html" class="pagination-link" aria-label="Open Issues to check and rectify">
+        <span class="nav-page-text">Open Issues to check and rectify</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
