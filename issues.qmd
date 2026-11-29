@@ -1,0 +1,71 @@
+# Open Issues to check and rectify  {.unnumbered}
+
+
+
+Items to check, decide or fix before the questions go into Moodle. Tick them off as they are resolved.
+
+## All chapters
+
+- [ ] **Version counts.** Decide how many versions to generate per question (proposal: Easy 10, Medium 20, Hard 20). Each question's pool must be at least that large.
+- [ ] **Conventions page.** Add "Bk = book section" to the Source legend, and explain the "Vers." column (distinct versions; "many" = generated numbers).
+- [ ] **Chapter 1 summary table.** Add the "Vers." column so it matches chapter 2.
+- [ ] **Absolute words.** Check that "always", "never" and "guarantees" are not mostly in wrong options (chapter 1 especially).
+- [ ] **Calculators.** Decide whether students have a calculator. Needed for 02.31, 02.45, 02.46.
+- [ ] **Book wording.** Practice questions are cited by number, not reproduced. Decide whether to add their wording locally (outside the public site).
+- [ ] **Licensing.** Decide the licences for content and code before making the repository public.
+
+## Chapter 1: Origins of Data
+
+**Pools smaller than 20 versions**
+
+- [ ] Add scenarios or statements, or lower the version count, for: 01.07 (10), 01.08 (6), 01.14 (12), 01.15 (8), 01.16 (5), 01.19 (6), 01.24 (9), 01.27 (8), 01.29 (8), 01.31 (10), 01.37 (7), 01.38 (8).
+
+**Wording and correctness**
+
+- [ ] **01.14:** the Content and Validity scenarios overlap (e.g. scenarios 1–4). Rewrite them, or drop Content as an answer.
+- [ ] **01.34:** the option "All are equally likely to be closest" reads oddly in variant (a). Reword it to fit both variants.
+- [ ] **01.08, 01.16:** the ✓/✗ symbols may not render in the PDF. Replace them with "Correct:" / "Wrong:" as in chapter 2.
+
+**Content beyond the slides (check against the book)**
+
+- [ ] **01.28:** the advantages of interviews.
+- [ ] **01.39:** some statements on Facebook data (validity, cost).
+- [ ] **01.40:** the confidentiality measures.
+
+**Excluded on purpose (no action unless you disagree)**
+
+- PQ15 rule (2), "every fifth student in alphabetical order": whether it gives a representative sample is debatable.
+- DE2–DE4: hands-on projects with no single right answer.
+
+## Chapter 2: Preparing Data for Analysis
+
+**Pools smaller than 20 versions**
+
+- [ ] Add scenarios or lower the version count for: 02.03 (16), 02.04 (13), 02.07 (15), 02.11 (10), 02.13 (12), 02.15 (8), 02.21 (13), 02.25 (15), 02.29 (6), 02.33 (5).
+
+**Wording and correctness**
+
+- [ ] **02.43:** two "correct" file names end in `.R`, a capital letter that breaks the "no capitals" rule. Use names such as `ch02_tidy-data_hotels_2019-03-15.csv` and `ch05_survey-cleaner_draft.qmd` instead.
+- [ ] **02.21, scenario 3:** "teams + their current stadium" is not strictly 1:1, since some clubs share a stadium. Replace it, e.g. with "hotels (price) + the same hotels (number of ratings)".
+- [ ] **02.20:** the distractor "stacking the rows of two tables" is called a merge in some software (e.g. "add cases"). Replace it, e.g. with "renaming the variables of a table".
+- [ ] **02.17:** variant (b), columns in the wide table, is a little harder than variant (a), rows in the long table. Keep both, or keep only (b).
+- [ ] **02.33, scenario 5 (Twitter handle):** creating a flag is more a recoding than handling missing values. Keep it or drop it.
+
+**Content beyond the source (check)**
+
+- [ ] **02.04:** IQ and calendar year as interval-but-not-ratio variables. This is standard knowledge, but the book does not say it.
+- [ ] **02.11:** the non-xt multi-dimensional examples (products × stores, country pairs, films × users). The book only mentions this type briefly.
+- [ ] **02.29, scenario 5:** "-1" as a missing code; not in the slides.
+
+**Relies on a textbook convention**
+
+- [ ] **02.08:** "flows are summed, stocks are averaged" is "often" true in the book, not always. The question says "following the textbook's convention". Keep it as Hard, or drop it.
+
+**Excluded on purpose**
+
+- 02.15: the game-level football table (the book says three ID variables). Date plus home team is arguably enough, so the answer is not clear-cut.
+- DE1–DE3, DE5: hands-on projects. Their principles are used in 02.26 and 02.19.
+
+## Chapter 3: Exploratory Data Analysis
+
+- [ ] To be added together with `ch03.qmd`.

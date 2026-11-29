@@ -1,0 +1,1125 @@
+# Preparing Data for Analysis
+
+## Summary
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source |
+|:---|:---|:---|:---|:---|:---|:---|
+| 02.01 | Easy | SC | A | 40 | Quantitative vs qualitative variables | S4, Bk 2.1 |
+| 02.02 | Easy | SC | A | 40 | Binary (dummy) variables and flags | S5, PQ3 |
+| 02.03 | Medium | SC | B | 16 | Classify a variable: quantitative / nominal / ordinal / binary | S4–6, PQ3, PQ4, PQ13 |
+| 02.04 | Medium | SC | B | 13 | Interval or ratio scale? | S6, PQ5, PQ13 |
+| 02.05 | Hard | MC | A | 350 | True statements about measurement scales | S6, Bk 2.1 |
+| 02.06 | Medium | SC | A | 40 | Case study: variable types in hotels-vienna | Bk 2.A1 |
+| 02.07 | Medium | SC | B | 15 | Stock, flow, or neither? | PQ6, Bk 2.2 |
+| 02.08 | Hard | NUM | C | many | Aggregating stock vs flow variables | Bk 2.2 |
+| 02.09 | Medium | NUM | C | many | Linking stocks and flows | Bk 2.2 |
+| 02.10 | Medium | SC | C | 30 | Higher or lower time series frequency | Bk 2.3 |
+| 02.11 | Medium | SC | B | 10 | xt panel vs other multi-dimensional data | PQ2, Bk 2.3 |
+| 02.12 | Easy | SC | A | 40 | Principles of tidy data | S10, Bk 2.4 |
+| 02.13 | Medium | SC | B | 12 | Is this data table tidy? | S10, S19–24, PQ14 |
+| 02.14 | Easy | SC | A | 20 | Dataset, data table and workfile | PQ1, Bk 2.4 |
+| 02.15 | Medium | SC | B | 8 | How many ID variables identify an observation? | S12, S24, Bk 2.4 |
+| 02.16 | Easy | SC | A | 40 | Long vs wide format | S12, PQ7 |
+| 02.17 | Medium | NUM | C | many | Rows and columns in long and wide tables | S14–15, PQ7 |
+| 02.18 | Hard | SC | B | 30 | Turning a non-tidy dataset into a tidy one | PQ14 |
+| 02.19 | Hard | NUM | C | 60 | Rows in a team-game table | S24, S30 |
+| 02.20 | Easy | SC | A | 20 | What merging (linking) data tables means | S16, S28, PQ12 |
+| 02.21 | Medium | SC | B | 13 | 1:1, m:1, 1:m or m:m matching? | S29, PQ12 |
+| 02.22 | Hard | SC | B | 40 | Building a workfile from two tables | PQ15 |
+| 02.23 | Medium | MC | A | 200 | Statements about merging | S29, Bk 2.6 |
+| 02.24 | Easy | SC | A | 20 | What entity resolution is | S34, PQ9 |
+| 02.25 | Medium | SC | B | 15 | Duplicate, ambiguous ID, non-entity row or missing value? | S35–40, PQ9 |
+| 02.26 | Easy | NUM | C | many | Counting duplicates to drop | S35, Bk 2.A2, DE1 |
+| 02.27 | Medium | MC | A | 200 | Good practice for ID variables | S36, Bk 2.7 |
+| 02.28 | Medium | SC | A | 80 | Duplicates with conflicting values | S35, Bk 2.7 |
+| 02.29 | Easy | SC | B | 6 | Spotting a coded missing value | S40 |
+| 02.30 | Medium | NUM | C | many | Missing rate in percent | Bk 2.A2 |
+| 02.31 | Hard | NUM | C | 20 | Small missing rates across many variables | Bk 2.8 |
+| 02.32 | Medium | MC | A | 100 | Why missing values are a problem | S40, PQ8 |
+| 02.33 | Medium | SC | B | 5 | Handling missing values by variable type | S41, S43–44, PQ8 |
+| 02.34 | Medium | SC | A | 20 | Missing at random and benchmarking | S40–41, PQ8 |
+| 02.35 | Hard | SC | C | many | Is this variable missing at random? | Bk 2.8, Bk 2.A2 |
+| 02.36 | Medium | MC | A | 200 | Managing missing values: practical advice | S42–44, PQ8 |
+| 02.37 | Easy | SC | A | 20 | What data wrangling is | S9, Bk 2.0 |
+| 02.38 | Medium | MC | A | 200 | Steps of data cleaning | S45, Bk 2.10 |
+| 02.39 | Medium | SC | A | 20 | Robustness checking | Bk 2.10 |
+| 02.40 | Easy | MC | A | 200 | Benefits of writing code | PQ11, Bk 2.11 |
+| 02.41 | Medium | MC | A | 350 | What data documentation should cover | PQ10, Bk 2.11 |
+| 02.42 | Easy | SC | A | 30 | Three levels of data files | S49, Bk 2.12 |
+| 02.43 | Medium | SC | A | 80 | Naming files | S48, Bk 2.U1 |
+| 02.44 | Easy | MC | A | 200 | Generative AI in data wrangling | S46–47 |
+| 02.45 | Medium | NUM | C | many | Points per game for a manager spell | S31, Bk 2.C4 |
+| 02.46 | Medium | NUM | C | many | Growth rate from panel data | DE4 |
+
+: Chapter 2 questions. 13 Easy, 26 Medium, 7 Hard; 28 SC, 9 MC, 9 NUM. Vers. = number of distinct versions the pool can generate ("many" = generated numbers). {tbl-colwidths="[7,8,6,5,6,50,18]"}
+
+\newpage
+
+## A. Types of variables
+
+### 02.01.Easy: Quantitative vs qualitative variables {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S4, Bk 2.1
+
+**Question variants**
+
+- (a) Which statement describes a **quantitative** variable?
+- (b) Which statement describes a **qualitative** variable?
+
+**Quantitative statements** (correct in a, wrong in b)
+
+- It is born as a number and stored in numeric format.
+- It typically takes many values, such as price, age or distance.
+
+**Qualitative statements** (correct in b, wrong in a)
+
+- Its values denote categories, such as a product brand or a country name.
+- It is also called a categorical or factor variable.
+
+**Always wrong**
+
+- Its values are always stored as text.
+- It can only take two values.
+- It is the same thing as an ID variable.
+
+**Rule.** Draw 1 statement of the asked kind, then 3 from the other kind and the always-wrong list.
+
+**Feedback.** Quantitative variables are born as numbers and typically take many values. Qualitative (categorical, factor) variables denote categories. Qualitative variables may be stored as text or as numbers with value labels, so storage format alone does not decide the type.
+
+### 02.02.Easy: Binary variables and flags {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S5, PQ3
+
+**Question:** Which statement about binary variables is correct?
+
+**Correct statements**
+
+- A binary variable can take exactly two values.
+- Binary variables are best stored as 0 and 1, with 1 meaning yes.
+- A binary variable with 0/1 values is also called a dummy or indicator variable.
+- A flag is a binary variable showing whether some issue exists, such as a missing value in another variable.
+
+**Distractors**
+
+- A binary variable is a special case of a quantitative variable.
+- Binary variables are best stored as 1 for no and 2 for yes.
+- A dummy variable is any variable that has missing values.
+- A binary variable can take any value between 0 and 1.
+- A flag is an ID variable that marks the first row of a table.
+
+**Feedback.** A binary variable is a special case of a qualitative variable with two values, usually answering a yes/no question. It is best coded 0 for no and 1 for yes; such variables are called dummy or indicator variables. A flag is a binary variable that signals an issue, such as an originally missing value.
+
+### 02.03.Medium: Classify the variable {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S4–6, PQ3, PQ4, PQ13
+
+**Template.** What type of variable is *[variable]*?
+
+**Options (fixed):** Quantitative · Qualitative, nominal (more than two values) · Qualitative, ordinal (more than two values) · Binary
+
+**Scenario pool (correct answer in brackets)**
+
+1. The price of a hotel room in dollars. [Quantitative]
+2. The number of years a person spent in higher education. [Quantitative]
+3. A person's IQ score. [Quantitative]
+4. The distance of a hotel to the city centre in miles. [Quantitative]
+5. A person's age in years. [Quantitative]
+6. A person's country of origin. [Nominal]
+7. A person's eye colour. [Nominal]
+8. The brand of chocolate a customer bought. [Nominal]
+9. The industry of a firm (manufacturing, retail, services, ...). [Nominal]
+10. Agreement with a statement on a five-point scale, from "fully disagree" to "fully agree". [Ordinal]
+11. Self-rated health: poor, fair, good, very good, excellent. [Ordinal]
+12. Highest level of education: high school, undergraduate, graduate, doctoral. [Ordinal]
+13. The star rating of a hotel. [Ordinal]
+14. A variable that is 1 if the person bought a car in the given month and 0 otherwise. [Binary]
+15. Whether a firm is in the manufacturing sector (yes/no). [Binary]
+16. Whether a survey respondent is female (yes/no). [Binary]
+
+**Feedback.**
+
+- **Quantitative** variables are born as numbers.
+- **Nominal** variables are qualitative with no unambiguous order.
+- **Ordinal** variables are qualitative with an unambiguous order, even when stored as numbers (e.g. 1–5).
+- **Binary** variables have exactly two values.
+
+### 02.04.Medium: Interval or ratio scale? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S6, PQ5, PQ13
+
+**Template.** On which scale is *[variable]* measured?
+
+**Options (fixed):** Interval, but not ratio · Ratio
+
+**Scenario pool (correct answer in brackets)**
+
+1. Temperature in degrees Celsius. [Interval]
+2. Temperature in degrees Fahrenheit. [Interval]
+3. Calendar year (e.g. 1990, 2020). [Interval]
+4. IQ score. [Interval]
+5. Time of day on a 24-hour clock. [Interval]
+6. Distance in kilometres. [Ratio]
+7. Age in years. [Ratio]
+8. The price of a used car in dollars. [Ratio]
+9. Elapsed time of a run in minutes. [Ratio]
+10. The number of customer ratings of a hotel. [Ratio]
+11. A firm's annual revenue. [Ratio]
+12. A person's weight in kilograms. [Ratio]
+13. The number of employees of a firm. [Ratio]
+
+**Feedback.** On an interval scale, a difference means the same at any magnitude. A ratio scale also has a meaningful zero, so ratios make sense: a 10 km run is twice as long as a 5 km run, but 20 degrees is not twice as warm as 10 degrees.
+
+### 02.05.Hard: Measurement scales {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S6, Bk 2.1
+
+**Question:** Which statements about measurement scales are correct?
+
+**Correct statements**
+
+- Ratio variables have a meaningful zero in their scale.
+- All quantitative variables are interval variables.
+- Some qualitative variables can be ordered unambiguously.
+- A 10 km run is twice as long as a 5 km run, because distance is a ratio variable.
+- 20 degrees Celsius is not twice as warm as 10 degrees Celsius.
+- For qualitative variables, a difference between values does not mean the same at all magnitudes.
+
+**Distractors**
+
+- All quantitative variables are ratio variables.
+- Nominal variables can be ordered unambiguously.
+- Ordinal variables have equally meaningful differences between all adjacent values.
+- Temperature in degrees Celsius is a ratio variable.
+- Interval variables are a special case of ratio variables.
+
+**Feedback.** Nominal, ordinal, interval and ratio are increasingly demanding scales. All quantitative variables are interval variables; many, but not all, are also ratio variables. Ratio variables are the interval variables with a meaningful zero, not the other way round.
+
+### 02.06.Medium: Variable types in the hotels-vienna data {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 2.A1
+
+**Question:** Which statement about the variables in the hotels-vienna data is correct?
+
+**Correct statements**
+
+- The hotel ID is a qualitative, nominal variable that is stored as a number.
+- Hotel stars is a qualitative, ordinal variable.
+- Price and distance are quantitative variables measured on a ratio scale.
+- The number of customer ratings is a quantitative variable with a meaningful zero.
+
+**Distractors**
+
+- Hotel stars is a ratio variable, so a 4-star hotel is twice as good as a 2-star hotel.
+- The hotel ID is quantitative, because it is stored as a number.
+- Accommodation type is an ordinal variable.
+- The average customer rating was originally collected as a quantitative variable.
+- A rating difference of 4.2 vs 4.0 means exactly the same as 3.2 vs 3.0.
+
+**Feedback.** Storage format does not decide the type: the ID is a number, but it only identifies hotels. Stars are ordered categories. The average rating is treated as quantitative, but it is built from an ordered qualitative 1–5 rating, so equal differences may mean different things at different levels.
+
+### 02.07.Medium: Stock, flow, or neither? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ6, Bk 2.2
+
+**Template.** Is *[variable]* a stock variable, a flow variable, or neither?
+
+**Options (fixed):** Stock · Flow · Neither
+
+**Scenario pool (correct answer in brackets)**
+
+1. Sales of chocolate last month. [Flow]
+2. The government deficit last year. [Flow]
+3. The amount of water that flowed through a reservoir gate yesterday. [Flow]
+4. A firm's revenue in 2023. [Flow]
+5. The number of cars a factory produced last week. [Flow]
+6. A household's income last year. [Flow]
+7. The inventory of chocolate in a shop at the end of last month. [Stock]
+8. Government debt at the end of last year. [Stock]
+9. The amount of water in a reservoir at 8 a.m. this morning. [Stock]
+10. The number of employees of a firm on 31 December. [Stock]
+11. The balance of a bank account on 1 June. [Stock]
+12. The population of a country on 1 January. [Stock]
+13. The price of a hotel room for a given night. [Neither]
+14. The distance of a hotel from the city centre. [Neither]
+15. The euro–dollar exchange rate on a given day. [Neither]
+
+**Feedback.** Flow variables are the result of processes during a period of time; stock variables are quantities at a point in time. Not every quantitative variable is either: prices and distances are counterexamples.
+
+### 02.08.Hard: Aggregating stocks and flows {-}
+
+**Type:** NUM (tolerance 0.1) · **Pattern:** C · **Source:** Bk 2.2
+
+**Template.** A firm reports *[variable]* for each quarter of a year: $q_1$, $q_2$, $q_3$, $q_4$ (thousand dollars). Following the textbook's convention for aggregating this type of variable, what is the yearly figure? Round to one decimal.
+
+**Parameters.**
+
+- Variable, drawn with probability 1/2 each:
+  - flow: *sales during the quarter*
+  - stock: *inventory at the end of the quarter*
+- Values $q_1, \dots, q_4$: integers from 20 to 200.
+
+**Answer.** Flow: $q_1 + q_2 + q_3 + q_4$. Stock: $(q_1 + q_2 + q_3 + q_4)/4$.
+
+**Worked examples.**
+
+- Sales 120, 135, 150, 95: **500**.
+- Inventory 40, 55, 35, 50: **45.0**.
+
+**Feedback.** Flows add up over time (quarterly sales sum to annual sales). Stocks are snapshots, so adding them is meaningless; they are usually averaged (e.g. average end-of-quarter inventory). The trap is to treat both the same way.
+
+### 02.09.Medium: Linking stocks and flows {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** Bk 2.2
+
+**Template.** A chocolate factory had $S_0$ kg of chocolate in stock at the end of last month. This month it produced $P$ kg and sold $Q$ kg. How much chocolate is in stock at the end of this month?
+
+**Parameters.**
+
+- Starting stock: $S_0 \in [100, 500]$.
+- Production and sales: $P, Q \in [200, 800]$.
+- Constraint: $S_0 + P - Q \ge 0$.
+
+**Answer.** $S_0 + P - Q$.
+
+**Worked example.** $300 + 450 - 520 =$ **230** kg.
+
+**Feedback.** The change in a stock between two points in time equals the related flows during that period: here, production minus sales.
+
+\newpage
+
+## B. Observations and tidy data
+
+### 02.10.Medium: Time series frequency {-}
+
+**Type:** SC · **Pattern:** C · **Source:** Bk 2.3
+
+**Template.** Dataset A records *[variable]* at a *[f1]* frequency; dataset B records it at a *[f2]* frequency. Which dataset has the higher time series frequency?
+
+**Parameters.** $f_1 \ne f_2$, drawn from the ordered list hourly > daily > weekly > monthly > quarterly > yearly. Variable from: a stock price, a firm's sales, the unemployment rate.
+
+**Options (fixed):** Dataset A · Dataset B · They have the same frequency · Frequency cannot be compared across datasets
+
+**Answer.** The dataset with the more frequent observations (earlier in the list).
+
+**Worked example.** A: monthly, B: weekly. Answer: **Dataset B**.
+
+**Feedback.** Time series frequency is the time difference between observations. It is higher when observations are more frequent: weekly data has a higher frequency than monthly data.
+
+### 02.11.Medium: xt panel or other multi-dimensional data? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ2, Bk 2.3
+
+**Template.** A data table contains *[scenario]*. What kind of data is it?
+
+**Options (fixed):** xt panel data · Multi-dimensional, but not xt · Cross-sectional data · Time series data
+
+**Scenario pool (correct answer in brackets)**
+
+1. GDP per capita of 150 countries, every year from 2000 to 2020. [xt]
+2. Weekly sales of 40 retail stores over two years. [xt]
+3. Yearly financial data on all companies in a country, 2010–2020. [xt]
+4. Prices of 200 products in each of 15 stores, all on the same day. [Multi-dimensional, not xt]
+5. Trade flows between every pair of 50 countries in 2019. [Multi-dimensional, not xt]
+6. Ratings of 30 films by 500 users, all collected in the same month. [Multi-dimensional, not xt]
+7. GDP per capita of 150 countries in 2019. [Cross-sectional]
+8. The daily closing price of one stock over five years. [Time series]
+9. Quarterly unemployment rates of 30 countries, 2000–2020. [xt]
+10. Prices of 50 hotels on each of 10 booking websites, all for the same night. [Multi-dimensional, not xt]
+
+**Feedback.** Multi-dimensional data have observations across several dimensions. xt (panel) data is the most common case, with a cross-sectional and a time dimension. Other dimensions, such as product and store, or country pairs, also make data multi-dimensional, but not xt.
+
+### 02.12.Easy: Principles of tidy data {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S10, Bk 2.4
+
+**Question:** Which of the following is a principle of the tidy data approach?
+
+**Correct statements**
+
+- In a data table, each observation forms a row.
+- In a data table, each variable forms a column.
+- Each kind of observation forms its own data table.
+- Each observation has a unique identifier (ID).
+
+**Distractors**
+
+- Each time period forms its own column.
+- All kinds of observations are stored together in one data table.
+- Each data table contains exactly one variable.
+- Summary rows with totals are kept at the bottom of each table.
+- Each variable is stored in a separate file.
+
+**Feedback.** Tidy data tables have one observation per row and one variable per column, store each kind of observation in its own table, and give each observation a unique ID. Tidy tables are transparent, easy to work with and easy to extend.
+
+### 02.13.Medium: Is this data table tidy? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S10, S19–24, PQ14
+
+**Template.** *[Description of a data table]*. Is this data table tidy?
+
+**Options (fixed):** Tidy · Not tidy
+
+**Scenario pool (correct answer in brackets)**
+
+1. One row per hotel, with columns hotel ID, price and distance. [Tidy]
+2. One row per country per year, with columns country, year, immunization rate and GDP per capita. [Tidy]
+3. One row per football game, with date, home team, away team, home goals and away goals. [Tidy]
+4. One row per team per game, with each game appearing once for each team. [Tidy]
+5. One row per job spell of a manager at a team, with name, club, start date and end date. [Tidy]
+6. One row per purchase event, with purchase ID, customer ID, product ID and date. [Tidy]
+7. One row per country, with columns gdppc2015, gdppc2016 and gdppc2017. [Not tidy]
+8. One row per country, plus a final row "World" with totals over all countries. [Not tidy]
+9. One table that mixes rows on customers (age, income) with rows on products (brand, price). [Not tidy]
+10. A column "height/weight" with values such as "180/75". [Not tidy]
+11. The first two rows contain notes on the data source; the observations start in row three. [Not tidy]
+12. One row per store, with columns sales_jan, sales_feb, ..., sales_dec. [Not tidy]
+
+**Feedback.** A table is tidy if each observation is one row, each variable is one column, and it holds one kind of observation. Wide formats, summary or note rows, mixed kinds of observations, and two variables squeezed into one column all break these rules. The same data may be stored tidily in more than one way (scenarios 3 and 4).
+
+### 02.14.Easy: Dataset, data table and workfile {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ1, Bk 2.4
+
+**Question variants**
+
+- What is the difference between a dataset and a data table, and which one is used for the analysis?
+- What is a workfile?
+
+**Correct statements**
+
+- A dataset may consist of one or more related data tables; the analysis is done on a single data table, the workfile.
+- The workfile is a single data table created for the analysis, often by combining variables from several tidy tables via ID variables.
+
+**Distractors**
+
+- A data table is a collection of datasets, and the analysis uses all datasets at once.
+- A dataset and a data table are the same thing, and the analysis is done on the raw files.
+- The workfile is the raw data as it was first downloaded.
+- The analysis is done directly on the raw data tables, never on a new table.
+- A workfile must contain every variable from every data table in the dataset.
+
+**Feedback.** Data tables hold observations and variables; a dataset may consist of several related tables. For the analysis, analysts create a new data table, the workfile, by pulling the variables they need from the tidy tables using ID variables.
+
+### 02.15.Medium: How many ID variables? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S12, S24, Bk 2.4
+
+**Template.** How many ID variables are needed to identify each observation in *[data table]*?
+
+**Options (fixed):** 1 · 2 · 3 · 4
+
+**Scenario pool (correct answer in brackets)**
+
+1. Prices of hotels in Vienna on one night, one row per hotel. [1]
+2. The daily closing price of one stock, one row per day. [1]
+3. A country–year table in long format. [2]
+4. A team–game football table, one row per team per game. [2]
+5. Weekly sales of stores, one row per store per week. [2]
+6. Yearly financial data of firms, one row per firm per year. [2]
+7. A table of customers with their age and income. [1]
+8. A table of countries with their area and access to the sea. [1]
+
+**Feedback.** Cross-sectional observations are identified by the unit ID; time series observations by the time ID. In xt data, an observation is a unit in a period, so it needs two ID variables: one for the unit and one for time.
+
+### 02.16.Easy: Long vs wide format {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S12, PQ7
+
+**Question:** Which statement about long and wide format xt data is correct?
+
+**Correct statements**
+
+- In long format, one row is one cross-sectional unit in one time period.
+- In wide format, one row is one cross-sectional unit, and each time period has its own columns.
+- The tidy approach stores xt data in long format and reshapes it to wide only when needed.
+- Adding a new variable to a long table means adding just one new column.
+
+**Distractors**
+
+- In long format, each time period is stored in a separate column.
+- The tidy approach recommends storing xt data in wide format.
+- In wide format, two ID variables are needed to identify each row.
+- In wide format, one row is one time period for all units.
+- The long and the wide format of the same data contain different information.
+
+**Feedback.** Long format is tidy: one row per unit and period, identified by two IDs. Wide format puts periods into columns, which can help presentation but is harder to manage. The tidy approach stores data long and reshapes for analysis when needed.
+
+### 02.17.Medium: Rows and columns in long and wide tables {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S14–15, PQ7
+
+**Template.** A balanced xt dataset covers $N$ *[units]* over $T$ years, with $K$ variables besides the IDs. Variant (a): How many **rows** does the long-format table have? Variant (b): How many **columns** does the wide-format table have, counting the unit ID column?
+
+**Parameters.**
+
+- $N \in [20, 200]$
+- $T \in [3, 10]$
+- $K \in [2, 6]$
+- Units: countries, firms, stores
+
+**Answer.** (a) $N \times T$. (b) $1 + K \times T$.
+
+**Worked example.** 50 countries, 3 years, 2 variables: (a) **150** rows; (b) $1 + 2 \times 3 =$ **7** columns.
+
+**Feedback.** In long format each unit–year is a row. In wide format each unit is a row, and every variable gets one column per year, plus the unit ID column.
+
+### 02.18.Hard: Making a dataset tidy {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ14
+
+**Template.** Table 1 has one row per *[unit]*, with *[time-invariant variables]*. Table 2 has one row per *[unit]*, with *[time-varying variables]* for several years, each year in a separate column. Is this a tidy dataset, and if not, how can it be made tidy?
+
+**Contexts**
+
+1. Countries: area and access to the sea | GDP and population by year.
+2. Firms: industry and founding year | revenue and employment by year.
+3. Stores: floor size and city | sales and number of visitors by year.
+
+**Correct option**
+
+- Not tidy: reshape Table 2 into long format, one row per *[unit]*–year with *[unit]* and year as IDs; keep Table 1 as it is.
+
+**Distractors**
+
+- Tidy: each table has one kind of observation, so nothing needs to change.
+- Not tidy: reshape Table 1 into long format, and keep Table 2 as it is.
+- Not tidy: merge both tables into a single wide table with one row per *[unit]*.
+- Not tidy: split Table 2 into one separate table per year.
+- Not tidy: keep only the most recent year in Table 2 and drop the others.
+
+**Feedback.** Table 1 is tidy: it holds time-invariant information on units. Table 2 is wide, with years in column names; the tidy version has one row per unit–year. The two tables are then linked by the unit ID when building a workfile.
+
+### 02.19.Hard: Rows in a team–game table {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S24, S30
+
+**Template.** A football league has $n$ teams. In each season, every team plays every other team twice (once at home, once away). The data cover $S$ seasons. How many rows does the team–game table have, with one row per team per game?
+
+**Parameters.** $n \in \{16, 18, 20, 22, 24\}$; $S \in [1, 12]$.
+
+**Answer.** $S \times n \times (n - 1) \times 2$.
+
+**Worked example.** 20 teams, 11 seasons: each team plays 38 games, so $11 \times 20 \times 38 =$ **8360** rows.
+
+**Feedback.** Each team plays $2(n-1)$ games per season. The game-level table has $n(n-1)$ rows per season, and the team–game table has twice as many, because each game appears once for each team. Forgetting this doubling is the most common mistake.
+
+\newpage
+
+## C. Relational data and linking
+
+### 02.20.Easy: Merging data tables {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S16, S28, PQ12
+
+**Question:** What does linking (also called joining, merging or matching) two data tables mean?
+
+**Correct statements**
+
+- Pulling variables from different data tables for the same, well-identified entities into a new data table.
+- Combining tables with the help of ID variables that identify the same entities in each table.
+
+**Distractors**
+
+- Stacking the rows of two tables with the same variables on top of each other.
+- Sorting a data table by its ID variable.
+- Removing duplicate rows from a data table.
+- Converting a table from long to wide format.
+- Replacing missing values with values from another variable.
+
+**Feedback.** In a relational dataset, tables on different kinds of observations are linked through ID variables. Linking pulls the variables we need for well-identified entities into a single table, the workfile.
+
+### 02.21.Medium: Type of matching {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S29, PQ12
+
+**Template.** You start with Table 1 and merge Table 2 into it: *[scenario]*. What type of matching is this?
+
+**Options (fixed):** 1:1 · m:1 · 1:m · m:m
+
+**Scenario pool (correct answer in brackets)**
+
+1. Table 1: customers with age and income. Table 2: the same customers with their rating of their last store visit. [1:1]
+2. Table 1: country–year data with population. Table 2: country–year data with GDP per capita. [1:1]
+3. Table 1: football teams. Table 2: each team's current stadium. [1:1]
+4. Table 1: customers, with their zip code as a variable. Table 2: zip codes with average family income. [m:1]
+5. Table 1: country–year macro data. Table 2: countries with their area. [m:1]
+6. Table 1: current players, with their team as a variable. Table 2: teams with their stadium. [m:1]
+7. Table 1: single-plant firms with the zip code of their plant. Table 2: zip codes with average house prices. [m:1]
+8. Table 1: zip codes with average family income. Table 2: customers with their zip code. [1:m]
+9. Table 1: countries with their area. Table 2: country–year macro data. [1:m]
+10. Table 1: football teams. Table 2: their current players. [1:m]
+11. Table 1: companies. Table 2: managers, where companies had several managers over time and managers worked for several companies. [m:m]
+12. Table 1: football teams. Table 2: every manager who ever coached them, some of whom coached several teams. [m:m]
+13. Table 1: hotels with their price. Table 2: the same hotels with their average rating. [1:1]
+
+**Feedback.**
+
+- **1:1** merges tables with the same kind of observation.
+- **m:1** attaches information on a more aggregated unit to many observations.
+- **1:m** is the same, with the order of tables reversed.
+- **m:m** allows many matches on both sides and is often best rephrased as a set of 1:m and m:1 matches.
+
+### 02.22.Hard: Building a workfile from two tables {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ15
+
+**Template.** Table 1 has one row per *[unit]*, including *[key]* and *[unit variable]*. Table 2 has one row per *[area]*, with *[area variable]*. You want to analyse how *[unit variable]* is related to *[area variable]*. How should you create the workfile?
+
+**Contexts**
+
+1. Single-plant firms (zip code of the plant; average wage) | zip codes (average house prices).
+2. Customers (zip code of residence; spending) | zip codes (average family income).
+3. Country–years (country; GDP per capita) | countries (access to the sea).
+4. Students (school ID; test score) | schools (average class size).
+
+**Correct option**
+
+- Start with the *[unit]* table and merge the *[area]* variables onto it by *[key]* (m:1 matching); the workfile has one row per *[unit]*.
+
+**Distractors**
+
+- Start with the *[area]* table, keep one row per *[area]*, and drop the *[unit]* information.
+- Merge the two tables 1:1 by the name of the *[unit]*.
+- Append the rows of the *[area]* table below the rows of the *[unit]* table.
+- Merge them m:m, matching every *[unit]* with every *[area]*.
+- No merge is needed: analyse each table separately.
+
+**Feedback.** The analysis is about *[units]*, so the workfile has one row per *[unit]*. Each *[area]* row is linked to every *[unit]* in that *[area]* through the shared ID: an m:1 match.
+
+### 02.23.Medium: Statements about merging {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S29, Bk 2.6
+
+**Question:** Which statements about merging data tables are correct?
+
+**Correct statements**
+
+- In 1:m matching, one observation in the first table can be matched with many observations in the second.
+- m:m problems are often best rephrased as a set of 1:m and m:1 matches.
+- After a merge, some observations may remain unmatched in either table.
+- Depending on the goal, analysts may keep all observations or only the matched ones.
+- Linking requires ID variables that identify the same entities in both tables.
+
+**Distractors**
+
+- A merge always links every observation in both tables.
+- 1:m and m:1 matching are fundamentally different operations.
+- m:1 matching is only possible with time series data.
+- Names are the most reliable IDs for linking tables.
+- Unmatched observations must always be deleted.
+
+**Feedback.** Merges may leave unmatched observations on either side, and keeping or dropping them is the analyst's choice. 1:m is m:1 with the order of tables reversed. Reliable IDs, preferably numeric, are what make linking work.
+
+\newpage
+
+## D. Entity resolution
+
+### 02.24.Easy: What entity resolution is {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S34, PQ9
+
+**Question:** What is entity resolution?
+
+**Correct statements**
+
+- Resolving issues with the entities in a data table, such as duplicates, ambiguous identification and non-entity rows.
+- Making sure each real-world entity appears in the data with one, unambiguous ID.
+
+**Distractors**
+
+- Replacing missing values with the mean of the variable.
+- Reshaping a data table from wide to long format.
+- Converting qualitative variables to numbers with value labels.
+- Choosing which variables to keep in the workfile.
+- Correcting values that fall outside the admissible range.
+
+**Feedback.** Entity resolution deals with the entities, not the values of variables: removing duplicates, giving the same entity the same ID across tables (disambiguation), and dropping rows that are not entities.
+
+### 02.25.Medium: Which data issue is this? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S35–40, PQ9
+
+**Template.** *[Scenario]*. Which issue is this?
+
+**Options (fixed):** Duplicates · Ambiguous identification · Non-entity row · Missing value
+
+**Scenario pool (correct answer in brackets)**
+
+1. The same hotel appears twice in the data, with identical values for all variables. [Duplicates]
+2. A used-car ad was posted twice and appears twice in the scraped data. [Duplicates]
+3. A customer was entered twice by hand in a sign-up sheet, with the same details. [Duplicates]
+4. A stock appears twice for the same day in a table of daily quotes. [Duplicates]
+5. One table calls a team "Man City", another "Manchester City F.C.". [Ambiguous identification]
+6. One table lists "Ronald Fisher", another "Sir Ronald Aylmer Fisher", for the same person. [Ambiguous identification]
+7. A manager's name appears as "Arsene Wenger" in one table and "Arsène Wenger" in another. [Ambiguous identification]
+8. A firm is "ACME Ltd." in one source and "Acme Limited" in another. [Ambiguous identification]
+9. A country table downloaded from the World Bank includes a row for "Sub-Saharan Africa". [Non-entity row]
+10. A country table includes a row for the "World". [Non-entity row]
+11. A store table ends with a "Total" row that sums sales over all stores. [Non-entity row]
+12. A country table includes a row for the "European Union". [Non-entity row]
+13. The average customer rating is empty for some hotels. [Missing value]
+14. Export revenue is blank for some firms. [Missing value]
+15. Income is recorded as 9999999 for respondents who refused to answer. [Missing value]
+
+**Feedback.**
+
+- **Duplicates:** the same entity appears more than once.
+- **Ambiguous identification:** the same entity has different IDs or names across tables.
+- **Non-entity rows:** rows such as regions or totals that are not the kind of entity the table is about.
+- **Missing values:** a problem with a variable's values, not with the entities.
+
+### 02.26.Easy: Counting duplicates {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S35, Bk 2.A2, DE1
+
+**Template.** A raw *[unit]* data table has $R$ rows, but only $D$ distinct ID values. All repeated rows are perfect duplicates, each appearing exactly twice. How many rows must be dropped?
+
+**Parameters.** $D \in [100, 2000]$; $R - D \in [1, 10]$; units: hotels, used cars, firms.
+
+**Answer.** $R - D$.
+
+**Worked example.** 430 rows, 428 distinct IDs: **2** rows to drop.
+
+**Feedback.** Perfect duplicates have the same values for all variables, so all but one copy is deleted. The clean table has one row per distinct ID.
+
+### 02.27.Medium: Good practice for ID variables {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S36, Bk 2.7
+
+**Question:** Which statements describe good practice for ID variables?
+
+**Correct statements**
+
+- Each kind of entity should have its own ID variable.
+- An entity's ID should be stored in every data table that has information on that entity.
+- Numerical IDs are good practice.
+- An ID should identify each entity uniquely, within and across data tables.
+- Names make poor IDs, because they are not unique and may be spelled differently.
+
+**Distractors**
+
+- Names are the best IDs, because they are easy to read.
+- In a cross-sectional table, the same ID may appear in several rows.
+- Each data table should use its own ID for the same entity.
+- ID variables are only needed when a dataset has a single table.
+- An ID variable should be quantitative, so that it can be averaged.
+
+**Feedback.** Unique, unambiguous IDs are essential, especially for linking tables. The same entity should carry the same ID in every table. Names are not unique (more than one John Smith) and come in many spellings, so numerical IDs are preferred.
+
+### 02.28.Medium: Duplicates with conflicting values {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S35, Bk 2.7
+
+**Template.** Two rows in a *[table]* have the same ID, but different values of *[variable]*. What should the analyst do?
+
+**Contexts:** hotel table (price) · daily stock quotes (closing price) · customer table (income) · firm table (number of employees)
+
+**Correct statements**
+
+- Decide whether to keep one row, and which value to keep, or create a new value such as the average; document the choice.
+- Make a conscious, documented decision: keep one of the values or create a new one, such as their average.
+
+**Distractors**
+
+- Keep both rows, since their values differ.
+- Delete both rows, without documenting it.
+- Treat them as two different entities by giving the second row a new ID.
+- Leave the rows as they are; duplicates do not affect the analysis.
+- Automatically set the variable to missing in both rows, without investigating.
+
+**Feedback.** When apparent duplicates disagree, there is often no single best solution. The analyst investigates, makes a conscious choice and documents it. If the issue is small, the choice rarely matters for the results.
+
+\newpage
+
+## E. Missing values
+
+### 02.29.Easy: Spotting a coded missing value {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S40
+
+**Template.** *[Variable]* takes the following values in the data. Which value most likely codes a missing value?
+
+**Scenario pool (options listed; correct in brackets)**
+
+1. A yes/no variable: 0, 1, 9. [9]
+2. A percentage between 0 and 100: 12, 45, 87, 9999. [9999]
+3. Annual income in dollars: 3500, 42000, 87000, 9999999999. [9999999999]
+4. Age in years: 23, 41, 67, 999. [999]
+5. Number of children: 0, 2, 3, -1. [-1]
+6. A rating from 1 to 5: 2, 4, 5, 99. [99]
+
+**Feedback.** Missing values are sometimes stored as numbers outside the admissible range (9, 9999, ...). They must be found and replaced with a marker the software recognises; otherwise they are treated as real, often extreme, values. Note that 0 can be a valid value.
+
+### 02.30.Medium: Missing rate {-}
+
+**Type:** NUM (tolerance 0.1) · **Pattern:** C · **Source:** Bk 2.A2
+
+**Template.** *[Variable]* is missing for $m$ of the $N$ observations. What is the missing rate, in percent? Round to one decimal.
+
+**Parameters.**
+
+- Contexts: average customer rating of hotels; export revenue of firms; reported income in a survey.
+- $N \in [200, 2000]$.
+- $m$ gives a missing rate between 2% and 30%.
+
+**Answer.** $100 \times m / N$.
+
+**Worked example.** 35 of 428 hotels: **8.2**%.
+
+**Feedback.** The missing rate shows how many observations have no valid information on the variable.
+
+### 02.31.Hard: Small missing rates across many variables {-}
+
+**Type:** NUM (tolerance 0.1) · **Pattern:** C · **Source:** Bk 2.8
+
+**Template.** A survey of 1000 people has $K$ variables. Each variable has $p$% missing values, and missing values occur independently across variables. What percentage of people have valid values for all $K$ variables? Round to one decimal.
+
+**Parameters.** $p \in \{1, 2, 3, 5\}$; $K \in \{10, 20, 30, 40, 50\}$.
+
+**Answer.** $100 \times (1 - p/100)^K$.
+
+**Worked example.** $p = 2$, $K = 50$: $100 \times 0.98^{50} =$ **36.4**%.
+
+**Feedback.** Each variable alone loses only a few percent, but the losses compound across variables. The share of complete observations can drop dramatically, even though each missing rate is tiny.
+
+### 02.32.Medium: Why missing values are a problem {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S40, PQ8
+
+**Question:** Why can missing values be a problem? Select all correct statements.
+
+**Correct statements**
+
+- They may be mistaken for valid values, e.g. when coded as 9 or 9999.
+- They leave fewer observations with valid information.
+- Observations with missing values may differ from the rest, causing selection bias.
+- Identifying missing values and storing them in a format the software recognises is always a must.
+
+**Distractors**
+
+- They are only a problem when more than half of the observations are affected.
+- Missing values always mean zero.
+- They increase the number of observations we can use.
+- Statistical software always detects numeric missing codes such as 9999 by itself.
+- They cannot cause selection bias, because missing values are random by definition.
+
+**Feedback.** Missing values can be misread as values (often extreme ones), they reduce the number of usable observations, and they may cause selection bias if observations with missing values differ from the others.
+
+### 02.33.Medium: Handling missing values by variable type {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S41, S43–44, PQ8
+
+**Template.** *[Variable]* has missing values. What is the appropriate way to handle them?
+
+**Scenario pool (correct option first, then distractors)**
+
+1. *Export revenue of firms, left empty for firms that do not export.*
+   - Correct: Replace the missing values with zero.
+   - Wrong: Replace them with the mean export revenue and add a flag. · Add a new category "missing". · Drop these firms from the analysis.
+2. *The district of a hotel within the city (nominal).*
+   - Correct: Add "missing" as a new district category.
+   - Wrong: Replace it with the average district. · Replace it with zero. · Replace it with the most common district, without a flag.
+3. *Household income, missing for respondents who refused to answer (quantitative).*
+   - Correct: Impute the mean or median and add a flag variable marking the imputed values.
+   - Wrong: Replace it with zero. · Add a new category "missing". · Impute the mean without recording which values were imputed.
+4. *Self-rated health: poor, fair, good, very good, excellent (ordinal).*
+   - Correct: Impute the median category and add a flag variable.
+   - Wrong: Replace it with zero. · Impute the mean of the category codes, without a flag. · Replace it with "excellent".
+5. *A person's Twitter handle, missing for people without an account.*
+   - Correct: Create a binary flag that is 1 if the person has an account and 0 otherwise.
+   - Wrong: Impute the most common handle. · Replace missing handles with zero. · Drop people without an account.
+
+**Feedback.** First ask what a missing value means. If it means zero, recode it. If you impute, follow the variable type: a new category for nominal variables, the median category for ordinal ones, the mean or median for quantitative ones. Always add a flag when values are replaced.
+
+### 02.34.Medium: Missing at random and benchmarking {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statement is correct) · **Source:** S40–41, PQ8
+
+**Variant (a):** What does it mean that values are missing at random?
+
+- Correct: Observations with missing values are very similar to those with valid values, so there is no selection bias.
+
+**Variant (b):** How can we check whether values of $y$ are missing at random?
+
+- Correct: Compare statistics, such as means, of related variables between observations with missing and non-missing $y$ (benchmarking).
+
+**Distractors (both variants)**
+
+- The missing values sit in randomly chosen rows of the data table.
+- The missing values were replaced with random numbers.
+- Count the missing values: below 10%, they are missing at random.
+- Impute the missing values and check whether the mean changes.
+- Every variable has the same number of missing values.
+
+**Feedback.** Missing at random means no selection bias. We can assess it the same way we assess whether a sample is representative: benchmarking, comparing related variables across observations with and without missing values, and understanding how the data was born.
+
+### 02.35.Hard: Is this variable missing at random? {-}
+
+**Type:** SC · **Pattern:** C · **Source:** Bk 2.8, Bk 2.A2
+
+**Template.** *[Variable]* is missing for some observations. Group A has $n_A$ observations, $m_A$ of them with missing values; group B has $n_B$ observations, $m_B$ of them with missing values. What do these numbers suggest?
+
+**Parameters.** Contexts: hotel rating by accommodation type (hotels vs apartments); income by employment status; export revenue by firm size. Draw one pattern with probability 1/2:
+
+- **Concentrated:** one group's missing rate is at least 5 times the other's, and the two rates differ by at least 10 percentage points.
+- **Similar:** the two rates differ by less than 1 percentage point.
+
+**Options (fixed)**
+
+- Missing values are concentrated in one group, so they are probably not missing at random. (correct for "concentrated")
+- Missing rates are similar across the groups, which is consistent with values missing at random. (correct for "similar")
+- Nothing can be said before the missing values are imputed.
+- Missing values only matter if they exceed half of the observations.
+
+**Worked example.** Hotels: 1 missing of 264. Other accommodation: 34 missing of 164. Answer: **concentrated, probably not missing at random**.
+
+**Feedback.** Benchmarking compares observations with and without missing values. Very different missing rates across groups signal possible selection bias. Similar rates are consistent with missing at random, though they do not prove it.
+
+### 02.36.Medium: Managing missing values {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S42–44, PQ8
+
+**Question:** Which statements about managing missing values are correct?
+
+**Correct statements**
+
+- Working only with observations that have no missing values is the most common approach.
+- Imputation does not add information to the data.
+- When missing values are replaced, a binary flag should mark the originally missing values.
+- When the best variable has many missing values, a more fully filled variable may serve better.
+- Whatever we do with missing values, the choice should be conscious and documented.
+
+**Distractors**
+
+- Imputation adds new information to the data.
+- Imputation is advised especially for the most important variables of the analysis.
+- Qualitative variables should be imputed with their average value.
+- Once missing values are imputed, there is no need to document it.
+- Restricting the analysis to a well-defined subsample makes results less transparent.
+
+**Feedback.** The two main options are dropping observations with missing values and imputation. Imputation adds no information and is not advised for the key variables. Flags, more fully filled variables, and documented choices are the practical rules.
+
+\newpage
+
+## F. The cleaning process and documentation
+
+### 02.37.Easy: What data wrangling is {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S9, Bk 2.0
+
+**Question:** What is data wrangling?
+
+**Correct statements**
+
+- Organizing, managing and cleaning data to prepare it for analysis; also called data munging.
+- An iterative process: we clean, start the analysis, and go back to cleaning as problems emerge.
+
+**Distractors**
+
+- The final step of an analysis, done once all results are in.
+- Collecting new data through surveys.
+- Running regressions to test hypotheses.
+- A one-off task: once the data is cleaned, it never needs revisiting.
+- Choosing colours and fonts for graphs.
+
+**Feedback.** Data wrangling turns raw data into tidy tables ready for analysis. It is iterative: issues found during the analysis send us back to cleaning.
+
+### 02.38.Medium: Steps of data cleaning {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S45, Bk 2.10
+
+**Question:** Which statements describe good data cleaning practice?
+
+**Correct statements**
+
+- Values outside the admissible range are best set to missing, unless the intended value is obvious.
+- Units of measurement should always be indicated with the variables.
+- When qualitative variables are stored as numbers, value labels should record what each number means.
+- It is good practice to keep the tidy data file lean, with only the variables you need.
+- Binary variables are best stored as 0 or 1.
+
+**Distractors**
+
+- Values outside the admissible range should be kept unchanged.
+- Every variable in the raw data should be cleaned, even those you will not use.
+- Variable labels are unnecessary if variable names are short.
+- Units of measurement only need to be noted in the final report.
+- Raw data can be deleted once a clean version exists.
+
+**Feedback.** Cleaning gets each variable into an appropriate format with variable and value labels, checks admissible ranges, and records units. Time is better spent on the variables you need; raw data is kept, so you can always come back to the others.
+
+### 02.39.Medium: Robustness checking {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 2.10
+
+**Question:** What is a robustness check in the context of data cleaning?
+
+**Correct statements**
+
+- Trying different solutions to a cleaning issue and checking whether and how the results of the analysis change.
+- Re-running the analysis under alternative cleaning decisions to see whether the conclusions hold.
+
+**Distractors**
+
+- Checking that the cleaning code runs without errors.
+- Removing all extreme values to make the results stable.
+- Checking that the data file is not corrupted.
+- Asking a colleague to approve the final results.
+- Using the most widely used software for cleaning.
+
+**Feedback.** When a cleaning issue affects many observations and has no single best solution (e.g. conflicting duplicates or missing values), analysts try several solutions and check whether the results depend on the choice.
+
+### 02.40.Easy: Benefits of writing code {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ11, Bk 2.11
+
+**Question:** What are benefits of writing code for data cleaning?
+
+**Correct statements**
+
+- Part of the procedure can be changed and the whole procedure re-run from start to end.
+- The process can be repeated when the raw data changes.
+- Others can reproduce the procedure, which makes the analysis more credible.
+- The code becomes the skeleton of the documentation.
+- Platforms such as GitHub help collaboration on code.
+
+**Distractors**
+
+- Writing code is always faster than editing a spreadsheet.
+- Code removes the need for any written documentation.
+- Code guarantees that the data has no errors.
+- Code is only useful for Big Data.
+- Once written, cleaning code never needs to change.
+
+**Feedback.** Code takes more time to write than spreadsheet edits, but it pays off: cleaning is iterative and often has to be redone, and code makes this easy, reproducible and transparent.
+
+### 02.41.Medium: What data documentation should cover {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ10, Bk 2.11
+
+**Question:** Which topics should the description of a dataset (e.g. a README) cover?
+
+**Correct statements**
+
+- When, how, by whom and for what purpose the data was collected.
+- What an observation is, how it is identified, and the number of observations.
+- The list of variables, with their type, content and range of values.
+- The number or percentage of missing values.
+- How generated variables were created.
+- The steps of the data cleaning process.
+
+**Distractors**
+
+- The conclusions of the final analysis.
+- The regression results of the analysis.
+- The names and contact details of survey respondents.
+- The analyst's opinion on which result is most interesting.
+- Only the file name of the raw data.
+
+**Feedback.** Documentation covers the birth of the data, the observations, the variables and the cleaning steps. It lets others, and our future selves, check, replicate and build on the work.
+
+### 02.42.Easy: Three levels of data files {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S49, Bk 2.12
+
+**Question:** How should the data files of a project be organized?
+
+**Correct statements**
+
+- At three levels: raw data, clean and tidy data tables, and workfile(s) for analysis.
+- Raw data should always be stored in its original format, before anything is done to it.
+- Data with different kinds of observations should be stored in different tidy data tables.
+
+**Distractors**
+
+- Only the workfile needs to be kept; raw data can be deleted after cleaning.
+- Raw data should be edited in place, so only one version exists.
+- All tidy tables should be merged into one table and the originals deleted.
+- The workfile must always be in tidy format.
+- Raw data should be saved only after the first cleaning steps.
+
+**Feedback.** Keeping raw data unchanged lets us redo or modify the cleaning and replicate the analysis. Tidy tables are transparent. The workfile is built from them for a specific analysis and may or may not be tidy.
+
+### 02.43.Medium: Naming files {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S48, Bk 2.U1
+
+**Question:** Which file name follows the textbook's naming guidelines?
+
+**Correct file names**
+
+- `ch02_tidy-data_hotels_2019-03-15.csv`
+- `ch11_wage-regression_2020-01-05.R`
+- `fig03_price-histogram_vienna.png`
+- `ch05_survey-cleaner_draft.R`
+
+**Distractors**
+
+- `Chapter 2 Tidy Data.csv`
+- `ch2_tidy-data_15.03.2019.csv`
+- `Gabor's-final_work.R`
+- `data.csv`
+- `CH02_TidyData.csv`
+- `ch02.tidy.data.csv`
+
+**Feedback.** Good file names are:
+
+- **machine readable:** no spaces, no punctuation, no accents, no capital letters;
+- **human readable:** they say what is in the file;
+- **sorted sensibly by default:** numbers early, left-padded (02, not 2), with ISO dates (YYYY-MM-DD).
+
+### 02.44.Easy: Generative AI in data wrangling {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S46–47
+
+**Question:** Which statements about using generative AI for data wrangling are correct?
+
+**Correct statements**
+
+- It can help understand the structure of your data.
+- It can help combine datasets and summarize the data.
+- It can help find potential problems in the data.
+- Its output must be reviewed, because it does not know what you want.
+- Code it produces should be copied and re-run, to keep the work reproducible.
+
+**Distractors**
+
+- It knows your analysis goals without being told.
+- Its cleaning steps can be accepted without review.
+- Using it removes the need for reproducible code.
+- It knows more about your data than you do.
+- It makes documenting the cleaning steps unnecessary.
+
+**Feedback.** Generative AI helps with structure, merging, summaries and spotting problems. The analyst still knows more about the goal, must review and control its steps, and keeps the work reproducible.
+
+\newpage
+
+## G. Case-study calculations
+
+### 02.45.Medium: Points per game {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S31, Bk 2.C4
+
+**Template.** During a spell at a team, a manager's team won $W$ games, drew $D$ and lost $L$. A win gives 3 points, a draw 1 point, a loss 0. What is the manager's average number of points per game? Round to two decimals.
+
+**Parameters.** $W + D + L \in [10, 200]$, with $W, D, L \ge 1$.
+
+**Answer.** $(3W + D)/(W + D + L)$.
+
+**Worked example.** 88 wins, 12 draws, 14 losses: $(264 + 12)/114 =$ **2.42**.
+
+**Feedback.** Success is measured as total points divided by games managed. Short spells, such as caretakers', can produce extreme values from just a few games.
+
+### 02.46.Medium: Growth rate from panel data {-}
+
+**Type:** NUM (tolerance 0.1) · **Pattern:** C · **Source:** DE4
+
+**Template.** In a country–year table, *[country]* has GDP per capita $g_{t-1}$ in year $t-1$ and $g_t$ in year $t$. What is the growth rate of GDP per capita in year $t$, in percent? Round to one decimal.
+
+**Parameters.** $g_{t-1} \in [1000, 60000]$; growth between $-5\%$ and $12\%$; $g_t$ rounded to an integer.
+
+**Answer.** $(g_t / g_{t-1} - 1) \times 100$.
+
+**Worked example.** India: 5743 in 2015, 6145 in 2016: $(6145/5743 - 1) \times 100 =$ **7.0**%.
+
+**Feedback.** The growth rate compares each year's value with the previous year's value for the same unit. In long format, that is the previous row of the same country.

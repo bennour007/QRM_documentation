@@ -11,13 +11,14 @@ book:
   subtitle: "Based on Békés & Kézdi (2021), Data Analysis for Business, Economics, and Policy"
   author: "BMH"
   date: today
-  repo-url: https://github.com/YOUR-USER/YOUR-REPO
   downloads: [pdf]            # adds a "download PDF" button to the site
   chapters:
     - index.qmd
     - conventions.qmd
     - chapters/ch01.qmd
-   
+    - chapters/ch02.qmd
+  appendices:
+    - issues.qmd
 
 bibliography: references.bib
 
