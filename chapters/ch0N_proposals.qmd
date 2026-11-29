@@ -1,0 +1,607 @@
+# Questions-only proposals (pilot)
+
+These sections were drafted from the practice questions alone. Questions marked **Text** or **Case** in the *Anchor* column need checking against the slides or the book before they are written out. Data exercises are hands-on projects and are left out unless their principle is used.
+
+## Chapter 4: Comparison and Correlation
+
+**Inputs:** slides (v3.1, 60 slides) · book chapter 4 · PQ1–PQ15 · DE1–DE5
+
+**Coverage**
+
+| Source | Questions |
+|:---|:---|
+| PQ1, PQ2 | 04.10, 04.11 |
+| PQ3 | 04.05, 04.06 |
+| PQ4 | 04.13, 04.14 |
+| PQ5 | 04.24, 04.25 |
+| PQ6 | 04.29 |
+| PQ7 | 04.37 |
+| PQ8 | 04.38, 04.39 |
+| PQ9 | 04.17 |
+| PQ10 | 04.18 |
+| PQ11 | 04.19 |
+| PQ12 | 04.32, 04.33 |
+| PQ13 | 04.34, 04.35 |
+| PQ14 | 04.02 |
+| PQ15 | 04.20 |
+| DE1–DE5 | excluded: hands-on (principles used in 04.15, 04.21, 04.36) |
+
+**Proposal**
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| 04.01 | Easy | SC | A | 40 | Roles of y and x; prediction vs causal analysis | S3–4, Bk 4.1 | Pool 4/5; draw 1+3 |
+| 04.02 | Medium | SC | B | 10 | Identify y and x in a question | PQ14, Bk 4.1 | 10 research questions → options: correct (y, x), swapped (x, y), a z variable as x, an unrelated variable |
+| 04.03 | Medium | SC | B | 12 | Prediction or causal question? | Bk 4.1 | 12 questions → 2 options |
+| 04.04 | Easy | SC | A | 40 | Conditioning, outcome and conditioning variable, further conditioning on z | S5–6, Bk 4.2 | Pool 4/5; draw 1+3 |
+| 04.05 | Easy | SC | A | 40 | Conditional probability; inverse conditional probabilities differ | PQ3, Bk 4.3 | Pool 4/5; draw 1+3 |
+| 04.06 | Medium | NUM | C | many | $P(y=1 \mid x=1)$ from a 2×2 count table | Bk 4.3, Bk 4.A2 | Draw 4 cell counts (10–200), context (firm size × good score); answer $= n_{11}/(n_{11} + n_{01})$ in %, 1 dec. |
+| 04.07 | Medium | NUM | C | many | Conditional from joint probability | Bk 4.3 | Draw $P(B) \in [0.2, 0.8]$, $P(A \,\&\, B) < P(B)$; answer $= P(A \,\&\, B)/P(B)$, 2 dec. |
+| 04.08 | Medium | NUM | C | many | Probability of A or B | Bk 4.3 | Draw $P(A)$, $P(B)$, $P(A \,\&\, B) \le \min$; answer $= P(A) + P(B) - P(A \,\&\, B)$, 2 dec. |
+| 04.09 | Medium | SC | C | many | Are these events independent? | Bk 4.3 | Draw $P(A)$, $P(B)$; with prob. 1/2 set $P(A \,\&\, B) = P(A)P(B)$, else differ by $\ge 0.05$; Yes/No |
+| 04.10 | Medium | SC | B | 12 | Independent, mutually exclusive, or neither? | PQ1, PQ2 | 12 event pairs → 3 fixed options |
+| 04.11 | Hard | SC | A | 20 | Mutually exclusive events (positive probabilities) cannot be independent | PQ1, PQ2 | Pool 2/5; draw 1+3 |
+| 04.12 | Hard | NUM | C | many | Inverse conditional probability: base rate (doping test) | Bk 4.U1 | Draw base rate $b \in \{5, 10, 20, 30, 50\}$%, false-positive rate $f \in \{5, 10, 20\}$%, sensitivity 100%; answer $= b/(b + f(1-b))$ in %, 1 dec. |
+| 04.13 | Easy | SC | A | 40 | Conditional mean $E[y \mid x]$ | PQ4, S8, Bk 4.4 | Pool 4/5; draw 1+3 |
+| 04.14 | Easy | NUM | C | many | Conditional mean from a small table | PQ4 | Draw 8–12 (group, y) rows, 2–3 groups; ask the mean of y in one group, 2 dec. |
+| 04.15 | Medium | SC | A | 40 | Stacked bar charts for conditional probabilities | S10–14, Bk 4.A2 | Pool 4/5; draw 1+3 |
+| 04.16 | Medium | SC | A | 30 | Making conditional histograms comparable | Bk 4.4 | Pool 3/5; draw 1+3 |
+| 04.17 | Easy | SC | A | 40 | Joint distribution and scatterplot | PQ9, S18 | Pool 4/5; draw 1+3 |
+| 04.18 | Medium | SC | A | 20 | Scatterplot of two positive, positively correlated variables | PQ10 | Pool 2/5; draw 1+3 |
+| 04.19 | Medium | SC | A | 40 | What a bin scatter is and is used for | PQ11, S19–21 | Pool 4/5; draw 1+3 |
+| 04.20 | Hard | SC | A | 20 | Bin scatter shows the sign of the correlation, not its strength | PQ15 | Pool 2/5; draw 1+3 |
+| 04.21 | Medium | SC | C | many | Reading a bin scatter | S19–21 | Generate 3–10 bin means: increasing / decreasing / flat / U-shaped (noise $\le$ 5% of range); 4 fixed options |
+| 04.22 | Medium | SC | A | 30 | Why plot against log x for a skewed x | Bk 4.A3 | Pool 3/5; draw 1+3 |
+| 04.23 | Easy | SC | A | 60 | Dependence, independence, mean-dependence | S29–31, Bk 4.6 | Variants (dependence / independence / mean-dependence): 2 correct each; the others' statements + 2 wrong as distractors |
+| 04.24 | Medium | MC | A | 200 | Properties of covariance and correlation | PQ5, S32–34 | MC 5/5 |
+| 04.25 | Medium | SC | B | 9 | Signs of covariance and correlation | PQ5 | 9 scenarios (positive / negative / independent) → options: both +, both −, both 0, opposite signs |
+| 04.26 | Hard | NUM | C | many | Computing a covariance by hand | Bk 4.6 | Draw 4–6 (x, y) pairs, small integers with integer means; answer $= \sum (x - \bar{x})(y - \bar{y})/n$, 2 dec. |
+| 04.27 | Medium | NUM | C | many | Correlation from covariance and SDs | Bk 4.A4 | Draw $Std[x]$, $Std[y]$, $r \in [-0.9, 0.9]$, show $Cov$; answer $= Cov/(Std[x]\,Std[y])$, 2 dec. |
+| 04.28 | Easy | SC | C | many | Weak, moderate or strong correlation? | Bk 4.6 | Draw $r$ with $\lvert r \rvert \in [0, 0.15] \cup [0.3, 0.6] \cup [0.75, 1]$ (avoids the cut-offs); 3 fixed options + "cannot tell" |
+| 04.29 | Medium | SC | A | 20 | Interpreting a negative correlation (price vs distance) | PQ6 | Variants: 2 contexts; 2 correct each; pool of 5 wrong; draw 1+3 |
+| 04.30 | Hard | MC | A | 200 | Independence vs zero correlation (U-shape, spread) | Bk 4.6, S35–37 | MC 5/5 |
+| 04.31 | Medium | SC | A | 30 | Correlation with binary and ordinal variables | Bk 4.6, S54 | Pool 3/5; draw 1+3 |
+| 04.32 | Easy | SC | A | 40 | Latent and proxy variables | PQ12, S40 | Pool 4/5; draw 1+3 |
+| 04.33 | Medium | SC | B | 12 | Latent concept or observed proxy? | PQ12, Bk 4.7 | 12 items → 2 options |
+| 04.34 | Medium | SC | B | 9 | Which way of combining proxies? (single variable / average / PCA) | PQ13, S41–45 | 9 pros/cons statements → 3 fixed options |
+| 04.35 | Medium | SC | A | 30 | Recommended approach: average after common scale; PCA as a robustness check | S46, Bk 4.7 | Pool 3/5; draw 1+3 |
+| 04.36 | Easy | NUM | C | many | Management score as the average of items | Bk 4.A1 | Draw $k \in [4, 8]$ item scores 1–5; answer = mean, 2 dec. |
+| 04.37 | Easy | SC | A | 30 | Why we need variation in x | PQ7, S48–49 | Pool 3/5; draw 1+3 |
+| 04.38 | Medium | SC | B | 12 | Experimental or observational data? | PQ8, S50–51 | 12 scenarios → 2 options |
+| 04.39 | Hard | SC | A | 20 | Why observational price variation does not show the effect of changing price | S52, Bk 4.8 | Pool 2/5; draw 1+3 |
+| 04.40 | Medium | SC | A | 40 | Case study: management and firm size | S9–28, S38–39 | Fixed setting (bin means 2.68/2.94/3.19, $r = 0.30$, industry table); pool 4/5 |
+| 04.41 | Medium | SC | A | 40 | Log differences approximate relative differences | S55–60 (extra) | Pool 4/5; draw 1+3 |
+| 04.42 | Easy | MC | A | 48 | Generative AI and patterns | S53 | MC 4/4 |
+
+: Chapter 4 proposal. 12 Easy, 24 Medium, 6 Hard; 31 SC, 3 MC, 8 NUM. {tbl-colwidths="[6,7,5,4,5,22,15,36]"}
+
+**Open points**
+
+- Pools under 20: 04.02, 04.03, 04.10, 04.25, 04.33, 04.34, 04.38.
+- Only 3 MC questions. Consider turning 04.15 or 04.19 into MC.
+- **Book errors to avoid:**
+  - Bk 4.6 says covariance and correlation "are more appropriate measures for qualitative variables". From context this should be "quantitative"; 04.31 follows the corrected meaning.
+  - Bk 4.U1 places Bayes in the "seventeenth century"; he lived in the 18th. No question uses the date.
+- **04.41 (logs):** comes from the extra slides and belongs to chapter 8. Keep it here or move it.
+- **Calculator needed:** 04.06, 04.07, 04.08, 04.12, 04.26, 04.27.
+
+\newpage
+
+## Chapter 5: Generalizing from Data
+
+**Inputs:** slides (v3.1, 46 slides) · book chapter 5 · PQ1–PQ15 · DE1–DE5
+
+**Coverage**
+
+| Source | Questions |
+|:---|:---|
+| PQ1 | 05.03 |
+| PQ2 | 05.01, 05.02 |
+| PQ3 | 05.21, 05.22 |
+| PQ4, PQ5 | 05.04 |
+| PQ6 | 05.05 |
+| PQ7 | 05.11 |
+| PQ8, PQ9 | 05.13 |
+| PQ10 | 05.22 |
+| PQ11 | 05.15 |
+| PQ12 | 05.17, 05.18 |
+| PQ13 | 05.12 |
+| PQ14 | 05.23 |
+| PQ15 | 05.12 (context variant) |
+| DE1–DE5 | excluded: hands-on (principles used in 05.09, 05.19, 05.20, 05.29) |
+
+**Proposal**
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| 05.01 | Easy | SC | A | 40 | Inference and its two steps | PQ2, S3–4, Bk 5.1 | Pool 4/5; draw 1+3 |
+| 05.02 | Medium | SC | B | 10 | Statistical inference or external validity? | PQ2, S9 | 10 concerns → 2 options |
+| 05.03 | Easy | SC | A | 30 | Representative sample and random sampling | PQ1, S6 | Pool 3/5; draw 1+3 |
+| 05.04 | Medium | SC | B | 5 | What general pattern does this data represent? | PQ4, PQ5, S7 | 5 datasets (Chile unemployment, Vietnam GDP, ...), each with its own correct + 3 wrong |
+| 05.05 | Hard | SC | A | 20 | CI with data on all countries: what it means | PQ6, Bk 5.1–5.2 | Pool 2/5; draw 1+3 |
+| 05.06 | Easy | SC | A | 30 | True value vs estimated value | Bk 5.1 | Pool 3/5; draw 1+3 |
+| 05.07 | Easy | SC | A | 60 | Repeated samples, sampling distribution, standard error | S13–15, Bk 5.2 | Variants (3 concepts): 2 correct each; the others + 2 wrong as distractors |
+| 05.08 | Medium | MC | A | 200 | Three properties of the sampling distribution | S16, Bk 5.3 | MC 5/5 |
+| 05.09 | Medium | NUM | C | many | Root-n convergence: SE at a new sample size | Bk 5.3, Bk 5.A3 | Draw $SE_1$, $n_1$, factor $\in \{1/4, 4, 9, 16\}$; answer $= SE_1 \sqrt{n_1/n_2}$, 2 dec. |
+| 05.10 | Medium | SC | A | 30 | Purpose of a simulation exercise | S18–22, Bk 5.A2 | Pool 3/5; draw 1+3 |
+| 05.11 | Easy | SC | A | 40 | What a CI shows; usual levels | PQ7, S24–26 | Pool 4/5; draw 1+3 |
+| 05.12 | Medium | NUM | C | many | CI bounds from estimate and SE | PQ13, PQ15, Bk 5.4 | Draw estimate, SE, level (90/95/99 → 1.6/2/2.6); variant (lower / upper); 2 dec. |
+| 05.13 | Medium | SC | A | 40 | Interpreting a CI | PQ8, PQ9 | 2 contexts (loss proportion; wage gap); 2 correct each, 5 wrong; draw 1+3 |
+| 05.14 | Hard | SC | A | 20 | "Confidence" vs probability | Bk 5.5 | Pool 2/5; draw 1+3 |
+| 05.15 | Medium | MC | A | 200 | The bootstrap procedure | PQ11, S37–41 | MC 5/5 |
+| 05.16 | Hard | MC | A | 200 | When the bootstrap works and fails | Bk 5.6 | MC 5/5 (independence; extreme values; medians in small samples; quantiles in large samples) |
+| 05.17 | Easy | SC | A | 40 | SE formula: what makes the SE larger or smaller; its assumption | PQ12, S29 | Pool 4/5; draw 1+3 |
+| 05.18 | Medium | NUM | C | many | SE of a mean from the formula | S29, Bk 5.7 | Draw $Std[x]$, $n \in [50, 5000]$; answer $= Std/\sqrt{n}$, 3 dec. |
+| 05.19 | Medium | SC | C | many | Which estimate has the larger SE? | Bk 5.7, DE3, DE4 | Draw ($n$, Std) for groups A and B, with SEs differing by $\ge$ 20%; options A / B / equal / cannot tell |
+| 05.20 | Hard | NUM | C | many | 95% CI of a proportion | Bk 5.A6, S30 | Draw $p \in [0.5, 10]$%, $n \in [500, 5000]$; $SE = \sqrt{p(1-p)/n}$; variant (lower / upper bound) in %, 2 dec. |
+| 05.21 | Easy | SC | A | 40 | External validity: definition | PQ3, S8, S32 | Pool 4/5; draw 1+3 |
+| 05.22 | Medium | SC | B | 12 | High or low external validity? | PQ3, PQ10 | 12 clear-cut scenarios → 2 options |
+| 05.23 | Medium | SC | B | 12 | Threat to external validity: time, space, or subgroups? | PQ14, S33–35 | 12 scenarios → 3 fixed options |
+| 05.24 | Medium | MC | A | 200 | Statements about external validity | Bk 5.8 | MC 5/5 |
+| 05.25 | Medium | SC | A | 30 | Big Data: narrow CIs, external validity unchanged | S36, Bk 5.9 | Pool 3/5; draw 1+3 |
+| 05.26 | Medium | SC | A | 40 | Case study: losses on the S&P500 | S10–12, S42–44 | Fixed setting (13 of 2519 days; CI [0.22, 0.78]; max loss 9%); pool 4/5 |
+| 05.27 | Hard | SC | A | 20 | Law of large numbers vs central limit theorem | Bk 5.U1 | Variants (LLN / CLT): 2 correct each, 3 wrong; draw 1+3 |
+| 05.28 | Easy | MC | A | 48 | Generative AI and generalization | S45 | MC 4/4 |
+| 05.29 | Medium | NUM | C | many | Sample size needed to shrink the SE | Bk 5.3 | Draw $n_1$ and factor $k \in \{2, 3, 4\}$ by which the SE shrinks; answer $= k^2 n_1$ |
+
+: Chapter 5 proposal. 8 Easy, 16 Medium, 5 Hard; 19 SC, 5 MC, 5 NUM. {tbl-colwidths="[6,7,5,4,5,22,15,36]"}
+
+**Open points**
+
+- Pools under 20: 05.02, 05.04, 05.22, 05.23.
+- **05.04 and 05.22** depend on judgement. Keep only clear-cut scenarios, and check that the answers match how you teach "general pattern".
+- **CI multipliers:** the book uses 2 (and 1.96), 1.6 and 2.6. Questions use these values.
+- **Calculator needed:** 05.09, 05.12, 05.18, 05.20.
+
+\newpage
+
+## Chapter 6: Testing Hypotheses
+
+**Inputs:** slides (v3.1, 66 slides) · book chapter 6 · PQ1–PQ15 · DE1–DE5
+
+**Coverage**
+
+| Source | Questions |
+|:---|:---|
+| PQ1, PQ2 | 06.02, 06.03 |
+| PQ3 | 06.08, 06.09 |
+| PQ4 | 06.10 |
+| PQ5 | 06.11 |
+| PQ6 | 06.13, 06.15 |
+| PQ7 | 06.22, 06.24 |
+| PQ8 | 06.25, 06.26 |
+| PQ9 | 06.27 |
+| PQ10, PQ11, PQ13 | 06.02, 06.09 (contexts) |
+| PQ12 | 06.14 (context) |
+| PQ14 | 06.19 |
+| PQ15 | 06.16, 06.17 |
+| DE1–DE5 | excluded: hands-on (principles used in 06.21, 06.29) |
+
+**Proposal**
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| 06.01 | Easy | SC | A | 40 | What hypothesis testing is; reject vs not reject | S3–6, Bk 6.1 | Pool 4/5; draw 1+3 |
+| 06.02 | Medium | SC | B | 40 | Write the null and the alternative | PQ1, PQ2, PQ10, PQ11, PQ13 | 8 questions, each with its correct (H0, HA) pair + wrong pairs (swapped, equality in HA, wrong direction); draw 1+3 |
+| 06.03 | Medium | SC | B | 10 | One-sided or two-sided alternative? | S11, S64, Bk 6.2 | 10 questions → 2 options |
+| 06.04 | Easy | SC | A | 30 | The null is protected (court analogy) | S9–10, Bk 6.2 | Pool 3/5; draw 1+3 |
+| 06.05 | Easy | SC | A | 30 | What the t-statistic measures | S21–24, Bk 6.3 | Pool 3/5; draw 1+3 |
+| 06.06 | Medium | NUM | C | many | Computing a t-statistic | Bk 6.3 | Draw estimate, hypothesized value, SE; answer $= (\hat{s} - \text{value})/SE$, 2 dec. |
+| 06.07 | Medium | SC | C | many | Decision from the t-statistic (5%, two-sided) | S26–31 | Draw $t$ with $\lvert t \rvert \notin [1.8, 2.2]$; options: reject / don't reject / accept that H0 is true / collect more data first |
+| 06.08 | Easy | SC | B | 12 | TP, TN, FP or FN? | S27–30, Table 6.1 | 4 (truth × decision) combinations × 3 contexts (court, medical test, ad) → 4 fixed options |
+| 06.09 | Medium | SC | B | 8 | What a false positive / negative means in this context | PQ3, PQ10, PQ11 | 4 contexts × variant (FP / FN); own correct + 3 wrong each |
+| 06.10 | Easy | SC | A | 60 | Size, level of significance, power | PQ4, S37 | Variants (3 concepts): 2 correct each; the others + 2 wrong as distractors |
+| 06.11 | Medium | MC | A | 200 | What increases the power of a test | PQ5, Bk 6.4 | MC 5/5 |
+| 06.12 | Medium | SC | C | 6 | Critical values and significance levels | S32–35, Bk 6.4 | Draw a direction: level (10 / 5 / 1%) → critical value (1.6 / 2 / 2.6), or the reverse; 4 options |
+| 06.13 | Easy | SC | A | 30 | What the p-value is | PQ6, S40–42 | Pool 3/5; draw 1+3 |
+| 06.14 | Medium | SC | C | many | Decision from the p-value | PQ12, S43–44 | Draw $p$ and $\alpha \in \{1, 5, 10\}$%, with $p$ at least a factor 2 away from $\alpha$; options reject / don't reject / two wrong |
+| 06.15 | Hard | SC | A | 20 | What a p-value of 0.01 does not mean | PQ6 | Pool 2/5 (probability H0 is true, size of effect, ...); draw 1+3 |
+| 06.16 | Medium | NUM | C | many | One-sided p-value from the two-sided one | PQ15, S45, Bk 6.7 | Draw a two-sided $p \in [0.01, 0.20]$, estimate in the alternative's direction; answer $= p/2$, 3 dec. |
+| 06.17 | Hard | SC | C | many | One-sided test decision | PQ15, Bk 6.7, Bk 6.B1 | Draw the sign of the estimate (in or out of the alternative) and a two-sided $p$; decision at 5%; 4 options |
+| 06.18 | Medium | SC | C | many | Testing with a confidence interval | Bk 6.A2 | Draw CI bounds; contains / excludes the hypothesized value (margin $\ge$ 10% of width); options reject / don't reject / two wrong |
+| 06.19 | Hard | NUM | C | many | Rare events in Big Data: t-statistic for two rates | PQ14, Bk 6.10 | Draw follow-ups per 1 million in each group and the SE; answer $= (r_{new} - r_{old})/SE$, 2 dec. |
+| 06.20 | Easy | MC | A | 200 | Steps of hypothesis testing (external validity at start and end) | Bk 6.6 | MC 5/5 |
+| 06.21 | Medium | SC | A | 40 | Case study: online vs offline prices | S13–18, S46–48 | Fixed setting ($t = -0.44$, $p = 0.66$, CI $[-0.30, 0.19]$, N = 6439); pool 4/5 |
+| 06.22 | Medium | NUM | C | many | Expected false positives with many tests | S50–56, Bk 6.8 | Draw $m \in [10, 200]$ true nulls, $\alpha \in \{1, 5, 10\}$%; answer $= m\alpha$, 1 dec. |
+| 06.23 | Medium | NUM | C | many | Bonferroni threshold | S58 | Draw $m \in [5, 50]$, $\alpha \in \{1, 5\}$%; answer $= \alpha/m$, 4 dec. |
+| 06.24 | Medium | MC | A | 200 | Why testing multiple hypotheses is a problem | PQ7, Bk 6.8 | MC 5/5 |
+| 06.25 | Easy | SC | A | 30 | What p-hacking is | PQ8, S57 | Pool 3/5; draw 1+3 |
+| 06.26 | Medium | SC | B | 10 | Is this p-hacking? | PQ8, Bk 6.9 | 10 practices → 2 options |
+| 06.27 | Hard | SC | A | 20 | Publication bias and reading the literature | PQ9, Bk 6.9 | Pool 2/5; draw 1+3 |
+| 06.28 | Medium | SC | A | 40 | Testing with Big Data | S59, Bk 6.10 | Pool 4/5; draw 1+3 |
+| 06.29 | Medium | SC | A | 30 | Testing a probability as the mean of a binary variable | Bk 6.B1 | Pool 3/5; draw 1+3 |
+| 06.30 | Easy | MC | A | 18 | Generative AI: asking for a test formula | S60–61 | MC 3/4 |
+
+: Chapter 6 proposal. 9 Easy, 17 Medium, 4 Hard; 21 SC, 4 MC, 5 NUM. {tbl-colwidths="[6,7,5,4,5,22,15,36]"}
+
+**Open points**
+
+- Pools under 20: 06.03, 06.08, 06.09, 06.12, 06.26, 06.30.
+- **Critical values:** the book uses 2 in examples and 1.96 for precise work. 06.07 avoids $\lvert t \rvert$ between 1.8 and 2.2, so either value gives the same answer.
+- **Bonferroni (06.23)** appears only in the slides, not in the book.
+- **Calculator needed:** 06.06, 06.19, 06.23.
+
+
+
+## Chapter 7: Simple Regression
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 07.01 | Easy | SC | A | 30 | $E[y \mid x]$ with a binary x = two group means | PQ1 | Pool 3/5; draw 1+3 | OK |
+| 07.02 | Easy | SC | A | 30 | What lowess is and what it is good for | PQ2 | Pool 3/5 | Text |
+| 07.03 | Medium | SC | A | 30 | OLS: $\hat\beta = Cov/Var(x)$, $\hat\alpha = \bar{y} - \hat\beta\bar{x}$ | PQ3 | Pool 3/5 | OK |
+| 07.04 | Hard | NUM | C | many | Compute $\hat\alpha$ or $\hat\beta$ by hand | PQ3 | Draw 4–6 (x, y) pairs with integer means; variant (slope / intercept); 2 dec. | OK |
+| 07.05 | Medium | SC | C | many | Interpret $\alpha$, $\beta$ with a binary x | PQ4 | Draw $\alpha$, $\beta$ and context; options: correct, reversed groups, causal claim, wrong unit | OK |
+| 07.06 | Medium | SC | A | 20 | Linear regression on a nonlinear pattern | PQ5 | Pool 2/5 | Text |
+| 07.07 | Easy | SC | A | 30 | How R-squared is computed and what it shows | PQ6 | Pool 3/5 | OK |
+| 07.08 | Medium | SC | A | 20 | Residuals when the pattern is nonlinear | PQ7 | Pool 2/5 | Text |
+| 07.09 | Medium | MC | A | 200 | Covariance, correlation and slope: same sign, different scale | PQ8 | MC 5/5 | OK |
+| 07.10 | Medium | NUM | C | many | Slope from correlation and SDs | PQ8 | Draw $r$, $Std[x]$, $Std[y]$; answer $= r \cdot Std[y]/Std[x]$, 2 dec. | OK |
+| 07.11 | Medium | NUM | C | many | Correlation from R-squared | PQ9 | Draw $R^2 \in \{0.01, \dots, 0.9\}$ and the sign of the slope; answer $= \pm\sqrt{R^2}$, 2 dec. | OK |
+| 07.12 | Medium | SC | A | 30 | Three causal stories behind a nonzero slope | PQ10 | Pool 3/5 | OK |
+| 07.13 | Hard | SC | A | 20 | "Correlation is not causation" is about the data, not the method | PQ11 | Pool 2/5 | Text |
+| 07.14 | Medium | SC | C | many | Interpret a slope | PQ12, PQ14, PQ15 | Draw a context (car age → price, size → price, ...) and $\beta$; options: correct, reversed direction, causal claim, wrong unit | OK |
+| 07.15 | Medium | SC | C | many | Interpret an intercept | PQ13 | Draw $\alpha$ and context; same 4 option forms | OK |
+
+: Chapter 7 proposal. 3 Easy, 10 Medium, 2 Hard; 11 SC, 1 MC, 3 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 8: Complicated Patterns and Messy Data
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 08.01 | Easy | SC | A | 30 | When to take the log of a variable | PQ1 | Pool 3/5 | OK |
+| 08.02 | Medium | SC | C | many | Interpret log–log $\beta$ | PQ2 | Draw $\beta$ and context; options: % per %, unit per unit, % per unit, unit per % | OK |
+| 08.03 | Medium | SC | C | many | Interpret log–level $\beta$ | PQ3 | Same 4 option forms | OK |
+| 08.04 | Medium | SC | C | many | Interpret level–log $\beta$ | PQ4 | Same 4 option forms | OK |
+| 08.05 | Hard | SC | C | many | Which specification matches this interpretation? | PQ2–4 | Draw a sentence (e.g. "1% larger x, 0.5% larger y"); options: the 4 log/level forms | OK |
+| 08.06 | Medium | SC | A | 30 | What a piecewise linear spline can capture | PQ5 | Pool 3/5 | OK |
+| 08.07 | Medium | SC | C | many | Interpret spline slopes | PQ6 | Draw knot $k$, $\beta_1$, $\beta_2$; 4 option forms | OK |
+| 08.08 | Hard | NUM | C | many | Quadratic: turning point | PQ7 | Draw $\beta > 0$, $\gamma < 0$; answer $= -\beta/(2\gamma)$, 1 dec. | OK |
+| 08.09 | Hard | SC | A | 20 | Spline vs quadratic on the same data | PQ8 | Pool 2/5 | Text |
+| 08.10 | Medium | SC | A | 30 | Should extreme values be discarded? | PQ9 | Pool 3/5 | Text |
+| 08.11 | Medium | SC | B | 10 | Classical measurement error or not? | PQ10, PQ11 | 10 scenarios → 2 options | Text |
+| 08.12 | Hard | SC | B | 4 | Effect of classical error in y vs in x on the slope | PQ12, PQ13, PQ15 | Variable role (y / x) × 2 contexts → options: unbiased, attenuated, inflated, sign flips | OK |
+| 08.13 | Medium | SC | A | 20 | Weighted vs unweighted regression | PQ14 | Variants (weighted / unweighted): 2 correct each, 4 wrong | Text |
+
+: Chapter 8 proposal. 1 Easy, 8 Medium, 4 Hard; 12 SC, 1 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 9: Generalizing Results of a Regression
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 09.01 | Medium | MC | A | 200 | What makes $SE(\hat\beta)$ larger or smaller | PQ1–3 | MC 5/5 | OK |
+| 09.02 | Easy | SC | C | 6 | Which CI is narrower: 90%, 95% or 99%? | PQ4 | Draw 2 levels; options | OK |
+| 09.03 | Medium | NUM | C | many | CI bounds for $\hat\beta$ | PQ4 | Draw $\hat\beta$, SE, level (1.6 / 2 / 2.6); variant (lower / upper); 2 dec. | OK |
+| 09.04 | Medium | SC | A | 30 | The CI of $\hat{y}$ is narrowest near $\bar{x}$ | PQ5 | Pool 3/5 | OK |
+| 09.05 | Medium | SC | A | 30 | Prediction interval vs CI of $\hat{y}$ | PQ6 | Pool 3/5 | Text |
+| 09.06 | Easy | SC | B | 6 | False positive or false negative for $H_0: \beta = 0$ | PQ7, PQ8 | 3 contexts × variant → own options | OK |
+| 09.07 | Medium | SC | A | 30 | 1% vs 5%; exploring vs proving | PQ9, PQ10 | Pool 3/5 | OK |
+| 09.08 | Medium | SC | C | many | Interpret a log-wage gender coefficient and its CI | PQ11 | Draw $\hat\beta \in [-0.25, -0.05]$ and CI; 4 option forms | OK |
+| 09.09 | Easy | SC | A | 30 | What "p = 0.000" means | PQ12 | Pool 3/5 | OK |
+| 09.10 | Medium | NUM | C | many | t-statistic of a slope | PQ12 | Draw $\hat\beta$, SE; answer $= \hat\beta/SE$, 2 dec. | OK |
+| 09.11 | Hard | NUM | C | many | Testing the difference of two coefficients (two cities) | PQ14, PQ15 | Draw $\hat\beta_1$, $\hat\beta_2$, $SE_1$, $SE_2$; answer = t of the difference with $SE = \sqrt{SE_1^2 + SE_2^2}$ | Text |
+
+: Chapter 9 proposal. 3 Easy, 7 Medium, 1 Hard; 7 SC, 1 MC, 3 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 10: Multiple Linear Regression
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 10.01 | Medium | MC | A | 200 | CI width: R-squared and correlated regressors | PQ1, PQ2 | MC 5/5 | OK |
+| 10.02 | Medium | SC | A | 30 | What omitted variable bias is | PQ3 | Pool 3/5 | OK |
+| 10.03 | Hard | NUM | C | many | Short slope from the long regression | PQ3 | Draw $\beta_1$, $\beta_2$, $\delta$; answer $= \beta_1 + \beta_2\delta$, 2 dec. | OK |
+| 10.04 | Hard | SC | C | 4 | Sign of the omitted variable bias | PQ3 | Draw sign($\beta_2$) × sign(corr); options: positive, negative, zero, cannot tell | OK |
+| 10.05 | Medium | SC | C | many | Interpret a binary × binary interaction | PQ4, PQ5 | Draw 4 coefficients; ask about one; 4 option forms | OK |
+| 10.06 | Easy | SC | A | 30 | What a $\hat{y}$–y plot is good for | PQ6 | Pool 3/5 | Text |
+| 10.07 | Medium | MC | A | 200 | 10 vs 100 variables for prediction | PQ7 | MC 5/5 | Text |
+| 10.08 | Hard | SC | A | 20 | Adding interactions in a causal regression | PQ8 | Pool 2/5 | Text |
+| 10.09 | Medium | SC | A | 30 | Ceteris paribus only for the included variables | PQ9 | Pool 3/5 | OK |
+| 10.10 | Medium | SC | C | many | Interpret a dummy before and after adding a control | PQ10 | Draw short and long coefficients (log points); 4 option forms | OK |
+| 10.11 | Hard | NUM | C | many | Infer the age gap from the coefficient change | PQ11 | Draw $\beta_{short}$, $\beta_{long}$, $\beta_{age}$; answer $\delta = (\beta_{short} - \beta_{long})/\beta_{age}$, 2 dec. | OK |
+| 10.12 | Medium | SC | C | many | Interpret a coefficient in a log-price regression | PQ12 | Draw coefficient and variable; 4 option forms | OK |
+| 10.13 | Medium | NUM | C | many | 95% CI of a coefficient | PQ13 | Draw $\hat\beta$, SE; variant (lower / upper); 2 dec. | OK |
+| 10.14 | Medium | SC | C | many | Interpret slopes with units (airline prices) | PQ14 | Draw coefficients; ask about one; 4 option forms | OK |
+| 10.15 | Hard | SC | C | many | Interaction coefficient and its significance | PQ15 | Draw coefficient and SE ($\lvert t \rvert$ away from 2); options | OK |
+
+: Chapter 10 proposal. 1 Easy, 9 Medium, 5 Hard; 10 SC, 2 MC, 3 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 11: Modeling Probabilities
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 11.01 | Easy | SC | A | 30 | Why linear regression works for a binary y | PQ1 | Pool 3/5 | OK |
+| 11.02 | Medium | SC | A | 30 | LPM predictions below 0 or above 1 | PQ2 | Pool 3/5 | OK |
+| 11.03 | Medium | SC | A | 30 | Logit and probit: what and why | PQ3 | Pool 3/5 | Text |
+| 11.04 | Medium | SC | B | 4 | Is the effect of x constant? LPM vs logit | PQ4 | Variants (LPM / logit) × 2 wordings → options | OK |
+| 11.05 | Easy | SC | A | 30 | Marginal differences | PQ5 | Pool 3/5 | Text |
+| 11.06 | Medium | SC | B | 8 | Which fit measure is this? (Brier, pseudo-R², ...) | PQ6 | 8 descriptions → options | Text |
+| 11.07 | Medium | SC | B | 9 | Unbiased, calibrated or refined? | PQ7–9 | 9 descriptions → 3 fixed options | Text |
+| 11.08 | Medium | SC | C | many | Interpret an LPM with binary x | PQ10 | Draw $\alpha$, $\beta$; 4 option forms | OK |
+| 11.09 | Medium | SC | C | many | Interpret an LPM with log x | PQ11 | Draw $\beta$; options: per 1% ($\beta/100$), per unit, per log unit, % change | OK |
+| 11.10 | Hard | SC | C | many | Logit coefficient vs marginal difference | PQ12 | Draw coefficient and marginal difference; 4 option forms | Text |
+| 11.11 | Medium | SC | A | 30 | R-squared in an LPM vs the Brier score | PQ13 | Pool 3/5 | Text |
+| 11.12 | Medium | NUM | C | many | 95% CI of an LPM coefficient | PQ14 | Draw $\hat\beta$, SE; variant (lower / upper); 2 dec. | OK |
+| 11.13 | Hard | SC | A | 20 | Can the LPM show that having children makes men quit? | PQ15 | Pool 2/5 | OK |
+
+: Chapter 11 proposal. 2 Easy, 9 Medium, 2 Hard; 12 SC, 1 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 12: Regression with Time Series Data
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 12.01 | Medium | SC | C | many | Interpret a regression in levels | PQ1 | Draw $\alpha$, $\beta$, context; 4 option forms | OK |
+| 12.02 | Medium | SC | C | many | Interpret a regression in first differences | PQ2 | Same | OK |
+| 12.03 | Medium | SC | C | many | Interpret a regression in log differences | PQ3 | Same | OK |
+| 12.04 | Easy | SC | B | 12 | Trend, seasonality or random walk? | PQ4–6 | 12 descriptions → 3 fixed options | OK |
+| 12.05 | Medium | SC | A | 30 | Regressing trending variables (spurious results) | PQ7 | Pool 3/5 | OK |
+| 12.06 | Medium | SC | A | 30 | Handling seasonality with season dummies | PQ8 | Pool 3/5 | OK |
+| 12.07 | Hard | NUM | C | many | Cumulative (long-run) coefficient | PQ9, PQ11 | Draw 2–3 lag coefficients; answer = their sum, 2 dec. | OK |
+| 12.08 | Medium | SC | C | many | Interpret current and lagged coefficients | PQ10 | Draw $\beta_0$, $\beta_1$; 4 option forms | OK |
+| 12.09 | Hard | SC | A | 20 | London temperature vs British tourists in Rome | PQ12 | Pool 2/5 | OK |
+| 12.10 | Medium | SC | A | 30 | Standard errors with serial correlation | PQ13 | Pool 3/5 | Text |
+| 12.11 | Medium | SC | A | 30 | Is this a good price elasticity estimate? | PQ14 | Pool 3/5 | Text |
+| 12.12 | Easy | SC | A | 30 | Why regressions have different N | PQ15 | Pool 3/5 | OK |
+| 12.13 | Easy | NUM | C | many | Observations left after differencing and lags | PQ15 | Draw T, number of differences, number of lags $k$; answer $= T - d - k$ | OK |
+
+: Chapter 12 proposal. 3 Easy, 8 Medium, 2 Hard; 11 SC, 2 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 13: A Framework for Prediction
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 13.01 | Easy | SC | B | 12 | Quantitative, probabilistic prediction or classification? | PQ1 | 12 tasks → 3 fixed options | OK |
+| 13.02 | Medium | SC | A | 30 | Three components of prediction error | PQ2 | Pool 3/5 | Text |
+| 13.03 | Easy | SC | B | 9 | Symmetric, asymmetric or convex loss? | PQ3 | 9 descriptions → options | Text |
+| 13.04 | Medium | SC | A | 30 | The role of the loss function | PQ4, PQ14 | Pool 3/5 | OK |
+| 13.05 | Medium | SC | A | 30 | Model complexity, underfitting and overfitting | PQ5 | Pool 3/5 | OK |
+| 13.06 | Medium | SC | A | 30 | MSE = bias² + variance | PQ6 | Pool 3/5 | OK |
+| 13.07 | Medium | NUM | C | many | Computing the MSE from bias and variance | PQ6 | Draw bias and variance; answer $= bias^2 + variance$, 2 dec. | OK |
+| 13.08 | Medium | SC | A | 30 | The penalty term in the BIC | PQ7 | Pool 3/5 | Text |
+| 13.09 | Easy | SC | A | 30 | Training–test split | PQ8 | Pool 3/5 | OK |
+| 13.10 | Medium | SC | A | 20 | Original data, live data and x variables | PQ9 | Variants (2 contexts): 2 correct each, 5 wrong | OK |
+| 13.11 | Hard | SC | A | 30 | When k-fold CV helps: same vs different live data | PQ10, PQ12, PQ13 | Pool 3/5 | OK |
+| 13.12 | Easy | SC | A | 20 | What an algorithm is | PQ15 | Pool 2/5 | OK |
+| 13.13 | Medium | SC | A | 30 | Threats to external validity of a prediction | PQ11 | Pool 3/5 | OK |
+
+: Chapter 13 proposal. 4 Easy, 8 Medium, 1 Hard; 12 SC, 1 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 14: Model Building for Prediction
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 14.01 | Medium | SC | A | 30 | When to use a subset of observations | PQ1 | Pool 3/5 | Text |
+| 14.02 | Easy | SC | A | 30 | Holdout sample: why separate evaluation data | PQ2, PQ3 | Pool 3/5 | OK |
+| 14.03 | Medium | MC | A | 200 | Why EDA matters even with algorithms | PQ4 | MC 5/5 | Text |
+| 14.04 | Hard | NUM | C | many | Predicting y from a ln y model | PQ5 | Draw $\widehat{\ln y}$, $\hat\sigma$; answer $= e^{\widehat{\ln y} + \hat\sigma^2/2}$, 0 dec. | Text |
+| 14.05 | Medium | SC | B | 9 | Sample design, label engineering or feature engineering? | PQ6 | 9 tasks → 3 fixed options | Text |
+| 14.06 | Medium | SC | A | 30 | What LASSO does to OLS estimates | PQ7 | Pool 3/5 | OK |
+| 14.07 | Medium | SC | A | 30 | The role of $\lambda$; choosing it by CV | PQ8 | Pool 3/5 | OK |
+| 14.08 | Hard | SC | A | 20 | LASSO is biased, yet useful | PQ9 | Pool 2/5 | OK |
+| 14.09 | Medium | SC | A | 30 | Which model-building steps LASSO replaces | PQ10 | Pool 3/5 | Text |
+| 14.10 | Medium | SC | A | 30 | Big Data in prediction: pros and cons | PQ11 | Pool 3/5 | Text |
+| 14.11 | Medium | SC | A | 20 | Same CV RMSE: hand-built model or LASSO? | PQ12 | Pool 2/5 | Text |
+| 14.12 | Medium | SC | A | 30 | How to get a narrower prediction interval | PQ13 | Pool 3/5 | OK |
+| 14.13 | Medium | SC | A | 20 | Interacting monthly and daily seasonality | PQ14 | Pool 2/5 | Text |
+| 14.14 | Medium | NUM | C | many | Number of features with pairwise interactions | DE1 | Draw $p \in [3, 10]$; answer $= p + p(p-1)/2$ | OK |
+
+: Chapter 14 proposal. 1 Easy, 11 Medium, 2 Hard; 11 SC, 1 MC, 2 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 15: Regression Trees
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 15.01 | Easy | SC | A | 30 | How a tree predicts: the mean in each bin | PQ1 | Pool 3/5 | OK |
+| 15.02 | Easy | SC | A | 30 | Terminal nodes | PQ2 | Pool 3/5 | OK |
+| 15.03 | Medium | SC | A | 20 | Why a tree is non-parametric | PQ3 | Pool 2/5 | OK |
+| 15.04 | Easy | SC | A | 30 | Step functions | PQ4, PQ5 | Pool 3/5 | OK |
+| 15.05 | Medium | SC | A | 30 | Overfitting without stopping or pruning | PQ6 | Pool 3/5 | OK |
+| 15.06 | Medium | SC | A | 30 | CART is greedy | PQ7 | Pool 3/5 | OK |
+| 15.07 | Medium | SC | B | 10 | Is this a stopping rule? | PQ8 | 10 rules → 2 options | OK |
+| 15.08 | Medium | SC | A | 30 | Pruning | PQ9 | Pool 3/5 | OK |
+| 15.09 | Medium | SC | A | 30 | The first step of CART | PQ10 | Pool 3/5 | OK |
+| 15.10 | Hard | NUM | C | many | Predictions after one split | PQ1, PQ10 | Draw 6–10 (x, y) pairs and a split point; answer = mean of y on one side, 2 dec. | OK |
+| 15.11 | Medium | SC | A | 30 | How trees capture interactions | PQ11, PQ13, PQ14 | Pool 3/5 | OK |
+| 15.12 | Medium | SC | B | 8 | Types of x variables in a tree | PQ12 | 8 variables → options | OK |
+| 15.13 | Hard | SC | A | 20 | An overfitting example (Olympic medals) | PQ15 | Pool 2/5 | OK |
+
+: Chapter 15 proposal. 3 Easy, 8 Medium, 2 Hard; 12 SC, 1 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 16: Random Forest and Boosting
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 16.01 | Easy | SC | A | 30 | Ensemble methods: the basic idea | PQ1 | Pool 3/5 | OK |
+| 16.02 | Medium | SC | A | 30 | Wisdom of crowds: when it works | PQ2 | Pool 3/5 | OK |
+| 16.03 | Easy | SC | A | 30 | Bagging | PQ3 | Pool 3/5 | OK |
+| 16.04 | Medium | SC | A | 30 | Decorrelating trees | PQ4 | Pool 3/5 | OK |
+| 16.05 | Medium | SC | A | 30 | Variable importance plot | PQ5, PQ12 | Pool 3/5 | Text |
+| 16.06 | Medium | SC | A | 20 | Random forest vs single tree: CV RMSE | PQ6 | Pool 2/5 | OK |
+| 16.07 | Hard | SC | A | 20 | Holdout RMSE vs CV RMSE | PQ7 | Pool 2/5 | Text |
+| 16.08 | Medium | SC | A | 30 | Black-box models | PQ8 | Pool 3/5 | OK |
+| 16.09 | Medium | SC | A | 30 | More or better data vs a better model | PQ9, PQ10 | Pool 3/5 | Text |
+| 16.10 | Hard | SC | A | 20 | OLS vs random forest when live data differ | PQ11 | Pool 2/5 | Text |
+| 16.11 | Medium | SC | A | 30 | Partial dependence plot | PQ13 | Pool 3/5 | OK |
+| 16.12 | Medium | SC | C | 2 | 1% vs 10% RMSE gap: which model? | PQ14, PQ15 | Variant (1% / 10%); 4 options | Text |
+
+: Chapter 16 proposal. 2 Easy, 8 Medium, 2 Hard; 12 SC. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 17: Probability Prediction and Classification
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 17.01 | Easy | SC | B | 10 | Probability prediction or classification needed? | PQ1 | 10 decisions → 2 options | OK |
+| 17.02 | Medium | NUM | C | many | Expected loss of a classification | PQ2 | Draw FP and FN counts and losses; answer $= (FP \cdot L_{FP} + FN \cdot L_{FN})/N$, 2 dec. | OK |
+| 17.03 | Medium | SC | C | 2 | Raising the threshold: FP and FN change | PQ3, PQ11 | Variant (raise / lower); 4 option combinations | OK |
+| 17.04 | Easy | SC | B | 8 | Which cell of the confusion table? | PQ4, PQ13 | 4 cells × 2 contexts → 4 fixed options | OK |
+| 17.05 | Medium | NUM | C | many | Accuracy, sensitivity, specificity | PQ5 | Draw a 2×2 table; variant (3 measures); 3 dec. | OK |
+| 17.06 | Medium | SC | A | 30 | When accuracy is misleading | PQ6 | Pool 3/5 | OK |
+| 17.07 | Easy | NUM | C | many | Accuracy of "always predict 0" | PQ6 | Draw base rate $p$; answer $= 1 - p$ in % | OK |
+| 17.08 | Medium | SC | A | 20 | Well calibrated does not mean error-free | PQ7 | Pool 2/5 | Text |
+| 17.09 | Medium | SC | A | 30 | What the ROC curve shows | PQ8, PQ14 | Pool 3/5 | OK |
+| 17.10 | Medium | SC | A | 30 | Comparing ROC curves; AUC | PQ9 | Pool 3/5 | OK |
+| 17.11 | Hard | NUM | C | many | Optimal classification threshold | PQ10 | Draw $L_{FP}$, $L_{FN}$; answer $= L_{FP}/(L_{FP} + L_{FN})$, 3 dec. | Text |
+| 17.12 | Hard | NUM | C | many | Which threshold has the lower expected loss? | PQ12 | Draw two (FP, FN) probability pairs and losses; answer = the lower expected loss, 2 dec. | Text |
+| 17.13 | Medium | SC | A | 30 | Steps of classification with known losses | PQ15 | Pool 3/5 | Text |
+
+: Chapter 17 proposal. 3 Easy, 8 Medium, 2 Hard; 8 SC, 5 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 18: Forecasting from Time Series Data
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 18.01 | Easy | SC | B | 10 | Long or short horizon forecast? | PQ1 | 10 tasks → 2 options | OK |
+| 18.02 | Medium | NUM | C | many | Two-period forecast from a model of $\Delta y$ | PQ2 | Draw $y_T$, $\hat\alpha$ (drift); answer $= y_T + 2\hat\alpha$ | OK |
+| 18.03 | Medium | SC | B | 10 | High or low external validity of a forecast? | PQ3 | 10 scenarios → 2 options | OK |
+| 18.04 | Easy | SC | A | 30 | What ARIMA stands for and is good for | PQ4 | Pool 3/5 | OK |
+| 18.05 | Hard | NUM | C | many | Two-period AR(1) forecast | PQ5 | Draw $\alpha$, $\rho \in (0, 1)$, $y_T$; answer $= \alpha + \rho(\alpha + \rho y_T)$, 2 dec. | OK |
+| 18.06 | Medium | SC | A | 30 | Forecasting with a VAR(1) | PQ6 | Pool 3/5 | OK |
+| 18.07 | Medium | SC | A | 30 | Using time series CV to assess stability | PQ7, PQ9 | Pool 3/5 | Text |
+| 18.08 | Medium | SC | A | 30 | A model for an exponential trend with monthly seasonality | PQ8 | Pool 3/5 | OK |
+| 18.09 | Medium | SC | A | 30 | Using another x: it must be forecast too | PQ10 | Pool 3/5 | OK |
+| 18.10 | Medium | SC | A | 30 | Weekly model with seasonality and holidays | PQ11, PQ12 | Pool 3/5 | Text |
+| 18.11 | Medium | SC | A | 20 | Two ways to split time series data | PQ13 | Pool 2/5 | Text |
+| 18.12 | Medium | SC | B | 9 | Reducing each component of forecast error | PQ15 | 9 actions → 3 error components | Text |
+
+: Chapter 18 proposal. 2 Easy, 9 Medium, 1 Hard; 10 SC, 2 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 19: A Framework for Causal Analysis
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 19.01 | Easy | SC | A | 30 | Potential, observed and counterfactual outcomes | PQ1 | Pool 3/5 | OK |
+| 19.02 | Medium | NUM | C | many | Individual and average treatment effects | PQ2, PQ3, PQ10 | Draw a 4–6 subject table ($y_1$, $y_0$); variant (one ITE / the ATE) | OK |
+| 19.03 | Medium | SC | A | 30 | Self-selection makes variation endogenous | PQ4 | Pool 3/5 | OK |
+| 19.04 | Medium | SC | A | 30 | Why controlled experiments uncover the ATE | PQ5 | Pool 3/5 | OK |
+| 19.05 | Easy | SC | A | 30 | Natural experiments | PQ6 | Pool 3/5 | OK |
+| 19.06 | Medium | SC | A | 20 | Conditioning on all confounders rarely works | PQ7 | Pool 2/5 | OK |
+| 19.07 | Hard | SC | A | 20 | Bad controls (e.g. management skills) | PQ9 | Pool 2/5 | Text |
+| 19.08 | Medium | SC | B | 12 | Intervention, subjects or outcome? | PQ10–13 | 4 cases × 3 elements → options | OK |
+| 19.09 | Medium | SC | B | 6 | Values of ITE and ATE with a binary outcome | PQ11 | Variants → options ({−1, 0, 1}; [−1, 1]; ...) | OK |
+| 19.10 | Hard | SC | A | 20 | Traffic and home prices: is the regression the effect? | PQ14 | Pool 2/5 | OK |
+| 19.11 | Medium | SC | B | 9 | Confounder, mediator or reverse causality? | PQ8, PQ15 | 9 causal paths → 3 fixed options | Text |
+| 19.12 | Medium | SC | B | 12 | Exogenous or endogenous source of variation? | PQ4–6 | 12 sources → 2 options | OK |
+
+: Chapter 19 proposal. 2 Easy, 8 Medium, 2 Hard; 11 SC, 1 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 20: Designing and Analyzing Experiments
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 20.01 | Easy | SC | B | 9 | A/B test, field experiment or survey experiment? | PQ1 | 9 designs → 3 fixed options | OK |
+| 20.02 | Medium | SC | B | 10 | Does this rule give random assignment? | PQ2 | 10 rules → 2 options | OK |
+| 20.03 | Medium | SC | A | 30 | Covariate balance and how to check it | PQ3 | Pool 3/5 | OK |
+| 20.04 | Easy | SC | A | 30 | Perfect compliance and one-sided non-compliance | PQ4 | Pool 3/5 | OK |
+| 20.05 | Medium | SC | A | 30 | Intent-to-treat vs average treatment effect | PQ5 | Pool 3/5 | OK |
+| 20.06 | Medium | SC | B | 10 | High or low internal validity? | PQ6 | 10 scenarios → 2 options | OK |
+| 20.07 | Hard | SC | A | 40 | Adding covariates: random vs non-random assignment | PQ7, PQ8 | Variants (random / not): 2 correct each, 5 wrong | OK |
+| 20.08 | Medium | SC | B | 10 | Are there spillovers? | PQ9 | 10 scenarios → 2 options | OK |
+| 20.09 | Medium | SC | B | 10 | External validity of an experiment | PQ10 | 10 scenarios → 2 options | OK |
+| 20.10 | Medium | MC | A | 200 | Design elements of an experiment | PQ11–15 | MC 5/5 | Text |
+| 20.11 | Medium | NUM | C | many | Intent-to-treat effect from group means | PQ5 | Draw the two group means; answer = difference, 2 dec. | OK |
+| 20.12 | Hard | NUM | C | many | ATE under one-sided non-compliance | PQ4, PQ5 | Draw ITT and compliance rate; answer $= ITT/\text{compliance}$, 2 dec. | Text |
+
+: Chapter 20 proposal. 2 Easy, 8 Medium, 2 Hard; 9 SC, 1 MC, 2 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 21: Regression and Matching with Observational Data
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 21.01 | Easy | SC | A | 30 | Thought experiments | PQ1 | Pool 3/5 | OK |
+| 21.02 | Medium | SC | A | 30 | Endogenous causal variable | PQ2 | Pool 3/5 | OK |
+| 21.03 | Medium | SC | A | 30 | Propensity score matching | PQ3 | Pool 3/5 | Text |
+| 21.04 | Medium | SC | B | 8 | Lack of common support or not? | PQ4 | 8 scenarios → 2 options | Text |
+| 21.05 | Hard | SC | A | 20 | Matching vs regression: is matching "better"? | PQ5 | Pool 2/5 | OK |
+| 21.06 | Medium | SC | B | 12 | Should you condition on this variable? | PQ7, PQ13 | 12 variables (confounder / mediator / outcome-driven) → 2 options | OK |
+| 21.07 | Medium | SC | B | 12 | Endogenous or exogenous source of variation? | PQ8, PQ9 | 12 sources → 2 options | OK |
+| 21.08 | Hard | SC | C | 4 | Sign of the omitted variable bias | PQ10 | Draw signs of the two links; 4 options | OK |
+| 21.09 | Medium | SC | A | 30 | Conditions for an instrumental variable | PQ14 | Pool 3/5 | Text |
+| 21.10 | Medium | SC | A | 30 | Regression discontinuity: what it estimates | PQ15 | Pool 3/5 | OK |
+| 21.11 | Medium | SC | B | 8 | Can subjects manipulate the running variable? | PQ15 | 8 designs → 2 options | OK |
+
+: Chapter 21 proposal. 1 Easy, 8 Medium, 2 Hard; 11 SC. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 22: Difference-in-Differences
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 22.01 | Medium | NUM | C | many | Diff-in-diffs from a 2×2 table | PQ1 | Draw 4 group means; answer $= (T_{after} - T_{before}) - (C_{after} - C_{before})$, 2 dec. | OK |
+| 22.02 | Medium | SC | C | many | Which regression coefficient is which table entry? | PQ1, PQ5 | Draw table; ask about one coefficient; 4 options | OK |
+| 22.03 | Medium | SC | A | 30 | Parallel trends vs random assignment | PQ2, PQ3 | Pool 3/5 | Text |
+| 22.04 | Medium | SC | A | 30 | Parallel trends can't be tested; pre-trends as evidence | PQ4 | Pool 3/5 | OK |
+| 22.05 | Hard | SC | A | 20 | Selection into the "after" period in pooled cross-sections | PQ6, PQ13 | Pool 2/5 | Text |
+| 22.06 | Hard | SC | A | 20 | Baseline share vs change in share as the causal variable | PQ7 | Pool 2/5 | Case |
+| 22.07 | Medium | SC | A | 30 | Data needed: cross-section vs diff-in-diffs | PQ8–11 | Pool 3/5 | OK |
+| 22.08 | Medium | SC | C | many | Interpret a diff-in-diffs coefficient | PQ9, PQ12, PQ14 | Draw a context and coefficient; 4 option forms | OK |
+| 22.09 | Medium | SC | A | 20 | Weights in diff-in-diffs | PQ14 | Pool 2/5 | Text |
+| 22.10 | Easy | SC | A | 30 | What diff-in-diffs compares | PQ1 | Pool 3/5 | OK |
+
+: Chapter 22 proposal. 1 Easy, 7 Medium, 2 Hard; 9 SC, 1 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 23: Methods for Panel Data
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 23.01 | Medium | SC | C | many | Interpret an FD regression with a lag | PQ1, PQ2 | Draw $\beta_0$, $\beta_1$; 4 option forms | OK |
+| 23.02 | Medium | SC | A | 30 | Clustered standard errors | PQ3 | Pool 3/5 | OK |
+| 23.03 | Medium | SC | A | 30 | Lead terms and pre-trends | PQ4 | Pool 3/5 | OK |
+| 23.04 | Medium | SC | A | 30 | Aggregate trends in FD and FE regressions | PQ5, PQ6 | Pool 3/5 | Text |
+| 23.05 | Medium | SC | A | 30 | What time fixed effects solve and don't | PQ7, PQ8 | Pool 3/5 | Text |
+| 23.06 | Hard | NUM | C | many | Cumulative effect from lag coefficients | PQ9 | Draw 3–5 coefficients; answer = sum, 2 dec. | OK |
+| 23.07 | Medium | SC | C | many | Interpret an FD log–log coefficient | PQ12 | Draw $\beta$; 4 option forms | OK |
+| 23.08 | Medium | SC | A | 30 | Interpreting an FE regression | PQ10, PQ11, PQ13 | Pool 3/5 | Text |
+| 23.09 | Medium | SC | A | 30 | Handling an unbalanced panel | PQ15 | Pool 3/5 | OK |
+| 23.10 | Easy | SC | A | 30 | FD vs FE: what each uncovers | PQ2 | Pool 3/5 | OK |
+
+: Chapter 23 proposal. 1 Easy, 8 Medium, 1 Hard; 9 SC, 1 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}
+
+## Chapter 24: Appropriate Control Groups for Panel Data
+
+**Inputs:** PQ1–PQ15 (questions only)
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source | Generative process | Anchor |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 24.01 | Easy | SC | A | 30 | Comparative case studies | PQ1 | Pool 3/5 | Text |
+| 24.02 | Medium | SC | A | 30 | Donor pool and synthetic control weights | PQ2 | Pool 3/5 | Text |
+| 24.03 | Medium | SC | A | 30 | Data and causal variables for an event study | PQ3 | Pool 3/5 | Text |
+| 24.04 | Easy | SC | B | 8 | Natural time or event time? | PQ4 | 8 descriptions → 2 options | OK |
+| 24.05 | Medium | SC | A | 30 | Pseudo-interventions and similar pre-trends | PQ5, PQ6 | Pool 3/5 | Text |
+| 24.06 | Medium | SC | A | 30 | Mean reversion | PQ7, PQ12 | Pool 3/5 | OK |
+| 24.07 | Medium | SC | A | 30 | Why a before–after change is not the effect | PQ8 | Pool 3/5 | Case |
+| 24.08 | Hard | NUM | C | many | Synthetic control estimate | PQ9 | Draw 3–5 donor weights (sum 1) and outcomes, plus the actual value; answer = actual − weighted sum | OK |
+| 24.09 | Easy | NUM | C | many | Event time from calendar dates | PQ14 | Draw the event period and an observation period; answer = difference | OK |
+
+: Chapter 24 proposal. 3 Easy, 5 Medium, 1 Hard; 7 SC, 2 NUM. {tbl-colwidths="[6,7,5,4,5,20,9,34,10]"}

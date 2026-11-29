@@ -18,6 +18,7 @@ book:
     - chapters/ch01.qmd
     - chapters/ch02.qmd
     - chapters/ch03.qmd
+    - chapters/ch0N_proposals.qmd
   appendices:
     - issues.qmd
 
