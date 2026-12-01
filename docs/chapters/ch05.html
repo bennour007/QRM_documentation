@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Generalizing from Data – Quantitative Research Methods: Question Bank</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/ch06.html" rel="next">
+<link href="../chapters/ch04.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-66c9649715f74f1e4324758aa2390964.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ch05.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Generalizing from Data</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Quantitative Research Methods: Question Bank</a> 
+        <div class="sidebar-tools-main">
+    <a href="../Quantitative-Research-Methods--Question-Bank.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introductory details</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conventions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1: Origins of Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparing Data for Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exploratory Data Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Comparison and Correlation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch05.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Generalizing from Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Testing Hypotheses</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simple Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Complicated Patterns and Messy Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Generalizing Results of a Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch0N_proposals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questions-only proposals (pilot)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../issues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Open Issues to check and rectify</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary"><span class="header-section-number">5.1</span> Summary</a></li>
+  <li><a href="#a.-inference-and-what-the-data-represents" id="toc-a.-inference-and-what-the-data-represents" class="nav-link" data-scroll-target="#a.-inference-and-what-the-data-represents"><span class="header-section-number">5.2</span> A. Inference and what the data represents</a>
+  <ul class="collapse">
+  <li><a href="#easy-inference-and-its-two-steps" id="toc-easy-inference-and-its-two-steps" class="nav-link" data-scroll-target="#easy-inference-and-its-two-steps">05.01.Easy: Inference and its two steps</a></li>
+  <li><a href="#medium-statistical-inference-or-external-validity" id="toc-medium-statistical-inference-or-external-validity" class="nav-link" data-scroll-target="#medium-statistical-inference-or-external-validity">05.02.Medium: Statistical inference or external validity?</a></li>
+  <li><a href="#easy-representative-samples" id="toc-easy-representative-samples" class="nav-link" data-scroll-target="#easy-representative-samples">05.03.Easy: Representative samples</a></li>
+  <li><a href="#medium-what-does-this-data-represent" id="toc-medium-what-does-this-data-represent" class="nav-link" data-scroll-target="#medium-what-does-this-data-represent">05.04.Medium: What does this data represent?</a></li>
+  <li><a href="#hard-a-ci-with-data-on-all-countries" id="toc-hard-a-ci-with-data-on-all-countries" class="nav-link" data-scroll-target="#hard-a-ci-with-data-on-all-countries">05.05.Hard: A CI with data on all countries</a></li>
+  <li><a href="#easy-true-value-vs-estimated-value" id="toc-easy-true-value-vs-estimated-value" class="nav-link" data-scroll-target="#easy-true-value-vs-estimated-value">05.06.Easy: True value vs estimated value</a></li>
+  </ul></li>
+  <li><a href="#b.-repeated-samples-and-the-sampling-distribution" id="toc-b.-repeated-samples-and-the-sampling-distribution" class="nav-link" data-scroll-target="#b.-repeated-samples-and-the-sampling-distribution"><span class="header-section-number">5.3</span> B. Repeated samples and the sampling distribution</a>
+  <ul class="collapse">
+  <li><a href="#easy-repeated-samples-sampling-distribution-standard-error" id="toc-easy-repeated-samples-sampling-distribution-standard-error" class="nav-link" data-scroll-target="#easy-repeated-samples-sampling-distribution-standard-error">05.07.Easy: Repeated samples, sampling distribution, standard error</a></li>
+  <li><a href="#medium-properties-of-the-sampling-distribution" id="toc-medium-properties-of-the-sampling-distribution" class="nav-link" data-scroll-target="#medium-properties-of-the-sampling-distribution">05.08.Medium: Properties of the sampling distribution</a></li>
+  <li><a href="#medium-root-n-convergence" id="toc-medium-root-n-convergence" class="nav-link" data-scroll-target="#medium-root-n-convergence">05.09.Medium: Root-n convergence</a></li>
+  <li><a href="#medium-purpose-of-a-simulation-exercise" id="toc-medium-purpose-of-a-simulation-exercise" class="nav-link" data-scroll-target="#medium-purpose-of-a-simulation-exercise">05.10.Medium: Purpose of a simulation exercise</a></li>
+  </ul></li>
+  <li><a href="#c.-confidence-intervals" id="toc-c.-confidence-intervals" class="nav-link" data-scroll-target="#c.-confidence-intervals"><span class="header-section-number">5.4</span> C. Confidence intervals</a>
+  <ul class="collapse">
+  <li><a href="#easy-what-a-confidence-interval-shows" id="toc-easy-what-a-confidence-interval-shows" class="nav-link" data-scroll-target="#easy-what-a-confidence-interval-shows">05.11.Easy: What a confidence interval shows</a></li>
+  <li><a href="#medium-ci-bounds" id="toc-medium-ci-bounds" class="nav-link" data-scroll-target="#medium-ci-bounds">05.12.Medium: CI bounds</a></li>
+  <li><a href="#medium-interpreting-a-confidence-interval" id="toc-medium-interpreting-a-confidence-interval" class="nav-link" data-scroll-target="#medium-interpreting-a-confidence-interval">05.13.Medium: Interpreting a confidence interval</a></li>
+  <li><a href="#hard-confidence-vs-probability" id="toc-hard-confidence-vs-probability" class="nav-link" data-scroll-target="#hard-confidence-vs-probability">05.14.Hard: “Confidence” vs probability</a></li>
+  </ul></li>
+  <li><a href="#d.-estimating-the-standard-error" id="toc-d.-estimating-the-standard-error" class="nav-link" data-scroll-target="#d.-estimating-the-standard-error"><span class="header-section-number">5.5</span> D. Estimating the standard error</a>
+  <ul class="collapse">
+  <li><a href="#medium-the-bootstrap-procedure" id="toc-medium-the-bootstrap-procedure" class="nav-link" data-scroll-target="#medium-the-bootstrap-procedure">05.15.Medium: The bootstrap procedure</a></li>
+  <li><a href="#hard-when-the-bootstrap-works-and-fails" id="toc-hard-when-the-bootstrap-works-and-fails" class="nav-link" data-scroll-target="#hard-when-the-bootstrap-works-and-fails">05.16.Hard: When the bootstrap works and fails</a></li>
+  <li><a href="#easy-the-se-formula" id="toc-easy-the-se-formula" class="nav-link" data-scroll-target="#easy-the-se-formula">05.17.Easy: The SE formula</a></li>
+  <li><a href="#medium-se-of-a-mean" id="toc-medium-se-of-a-mean" class="nav-link" data-scroll-target="#medium-se-of-a-mean">05.18.Medium: SE of a mean</a></li>
+  <li><a href="#medium-which-estimate-has-the-larger-se" id="toc-medium-which-estimate-has-the-larger-se" class="nav-link" data-scroll-target="#medium-which-estimate-has-the-larger-se">05.19.Medium: Which estimate has the larger SE?</a></li>
+  <li><a href="#hard-95-ci-of-a-proportion" id="toc-hard-95-ci-of-a-proportion" class="nav-link" data-scroll-target="#hard-95-ci-of-a-proportion">05.20.Hard: 95% CI of a proportion</a></li>
+  </ul></li>
+  <li><a href="#e.-external-validity-and-big-data" id="toc-e.-external-validity-and-big-data" class="nav-link" data-scroll-target="#e.-external-validity-and-big-data"><span class="header-section-number">5.6</span> E. External validity and Big Data</a>
+  <ul class="collapse">
+  <li><a href="#easy-external-validity" id="toc-easy-external-validity" class="nav-link" data-scroll-target="#easy-external-validity">05.21.Easy: External validity</a></li>
+  <li><a href="#medium-which-situation-has-higher-external-validity" id="toc-medium-which-situation-has-higher-external-validity" class="nav-link" data-scroll-target="#medium-which-situation-has-higher-external-validity">05.22.Medium: Which situation has higher external validity?</a></li>
+  <li><a href="#medium-time-space-or-subgroups" id="toc-medium-time-space-or-subgroups" class="nav-link" data-scroll-target="#medium-time-space-or-subgroups">05.23.Medium: Time, space or subgroups?</a></li>
+  <li><a href="#medium-statements-about-external-validity" id="toc-medium-statements-about-external-validity" class="nav-link" data-scroll-target="#medium-statements-about-external-validity">05.24.Medium: Statements about external validity</a></li>
+  <li><a href="#medium-big-data-inference-and-external-validity" id="toc-medium-big-data-inference-and-external-validity" class="nav-link" data-scroll-target="#medium-big-data-inference-and-external-validity">05.25.Medium: Big Data, inference and external validity</a></li>
+  <li><a href="#medium-large-losses-on-the-sp500" id="toc-medium-large-losses-on-the-sp500" class="nav-link" data-scroll-target="#medium-large-losses-on-the-sp500">05.26.Medium: Large losses on the S&amp;P500</a></li>
+  <li><a href="#hard-lln-vs-clt" id="toc-hard-lln-vs-clt" class="nav-link" data-scroll-target="#hard-lln-vs-clt">05.27.Hard: LLN vs CLT</a></li>
+  <li><a href="#easy-generative-ai-and-generalization" id="toc-easy-generative-ai-and-generalization" class="nav-link" data-scroll-target="#easy-generative-ai-and-generalization">05.28.Easy: Generative AI and generalization</a></li>
+  <li><a href="#medium-sample-size-needed-to-shrink-the-se" id="toc-medium-sample-size-needed-to-shrink-the-se" class="nav-link" data-scroll-target="#medium-sample-size-needed-to-shrink-the-se">05.29.Medium: Sample size needed to shrink the SE</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Generalizing from Data</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="summary" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="summary"><span class="header-section-number">5.1</span> Summary</h2>
+<table class="caption-top table">
+<caption>Chapter 5 questions. 8 Easy, 16 Medium, 5 Hard; 19 SC, 5 MC, 5 NUM. Vers. = number of distinct versions the pool can generate (“many” = generated numbers).</caption>
+<colgroup>
+<col style="width: 7%">
+<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 48%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Diff.</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Pat.</th>
+<th style="text-align: left;">Vers.</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">05.01</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Inference and its two steps</td>
+<td style="text-align: left;">PQ2, S3–4, S9, Bk 5.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.02</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Statistical inference or external validity?</td>
+<td style="text-align: left;">PQ2, S9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.03</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Representative samples and random sampling</td>
+<td style="text-align: left;">PQ1, S6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.04</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">What does this data represent?</td>
+<td style="text-align: left;">PQ4, PQ5, S6–7, Bk 5.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.05</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">A CI with data on all countries</td>
+<td style="text-align: left;">PQ6, Bk 5.1–5.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.06</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">True value vs estimated value</td>
+<td style="text-align: left;">Bk 5.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.07</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">120</td>
+<td style="text-align: left;">Repeated samples, sampling distribution, standard error</td>
+<td style="text-align: left;">S13–15, Bk 5.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.08</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Properties of the sampling distribution</td>
+<td style="text-align: left;">S16, Bk 5.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.09</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Root-n convergence</td>
+<td style="text-align: left;">Bk 5.3, Bk 5.A3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.10</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Purpose of a simulation exercise</td>
+<td style="text-align: left;">S18–21, Bk 5.A2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.11</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">What a confidence interval shows</td>
+<td style="text-align: left;">PQ7, S24–26</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.12</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">CI bounds from estimate and SE</td>
+<td style="text-align: left;">PQ13, PQ15, S26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.13</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Interpreting a confidence interval</td>
+<td style="text-align: left;">PQ8, PQ9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.14</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">“Confidence” vs probability</td>
+<td style="text-align: left;">Bk 5.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.15</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">The bootstrap procedure</td>
+<td style="text-align: left;">PQ11, S37–41</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.16</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">When the bootstrap works and fails</td>
+<td style="text-align: left;">Bk 5.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.17</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">The SE formula</td>
+<td style="text-align: left;">PQ12, S28–29</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.18</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">SE of a mean from the formula</td>
+<td style="text-align: left;">S28, Bk 5.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.19</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Which estimate has the larger SE?</td>
+<td style="text-align: left;">Bk 5.7, DE3, DE4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.20</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">95% CI of a proportion</td>
+<td style="text-align: left;">S30, Bk 5.A6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.21</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">External validity</td>
+<td style="text-align: left;">PQ3, S8, S32</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.22</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Which situation has higher external validity?</td>
+<td style="text-align: left;">PQ3, PQ10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.23</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Time, space or subgroups?</td>
+<td style="text-align: left;">PQ14, S33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.24</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Statements about external validity</td>
+<td style="text-align: left;">S32, Bk 5.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.25</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Big Data, inference and external validity</td>
+<td style="text-align: left;">S36, Bk 5.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.26</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: large losses on the S&amp;P500</td>
+<td style="text-align: left;">S10–12, S30, S34</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.27</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Law of large numbers vs central limit theorem</td>
+<td style="text-align: left;">Bk 5.U1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">05.28</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">48</td>
+<td style="text-align: left;">Generative AI and generalization</td>
+<td style="text-align: left;">S45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">05.29</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Sample size needed to shrink the SE</td>
+<td style="text-align: left;">Bk 5.3, Bk 5.7</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a.-inference-and-what-the-data-represents" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="a.-inference-and-what-the-data-represents"><span class="header-section-number">5.2</span> A. Inference and what the data represents</h2>
+<section id="easy-inference-and-its-two-steps" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-inference-and-its-two-steps">05.01.Easy: Inference and its two steps</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ2, S3–4, S9, Bk 5.1</p>
+<p><strong>Question:</strong> Which statement about inference is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Inference is generalizing from our data to a more general pattern, to use that knowledge in another situation.</li>
+<li>The first step is statistical inference: from the data to the population, or general pattern, it represents.</li>
+<li>The second step is assessing external validity: how that general pattern compares to the one behind the situation we care about.</li>
+<li>In practice, inference means conjecturing the true value of a statistic from its estimated value.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Inference means computing a statistic in the data; nothing beyond the data is involved.</li>
+<li>Statistical inference alone tells us whether the results apply to another country.</li>
+<li>External validity is assessed with confidence intervals.</li>
+<li>The two steps of inference are data cleaning and data analysis.</li>
+<li>Inference is needed only when the data covers an entire population.</li>
+</ul>
+<p><strong>Feedback.</strong> Inference has two steps. Statistical inference generalizes to the general pattern the data represents, with tools that quantify uncertainty. External validity asks whether that pattern matches the situation we care about; it is a matter of knowledge, not statistics.</p>
+</section>
+<section id="medium-statistical-inference-or-external-validity" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-statistical-inference-or-external-validity">05.02.Medium: Statistical inference or external validity?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ2, S9</p>
+<p><strong>Template.</strong> <em>[Concern]</em>. Is this a question of statistical inference or of external validity?</p>
+<p><strong>Options (fixed):</strong> Statistical inference · External validity</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Our random sample of 500 firms might, by chance, overstate the average. [Statistical inference]</li>
+<li>With only 300 observations, the estimated proportion could differ from the true one. [Statistical inference]</li>
+<li>Another random draw from the same population would give a somewhat different mean. [Statistical inference]</li>
+<li>The CI of the average price is wide because the sample is small. [Statistical inference]</li>
+<li>The 11 years of returns could have turned out differently if history had played out differently. [Statistical inference]</li>
+<li>Our data is from 2006–2016, but we care about next year. [External validity]</li>
+<li>The survey covers Mexican firms, but we care about firms in our own country. [External validity]</li>
+<li>The experiment was run with call-centre staff, but we care about programmers. [External validity]</li>
+<li>The data includes the 2008 crisis but not the 2000–2001 dotcom crash. [External validity]</li>
+<li>Wage differences measured in 2015 may not hold five years from now. [External validity]</li>
+</ol>
+<p><strong>Feedback.</strong> Statistical inference deals with the uncertainty from having one sample of the general pattern the data represents. External validity deals with differences between that pattern and the one we care about: in time, in space or across subgroups.</p>
+</section>
+<section id="easy-representative-samples" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-representative-samples">05.03.Easy: Representative samples</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ1, S6</p>
+<p><strong>Question:</strong> Which statement about representative samples is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A sample is representative if the distribution of all variables, including joint and conditional distributions, is very similar in the sample and the population.</li>
+<li>Random sampling is the best way to achieve a representative sample.</li>
+<li>A large enough random sample is representative with high likelihood.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A sample is representative if it is large, whatever the way it was selected.</li>
+<li>A sample is representative if it includes at least 10% of the population.</li>
+<li>Random sampling guarantees a perfectly representative sample.</li>
+<li>A sample is representative if the mean of one variable matches the population.</li>
+<li>Representativeness has nothing to do with how the sample was selected.</li>
+</ul>
+<p><strong>Feedback.</strong> Representativeness concerns all distributions, not one number. Random sampling is the best way to get there, though any single random sample can still differ by chance.</p>
+</section>
+<section id="medium-what-does-this-data-represent" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-what-does-this-data-represent">05.04.Medium: What does this data represent?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B (each dataset has its own options) · <strong>Source:</strong> PQ4, PQ5, S6–7, Bk 5.1</p>
+<p><strong>Template.</strong> What population, or general pattern, does <em>[dataset]</em> represent?</p>
+<p><strong>Scenario pool (correct option first, then distractors)</strong></p>
+<ol type="1">
+<li><em>The monthly unemployment rate in Chile, 2000–2018.</em>
+<ul>
+<li>Correct: The general pattern that determined Chile’s unemployment in that period, which could have turned out differently.</li>
+<li>Wrong: The unemployment rates of all countries. · Chile’s unemployment in every future year, whatever happens. · Nothing: a time series is not a sample, so it represents nothing.</li>
+</ul></li>
+<li><em>GDP of Vietnam, 1990–2020.</em>
+<ul>
+<li>Correct: The general pattern behind Vietnam’s GDP in that period, of which the observed history is one realization.</li>
+<li>Wrong: The GDP of all countries in that period. · Vietnam’s GDP in every future year. · Nothing beyond the 31 observed values.</li>
+</ul></li>
+<li><em>Data on all firms in India that were in business in 2016.</em>
+<ul>
+<li>Correct: The general pattern behind firms in a country like India in a year like 2016.</li>
+<li>Wrong: Nothing, since the data covers the whole population. · Firms in every country in every year. · Only the firms selected at random from the data.</li>
+</ul></li>
+<li><em>Daily returns on the S&amp;P500, 2006–2016.</em>
+<ul>
+<li>Correct: The general pattern that determined daily returns in those 11 years.</li>
+<li>Wrong: The returns of every stock in the world. · Returns in the coming year, with certainty. · Nothing: past returns represent nothing beyond themselves.</li>
+</ul></li>
+<li><em>A random sample of market analysts in your country last year.</em>
+<ul>
+<li>Correct: All market analysts in your country last year.</li>
+<li>Wrong: All employees in your country. · Market analysts in every country. · Only the analysts in the sample.</li>
+</ul></li>
+</ol>
+<p><strong>Feedback.</strong> A random sample represents a population. Without a population (time series, or data covering everyone), the data is one realization of a general pattern that could have turned out differently.</p>
+</section>
+<section id="hard-a-ci-with-data-on-all-countries" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-a-ci-with-data-on-all-countries">05.05.Hard: A CI with data on all countries</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ6, Bk 5.1–5.2</p>
+<p><strong>Question:</strong> You computed a statistic from cross-country data that includes all countries in the world. Does it make sense to create a confidence interval for it?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Yes: the data can be seen as one realization of a general pattern, and the CI shows where the true value of that pattern is likely to be.</li>
+<li>Yes: even with all countries included, their values could have turned out differently, so there is uncertainty about the general pattern.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>No: with all countries included, there is no uncertainty at all.</li>
+<li>No: CIs can only be computed for random samples from a population.</li>
+<li>Yes: the CI shows the range of the statistic across countries.</li>
+<li>Yes: the CI shows how the statistic will change in the future.</li>
+<li>No: CIs are only meaningful for time series data.</li>
+</ul>
+<p><strong>Feedback.</strong> Even data that covers a whole population is one realization of what could have happened in a world like ours. Statistical inference then concerns that general pattern, which is usually what we care about.</p>
+</section>
+<section id="easy-true-value-vs-estimated-value" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-true-value-vs-estimated-value">05.06.Easy: True value vs estimated value</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> Bk 5.1</p>
+<p><strong>Question:</strong> Which statement about the true value and the estimated value of a statistic is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The true value is the value of the statistic in the population, or general pattern, that the data represents.</li>
+<li>The estimated value is the value of the statistic computed from our data.</li>
+<li>Statistical inference aims to uncover the true value, starting from the estimated value.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The true value is the value computed from the data after cleaning.</li>
+<li>In large samples, the estimated value is always exactly equal to the true value.</li>
+<li>The true value is the value in whatever situation we care about, regardless of what the data represents.</li>
+<li>The estimated value is a guess made before looking at the data.</li>
+<li>The true value is the average of all estimates published in the literature.</li>
+</ul>
+<p><strong>Feedback.</strong> We compute the estimated value from the data to learn about the true value in the population, or general pattern, the data represents. Whether that true value also holds where we need it is a question of external validity.</p>
+</section>
+</section>
+<section id="b.-repeated-samples-and-the-sampling-distribution" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="b.-repeated-samples-and-the-sampling-distribution"><span class="header-section-number">5.3</span> B. Repeated samples and the sampling distribution</h2>
+<section id="easy-repeated-samples-sampling-distribution-standard-error" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-repeated-samples-sampling-distribution-standard-error">05.07.Easy: Repeated samples, sampling distribution, standard error</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A (the question variant decides which statements are correct) · <strong>Source:</strong> S13–15, Bk 5.2</p>
+<p><strong>Question variants:</strong> What is (a) the idea of <strong>repeated samples</strong>, (b) the <strong>sampling distribution</strong>, (c) the <strong>standard error</strong>?</p>
+<p><strong>Repeated samples</strong> (correct in a)</p>
+<ul>
+<li>The idea that our data is one of many datasets that could have been observed.</li>
+<li>Many samples of the same size drawn from the same population or general pattern.</li>
+</ul>
+<p><strong>Sampling distribution</strong> (correct in b)</p>
+<ul>
+<li>The distribution of the estimates of a statistic across repeated samples of the same size.</li>
+<li>How the estimated value of a statistic varies from sample to sample.</li>
+</ul>
+<p><strong>Standard error</strong> (correct in c)</p>
+<ul>
+<li>The standard deviation of the sampling distribution.</li>
+<li>The typical size of the error of an estimate relative to the true value.</li>
+</ul>
+<p><strong>Always wrong</strong></p>
+<ul>
+<li>The standard deviation of the variable in the data.</li>
+<li>The difference between the largest and the smallest value in the data.</li>
+</ul>
+<p><strong>Rule.</strong> Draw 1 statement of the asked concept, then 3 from the other two concepts and the always-wrong list.</p>
+<p><strong>Feedback.</strong> Our data is one of many possible samples. Across these, the estimate varies: that is its sampling distribution, and its standard deviation is the standard error.</p>
+</section>
+<section id="medium-properties-of-the-sampling-distribution" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-properties-of-the-sampling-distribution">05.08.Medium: Properties of the sampling distribution</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S16, Bk 5.3</p>
+<p><strong>Question:</strong> Which statements about the sampling distribution of an average are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Its mean is approximately equal to the true value (unbiasedness).</li>
+<li>It is approximately normal (asymptotic normality).</li>
+<li>Its standard deviation is smaller in larger samples, in proportion to the square root of the sample size (root-n convergence).</li>
+<li>The approximations are better in larger samples.</li>
+<li>These properties hold when the statistic is an average.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>It has the same shape as the distribution of the variable itself.</li>
+<li>The standard error is inversely proportional to the sample size itself.</li>
+<li>It is approximately uniform.</li>
+<li>Its mean is always zero.</li>
+<li>The properties hold only if the variable is normally distributed.</li>
+</ul>
+<p><strong>Feedback.</strong> For averages, the sampling distribution is centred on the true value, close to normal, and shrinks with <span class="math inline">\(\sqrt{n}\)</span>, whatever the distribution of the variable, as long as the sample is large enough.</p>
+</section>
+<section id="medium-root-n-convergence" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-root-n-convergence">05.09.Medium: Root-n convergence</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> Bk 5.3, Bk 5.A3</p>
+<p><strong>Template.</strong> In samples of <span class="math inline">\(n_1\)</span> observations, the standard error of an average is <span class="math inline">\(SE_1\)</span>. What is the standard error in samples of <span class="math inline">\(n_2\)</span> observations? Round to two decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(n_1 \in \{100, 250, 500, 1000\}\)</span>; <span class="math inline">\(n_2 = n_1 \times\)</span> a factor in <span class="math inline">\(\{1/4, 4, 9, 16\}\)</span>; <span class="math inline">\(SE_1 \in [0.1, 5]\)</span>.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(SE_1 \sqrt{n_1/n_2}\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(SE_1 = 0.2\)</span> with <span class="math inline">\(n_1 = 1000\)</span>; <span class="math inline">\(n_2 = 4000\)</span>: <span class="math inline">\(0.2 \times \sqrt{1/4} =\)</span> <strong>0.10</strong>.</p>
+<p><strong>Feedback.</strong> The standard error is inversely proportional to <span class="math inline">\(\sqrt{n}\)</span>: four times as many observations halve it. The trap is to scale by <span class="math inline">\(n\)</span> instead of <span class="math inline">\(\sqrt{n}\)</span>.</p>
+</section>
+<section id="medium-purpose-of-a-simulation-exercise" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-purpose-of-a-simulation-exercise">05.10.Medium: Purpose of a simulation exercise</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S18–21, Bk 5.A2</p>
+<p><strong>Question:</strong> In the case study, the 11-year data was treated as the population, and many smaller random samples were drawn from it. What is the purpose of such a simulation exercise?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>To create an artificial world where the true value is known and see how estimates behave across repeated samples.</li>
+<li>To illustrate the sampling distribution by drawing many samples from data treated as the population.</li>
+<li>To check whether a method can uncover a known true value.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>To replace the data with better data.</li>
+<li>To find the true value of the statistic in the real world.</li>
+<li>To show that every sample gives exactly the true value.</li>
+<li>To increase the number of observations in the original data.</li>
+<li>To test the external validity of the results.</li>
+</ul>
+<p><strong>Feedback.</strong> We cannot re-run history. In a simulation we pretend we know the truth, draw many samples, and see how much the estimate varies: its sampling distribution and standard error.</p>
+</section>
+</section>
+<section id="c.-confidence-intervals" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="c.-confidence-intervals"><span class="header-section-number">5.4</span> C. Confidence intervals</h2>
+<section id="easy-what-a-confidence-interval-shows" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-what-a-confidence-interval-shows">05.11.Easy: What a confidence interval shows</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ7, S24–26</p>
+<p><strong>Question:</strong> Which statement about confidence intervals is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A CI gives a range where we can expect the true value of the statistic to be, with a chosen likelihood.</li>
+<li>The most common choices are 95% and 90%.</li>
+<li>The 95% CI is about the estimate plus or minus two standard errors.</li>
+<li>A CI is a symmetric range around the estimated value.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A CI gives the range of values of the variable in the data.</li>
+<li>A 95% CI contains 95% of the observations.</li>
+<li>The usual choice is a 50% CI.</li>
+<li>A CI is centred on the true value.</li>
+<li>A CI gives the range where the estimate will be next year.</li>
+</ul>
+<p><strong>Feedback.</strong> The CI is the main measure of statistical inference: estimate <span class="math inline">\(\pm\)</span> a multiple of the SE. For 95% the multiple is about 2 (1.96); for 90%, 1.6; for 99%, 2.6.</p>
+</section>
+<section id="medium-ci-bounds" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-ci-bounds">05.12.Medium: CI bounds</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ13, PQ15, S26</p>
+<p><strong>Template.</strong> The estimated <em>[statistic]</em> is <span class="math inline">\(\hat{s}\)</span>, with standard error <span class="math inline">\(SE\)</span>. What is the <em>[lower | upper]</em> bound of its <em>[90 | 95 | 99]</em>% confidence interval? Use the multipliers 1.6, 2 and 2.6. Round to two decimals.</p>
+<p><strong>Parameters.</strong></p>
+<ul>
+<li>Contexts:
+<ul>
+<li>a correlation coefficient (estimate <span class="math inline">\(\hat{s} \in [0.2, 0.8]\)</span>, <span class="math inline">\(SE \in [0.02, 0.08]\)</span>);</li>
+<li>an average price (estimate <span class="math inline">\(\hat{s} \in [50, 300]\)</span>, <span class="math inline">\(SE \in [1, 15]\)</span>).</li>
+</ul></li>
+<li>Level and bound drawn at random.</li>
+</ul>
+<p><strong>Answer.</strong> <span class="math inline">\(\hat{s} \mp m \cdot SE\)</span>, with <span class="math inline">\(m = 1.6\)</span>, 2 or 2.6.</p>
+<p><strong>Worked example.</strong> Correlation 0.7, SE 0.05, 95%: <span class="math inline">\([0.60, 0.80]\)</span>, so the lower bound is <strong>0.60</strong>.</p>
+<p><strong>Feedback.</strong> The CI is symmetric around the estimate: estimate <span class="math inline">\(\pm\)</span> multiplier <span class="math inline">\(\times\)</span> SE. Higher confidence needs a larger multiplier and a wider interval.</p>
+</section>
+<section id="medium-interpreting-a-confidence-interval" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interpreting-a-confidence-interval">05.13.Medium: Interpreting a confidence interval</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A (2 contexts, each with its own correct statements) · <strong>Source:</strong> PQ8, PQ9</p>
+<p><strong>Contexts and correct statements</strong></p>
+<ul>
+<li><em>The proportion of daily losses above 2% on a portfolio is 5% in the data; its 95% CI is [4, 6] percent.</em>
+<ul>
+<li>In the data, 5% of days had such losses; in the general pattern behind the data, the true proportion is between 4% and 6% with 95% confidence.</li>
+<li>We can be 95% confident that the likelihood of such losses in the general pattern behind the data is between 4% and 6%.</li>
+</ul></li>
+<li><em>In a random sample of your country’s population last year, 30-year-old market analysts earn 30% more than 25-year-olds; the 95% CI is [25, 35] percent.</em>
+<ul>
+<li>The estimated difference is 30%; in the population of market analysts last year, it is between 25% and 35% with 95% confidence.</li>
+<li>We can be 95% confident that, among all market analysts in the country last year, the age difference in earnings was 25% to 35%.</li>
+</ul></li>
+</ul>
+<p><strong>Distractors (both contexts)</strong></p>
+<ul>
+<li>95% of the observations lie within the interval.</li>
+<li>The interval contains next year’s value with 95% probability, whatever changes.</li>
+<li>The estimate is wrong, because it differs from the interval bounds.</li>
+<li>There is a 95% chance that the data contains an error.</li>
+<li>The true value is exactly the midpoint of the interval.</li>
+</ul>
+<p><strong>Feedback.</strong> A CI speaks about the true value in the population, or general pattern, that the data represents. It says nothing about individual observations. Whether it holds for the future or elsewhere is a question of external validity.</p>
+</section>
+<section id="hard-confidence-vs-probability" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-confidence-vs-probability">05.14.Hard: “Confidence” vs probability</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> Bk 5.5</p>
+<p><strong>Question:</strong> Why do we speak of 95% <em>confidence</em> rather than 95% <em>probability</em> when interpreting a CI?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The true value is not repeated, so the 95% is not a frequency; it expresses our degree of confidence, a subjective probability.</li>
+<li>Treating the CI as a probability assumes that, before seeing the data, we had no prior idea about the true value.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Because the true value changes from sample to sample.</li>
+<li>Because 95% is the share of observations inside the interval.</li>
+<li>Because the population is repeated many times, which makes 95% a frequency.</li>
+<li>Because confidence and probability are unrelated, so the 95% has no meaning.</li>
+<li>Because the 95% holds only in Bayesian statistics.</li>
+</ul>
+<p><strong>Feedback.</strong> Across repeated samples, 95% of such intervals contain the true value. For our single interval, the 95% is a statement of confidence. Interpreting it as a probability relies on having no prior idea about the true value.</p>
+</section>
+</section>
+<section id="d.-estimating-the-standard-error" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="d.-estimating-the-standard-error"><span class="header-section-number">5.5</span> D. Estimating the standard error</h2>
+<section id="medium-the-bootstrap-procedure" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-the-bootstrap-procedure">05.15.Medium: The bootstrap procedure</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ11, S37–41</p>
+<p><strong>Question:</strong> Which statements describe how to estimate the bootstrap SE of an average from cross-sectional data?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Draw observations from the original data with replacement until the sample has the same size as the original.</li>
+<li>Repeat this many times to get many bootstrap samples.</li>
+<li>Compute the statistic in each bootstrap sample.</li>
+<li>The bootstrap SE is the standard deviation of the statistic across the bootstrap samples.</li>
+<li>A typical bootstrap sample includes some observations several times and leaves out others.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Draw observations without replacement, so each appears exactly once.</li>
+<li>Each bootstrap sample is much smaller than the original data.</li>
+<li>The bootstrap SE is the mean of the statistic across the bootstrap samples.</li>
+<li>One bootstrap sample is enough.</li>
+<li>The bootstrap creates new observations that are not in the original data.</li>
+</ul>
+<p><strong>Feedback.</strong> Sampling with replacement, at the original size, gives samples that differ from each other but represent the same general pattern. The spread of the statistic across them approximates its sampling distribution.</p>
+</section>
+<section id="hard-when-the-bootstrap-works-and-fails" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-when-the-bootstrap-works-and-fails">05.16.Hard: When the bootstrap works and fails</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> Bk 5.6</p>
+<p><strong>Question:</strong> Which statements about the bootstrap are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>It needs observations that are independent; the simple bootstrap does not work for time series with dependence across observations.</li>
+<li>It gives standard errors that are far too small when the data has very extreme values.</li>
+<li>It may give poor standard errors for medians or other quantiles in small samples.</li>
+<li>In large datasets, it can give CIs for statistics other than averages, such as quantiles.</li>
+<li>In moderately large data, more than a third of the original observations are typically left out of a bootstrap sample.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>It works best when the data has very extreme values, as with a power-law distribution.</li>
+<li>It requires the variable to be normally distributed.</li>
+<li>It works only for averages.</li>
+<li>It preserves the time order of the observations.</li>
+<li>It always gives exactly the same SE as the formula.</li>
+</ul>
+<p><strong>Feedback.</strong> Resampling observations one by one destroys any dependence between them, so independence is needed. Extreme values and small-sample quantiles are weak spots. In large data, the bootstrap’s big advantage is that it works for statistics with no SE formula.</p>
+</section>
+<section id="easy-the-se-formula" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-the-se-formula">05.17.Easy: The SE formula</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ12, S28–29</p>
+<p><strong>Question:</strong> Which statement about the standard error formula for an average is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li><span class="math inline">\(SE(\bar{x}) = Std[x]/\sqrt{n}\)</span>.</li>
+<li>The SE is larger when the sample is smaller.</li>
+<li>The SE is larger when the variable is more spread out (larger standard deviation).</li>
+<li>The formula assumes that the values of x are independent across observations.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li><span class="math inline">\(SE(\bar{x}) = Std[x] \times \sqrt{n}\)</span>.</li>
+<li>The SE is larger when the sample is larger.</li>
+<li>The SE does not depend on how spread out the variable is.</li>
+<li>The formula works only for normally distributed variables.</li>
+<li>The SE is the standard deviation of the variable in the data.</li>
+</ul>
+<p><strong>Feedback.</strong> <span class="math inline">\(SE(\bar{x}) = Std[x]/\sqrt{n}\)</span> for independent observations. More observations and less spread in x both make the average more precise; if x never varied, the SE would be zero.</p>
+</section>
+<section id="medium-se-of-a-mean" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-se-of-a-mean">05.18.Medium: SE of a mean</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.005) · <strong>Pattern:</strong> C · <strong>Source:</strong> S28, Bk 5.7</p>
+<p><strong>Template.</strong> A variable has standard deviation <span class="math inline">\(s\)</span> in a sample of <span class="math inline">\(n\)</span> independent observations. What is the standard error of its average? Round to three decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(s \in [1, 100]\)</span>; <span class="math inline">\(n \in \{50, 100, 400, 900, 1600, 2500\}\)</span> (perfect squares, so the root is easy).</p>
+<p><strong>Answer.</strong> <span class="math inline">\(s/\sqrt{n}\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(s = 20\)</span>, <span class="math inline">\(n = 400\)</span>: <span class="math inline">\(20/20 =\)</span> <strong>1.000</strong>.</p>
+<p><strong>Feedback.</strong> The SE of an average is the standard deviation of the variable divided by the square root of the number of observations.</p>
+</section>
+<section id="medium-which-estimate-has-the-larger-se" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-which-estimate-has-the-larger-se">05.19.Medium: Which estimate has the larger SE?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> Bk 5.7, DE3, DE4</p>
+<p><strong>Template.</strong> You estimate the average <em>[hotel price | management score]</em> in two groups. Group A has <span class="math inline">\(n_A\)</span> observations and standard deviation <span class="math inline">\(s_A\)</span>; group B has <span class="math inline">\(n_B\)</span> and <span class="math inline">\(s_B\)</span>. Which average has the larger standard error (and the wider CI)?</p>
+<p><strong>Parameters.</strong> Draw (<span class="math inline">\(n\)</span>, <span class="math inline">\(s\)</span>) for each group so that the two values of <span class="math inline">\(s/\sqrt{n}\)</span> differ by at least 20%. In half of the versions, the group with more observations has the larger SE.</p>
+<p><strong>Options (fixed):</strong> Group A · Group B · They are equal · It cannot be told without the means</p>
+<p><strong>Worked example.</strong> A: <span class="math inline">\(n = 400\)</span>, <span class="math inline">\(s = 40\)</span>, so SE <span class="math inline">\(= 2.0\)</span>. B: <span class="math inline">\(n = 100\)</span>, <span class="math inline">\(s = 30\)</span>, so SE <span class="math inline">\(= 3.0\)</span>. Answer: <strong>Group B</strong>.</p>
+<p><strong>Feedback.</strong> Compare <span class="math inline">\(s/\sqrt{n}\)</span>, not the sample sizes alone: a larger sample can still have a larger SE if the variable is much more spread out.</p>
+</section>
+<section id="hard-95-ci-of-a-proportion" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-95-ci-of-a-proportion">05.20.Hard: 95% CI of a proportion</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> S30, Bk 5.A6</p>
+<p><strong>Template.</strong> On <span class="math inline">\(k\)</span> of <span class="math inline">\(n\)</span> days, a portfolio lost more than <em>[threshold]</em> of its value. Assuming independence across days, compute the <em>[lower | upper]</em> bound of the 95% CI of the proportion of such days, in percent (use <span class="math inline">\(\pm 2\)</span> SE). Round to two decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(n \in [500, 5000]\)</span>; the proportion <span class="math inline">\(p = k/n\)</span> between 0.5% and 10%.</p>
+<p><strong>Answer.</strong></p>
+<ul>
+<li><span class="math inline">\(Std = \sqrt{p(1-p)}\)</span> (the standard deviation of a 0/1 variable)</li>
+<li><span class="math inline">\(SE = Std/\sqrt{n}\)</span></li>
+<li>bounds: <span class="math inline">\(100(p \mp 2\,SE)\)</span></li>
+</ul>
+<p><strong>Worked example.</strong> 13 of 2519 days: <span class="math inline">\(p = 0.5\%\)</span>, <span class="math inline">\(Std = 0.07\)</span>, <span class="math inline">\(SE = 0.14\%\)</span>; CI <span class="math inline">\([0.22\%, 0.78\%]\)</span>.</p>
+<p><strong>Feedback.</strong> A proportion is the average of a binary variable, so the SE formula for an average applies. The standard deviation of a 0/1 variable is <span class="math inline">\(\sqrt{p(1-p)}\)</span>.</p>
+</section>
+</section>
+<section id="e.-external-validity-and-big-data" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="e.-external-validity-and-big-data"><span class="header-section-number">5.6</span> E. External validity and Big Data</h2>
+<section id="easy-external-validity" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-external-validity">05.21.Easy: External validity</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ3, S8, S32</p>
+<p><strong>Question:</strong> Which statement about external validity is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>External validity is high when the general pattern our data represents is the same as the one behind the situation we care about.</li>
+<li>External validity is low when the two general patterns are very different.</li>
+<li>With low external validity, the CI understates the true uncertainty.</li>
+<li>Assessing external validity requires knowledge about the situations, not statistical methods alone.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>External validity is high whenever the sample is large.</li>
+<li>External validity is measured by the width of the CI.</li>
+<li>External validity is about whether the data was cleaned correctly.</li>
+<li>Low external validity makes the CI too wide.</li>
+<li>External validity can be quantified exactly with the bootstrap.</li>
+</ul>
+<p><strong>Feedback.</strong> External validity compares the general pattern the data represents with the one we care about. It is a continuum from high to low, and it is assessed by thinking and knowledge, not by statistical formulas.</p>
+</section>
+<section id="medium-which-situation-has-higher-external-validity" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-which-situation-has-higher-external-validity">05.22.Medium: Which situation has higher external validity?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ3, PQ10</p>
+<p><strong>Template.</strong> <em>[Data]</em>. For which situation would results from this data have higher external validity?</p>
+<p><strong>Options.</strong> The two situations below, in random order, plus “Both equally” and “External validity cannot be compared at all”. The correct answer is always situation 1.</p>
+<p><strong>Scenario pool</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Data</th>
+<th style="text-align: left;">Situation 1 (higher)</th>
+<th style="text-align: left;">Situation 2 (lower)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Age differences in analysts’ earnings, random sample in your country last year</td>
+<td style="text-align: left;">Analysts in your country next year</td>
+<td style="text-align: left;">Analysts in a very different country five years from now</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Management quality and exporting in medium-income countries</td>
+<td style="text-align: left;">Firms in another medium-income country</td>
+<td style="text-align: left;">Firms in a very low-income country</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A working-from-home experiment with call-centre staff in China</td>
+<td style="text-align: left;">Call-centre staff at a similar Chinese firm</td>
+<td style="text-align: left;">Programmers at an IT company in another country</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rainfall and crop yields in a region over 20 years</td>
+<td style="text-align: left;">The same region next year</td>
+<td style="text-align: left;">A region with a very different climate</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Daily S&amp;P500 returns, 2006–2016</td>
+<td style="text-align: left;">Next year, if markets work as in the data</td>
+<td style="text-align: left;">A year with a kind of crisis never seen in the data</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Online–offline prices at large US retailers, 2015–2016</td>
+<td style="text-align: left;">The same retailers a year later</td>
+<td style="text-align: left;">Small retailers in another country</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Feedback.</strong> External validity is higher the more similar the situation we care about is to what the data represents: in time, in space, and in the kind of subjects.</p>
+</section>
+<section id="medium-time-space-or-subgroups" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-time-space-or-subgroups">05.23.Medium: Time, space or subgroups?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ14, S33</p>
+<p><strong>Template.</strong> <em>[Scenario]</em>. Which kind of stability is the main challenge to external validity here?</p>
+<p><strong>Options (fixed):</strong> Stability in time · Stability in space · Stability across subgroups</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Data from 2006–2016 is used for next year. [Time]</li>
+<li>A 2015 survey is used to design a policy for 2030. [Time]</li>
+<li>Shopping data from before a major shock is used to plan for the years after it. [Time]</li>
+<li>Data that includes the 2008 crisis but not the 2000 crash is used for future crashes. [Time]</li>
+<li>Results on Mexican firms are used for firms in Germany. [Space]</li>
+<li>A study of one city is used for another city with very different transport. [Space]</li>
+<li>Gender earnings gaps in one country are applied to another. [Space]</li>
+<li>Results for US retailers are applied to retailers in India. [Space]</li>
+<li>An experiment on call-centre employees is applied to programmers. [Subgroups]</li>
+<li>Patterns among 25–30-year-olds are applied to people over 60. [Subgroups]</li>
+<li>Results for large firms are applied to small firms. [Subgroups]</li>
+<li>A study of one occupation is applied to all occupations. [Subgroups]</li>
+</ol>
+<p><strong>Feedback.</strong> The general pattern we care about may differ from the one in the data because of time (data is from the past), space (another country or region) or subgroups (other kinds of people or firms).</p>
+</section>
+<section id="medium-statements-about-external-validity" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-statements-about-external-validity">05.24.Medium: Statements about external validity</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S32, Bk 5.8</p>
+<p><strong>Question:</strong> Which statements about external validity are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>It is as important as statistical inference.</li>
+<li>It is not a statistical question; it requires knowledge about the situations.</li>
+<li>Benchmarking can help assess it, but cannot fully establish it.</li>
+<li>With low external validity, the true uncertainty is larger than the CI suggests.</li>
+<li>Its extra uncertainty is usually described in qualitative terms.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>It can be quantified exactly with standard errors.</li>
+<li>It improves automatically when the dataset is larger.</li>
+<li>With low external validity, the CI is too wide.</li>
+<li>It matters only for time series data.</li>
+<li>Random sampling of the data guarantees high external validity for any situation.</li>
+</ul>
+<p><strong>Feedback.</strong> No statistical method measures external validity directly. We describe it qualitatively, and with low external validity we should treat the CI as too narrow.</p>
+</section>
+<section id="medium-big-data-inference-and-external-validity" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-big-data-inference-and-external-validity">05.25.Medium: Big Data, inference and external validity</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S36, Bk 5.9</p>
+<p><strong>Question:</strong> Which statement about Big Data with very many observations is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>With very many observations, CIs are very narrow, so statistical inference matters little.</li>
+<li>Big Data does not change the need to assess external validity.</li>
+<li>A smaller representative dataset may be better than a huge non-representative one.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>With Big Data, external validity is automatically high.</li>
+<li>With Big Data, CIs become wider.</li>
+<li>With Big Data, the estimate always equals the value in the situation we care about.</li>
+<li>Many observations make a non-representative sample representative.</li>
+<li>Big Data removes the need to define the general pattern we care about.</li>
+</ul>
+<p><strong>Feedback.</strong> Root-n convergence makes CIs tiny in Big Data, but external validity does not depend on the number of observations: many observations that poorly represent what we care about remain a problem.</p>
+</section>
+<section id="medium-large-losses-on-the-sp500" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-large-losses-on-the-sp500">05.26.Medium: Large losses on the S&amp;P500</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S10–12, S30, S34</p>
+<p><strong>Setting (shown in every version).</strong></p>
+<ul>
+<li>Daily returns on the S&amp;P500 between August 2006 and August 2016: 2519 days.</li>
+<li>On 13 days (0.5%) the index lost more than 5%; the largest daily loss was 9%.</li>
+<li>The standard error is 0.14 percentage points, so the 95% CI is [0.22%, 0.78%].</li>
+</ul>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>In the general pattern behind these 11 years, we can be 95% confident that the chance of a 5%+ daily loss is between about 0.2% and 0.8%.</li>
+<li>The data cannot tell the likelihood of a 20% daily loss, since the largest loss in it is 9%.</li>
+<li>Because the period includes the 2008 crisis but not the 2000–2001 crash, the CI is likely too narrow for next year.</li>
+<li>The proportion of large-loss days is the average of a binary variable, so the SE formula and the bootstrap apply.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>There will be exactly 13 such days next year.</li>
+<li>The chance of a 5%+ loss next year is certainly below 0.78%.</li>
+<li>The CI is too wide, because 2519 days is a very large sample.</li>
+<li>The data shows that daily losses above 10% are impossible.</li>
+<li>The proportion cannot have a standard error, because it is not an average.</li>
+</ul>
+<p><strong>Feedback.</strong> The CI captures statistical uncertainty about the general pattern of the past 11 years. Whether next year follows that pattern is uncertain, so sound decisions should allow for higher loss probabilities than the CI’s upper end.</p>
+</section>
+<section id="hard-lln-vs-clt" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-lln-vs-clt">05.27.Hard: LLN vs CLT</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A (the question variant decides which statements are correct) · <strong>Source:</strong> Bk 5.U1</p>
+<p><strong>Question variants:</strong> What does (a) the <strong>law of large numbers</strong>, (b) the <strong>central limit theorem</strong> tell us?</p>
+<p><strong>Law of large numbers</strong> (correct in a)</p>
+<ul>
+<li>In large samples, the sample average is very likely to be very close to the true mean.</li>
+<li>As the sample grows, the sample average gets as close to the expected value as we want, with probability as high as we want.</li>
+</ul>
+<p><strong>Central limit theorem</strong> (correct in b)</p>
+<ul>
+<li>In large samples, the sample average is approximately normally distributed around the true mean.</li>
+<li>The variance of the sample average is approximately the variance of the variable divided by <span class="math inline">\(n\)</span>.</li>
+</ul>
+<p><strong>Always wrong</strong></p>
+<ul>
+<li>The variable itself becomes normally distributed in large samples.</li>
+<li>The sample average equals the true mean in any sample of 30 or more observations.</li>
+<li>Both theorems require the variable to be normally distributed.</li>
+</ul>
+<p><strong>Rule.</strong> Draw 1 statement of the asked theorem, then 3 from the other theorem and the always-wrong list.</p>
+<p><strong>Feedback.</strong> The LLN says the average gets close to the truth; the CLT says how close, by giving its approximately normal distribution with variance <span class="math inline">\(Var[x]/n\)</span>, whatever the distribution of x.</p>
+</section>
+<section id="easy-generative-ai-and-generalization" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-generative-ai-and-generalization">05.28.Easy: Generative AI and generalization</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S45</p>
+<p><strong>Question:</strong> Which statements about using generative AI for generalizing from data are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>It can explain the concepts again, e.g.&nbsp;what affects the SE and the CI.</li>
+<li>It can calculate SEs and CIs with data.</li>
+<li>It can suggest threats to external validity and examples of what may go wrong.</li>
+<li>Its output needs review.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>It can quantify the uncertainty from low external validity exactly.</li>
+<li>Its calculations need no checking.</li>
+<li>It knows the general pattern your data represents without being told.</li>
+<li>It removes the need for statistical inference.</li>
+</ul>
+<p><strong>Feedback.</strong> Generative AI helps explain, calculate and brainstorm threats to external validity. The analyst still checks its work and judges external validity.</p>
+</section>
+<section id="medium-sample-size-needed-to-shrink-the-se" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-sample-size-needed-to-shrink-the-se">05.29.Medium: Sample size needed to shrink the SE</h3>
+<p><strong>Type:</strong> NUM (tolerance 0) · <strong>Pattern:</strong> C · <strong>Source:</strong> Bk 5.3, Bk 5.7</p>
+<p><strong>Template.</strong> With <span class="math inline">\(n_1\)</span> observations, the SE of an average is <span class="math inline">\(SE_1\)</span>. How many observations would make the SE <span class="math inline">\(k\)</span> times smaller, with the variable’s spread unchanged?</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(n_1 \in \{100, 200, 250, 500, 1000\}\)</span>; <span class="math inline">\(k \in \{2, 3, 4\}\)</span>.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(k^2 n_1\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(n_1 = 1000\)</span>, <span class="math inline">\(k = 2\)</span>: <strong>4000</strong> observations.</p>
+<p><strong>Feedback.</strong> Since <span class="math inline">\(SE = Std/\sqrt{n}\)</span>, making the SE <span class="math inline">\(k\)</span> times smaller needs <span class="math inline">\(k^2\)</span> times as many observations. The trap is to multiply <span class="math inline">\(n\)</span> by <span class="math inline">\(k\)</span>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/ch04.html" class="pagination-link" aria-label="Comparison and Correlation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Comparison and Correlation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/ch06.html" class="pagination-link" aria-label="Testing Hypotheses">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Testing Hypotheses</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

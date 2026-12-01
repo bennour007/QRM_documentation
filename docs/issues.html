@@ -72,6 +72,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -144,8 +173,50 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./chapters/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Comparison and Correlation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Generalizing from Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Testing Hypotheses</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simple Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Complicated Patterns and Messy Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Generalizing Results of a Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./chapters/ch0N_proposals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Questions-only proposals (pilot)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questions-only proposals (pilot)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -179,6 +250,13 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#chapter-1-origins-of-data" id="toc-chapter-1-origins-of-data" class="nav-link" data-scroll-target="#chapter-1-origins-of-data">Chapter 1: Origins of Data</a></li>
   <li><a href="#chapter-2-preparing-data-for-analysis" id="toc-chapter-2-preparing-data-for-analysis" class="nav-link" data-scroll-target="#chapter-2-preparing-data-for-analysis">Chapter 2: Preparing Data for Analysis</a></li>
   <li><a href="#chapter-3-exploratory-data-analysis" id="toc-chapter-3-exploratory-data-analysis" class="nav-link" data-scroll-target="#chapter-3-exploratory-data-analysis">Chapter 3: Exploratory Data Analysis</a></li>
+  <li><a href="#chapter-4-comparison-and-correlation" id="toc-chapter-4-comparison-and-correlation" class="nav-link" data-scroll-target="#chapter-4-comparison-and-correlation">Chapter 4: Comparison and Correlation</a></li>
+  <li><a href="#chapter-5-generalizing-from-data" id="toc-chapter-5-generalizing-from-data" class="nav-link" data-scroll-target="#chapter-5-generalizing-from-data">Chapter 5: Generalizing from Data</a></li>
+  <li><a href="#chapter-6-testing-hypotheses" id="toc-chapter-6-testing-hypotheses" class="nav-link" data-scroll-target="#chapter-6-testing-hypotheses">Chapter 6: Testing Hypotheses</a></li>
+  <li><a href="#chapter-7-simple-regression" id="toc-chapter-7-simple-regression" class="nav-link" data-scroll-target="#chapter-7-simple-regression">Chapter 7: Simple Regression</a></li>
+  <li><a href="#chapter-8-complicated-patterns-and-messy-data" id="toc-chapter-8-complicated-patterns-and-messy-data" class="nav-link" data-scroll-target="#chapter-8-complicated-patterns-and-messy-data">Chapter 8: Complicated Patterns and Messy Data</a></li>
+  <li><a href="#chapter-9-generalizing-results-of-a-regression" id="toc-chapter-9-generalizing-results-of-a-regression" class="nav-link" data-scroll-target="#chapter-9-generalizing-results-of-a-regression">Chapter 9: Generalizing Results of a Regression</a></li>
+  <li><a href="#chapter-10-multiple-linear-regression" id="toc-chapter-10-multiple-linear-regression" class="nav-link" data-scroll-target="#chapter-10-multiple-linear-regression">Chapter 10: Multiple Linear Regression</a></li>
   </ul>
 </nav>
     </div>
@@ -305,6 +383,318 @@ ul.task-list li input[type="checkbox"] {
 <li>DE1–DE5 are hands-on. Their principles appear in 03.13 and 03.16 (DE1–2), 03.36 and 03.41 (DE3–4), and 03.48 (DE5).</li>
 <li>No numeric question on normal tail shares, because the book’s figure is imprecise.</li>
 <li>No question on the slides’ violin-plot labels (“95% confidence interval”), which the book does not explain.</li>
+</ul>
+</section>
+<section id="chapter-4-comparison-and-correlation" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-4-comparison-and-correlation">Chapter 4: Comparison and Correlation</h2>
+<p><em>Rebuilt when the chapter was added to the repository; the original list was not saved. Check it against the chapter.</em></p>
+<p><strong>Pools smaller than 20 versions</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">04.02 (10), 04.03 (12), 04.10 (12), 04.25 (9), 04.33 (12), 04.34 (9).</label></li>
+</ul>
+<p><strong>Changes from the proposal</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">04.29 uses two contexts (hotels, used cars), each with its own correct statements (40 versions).</label></li>
+</ul>
+<p><strong>Slides and book disagree (the questions follow the book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Management scores: the slides give a median of 3 and a standard deviation of 0.7; the book gives 2.9 and 0.6.</label></li>
+<li><label><input type="checkbox">Mean management score: 3.18 in the slides, 3.19 in the book.</label></li>
+<li><label><input type="checkbox">The table of correlations by industry differs between the slides and the book.</label></li>
+<li><label><input type="checkbox">Bin scatter: the slides place the first size bin at 120 employees, the book at 150.</label></li>
+</ul>
+<p><strong>Possible source errors (check against the printed book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Bk 4.6: “qualitative” should be “quantitative” in the sentence on where covariance and correlation make most sense (04.31 follows the corrected reading).</label></li>
+<li><label><input type="checkbox">Bk 4.U1: check the century given for Bayes.</label></li>
+</ul>
+<p><strong>Open decision</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">04.41 (log differences) overlaps with Chapter 8 (08.04, 08.05). Keep it in Chapter 4 or drop it.</label></li>
+</ul>
+<p><strong>Calculator needed</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">04.06, 04.12, 04.26, 04.27.</label></li>
+</ul>
+</section>
+<section id="chapter-5-generalizing-from-data" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-5-generalizing-from-data">Chapter 5: Generalizing from Data</h2>
+<p><strong>Pools smaller than 20 versions</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Add scenarios or lower the version count for: 05.02 (10), 05.04 (5), 05.22 (12), 05.23 (12).</label></li>
+</ul>
+<p><strong>Changes from the proposal</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">05.22 was redesigned from “high or low external validity?” into “which of two situations has higher external validity?”. Absolute high/low judgements were not clear-cut; comparisons are.</label></li>
+<li><label><input type="checkbox">05.07 grew to 120 versions (3 variants) and 05.27 to 40 (2 variants).</label></li>
+</ul>
+<p><strong>Slides and book disagree (the questions follow the book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Simulation sample size: the book uses samples of 1000 (and 500) days; slides 19–21 use 900 days.</label></li>
+<li><label><input type="checkbox">Slide 22 shows kernel densities for N = 500 and 1000; the book shows histograms.</label></li>
+</ul>
+<p><strong>Judgement-based items (check that they match your teaching)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">05.04: what Chile’s unemployment, Vietnam’s GDP or all Indian firms “represent”.</label></li>
+<li><label><input type="checkbox">05.05: a CI with all countries is meaningful for the general pattern.</label></li>
+<li><label><input type="checkbox">05.22, 05.23: example situations for external validity.</label></li>
+</ul>
+<p><strong>Content beyond the source (check)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">05.18 uses perfect-square sample sizes so students can compute without a calculator; not from the book.</label></li>
+<li><label><input type="checkbox">05.27: the LLN/CLT appear only in Under the Hood 5.U1. Keep it Hard, or drop it if you don’t teach that section.</label></li>
+</ul>
+<p><strong>Calculator needed</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">05.09, 05.12, 05.20 (05.18 is designed to be done without one).</label></li>
+</ul>
+<p><strong>Excluded on purpose</strong></p>
+<ul>
+<li>DE1–DE5 are hands-on. Their principles appear in 05.10 (simulation), 05.19 (comparing SEs across groups), 05.20 (CI of a proportion) and 05.26 (case study).</li>
+</ul>
+</section>
+<section id="chapter-6-testing-hypotheses" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-6-testing-hypotheses">Chapter 6: Testing Hypotheses</h2>
+<p><strong>Pools smaller than 20 versions</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">06.12 (6), 06.26 (14), 06.09 (16), 06.31 (16).</label></li>
+</ul>
+<p><strong>Changes from the proposal</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Pools enlarged: 06.02 (100), 06.03 (20 scenarios), 06.08 (6 contexts, 24), 06.09 (8 contexts, 16), 06.26 (14 practices), 06.30 (4 correct / 4 wrong, 48).</label></li>
+<li><label><input type="checkbox">06.10: “size” and “level of significance” merged into one concept (they are too close to separate cleanly); “critical value” added as the third concept (120 versions).</label></li>
+<li><label><input type="checkbox">06.15: negative stem (“does not mean”) turned into a positive one; p drawn from 5 values (150 versions).</label></li>
+<li><label><input type="checkbox">06.19: SE generated with the correct formula (see source errors below).</label></li>
+<li><label><input type="checkbox">06.23: answer in percent, fixed list of m, so no calculator is needed (24 versions).</label></li>
+<li><label><input type="checkbox">New questions beyond the proposal: 06.31 (Type-I/II), 06.32 (not rejecting), 06.33 (16 retailers), 06.34 (why 2 means 5%).</label></li>
+</ul>
+<p><strong>Source errors (book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">PQ14: the SE of the difference, 0.000021, equals the sum of the two SEs (0.0000100 + 0.0000114). The correct SE is about 0.0000152, giving t of about 1.98 (two-sided p about 0.048) instead of 1.43.</label></li>
+<li><label><input type="checkbox">PQ15: a two-sided p of 0.07 matches neither t = 1.43 (p about 0.15) nor t = 1.98 (p about 0.048).</label></li>
+<li><label><input type="checkbox">Bk 6.B1: the two-sided p-value is reported as 0.0000. With 13/2519 days and SE 0.0014, t is about -3.4 and p about 0.0007. The decision (reject) does not change.</label></li>
+</ul>
+<p><strong>Slides and book disagree (the questions follow the book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">S41 calls the p-value the “probability of avoiding FP”; the book defines it as the smallest level at which we can reject.</label></li>
+<li><label><input type="checkbox">S40 lists the critical value among what the p-value depends on; the book says the test statistic and its sampling distribution.</label></li>
+<li><label><input type="checkbox">S43–44 allow 10–15% levels for a “proof of concept”; the book insists on the 5% or 1% convention. No question asks students to choose a level.</label></li>
+<li><label><input type="checkbox">S58: Bonferroni appears only in the slides (06.23). Its “strict criteria 0.1–0.5%” differs from the book’s “1% or lower”. Typo: “two strict” should be “too strict”.</label></li>
+<li><label><input type="checkbox">S59 says not to worry about testing with millions of observations; the book adds the rare-events caveat (06.19, 06.28 follow the book).</label></li>
+</ul>
+<p><strong>Judgement-based items (check that they match your teaching)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">06.03: wording of the scenarios (“differ” = two-sided; “more”, “below” = one-sided).</label></li>
+<li><label><input type="checkbox">06.26: classification of the practices.</label></li>
+<li><label><input type="checkbox">06.08, 06.09: the campaign context is one-sided (PQ11).</label></li>
+</ul>
+<p><strong>Content beyond the source (check)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">06.11: “a lower critical value increases power” is inferred from Bk 6.4 (lenient critical value makes rejecting easier); “smaller spread” comes from S37.</label></li>
+<li><label><input type="checkbox">06.19: the SE formula for the difference of two proportions is not taught (Bk 6.3 says software has it); students get the SE as given.</label></li>
+<li><label><input type="checkbox">06.34: the standard-normal tail argument is in the book, but at a technical level.</label></li>
+</ul>
+<p><strong>Calculator needed</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">06.06, 06.19, 06.22.</label></li>
+</ul>
+<p><strong>Excluded on purpose</strong></p>
+<ul>
+<li>DE1–DE5 are hands-on; their principles appear in 06.21, 06.29 and 06.33.</li>
+<li>PQ11’s “which error has more severe business consequences?” is a judgement question.</li>
+</ul>
+</section>
+<section id="chapter-7-simple-regression" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-7-simple-regression">Chapter 7: Simple Regression</h2>
+<p><strong>Pools smaller than 20 versions</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">07.04 (12), 07.38 (12).</label></li>
+</ul>
+<p><strong>Changes from the proposal</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">The questions-only pilot proposal (15 questions) was expanded to 39 with the book and slides, and renumbered in topic order. Proposal to final IDs: 01 to 05, 02 to 07, 03 to 17, 04 to 18, 05 to 15, 06 to 11, 07 to 28, 08 to 26, 09 to 31, 10 to 32, 11 to 33, 12 to 36, 13 to 37, 14 to 12, 15 to 13.</label></li>
+<li><label><input type="checkbox">Source numbers use the printed slide numbers (n / 57); the PDF repeats some slides, so its page numbers differ.</label></li>
+</ul>
+<p><strong>Slides and book disagree (the questions follow the book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">The title slide says “Chapter 06: Hypotheses testing”.</label></li>
+<li><label><input type="checkbox">S31 gives hotel prices in EUR; the book uses US dollars.</label></li>
+<li><label><input type="checkbox">S24: broken LaTeX in the slide text.</label></li>
+</ul>
+<p><strong>Possible source errors (check against the printed book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Table 7.1 predicted prices (116.17 at 1.1 miles, 117.61 at 1.0 mile) imply an intercept of about 132.0 and a slope of about <span class="math inline">\(-14.4\)</span>; the text says 133 and <span class="math inline">\(-14\)</span>. 07.23 states its own coefficients, so it is not affected.</label></li>
+<li><label><input type="checkbox">Bk 7.10: “<span class="math inline">\(Var[\hat\alpha + \hat\beta x] = \hat\beta\, Var[x]\)</span>” is missing a square (should be <span class="math inline">\(\hat\beta^2\)</span>); may be an extraction artefact.</label></li>
+<li><label><input type="checkbox">Bk 7.U1: the determinant line shows <span class="math inline">\(\bar{x}\)</span> where <span class="math inline">\(\bar{x}^2\)</span> is needed; may be an extraction artefact. Not tested.</label></li>
+</ul>
+<p><strong>Judgement-based items (check that they match your teaching)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">07.04: classification of <span class="math inline">\(a + b\ln x\)</span> and <span class="math inline">\(a + b/x\)</span> as parametric (linear in coefficients).</label></li>
+<li><label><input type="checkbox">07.26: “systematically positive in some ranges and negative in others” generalizes the book’s hotel example.</label></li>
+<li><label><input type="checkbox">07.38: classification of the scenarios.</label></li>
+</ul>
+<p><strong>Content beyond the source (check)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">07.18: hand computation with small integer data (the book leaves the computation to software).</label></li>
+<li><label><input type="checkbox">07.25: the option “Neither: <span class="math inline">\(x_0\)</span> is a value in the data”.</label></li>
+<li><label><input type="checkbox">07.34: “<span class="math inline">\(\hat\delta = 1/\hat\beta\)</span>” as a distractor follows from the book’s formula, but is not stated there.</label></li>
+</ul>
+<p><strong>Calculator needed</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">07.09, 07.18, 07.20, 07.23, 07.29, 07.32, 07.33.</label></li>
+</ul>
+<p><strong>Excluded on purpose</strong></p>
+<ul>
+<li>DE1–DE5 are hands-on; their principles appear in 07.08, 07.24 and 07.38.</li>
+<li>The derivations in Under the Hood 7.U1–7.U2 (only their results are tested, in 07.19).</li>
+<li>The data-visualization discussion of Figure 7.7 (graph layers) and the predictive vs causal uses of regression (S6).</li>
+</ul>
+</section>
+<section id="chapter-8-complicated-patterns-and-messy-data" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-8-complicated-patterns-and-messy-data">Chapter 8: Complicated Patterns and Messy Data</h2>
+<p><strong>Pools smaller than 20 versions</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">08.02 (12), 08.29 (12), 08.31 (14), 08.32 (12), 08.38 (10).</label></li>
+</ul>
+<p><strong>Changes from the proposal</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">The questions-only pilot proposal (13 questions) was expanded to 39 and renumbered in topic order. Proposal to final IDs: 01 to 03, 02 to 08, 03 to 09, 04 to 10, 05 to 11, 06 to 17, 07 to 19, 08 to 23, 09 to 24, 10 to 28, 11 to 31, 12 to 32, 13 to 37.</label></li>
+<li><label><input type="checkbox">08.32 grew from 4 to 12 versions (12 scenarios with a fixed role of the noisy variable).</label></li>
+<li><label><input type="checkbox">Source numbers use the printed slide numbers (n / 75).</label></li>
+</ul>
+<p><strong>Slides and book disagree (the questions follow the book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">The title slide says “Chapter 06: Hypotheses testing”.</label></li>
+<li><label><input type="checkbox">S20–21 give the level–log regression as <span class="math inline">\(116.29 - 28.30 \ln(distance)\)</span> and the log–log as <span class="math inline">\(4.70 - 0.25 \ln(distance)\)</span>; S22 and the book (Table 8.1) give 112.42 / <span class="math inline">\(-24.77\)</span> and 4.66 / <span class="math inline">\(-0.22\)</span>.</label></li>
+<li><label><input type="checkbox">S42: the countries with the shortest lives are “about 11–17 years” below; the book says 18, 15 and 12 years.</label></li>
+<li><label><input type="checkbox">S60: “on average <span class="math inline">\(\beta^*\)</span> is closer to zero” should be <span class="math inline">\(\beta\)</span> (the slope with error). S61: “<span class="math inline">\(\alpha^*\)</span> is also biased” should be <span class="math inline">\(\alpha\)</span>.</label></li>
+<li><label><input type="checkbox">S17 suggests <span class="math inline">\(\ln(x+1)\)</span> may be fine when x is zero or large; the book does not discuss it. 08.07 uses “a good solution in principle for any variable” as a distractor, in line with the slide’s “not a good solution in principle”.</label></li>
+</ul>
+<p><strong>Possible source errors (check against the printed book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Bk 8.6: “<span class="math inline">\(\alpha_2 = \alpha_1 + \beta_1 k\)</span>”. For connected segments it should be <span class="math inline">\(\alpha_2 = \alpha_1 + (\beta_1 - \beta_2)k\)</span>. 08.20 uses the connected-segment logic, not this formula.</label></li>
+<li><label><input type="checkbox">Bk 8.B2: the quadratic turning point at ln GDP per capita of 14.3 is about 1.6 million thousand dollars, which is 1.6 billion dollars per capita, not “USD 1.6 trillion”.</label></li>
+<li><label><input type="checkbox">Bk 8.3: the transformation “<span class="math inline">\(y/(y - \bar{y})\)</span>” looks wrong (perhaps <span class="math inline">\((y - \bar{y})/\bar{y}\)</span> is meant); may be an extraction artefact. Not tested.</label></li>
+<li><label><input type="checkbox">Figure references: Bk 8.A1 “Figures 8.1a and 8.2b” should be 8.1b; Bk 8.B2 “Figure 8.4b” should be Figure 8.5.</label></li>
+</ul>
+<p><strong>Judgement-based items (check that they match your teaching)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">08.02, 08.29, 08.31, 08.32, 08.38: classification of the scenarios.</label></li>
+<li><label><input type="checkbox">08.19: assumes slopes reported per segment, as in the book; some software reports differences from a reference segment.</label></li>
+<li><label><input type="checkbox">08.37: the reading “the association is stronger in larger firms” in the feedback.</label></li>
+</ul>
+<p><strong>Content beyond the source (check)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">08.04: exact computations (<span class="math inline">\(e^d - 1\)</span>, <span class="math inline">\(\ln(1 + D/100)\)</span>), based on Under the Hood 8.U1.</label></li>
+<li><label><input type="checkbox">08.20, 08.22, 08.23: numeric versions of the spline and quadratic formulae.</label></li>
+<li><label><input type="checkbox">08.33: numeric version of the attenuation formula (Bk 8.U2).</label></li>
+</ul>
+<p><strong>Calculator needed</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">08.04, 08.13, 08.22, 08.23, 08.33 (08.20 can be done by hand).</label></li>
+</ul>
+<p><strong>Excluded on purpose</strong></p>
+<ul>
+<li>DE1–DE5 are hands-on; their principles appear in 08.14, 08.16, 08.25 and 08.26.</li>
+<li>The derivations in Under the Hood 8.U2 (only their results are tested, in 08.32–08.34).</li>
+</ul>
+</section>
+<section id="chapter-9-generalizing-results-of-a-regression" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-9-generalizing-results-of-a-regression">Chapter 9: Generalizing Results of a Regression</h2>
+<p><strong>Pools smaller than 20 versions</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">09.02 (12), 09.07 (10), 09.08 (6), 09.15 (10), 09.18 (16), 09.23 (10), 09.33 (7).</label></li>
+</ul>
+<p><strong>Changes from the proposal</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">The questions-only pilot proposal (11 questions) was expanded to 34 and renumbered in topic order. Proposal to final IDs: 01 to 04, 02 to 08, 03 to 09, 04 to 12, 05 to 13, 06 to 18, 07 to 22, 08 to 11, 09 to 21, 10 to 19, 11 to 25.</label></li>
+<li><label><input type="checkbox">09.18 grew from 6 to 16 versions (8 contexts).</label></li>
+<li><label><input type="checkbox">Source numbers use the printed slide numbers (n / 47).</label></li>
+</ul>
+<p><strong>Slides and book disagree (the questions follow the book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">S31: “we cannot say for sure that the price–distance patterns are different” for the November weekday vs weekend. The book reports a test with p = 0.035, so equality is rejected at 5% (09.31 follows the book).</label></li>
+<li><label><input type="checkbox">S29: the intercept 5.02 is read as “151.41 euro (exp(5.02)) at the city center”. The book says log–level intercepts have no good interpretation, prices are in dollars, and exp(mean ln price) is not the mean price (Bk 8.2).</label></li>
+<li><label><input type="checkbox">S36: top code $2,884.6 and 2.5% of earnings, and 316,408 observations; the book has $2,285, 5% of market analysts, and 317,056 observations.</label></li>
+<li><label><input type="checkbox">S40: the market analyst slide says “female CS employee” (copy error).</label></li>
+<li><label><input type="checkbox">S45: the coefficient and t-statistic are shown without the minus sign (0.11, 1.8).</label></li>
+<li><label><input type="checkbox">S46–47 stars: *** p&lt;0.01, ** p&lt;0.05, * p&lt;0.1; the book uses ** p&lt;0.01, * p&lt;0.05. 09.28 follows the book.</label></li>
+</ul>
+<p><strong>Possible source errors (check against the printed book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Bk 9.B1 (and S29, S31): “<span class="math inline">\(-0.31\)</span> log units or 36% (exp(0.31) <span class="math inline">\(-\)</span> 1) cheaper”. Exactly, <span class="math inline">\(e^{-0.31} - 1 = -27\)</span>%, so hotels 1 mile farther away are about 27% cheaper (36% is how much more expensive the closer hotel is). The same applies to “0.44 log units or 55%” (should be 36% cheaper) and to Table 9.5’s “35 percent”. 09.33 avoids exact conversion and uses the log approximation.</label></li>
+<li><label><input type="checkbox">Bk 9.A4: “with SE of 0.6” should be 0.06.</label></li>
+<li><label><input type="checkbox">Bk 9.B1: “we re-estimated the same three regressions” should be four.</label></li>
+<li><label><input type="checkbox">Bk 9.6: “testing <span class="math inline">\(H_0: \hat\beta = 0\)</span>” should be about the true value, <span class="math inline">\(\beta_{true}\)</span>.</label></li>
+<li><label><input type="checkbox">Bk 9.U3, eq. 9.25: “<span class="math inline">\(\sqrt{Var[\bar{x}]/n}\)</span>” should be <span class="math inline">\(\sqrt{Var[x]/n}\)</span>; may be an extraction artefact.</label></li>
+</ul>
+<p><strong>Judgement-based items (check that they match your teaching)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">09.07, 09.15, 09.23: classification of the scenarios.</label></li>
+<li><label><input type="checkbox">09.12: the explanation via the line pivoting around <span class="math inline">\((\bar{x}, \bar{y})\)</span> is ours, consistent with the formula.</label></li>
+</ul>
+<p><strong>Content beyond the source (check)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">09.25: SE of the difference of two coefficients from independent samples, <span class="math inline">\(\sqrt{s_1^2 + s_2^2}\)</span>. The book says software does this; the formula is not in the book.</label></li>
+<li><label><input type="checkbox">09.24: applying the one-sided test to the case study (<span class="math inline">\(p = 0.07\)</span> two-sided, so 0.035 one-sided) is ours; the book does not do it.</label></li>
+<li><label><input type="checkbox">09.14: numeric use of the simple SE and SPE formulae.</label></li>
+</ul>
+<p><strong>Calculator needed</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">09.05, 09.09, 09.14, 09.19, 09.25.</label></li>
+</ul>
+<p><strong>Excluded on purpose</strong></p>
+<ul>
+<li>DE1–DE5 are hands-on; their principles appear in 09.16, 09.26 and 09.31–09.33.</li>
+<li>The derivations in Under the Hood 9.U2–9.U4 (only their results are tested, in 09.34).</li>
+</ul>
+</section>
+<section id="chapter-10-multiple-linear-regression" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-10-multiple-linear-regression">Chapter 10: Multiple Linear Regression</h2>
+<p><strong>Pools smaller than 20 versions</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">10.07 (18), 10.27 (10).</label></li>
+</ul>
+<p><strong>Changes from the proposal</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">The questions-only pilot proposal (15 questions) was expanded to 35 and renumbered in topic order. Proposal to final IDs: 01 to 11, 02 to 05, 03 to 06, 04 to 07, 05 to 21, 06 to 30, 07 to 31, 08 to 29, 09 to 26, 10 to 08, 11 to 09, 12 to 03, 13 to 14, 14 to 04, 15 to 25.</label></li>
+<li><label><input type="checkbox">10.07 grew from 4 to 18 versions (6 sign combinations <span class="math inline">\(\times\)</span> 3 contexts, including zero cases).</label></li>
+<li><label><input type="checkbox">10.21 asks for group averages instead of a verbal interpretation of the coefficients (PQ4–PQ5); the feedback interprets <span class="math inline">\(\beta_3\)</span>.</label></li>
+<li><label><input type="checkbox">Source numbers use the printed slide numbers (n / 75).</label></li>
+</ul>
+<p><strong>Slides and book disagree (the questions follow the book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">S21: “No fear of multicollinearity” with polynomials. The book says polynomial terms are often highly correlated, with large SEs (10.16 follows the book).</label></li>
+<li><label><input type="checkbox">S24: sample “age between 15 to 65”; the book uses age 24–65.</label></li>
+<li><label><input type="checkbox">S68: R-squared 0.56; the book says 0.55.</label></li>
+<li><label><input type="checkbox">S73–74: rules of thumb for the number of variables by sample size, BIC, and “do not use adjusted R-squared” appear only in the slides; not tested.</label></li>
+</ul>
+<p><strong>Possible source errors (check against the printed book)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Eq. 10.14: “<span class="math inline">\(\beta_3 x_3 x_2\)</span>” should be <span class="math inline">\(\beta_3 x_1 x_2\)</span>.</label></li>
+<li><label><input type="checkbox">Table 10.3 note: “Column (3): the reference category is Professional or PhD”. Column (3) includes ed_Profess and ed_MA, so the reference is PhD, as the text says.</label></li>
+<li><label><input type="checkbox">Bk 10.A5: the description “a little less than 10% between ages 25 and 30 … 22% by age 50” refers to Figure 10.2b (polynomial), not 10.2a.</label></li>
+<li><label><input type="checkbox">Bk 10.B1: Table 10.6 note says N = 217; the figure note says N = 207. Also, the comparison list is in Chapter 7, Section 7.A3, not “Section 4.U1”.</label></li>
+</ul>
+<p><strong>Judgement-based items (check that they match your teaching)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">10.27: classification of good and bad controls (items 9 and 10 go beyond the book’s examples).</label></li>
+<li><label><input type="checkbox">10.29: the reading of the two estimates as robust (PQ8 asks for pros and cons; we added a judgement).</label></li>
+</ul>
+<p><strong>Content beyond the source (check)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">10.09: uses the omitted variable formula backwards to infer <span class="math inline">\(\delta\)</span> (PQ11 asks for it; the book does not show the step).</label></li>
+<li><label><input type="checkbox">10.12: numeric use of the simple SE formula with <span class="math inline">\(R_k^2\)</span>.</label></li>
+<li><label><input type="checkbox">10.34 feedback: exact conversion of the residual (<span class="math inline">\(e^{-0.565} - 1 \approx -43\)</span>%).</label></li>
+</ul>
+<p><strong>Calculator needed</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">10.06, 10.09, 10.12, 10.14, 10.22.</label></li>
+</ul>
+<p><strong>Excluded on purpose</strong></p>
+<ul>
+<li>DE1–DE5 are hands-on; their principles appear in 10.19, 10.23, 10.28 and 10.34.</li>
+<li>Interactions of two continuous variables beyond 10.25 (S48), and the full fourth-order polynomial interaction (Eq. 10.20), which is only shown graphically.</li>
 </ul>
 
 
@@ -714,7 +1104,7 @@ ul.task-list li input[type="checkbox"] {
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./chapters/ch0N_proposals.html" class="pagination-link" aria-label="Questions-only proposals (pilot)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Questions-only proposals (pilot)</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questions-only proposals (pilot)</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

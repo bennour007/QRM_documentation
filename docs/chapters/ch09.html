@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Generalizing Results of a Regression – Quantitative Research Methods: Question Bank</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/ch10.html" rel="next">
+<link href="../chapters/ch08.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-66c9649715f74f1e4324758aa2390964.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ch09.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Generalizing Results of a Regression</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Quantitative Research Methods: Question Bank</a> 
+        <div class="sidebar-tools-main">
+    <a href="../Quantitative-Research-Methods--Question-Bank.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introductory details</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conventions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1: Origins of Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparing Data for Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exploratory Data Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Comparison and Correlation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Generalizing from Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Testing Hypotheses</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simple Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Complicated Patterns and Messy Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch09.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Generalizing Results of a Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch0N_proposals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questions-only proposals (pilot)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../issues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Open Issues to check and rectify</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary"><span class="header-section-number">9.1</span> Summary</a></li>
+  <li><a href="#a.-generalizing-regression-results" id="toc-a.-generalizing-regression-results" class="nav-link" data-scroll-target="#a.-generalizing-regression-results"><span class="header-section-number">9.2</span> A. Generalizing regression results</a>
+  <ul class="collapse">
+  <li><a href="#easy-two-steps-of-generalizing-regression-results" id="toc-easy-two-steps-of-generalizing-regression-results" class="nav-link" data-scroll-target="#easy-two-steps-of-generalizing-regression-results">09.01.Easy: Two steps of generalizing regression results</a></li>
+  <li><a href="#medium-statistical-inference-or-external-validity" id="toc-medium-statistical-inference-or-external-validity" class="nav-link" data-scroll-target="#medium-statistical-inference-or-external-validity">09.02.Medium: Statistical inference or external validity?</a></li>
+  </ul></li>
+  <li><a href="#b.-standard-errors-and-confidence-intervals-of-coefficients" id="toc-b.-standard-errors-and-confidence-intervals-of-coefficients" class="nav-link" data-scroll-target="#b.-standard-errors-and-confidence-intervals-of-coefficients"><span class="header-section-number">9.3</span> B. Standard errors and confidence intervals of coefficients</a>
+  <ul class="collapse">
+  <li><a href="#easy-se-and-ci-of-the-slope" id="toc-easy-se-and-ci-of-the-slope" class="nav-link" data-scroll-target="#easy-se-and-ci-of-the-slope">09.03.Easy: SE and CI of the slope</a></li>
+  <li><a href="#medium-what-makes-sehatbeta-larger-or-smaller" id="toc-medium-what-makes-sehatbeta-larger-or-smaller" class="nav-link" data-scroll-target="#medium-what-makes-sehatbeta-larger-or-smaller">09.04.Medium: What makes <span class="math inline">\(SE(\hat\beta)\)</span> larger or smaller</a></li>
+  <li><a href="#medium-se-of-the-slope-from-the-simple-formula" id="toc-medium-se-of-the-slope-from-the-simple-formula" class="nav-link" data-scroll-target="#medium-se-of-the-slope-from-the-simple-formula">09.05.Medium: SE of the slope from the simple formula</a></li>
+  <li><a href="#medium-heteroskedasticity-and-robust-se" id="toc-medium-heteroskedasticity-and-robust-se" class="nav-link" data-scroll-target="#medium-heteroskedasticity-and-robust-se">09.06.Medium: Heteroskedasticity and robust SE</a></li>
+  <li><a href="#medium-homoskedastic-or-heteroskedastic" id="toc-medium-homoskedastic-or-heteroskedastic" class="nav-link" data-scroll-target="#medium-homoskedastic-or-heteroskedastic">09.07.Medium: Homoskedastic or heteroskedastic?</a></li>
+  <li><a href="#easy-which-ci-is-narrower" id="toc-easy-which-ci-is-narrower" class="nav-link" data-scroll-target="#easy-which-ci-is-narrower">09.08.Easy: Which CI is narrower?</a></li>
+  <li><a href="#medium-ci-bounds-for-hatbeta" id="toc-medium-ci-bounds-for-hatbeta" class="nav-link" data-scroll-target="#medium-ci-bounds-for-hatbeta">09.09.Medium: CI bounds for <span class="math inline">\(\hat\beta\)</span></a></li>
+  <li><a href="#medium-case-study-ci-of-the-gender-gap" id="toc-medium-case-study-ci-of-the-gender-gap" class="nav-link" data-scroll-target="#medium-case-study-ci-of-the-gender-gap">09.10.Medium: Case study: CI of the gender gap</a></li>
+  <li><a href="#medium-interpret-a-gender-coefficient-and-its-ci" id="toc-medium-interpret-a-gender-coefficient-and-its-ci" class="nav-link" data-scroll-target="#medium-interpret-a-gender-coefficient-and-its-ci">09.11.Medium: Interpret a gender coefficient and its CI</a></li>
+  </ul></li>
+  <li><a href="#c.-intervals-for-predicted-values" id="toc-c.-intervals-for-predicted-values" class="nav-link" data-scroll-target="#c.-intervals-for-predicted-values"><span class="header-section-number">9.4</span> C. Intervals for predicted values</a>
+  <ul class="collapse">
+  <li><a href="#medium-the-ci-of-haty-is-narrowest-near-barx" id="toc-medium-the-ci-of-haty-is-narrowest-near-barx" class="nav-link" data-scroll-target="#medium-the-ci-of-haty-is-narrowest-near-barx">09.12.Medium: The CI of <span class="math inline">\(\hat{y}\)</span> is narrowest near <span class="math inline">\(\bar{x}\)</span></a></li>
+  <li><a href="#medium-prediction-interval-vs-ci-of-haty" id="toc-medium-prediction-interval-vs-ci-of-haty" class="nav-link" data-scroll-target="#medium-prediction-interval-vs-ci-of-haty">09.13.Medium: Prediction interval vs CI of <span class="math inline">\(\hat{y}\)</span></a></li>
+  <li><a href="#hard-se-of-haty-and-standard-prediction-error" id="toc-hard-se-of-haty-and-standard-prediction-error" class="nav-link" data-scroll-target="#hard-se-of-haty-and-standard-prediction-error">09.14.Hard: SE of <span class="math inline">\(\hat{y}\)</span> and standard prediction error</a></li>
+  <li><a href="#medium-ci-of-the-predicted-value-or-prediction-interval" id="toc-medium-ci-of-the-predicted-value-or-prediction-interval" class="nav-link" data-scroll-target="#medium-ci-of-the-predicted-value-or-prediction-interval">09.15.Medium: CI of the predicted value or prediction interval?</a></li>
+  <li><a href="#medium-case-study-comparing-functional-forms-with-ci-bands" id="toc-medium-case-study-comparing-functional-forms-with-ci-bands" class="nav-link" data-scroll-target="#medium-case-study-comparing-functional-forms-with-ci-bands">09.16.Medium: Case study: comparing functional forms with CI bands</a></li>
+  <li><a href="#hard-case-study-from-age-differences-to-careers" id="toc-hard-case-study-from-age-differences-to-careers" class="nav-link" data-scroll-target="#hard-case-study-from-age-differences-to-careers">09.17.Hard: Case study: from age differences to careers</a></li>
+  </ul></li>
+  <li><a href="#d.-testing-hypotheses-about-coefficients" id="toc-d.-testing-hypotheses-about-coefficients" class="nav-link" data-scroll-target="#d.-testing-hypotheses-about-coefficients"><span class="header-section-number">9.5</span> D. Testing hypotheses about coefficients</a>
+  <ul class="collapse">
+  <li><a href="#easy-false-positive-or-false-negative-for-h_0-beta-0" id="toc-easy-false-positive-or-false-negative-for-h_0-beta-0" class="nav-link" data-scroll-target="#easy-false-positive-or-false-negative-for-h_0-beta-0">09.18.Easy: False positive or false negative for <span class="math inline">\(H_0: \beta = 0\)</span></a></li>
+  <li><a href="#medium-t-statistic-of-a-slope" id="toc-medium-t-statistic-of-a-slope" class="nav-link" data-scroll-target="#medium-t-statistic-of-a-slope">09.19.Medium: t-statistic of a slope</a></li>
+  <li><a href="#medium-is-the-coefficient-statistically-significant" id="toc-medium-is-the-coefficient-statistically-significant" class="nav-link" data-scroll-target="#medium-is-the-coefficient-statistically-significant">09.20.Medium: Is the coefficient statistically significant?</a></li>
+  <li><a href="#easy-what-p-0.000-means" id="toc-easy-what-p-0.000-means" class="nav-link" data-scroll-target="#easy-what-p-0.000-means">09.21.Easy: What “p = 0.000” means</a></li>
+  <li><a href="#medium-1-vs-5-exploring-vs-proving" id="toc-medium-1-vs-5-exploring-vs-proving" class="nav-link" data-scroll-target="#medium-1-vs-5-exploring-vs-proving">09.22.Medium: 1% vs 5%; exploring vs proving</a></li>
+  <li><a href="#medium-a-more-lenient-or-a-more-conservative-level" id="toc-medium-a-more-lenient-or-a-more-conservative-level" class="nav-link" data-scroll-target="#medium-a-more-lenient-or-a-more-conservative-level">09.23.Medium: A more lenient or a more conservative level?</a></li>
+  <li><a href="#hard-one-sided-test-of-a-regression-coefficient" id="toc-hard-one-sided-test-of-a-regression-coefficient" class="nav-link" data-scroll-target="#hard-one-sided-test-of-a-regression-coefficient">09.24.Hard: One-sided test of a regression coefficient</a></li>
+  <li><a href="#hard-t-statistic-for-the-difference-of-two-coefficients" id="toc-hard-t-statistic-for-the-difference-of-two-coefficients" class="nav-link" data-scroll-target="#hard-t-statistic-for-the-difference-of-two-coefficients">09.25.Hard: t-statistic for the difference of two coefficients</a></li>
+  <li><a href="#hard-comparing-two-coefficients-with-their-cis" id="toc-hard-comparing-two-coefficients-with-their-cis" class="nav-link" data-scroll-target="#hard-comparing-two-coefficients-with-their-cis">09.26.Hard: Comparing two coefficients with their CIs</a></li>
+  <li><a href="#medium-hypotheses-with-more-than-one-coefficient" id="toc-medium-hypotheses-with-more-than-one-coefficient" class="nav-link" data-scroll-target="#medium-hypotheses-with-more-than-one-coefficient">09.27.Medium: Hypotheses with more than one coefficient</a></li>
+  </ul></li>
+  <li><a href="#e.-presenting-regression-results" id="toc-e.-presenting-regression-results" class="nav-link" data-scroll-target="#e.-presenting-regression-results"><span class="header-section-number">9.6</span> E. Presenting regression results</a>
+  <ul class="collapse">
+  <li><a href="#easy-presenting-regression-tables" id="toc-easy-presenting-regression-tables" class="nav-link" data-scroll-target="#easy-presenting-regression-tables">09.28.Easy: Presenting regression tables</a></li>
+  <li><a href="#medium-case-study-reading-a-table-of-three-specifications" id="toc-medium-case-study-reading-a-table-of-three-specifications" class="nav-link" data-scroll-target="#medium-case-study-reading-a-table-of-three-specifications">09.29.Medium: Case study: reading a table of three specifications</a></li>
+  </ul></li>
+  <li><a href="#f.-external-validity" id="toc-f.-external-validity" class="nav-link" data-scroll-target="#f.-external-validity"><span class="header-section-number">9.7</span> F. External validity</a>
+  <ul class="collapse">
+  <li><a href="#easy-data-analysis-to-help-assess-external-validity" id="toc-easy-data-analysis-to-help-assess-external-validity" class="nav-link" data-scroll-target="#easy-data-analysis-to-help-assess-external-validity">09.30.Easy: Data analysis to help assess external validity</a></li>
+  <li><a href="#medium-case-study-hotel-pricedistance-across-dates" id="toc-medium-case-study-hotel-pricedistance-across-dates" class="nav-link" data-scroll-target="#medium-case-study-hotel-pricedistance-across-dates">09.31.Medium: Case study: hotel price–distance across dates</a></li>
+  <li><a href="#medium-case-study-across-cities-and-accommodation-types" id="toc-medium-case-study-across-cities-and-accommodation-types" class="nav-link" data-scroll-target="#medium-case-study-across-cities-and-accommodation-types">09.32.Medium: Case study: across cities and accommodation types</a></li>
+  <li><a href="#medium-interpret-a-spline-coefficient-and-its-ci" id="toc-medium-interpret-a-spline-coefficient-and-its-ci" class="nav-link" data-scroll-target="#medium-interpret-a-spline-coefficient-and-its-ci">09.33.Medium: Interpret a spline coefficient and its CI</a></li>
+  <li><a href="#medium-under-the-hood-lln-clt-degrees-of-freedom" id="toc-medium-under-the-hood-lln-clt-degrees-of-freedom" class="nav-link" data-scroll-target="#medium-under-the-hood-lln-clt-degrees-of-freedom">09.34.Medium: Under the hood: LLN, CLT, degrees of freedom</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Generalizing Results of a Regression</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="summary" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.1</span> Summary</h2>
+<table class="caption-top table">
+<caption>Chapter 9 questions. 7 Easy, 22 Medium, 5 Hard; 27 SC, 2 MC, 5 NUM. Vers. = number of distinct versions the pool can generate (“many” = generated numbers).</caption>
+<colgroup>
+<col style="width: 7%">
+<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 48%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Diff.</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Pat.</th>
+<th style="text-align: left;">Vers.</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">09.01</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Two steps of generalizing regression results</td>
+<td style="text-align: left;">S3–4, Bk 9.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.02</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Statistical inference or external validity?</td>
+<td style="text-align: left;">S3, S25, Bk 9.1, Bk 9.A1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.03</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">SE and CI of the slope</td>
+<td style="text-align: left;">S5, S8, Bk 9.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.04</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">What makes <span class="math inline">\(SE(\hat\beta)\)</span> larger or smaller</td>
+<td style="text-align: left;">PQ1–PQ3, S6–7, Bk 9.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.05</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">SE of the slope from the simple formula</td>
+<td style="text-align: left;">S6, Bk 9.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.06</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Heteroskedasticity and robust SE</td>
+<td style="text-align: left;">S7–8, Bk 9.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.07</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Homoskedastic or heteroskedastic?</td>
+<td style="text-align: left;">S7, Bk 9.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.08</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Which CI is narrower?</td>
+<td style="text-align: left;">PQ4, S9, S11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.09</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">CI bounds for <span class="math inline">\(\hat\beta\)</span></td>
+<td style="text-align: left;">PQ4, S5, S8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.10</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: CI of the gender gap</td>
+<td style="text-align: left;">S38–41, Bk 9.A1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.11</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Interpret a gender coefficient and its CI</td>
+<td style="text-align: left;">PQ11, S38–40, Bk 9.A1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.12</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">The CI of <span class="math inline">\(\hat{y}\)</span> is narrowest near <span class="math inline">\(\bar{x}\)</span></td>
+<td style="text-align: left;">PQ5, S19, Bk 9.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.13</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Prediction interval vs CI of <span class="math inline">\(\hat{y}\)</span></td>
+<td style="text-align: left;">PQ6, S21–23, Bk 9.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.14</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">SE of <span class="math inline">\(\hat{y}\)</span> and standard prediction error</td>
+<td style="text-align: left;">S19, S23, Bk 9.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.15</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">CI of the predicted value or prediction interval?</td>
+<td style="text-align: left;">S17–23, Bk 9.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.16</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: comparing functional forms with CI bands</td>
+<td style="text-align: left;">S43–44, Bk 9.A2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.17</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Case study: from age differences to careers</td>
+<td style="text-align: left;">Bk 9.A2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.18</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">False positive or false negative for <span class="math inline">\(H_0: \beta = 0\)</span></td>
+<td style="text-align: left;">PQ7, PQ8, S10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.19</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">t-statistic of a slope</td>
+<td style="text-align: left;">PQ12, S9, Bk 9.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.20</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Is the coefficient statistically significant?</td>
+<td style="text-align: left;">S11, Bk 9.4, Bk 9.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.21</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">What “p = 0.000” means</td>
+<td style="text-align: left;">PQ12, Bk 9.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.22</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">1% vs 5%; exploring vs proving</td>
+<td style="text-align: left;">PQ9, PQ10, S14, Bk 9.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.23</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">A more lenient or a more conservative level?</td>
+<td style="text-align: left;">S14, Bk 9.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.24</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">One-sided test of a regression coefficient</td>
+<td style="text-align: left;">Bk 9.5, Bk 9.A3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.25</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">t-statistic for the difference of two coefficients</td>
+<td style="text-align: left;">PQ14, PQ15, Bk 9.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.26</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Comparing two coefficients with their CIs</td>
+<td style="text-align: left;">PQ14, PQ15, Bk 9.A3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.27</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Hypotheses with more than one coefficient</td>
+<td style="text-align: left;">Bk 9.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.28</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Presenting regression tables</td>
+<td style="text-align: left;">S46–47, Bk 9.6, Bk 9.A4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.29</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: reading a table of three specifications</td>
+<td style="text-align: left;">S47, Bk 9.A4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.30</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Data analysis to help assess external validity</td>
+<td style="text-align: left;">S25–26, Bk 9.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.31</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: hotel price–distance across dates</td>
+<td style="text-align: left;">S27–32, Bk 9.B1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.32</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Case study: across cities and accommodation types</td>
+<td style="text-align: left;">PQ14, PQ15, Bk 9.B1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">09.33</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Interpret a spline coefficient and its CI</td>
+<td style="text-align: left;">PQ13, Bk 9.B1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09.34</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Under the hood: LLN, CLT, degrees of freedom</td>
+<td style="text-align: left;">S6, Bk 9.U1–9.U4</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a.-generalizing-regression-results" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="a.-generalizing-regression-results"><span class="header-section-number">9.2</span> A. Generalizing regression results</h2>
+<section id="easy-two-steps-of-generalizing-regression-results" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-two-steps-of-generalizing-regression-results">09.01.Easy: Two steps of generalizing regression results</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S3–4, Bk 9.1</p>
+<p><strong>Question:</strong> Which statement about generalizing the results of a regression is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>It has two steps: statistical inference to the general pattern the data represents, and external validity to the situation we care about.</li>
+<li>The CI of a coefficient captures only the uncertainty of statistical inference.</li>
+<li>With lower external validity, the true uncertainty is larger than the CI suggests.</li>
+<li>If external validity is very low, it is best to find out early, before doing the whole analysis.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The CI of a coefficient also captures the uncertainty from external validity.</li>
+<li>With high external validity, there is no need for a CI.</li>
+<li>Statistical inference tells us whether the results hold in another country.</li>
+<li>Only predicted values need generalizing, not coefficients.</li>
+<li>External validity is assessed with the robust SE.</li>
+</ul>
+<p><strong>Feedback.</strong> We generalize both coefficients and predicted values. The CI is the main tool of statistical inference; external validity needs thinking about how the general pattern we care about compares to the one the data represents.</p>
+</section>
+<section id="medium-statistical-inference-or-external-validity" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-statistical-inference-or-external-validity">09.02.Medium: Statistical inference or external validity?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> S3, S25, Bk 9.1, Bk 9.A1</p>
+<p><strong>Template.</strong> <em>[Concern]</em>. Is this a question of statistical inference or of external validity?</p>
+<p><strong>Options (fixed):</strong> Statistical inference · External validity</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>With only 281 market analysts, the estimated gender gap could differ by chance from the gap among all US market analysts in 2014. [Statistical inference]</li>
+<li>Another random sample of CPS respondents would give a somewhat different slope. [Statistical inference]</li>
+<li>The CI of the slope on age is wide because there are few observations. [Statistical inference]</li>
+<li>The spline slopes for ages 20–30 and 30–40 differ in the data but may be equal among all market analysts in 2014. [Statistical inference]</li>
+<li>The bootstrap estimates of the slope range from about <span class="math inline">\(-0.3\)</span> to 0.1. [Statistical inference]</li>
+<li>The quadratic and the spline may be indistinguishable in the population the data represents. [Statistical inference]</li>
+<li>The data is from 2014, but students care about gender gaps in the coming decades. [External validity]</li>
+<li>The data is from the USA, but the student will work in another country. [External validity]</li>
+<li>The hotel regression is for a November weekday, but we want to predict June weekend prices. [External validity]</li>
+<li>The price–distance slope is estimated for Vienna, but we care about Barcelona. [External validity]</li>
+<li>The gender gap among market analysts is used for data scientists. [External validity]</li>
+<li>Results for hotels are applied to apartments. [External validity]</li>
+</ol>
+<p><strong>Feedback.</strong> Statistical inference deals with sampling uncertainty about the general pattern behind the data. External validity deals with differences between that pattern and the one we care about: in time, space or groups.</p>
+</section>
+</section>
+<section id="b.-standard-errors-and-confidence-intervals-of-coefficients" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="b.-standard-errors-and-confidence-intervals-of-coefficients"><span class="header-section-number">9.3</span> B. Standard errors and confidence intervals of coefficients</h2>
+<section id="easy-se-and-ci-of-the-slope" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-se-and-ci-of-the-slope">09.03.Easy: SE and CI of the slope</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S5, S8, Bk 9.2</p>
+<p><strong>Question:</strong> Which statement about the standard error of the slope is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>It measures how much the slope estimate would vary across repeated samples from the same population, or general pattern.</li>
+<li>It can be estimated by bootstrap or by a formula.</li>
+<li>The 95% CI of the slope is <span class="math inline">\(\hat\beta \pm 2SE(\hat\beta)\)</span>.</li>
+<li>A smaller SE means a more precise estimate and a narrower CI.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>It is the standard deviation of the regression residuals.</li>
+<li>It can be estimated only by formula.</li>
+<li>The 95% CI of the slope is <span class="math inline">\(\hat\beta \pm SE(\hat\beta)\)</span>.</li>
+<li>A smaller SE means a wider CI.</li>
+<li>It shows how much y varies around the regression line.</li>
+</ul>
+<p><strong>Feedback.</strong> The SE of <span class="math inline">\(\hat\beta\)</span> is the standard deviation of its sampling distribution, conceptually the same as for any statistic. The 95% CI uses 2 (precisely 1.96) SE on each side.</p>
+</section>
+<section id="medium-what-makes-sehatbeta-larger-or-smaller" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-what-makes-sehatbeta-larger-or-smaller">09.04.Medium: What makes <span class="math inline">\(SE(\hat\beta)\)</span> larger or smaller</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ1–PQ3, S6–7, Bk 9.2</p>
+<p><strong>Question:</strong> Which statements about the SE of the slope in a simple linear regression are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>It is smaller when x is more spread out, since there is more variation in x to compare.</li>
+<li>It is larger when the R-squared is smaller, since the residuals are more spread out.</li>
+<li>It is smaller when there are more observations.</li>
+<li>It depends on the standard deviation of the residuals.</li>
+<li>The robust SE depends on the same three things as the simple formula.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>It is larger when x is more spread out.</li>
+<li>It does not depend on the fit of the regression.</li>
+<li>It is larger when there are more observations.</li>
+<li>It depends only on the number of observations.</li>
+<li>It is smaller when the residuals are more spread out.</li>
+</ul>
+<p><strong>Feedback.</strong> <span class="math inline">\(SE(\hat\beta) = Std[e]/(\sqrt{n}\,Std[x])\)</span>. A better fit (smaller <span class="math inline">\(Std[e]\)</span>), more variation in x and more observations all make the slope more precise.</p>
+</section>
+<section id="medium-se-of-the-slope-from-the-simple-formula" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-se-of-the-slope-from-the-simple-formula">09.05.Medium: SE of the slope from the simple formula</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.001) · <strong>Pattern:</strong> C · <strong>Source:</strong> S6, Bk 9.2</p>
+<p><strong>Template.</strong> In a simple linear regression with <span class="math inline">\(n\)</span> observations, the standard deviation of the residuals is <span class="math inline">\(s_e\)</span> and the standard deviation of x is <span class="math inline">\(s_x\)</span>. Using the simple formula, what is the SE of the slope? Round to three decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(n \in \{100, 400, 900, 2500\}\)</span>; <span class="math inline">\(s_e\)</span> and <span class="math inline">\(s_x\)</span> chosen so that the answer is between 0.010 and 5.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(s_e/(\sqrt{n}\, s_x)\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(s_e = 30\)</span>, <span class="math inline">\(n = 100\)</span>, <span class="math inline">\(s_x = 1.5\)</span>: <span class="math inline">\(30/(10 \times 1.5) =\)</span> <strong>2.000</strong>.</p>
+<p><strong>Feedback.</strong> Plug in the three ingredients. In practice, use the robust SE, which has the same ingredients.</p>
+</section>
+<section id="medium-heteroskedasticity-and-robust-se" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-heteroskedasticity-and-robust-se">09.06.Medium: Heteroskedasticity and robust SE</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S7–8, Bk 9.2</p>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Homoskedasticity means that the spread of y around the regression line is the same across the range of x.</li>
+<li>Heteroskedasticity means that this spread differs at different values of x.</li>
+<li>The simple SE formula is correct only under homoskedasticity; the robust SE is correct under both.</li>
+<li>In reasonably large samples, the robust SE should be the default.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The robust SE changes the coefficient estimates.</li>
+<li>Heteroskedasticity makes the OLS slope estimate wrong.</li>
+<li>The simple SE is correct under both homoskedasticity and heteroskedasticity.</li>
+<li>The robust SE is always much larger than the simple SE.</li>
+<li>Homoskedasticity means that y has the same distribution as x.</li>
+</ul>
+<p><strong>Feedback.</strong> The robust (White or Huber) SE changes only the SE; the coefficients and R-squared stay the same. Often the two SEs are similar; when they differ, the robust one is usually the better choice.</p>
+</section>
+<section id="medium-homoskedastic-or-heteroskedastic" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-homoskedastic-or-heteroskedastic">09.07.Medium: Homoskedastic or heteroskedastic?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> S7, Bk 9.2</p>
+<p><strong>Template.</strong> <em>[Description of the scatterplot around the regression line]</em>. Is this homoskedasticity or heteroskedasticity?</p>
+<p><strong>Options (fixed):</strong> Homoskedasticity · Heteroskedasticity</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Restaurant spending varies little among low-income households but a lot among high-income ones. [Heteroskedasticity]</li>
+<li>Hotel prices vary much more around the line close to the center than far from it. [Heteroskedasticity]</li>
+<li>Wages of young employees are tightly clustered, while wages of older employees vary widely. [Heteroskedasticity]</li>
+<li>Sales of large stores vary much more around the line than sales of small stores. [Heteroskedasticity]</li>
+<li>Growth rates scatter more widely among small firms than among large firms. [Heteroskedasticity]</li>
+<li>Test scores scatter around the line equally widely at all levels of study hours. [Homoskedasticity]</li>
+<li>Residuals of a price–size regression have the same spread for small and large apartments. [Homoskedasticity]</li>
+<li>Life expectancy scatters around the line equally widely at all income levels. [Homoskedasticity]</li>
+<li>Daily temperatures scatter around the trend line equally widely in every month. [Homoskedasticity]</li>
+<li>The residuals have the same spread at every value of x. [Homoskedasticity]</li>
+</ol>
+<p><strong>Feedback.</strong> The question is whether the fit is the same across the range of x. Since we rarely know, the robust SE is the safe default.</p>
+</section>
+<section id="easy-which-ci-is-narrower" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-which-ci-is-narrower">09.08.Easy: Which CI is narrower?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ4, S9, S11</p>
+<p><strong>Template.</strong> For the same estimate and SE of the slope, which is narrower: the <span class="math inline">\(L_1\)</span>% CI or the <span class="math inline">\(L_2\)</span>% CI?</p>
+<p><strong>Parameters.</strong> Pairs from <span class="math inline">\(\{90, 95, 99\}\)</span>, both orders (6 versions).</p>
+<p><strong>Options:</strong> The <span class="math inline">\(L_1\)</span>% CI · The <span class="math inline">\(L_2\)</span>% CI · They have the same width · It depends on the SE</p>
+<p><strong>Answer.</strong> The lower confidence level.</p>
+<p><strong>Feedback.</strong> Lower confidence needs a smaller multiplier (1.6 for 90%, 2 for 95%, 2.6 for 99%), so the interval is narrower. The trade-off: we are less confident that it contains the true value.</p>
+</section>
+<section id="medium-ci-bounds-for-hatbeta" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-ci-bounds-for-hatbeta">09.09.Medium: CI bounds for <span class="math inline">\(\hat\beta\)</span></h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ4, S5, S8</p>
+<p><strong>Template.</strong> The slope estimate is <span class="math inline">\(\hat\beta\)</span> with SE <span class="math inline">\(s\)</span>. What is the <em>[lower | upper]</em> bound of its <em>[90 | 95 | 99]</em>% CI? Use the multipliers 1.6, 2 and 2.6. Round to two decimals.</p>
+<p><strong>Parameters.</strong></p>
+<ul>
+<li>Log wage on female: <span class="math inline">\(\hat\beta \in [-0.25, -0.05]\)</span>, <span class="math inline">\(s \in [0.01, 0.08]\)</span>.</li>
+<li>Hotel price on distance: <span class="math inline">\(\hat\beta \in [-20, -8]\)</span>, <span class="math inline">\(s \in [1, 4]\)</span>.</li>
+<li>Log wage on age: <span class="math inline">\(\hat\beta \in [0.01, 0.07]\)</span>, <span class="math inline">\(s \in [0.003, 0.02]\)</span>.</li>
+</ul>
+<p><strong>Answer.</strong> <span class="math inline">\(\hat\beta \mp m\, s\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(-0.11\)</span>, SE 0.06, 95%: lower bound <strong><span class="math inline">\(-0.23\)</span></strong>.</p>
+<p><strong>Feedback.</strong> The CI is symmetric around the estimate: estimate <span class="math inline">\(\pm\)</span> multiplier <span class="math inline">\(\times\)</span> SE.</p>
+</section>
+<section id="medium-case-study-ci-of-the-gender-gap" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-ci-of-the-gender-gap">09.10.Medium: Case study: CI of the gender gap</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S38–41, Bk 9.A1</p>
+<p><strong>Setting (shown in every version).</strong></p>
+<ul>
+<li>281 US market analysts in 2014: log hourly earnings regressed on female gives <span class="math inline">\(-0.11\)</span>.</li>
+<li>Bootstrap (1000 samples), simple and robust SE are all 0.06, so the 95% CI is <span class="math inline">\([-0.23, 0.01]\)</span>.</li>
+<li>For computer science occupations (4740 employees): <span class="math inline">\(-0.15\)</span>, SE 0.018.</li>
+</ul>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Among all US market analysts in 2014, we can be 95% confident that women earned between 23% less and 1% more than men, on average.</li>
+<li>We cannot rule out with 95% confidence that average earnings were equal, but most of the CI is negative.</li>
+<li>The CI is much narrower for computer science occupations, mainly because there are many more observations.</li>
+<li>The bootstrap and robust SE should both be fine here; the simple SE may be off in principle, but here it is close.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>95% of female market analysts earn between 23% less and 1% more than male ones.</li>
+<li>Since the CI includes zero, the gender gap is zero in the population.</li>
+<li>The CI shows the gender gap in the coming years, in any country.</li>
+<li>The narrower CI in computer science shows that the gender gap is more real there.</li>
+<li>The bootstrap SE should be ignored; only formulas are valid.</li>
+</ul>
+<p><strong>Feedback.</strong> The CI speaks about the average difference in the population the data represents, not about individuals or the future. Its width depends on the SE, which shrinks with sample size.</p>
+</section>
+<section id="medium-interpret-a-gender-coefficient-and-its-ci" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interpret-a-gender-coefficient-and-its-ci">09.11.Medium: Interpret a gender coefficient and its CI</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ11, S38–40, Bk 9.A1</p>
+<p><strong>Template.</strong> Log hourly wage is regressed on a female dummy, using a random sample of <em>[occupation]</em> employees in the USA in 2014. The slope is <span class="math inline">\(b\)</span> and its 95% CI is <span class="math inline">\([L, U]\)</span>. Which interpretation is correct?</p>
+<p><strong>Parameters.</strong></p>
+<ul>
+<li>Occupations: computer science, market analysts, accountants, sales managers.</li>
+<li><span class="math inline">\(b \in [-0.25, -0.05]\)</span>; SE <span class="math inline">\(\in [0.01, 0.06]\)</span>; <span class="math inline">\([L, U] = b \pm 2\)</span>SE, which includes zero in some versions.</li>
+</ul>
+<p><strong>Options (4 forms, filled in)</strong></p>
+<ul>
+<li>Correct: In the data, women earn about <span class="math inline">\(\lvert 100b \rvert\)</span>% less than men on average; among all <em>[occupation]</em> employees in the USA in 2014, the difference is between <span class="math inline">\(100L\)</span>% and <span class="math inline">\(100U\)</span>%, with 95% confidence.</li>
+<li>Individuals: 95% of women in <em>[occupation]</em> earn between <span class="math inline">\(\lvert 100U \rvert\)</span>% and <span class="math inline">\(\lvert 100L \rvert\)</span>% less than men.</li>
+<li>Wrong unit: In the data, women earn <span class="math inline">\(\lvert b \rvert\)</span> dollars per hour less than men on average.</li>
+<li>Causal and general: Being a woman causes <em>[occupation]</em> employees to earn <span class="math inline">\(\lvert 100b \rvert\)</span>% less, in any year and any country.</li>
+</ul>
+<p><strong>Worked example.</strong> Computer science, <span class="math inline">\(b = -0.15\)</span>, CI <span class="math inline">\([-0.18, -0.12]\)</span>: “Women earn about 15% less; among all US computer science employees in 2014, the difference is between <span class="math inline">\(-18\)</span>% and <span class="math inline">\(-12\)</span>% with 95% confidence.”</p>
+<p><strong>Feedback.</strong> With log wage on the left, the slope is a percent difference. The CI is about the average difference in the population represented by the data.</p>
+</section>
+</section>
+<section id="c.-intervals-for-predicted-values" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="c.-intervals-for-predicted-values"><span class="header-section-number">9.4</span> C. Intervals for predicted values</h2>
+<section id="medium-the-ci-of-haty-is-narrowest-near-barx" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-the-ci-of-haty-is-narrowest-near-barx">09.12.Medium: The CI of <span class="math inline">\(\hat{y}\)</span> is narrowest near <span class="math inline">\(\bar{x}\)</span></h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ5, S19, Bk 9.3</p>
+<p><strong>Question:</strong> Why is the 95% CI of the predicted value narrower the closer x is to its average?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The SE of <span class="math inline">\(\hat{y}_j\)</span> includes the term <span class="math inline">\((x_j - \bar{x})^2\)</span>, which is zero at <span class="math inline">\(\bar{x}\)</span> and grows farther away.</li>
+<li>The regression line always goes through <span class="math inline">\((\bar{x}, \bar{y})\)</span>, so uncertainty about the slope matters little near the average and more farther away.</li>
+<li>Predictions for extreme values of x have wider CIs.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The CI of <span class="math inline">\(\hat{y}\)</span> has the same width at every value of x.</li>
+<li>The CI of <span class="math inline">\(\hat{y}\)</span> is narrowest at the smallest value of x.</li>
+<li>Near <span class="math inline">\(\bar{x}\)</span> there are no residuals, so there is no uncertainty.</li>
+<li>The CI of <span class="math inline">\(\hat{y}\)</span> is widest near <span class="math inline">\(\bar{x}\)</span>, where most observations are.</li>
+<li>The CI of <span class="math inline">\(\hat{y}\)</span> is narrowest where the residuals happen to be smallest.</li>
+</ul>
+<p><strong>Feedback.</strong> <span class="math inline">\(SE(\hat{y}_j) = Std[e]\sqrt{1/n + (x_j - \bar{x})^2/(n\,Var[x])}\)</span>. A different slope would tilt the line around <span class="math inline">\((\bar{x}, \bar{y})\)</span>, moving its ends more than its middle.</p>
+</section>
+<section id="medium-prediction-interval-vs-ci-of-haty" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-prediction-interval-vs-ci-of-haty">09.13.Medium: Prediction interval vs CI of <span class="math inline">\(\hat{y}\)</span></h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ6, S21–23, Bk 9.3</p>
+<p><strong>Question:</strong> What additional uncertainty is there when we predict <span class="math inline">\(y_j\)</span> instead of <span class="math inline">\(\hat{y}_j\)</span>?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Actual y values are spread around their average; the prediction interval adds this spread, measured by <span class="math inline">\(Std[e]\)</span>.</li>
+<li>The CI of <span class="math inline">\(\hat{y}\)</span> is about where average y is for a given x; the prediction interval is about where an individual y is.</li>
+<li>With a very large sample, the CI of <span class="math inline">\(\hat{y}\)</span> becomes very narrow, but the prediction interval does not.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The prediction interval is narrower than the CI of <span class="math inline">\(\hat{y}\)</span>.</li>
+<li>With a very large sample, the prediction interval also becomes very narrow.</li>
+<li>The prediction interval ignores the uncertainty in <span class="math inline">\(\hat\alpha\)</span> and <span class="math inline">\(\hat\beta\)</span>.</li>
+<li>The prediction interval is about average y; the CI is about individual y.</li>
+<li>The two intervals are the same once the robust SE is used.</li>
+</ul>
+<p><strong>Feedback.</strong> <span class="math inline">\(SPE(\hat{y}_j)\)</span> has an extra 1 under the square root compared with <span class="math inline">\(SE(\hat{y}_j)\)</span>, which does not vanish as n grows. Its simple formula assumes homoskedasticity.</p>
+</section>
+<section id="hard-se-of-haty-and-standard-prediction-error" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-se-of-haty-and-standard-prediction-error">09.14.Hard: SE of <span class="math inline">\(\hat{y}\)</span> and standard prediction error</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.001) · <strong>Pattern:</strong> C · <strong>Source:</strong> S19, S23, Bk 9.3</p>
+<p><strong>Template.</strong> A simple linear regression has <span class="math inline">\(n\)</span> observations, residual standard deviation <span class="math inline">\(s_e\)</span>, <span class="math inline">\(\bar{x}\)</span>, and <span class="math inline">\(Var[x] = V\)</span>. For an observation with <span class="math inline">\(x_j\)</span>, compute the <em>[SE of the predicted value | standard prediction error]</em> with the simple formula. Round to three decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(n \in \{100, 200, 400\}\)</span>; <span class="math inline">\(s_e \in [0.2, 2]\)</span>; <span class="math inline">\(V \in [25, 400]\)</span>; <span class="math inline">\(\lvert x_j - \bar{x} \rvert\)</span> between 0 and <span class="math inline">\(2\sqrt{V}\)</span>.</p>
+<p><strong>Answers.</strong></p>
+<ul>
+<li><span class="math inline">\(SE = s_e\sqrt{1/n + (x_j - \bar{x})^2/(nV)}\)</span></li>
+<li><span class="math inline">\(SPE = s_e\sqrt{1 + 1/n + (x_j - \bar{x})^2/(nV)}\)</span></li>
+</ul>
+<p><strong>Worked example.</strong> <span class="math inline">\(s_e = 0.5\)</span>, <span class="math inline">\(n = 100\)</span>, <span class="math inline">\(V = 100\)</span>, <span class="math inline">\(\bar{x} = 40\)</span>, <span class="math inline">\(x_j = 50\)</span>: <span class="math inline">\(SE = 0.5\sqrt{0.01 + 0.01} =\)</span> <strong>0.071</strong>; <span class="math inline">\(SPE = 0.5\sqrt{1.02} =\)</span> <strong>0.505</strong>.</p>
+<p><strong>Feedback.</strong> The SPE is dominated by <span class="math inline">\(s_e\)</span>: the spread of individual y values around the line. The traps are forgetting <span class="math inline">\(1/n\)</span>, or the extra 1 in the SPE.</p>
+</section>
+<section id="medium-ci-of-the-predicted-value-or-prediction-interval" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-ci-of-the-predicted-value-or-prediction-interval">09.15.Medium: CI of the predicted value or prediction interval?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> S17–23, Bk 9.3</p>
+<p><strong>Template.</strong> <em>[Question]</em>. Which interval answers it?</p>
+<p><strong>Options (fixed):</strong> CI of the predicted value · Prediction interval</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Where is the average log wage of all 30-year-old market analysts? [CI of the predicted value]</li>
+<li>Where will the wage of a particular 30-year-old job applicant be? [Prediction interval]</li>
+<li>Where could the regression line be in the population? [CI of the predicted value]</li>
+<li>What price range to expect for a specific new hotel 1 mile from the center? [Prediction interval]</li>
+<li>Where is the average price of hotels 1 mile from the center in the general pattern? [CI of the predicted value]</li>
+<li>Are a spline and a quadratic statistically indistinguishable? [CI of the predicted value]</li>
+<li>What sales to expect next month for one particular store, given its advertising? [Prediction interval]</li>
+<li>Where is average life expectancy for countries with a given GDP per capita? [CI of the predicted value]</li>
+<li>What life expectancy to expect for one particular country with a known GDP per capita? [Prediction interval]</li>
+<li>What price to expect for a specific used car of a given age? [Prediction interval]</li>
+</ol>
+<p><strong>Feedback.</strong> Averages call for the CI of the predicted value; individual observations call for the prediction interval, which is always wider.</p>
+</section>
+<section id="medium-case-study-comparing-functional-forms-with-ci-bands" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-comparing-functional-forms-with-ci-bands">09.16.Medium: Case study: comparing functional forms with CI bands</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S43–44, Bk 9.A2</p>
+<p><strong>Setting (shown in every version).</strong> Log hourly earnings of 281 market analysts on age: a lowess curve, a piecewise linear spline (knots at 30 and 40), and a quadratic. The 95% CI bands of the spline and the quadratic overlap over the whole age range.</p>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The lowess curve lies within the CI bands of both the spline and the quadratic.</li>
+<li>The spline and the quadratic are statistically indistinguishable: each lies (almost) within the other’s band.</li>
+<li>With only 281 observations the bands are wide, but every pattern within them is steep at young ages and flat after 40.</li>
+<li>Overlapping bands over the whole range mean the two forms are similar approximations of the general pattern.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The quadratic must be rejected because it is too steep above age 50 in the data.</li>
+<li>The spline is better because it has a slightly higher R-squared in the data.</li>
+<li>The CI bands show where the earnings of individual analysts will be.</li>
+<li>Overlapping CI bands show that the pattern is linear.</li>
+<li>With wide bands, nothing can be learned about the shape of the pattern.</li>
+</ul>
+<p><strong>Feedback.</strong> The CI of the regression line tells us where else the line could be in the population. Differences that stay inside each other’s bands are not distinguishable with this much data.</p>
+</section>
+<section id="hard-case-study-from-age-differences-to-careers" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-case-study-from-age-differences-to-careers">09.17.Hard: Case study: from age differences to careers</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> Bk 9.A2</p>
+<p><strong>Question:</strong> What can students learn about their own future earnings from the 2014 cross-sectional age–earnings pattern among market analysts?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Cross-sectional age differences mix the effect of ageing with differences between birth cohorts, such as education content or initial labor market conditions.</li>
+<li>It makes more sense to take away the qualitative pattern (a fast rise until 30, slower until 40–45, flat after) than the exact numbers.</li>
+<li>Panel data that follows people as they age can help assess whether the cross-sectional pattern reflects ageing.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A narrow CI would guarantee that the pattern holds for future careers.</li>
+<li>Cross-sectional data shows exactly how each person’s earnings change with age.</li>
+<li>If the spline fits well, external validity is high.</li>
+<li>External validity can be assessed with the bootstrap.</li>
+<li>Because the data is a random sample, the pattern holds in any future year.</li>
+</ul>
+<p><strong>Feedback.</strong> Two big ifs are needed: the general pattern must stay stable for decades, and cross-sectional age differences must reflect ageing only. External validity is therefore unlikely to be very high.</p>
+</section>
+</section>
+<section id="d.-testing-hypotheses-about-coefficients" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="d.-testing-hypotheses-about-coefficients"><span class="header-section-number">9.5</span> D. Testing hypotheses about coefficients</h2>
+<section id="easy-false-positive-or-false-negative-for-h_0-beta-0" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-false-positive-or-false-negative-for-h_0-beta-0">09.18.Easy: False positive or false negative for <span class="math inline">\(H_0: \beta = 0\)</span></h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ7, PQ8, S10</p>
+<p><strong>Template.</strong> In a regression of <em>[y]</em> on <em>[x]</em>, we test <span class="math inline">\(H_0: \beta_{true} = 0\)</span>. What would a <em>[false positive | false negative]</em> be?</p>
+<p><strong>Options.</strong> Four descriptions built from the context:</p>
+<ul>
+<li>FP: We conclude that <em>[y]</em> is related to <em>[x]</em>, but in fact it is not.</li>
+<li>FN: We conclude that <em>[y]</em> is not related to <em>[x]</em>, but in fact it is.</li>
+<li>TP: We conclude that <em>[y]</em> is related to <em>[x]</em>, and in fact it is.</li>
+<li>TN: We conclude that <em>[y]</em> is not related to <em>[x]</em>, and in fact it is not.</li>
+</ul>
+<p><strong>Contexts (8 contexts <span class="math inline">\(\times\)</span> 2 variants = 16 versions).</strong> Log wage and a female dummy; hotel price and distance; sales and advertising; life expectancy and ln GDP per capita; customer satisfaction and a training dummy; apartment price and size; test score and class size; firm growth and manager age.</p>
+<p><strong>Feedback.</strong> A false positive rejects a true null: we find a slope that is zero in the population. A false negative misses a slope that is not zero.</p>
+</section>
+<section id="medium-t-statistic-of-a-slope" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-t-statistic-of-a-slope">09.19.Medium: t-statistic of a slope</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ12, S9, Bk 9.4</p>
+<p><strong>Template (two variants).</strong> The slope estimate is <span class="math inline">\(\hat\beta\)</span> with SE <span class="math inline">\(s\)</span>. Compute the t-statistic for (a) <span class="math inline">\(H_0: \beta_{true} = 0\)</span>; (b) <span class="math inline">\(H_0: \beta_{true} = c\)</span>. Round to two decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(\hat\beta\)</span>, <span class="math inline">\(s\)</span> from realistic ranges; in (b), <span class="math inline">\(c \in \{1, 0.5, -1\}\)</span> (e.g., an elasticity of one); <span class="math inline">\(\lvert t \rvert \le 6\)</span>.</p>
+<p><strong>Answer.</strong> (a) <span class="math inline">\(\hat\beta/s\)</span>; (b) <span class="math inline">\((\hat\beta - c)/s\)</span>.</p>
+<p><strong>Worked examples.</strong> (a) <span class="math inline">\(-0.11/0.06 =\)</span> <strong><span class="math inline">\(-1.83\)</span></strong>; <span class="math inline">\(0.062/0.014 =\)</span> <strong>4.43</strong>. (b) <span class="math inline">\(\hat\beta = 0.8\)</span>, <span class="math inline">\(s = 0.08\)</span>, <span class="math inline">\(c = 1\)</span>: <strong><span class="math inline">\(-2.50\)</span></strong>.</p>
+<p><strong>Feedback.</strong> The t-statistic measures the distance of the estimate from the hypothesized value in SE units.</p>
+</section>
+<section id="medium-is-the-coefficient-statistically-significant" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-is-the-coefficient-statistically-significant">09.20.Medium: Is the coefficient statistically significant?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> S11, Bk 9.4, Bk 9.6</p>
+<p><strong>Template.</strong> A regression table reports a coefficient of <span class="math inline">\(\hat\beta\)</span> with <em>[robust]</em> SE <span class="math inline">\(s\)</span> in parentheses. Is the coefficient statistically significant at the <em>[5 | 1]</em>% level?</p>
+<p><strong>Options (fixed):</strong> Yes · No · Only if the SE is not robust · It cannot be told without the p-value</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(\hat\beta\)</span>, <span class="math inline">\(s\)</span> such that <span class="math inline">\(\lvert t \rvert \notin [1.8, 2.2]\)</span> at 5% and <span class="math inline">\(\lvert t \rvert \notin [2.4, 2.8]\)</span> at 1%; half Yes.</p>
+<p><strong>Worked examples.</strong></p>
+<ul>
+<li>Spline 30–40: 0.017 (0.010), at 5%: <span class="math inline">\(t = 1.7\)</span>, <strong>No</strong>.</li>
+<li>Spline below 30: 0.062 (0.014), at 1%: <span class="math inline">\(t = 4.4\)</span>, <strong>Yes</strong>.</li>
+</ul>
+<p><strong>Feedback.</strong> “Significant at 5%” means we can reject <span class="math inline">\(H_0: \beta_{true} = 0\)</span> at 5%, i.e., zero is outside the 95% CI. Compare <span class="math inline">\(\lvert \hat\beta / s \rvert\)</span> with 2 (5%) or 2.6 (1%).</p>
+</section>
+<section id="easy-what-p-0.000-means" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-what-p-0.000-means">09.21.Easy: What “p = 0.000” means</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ12, Bk 9.4</p>
+<p><strong>Question:</strong> In a regression of log hourly wage on a female dummy (computer science employees, USA 2014), the software reports a p-value of 0.000 for the slope. What does this mean?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The p-value is smaller than 0.0005, so we can reject <span class="math inline">\(\beta_{true} = 0\)</span> at any conventional level of significance.</li>
+<li>We can reject that women and men earn the same on average in the population represented by the data.</li>
+<li>It does not mean that the chance of a false positive is exactly zero; the p-value is never exactly zero.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The gender gap is zero.</li>
+<li>The probability that the null is true is zero.</li>
+<li>The estimated gap is large and economically important.</li>
+<li>The result holds in every country and year.</li>
+<li>There is no uncertainty about the size of the gap.</li>
+</ul>
+<p><strong>Feedback.</strong> A tiny p-value says that the slope is far from zero in SE units. It says nothing about the size of the gap or about external validity.</p>
+</section>
+<section id="medium-1-vs-5-exploring-vs-proving" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-1-vs-5-exploring-vs-proving">09.22.Medium: 1% vs 5%; exploring vs proving</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ9, PQ10, S14, Bk 9.4</p>
+<p><strong>Question:</strong> Which statement about choosing the level of significance for <span class="math inline">\(H_0: \beta = 0\)</span> is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A 1% level is more conservative than 5%: it needs stronger evidence to reject, making false positives rarer.</li>
+<li>When exploring or seeking a proof of concept, a more lenient level such as 10% may be used, stated openly, to avoid missing something important.</li>
+<li>When proof beyond reasonable doubt is needed, as in a court case on gender pay, a 1% level or lower is appropriate.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A 5% level is more conservative than 1%.</li>
+<li>A more conservative level makes false negatives less likely.</li>
+<li>The level of significance should be chosen after seeing the p-value.</li>
+<li>A lenient level makes false positives impossible.</li>
+<li>A proof of concept requires a 1% level.</li>
+</ul>
+<p><strong>Feedback.</strong> Stricter levels trade fewer false positives for more false negatives. The convention is 5%, but the purpose can justify deviating either way, as long as it is stated in advance and openly.</p>
+</section>
+<section id="medium-a-more-lenient-or-a-more-conservative-level" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-a-more-lenient-or-a-more-conservative-level">09.23.Medium: A more lenient or a more conservative level?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> S14, Bk 9.4</p>
+<p><strong>Template.</strong> <em>[Situation]</em>. Compared with the conventional 5%, which level of significance fits better?</p>
+<p><strong>Options (fixed):</strong> More lenient (e.g., 10%) · More conservative (e.g., 1% or lower)</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Exploring with cross-country data how policies may relate to CO2 emissions. [More lenient]</li>
+<li>Using a short company time series to see whether changes in the marketing mix may affect sales. [More lenient]</li>
+<li>A small pilot to decide whether an idea deserves a larger experiment. [More lenient]</li>
+<li>An early look at small, noisy data, where missing a potential association would be costly. [More lenient]</li>
+<li>An exploratory analysis of whether store layout relates to sales. [More lenient]</li>
+<li>Showing a judge that a firm sued for gender pay discrimination pays women less. [More conservative]</li>
+<li>Testing one hypothesis for each of 50 product groups. [More conservative]</li>
+<li>Testing thousands of genes for association with a disease. [More conservative]</li>
+<li>Presenting a result as established beyond reasonable doubt. [More conservative]</li>
+<li>Evidence to be used in court. [More conservative]</li>
+</ol>
+<p><strong>Feedback.</strong> Proof of concept favours avoiding false negatives; proof beyond reasonable doubt and multiple testing favour avoiding false positives.</p>
+</section>
+<section id="hard-one-sided-test-of-a-regression-coefficient" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-one-sided-test-of-a-regression-coefficient">09.24.Hard: One-sided test of a regression coefficient</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> Bk 9.5, Bk 9.A3</p>
+<p><strong>Template.</strong> You want to test whether <em>[directional question]</em>, with the hypothesis of interest in the alternative. The slope is <span class="math inline">\(\hat\beta\)</span>, and the two-sided p-value for <span class="math inline">\(\beta_{true} = 0\)</span> is <span class="math inline">\(p\)</span>. What is your decision at 5%?</p>
+<p><strong>Questions.</strong> Women earn less than men (<span class="math inline">\(H_A: \beta &lt; 0\)</span>); hotel prices are lower farther from the center (<span class="math inline">\(H_A: \beta &lt; 0\)</span>); sales are higher with more advertising (<span class="math inline">\(H_A: \beta &gt; 0\)</span>).</p>
+<p><strong>Options (fixed):</strong> Reject <span class="math inline">\(H_0\)</span> · Do not reject <span class="math inline">\(H_0\)</span> · Accept <span class="math inline">\(H_0\)</span> as true · It cannot be decided without the t-statistic</p>
+<p><strong>Parameters (three version types)</strong></p>
+<ol type="1">
+<li><span class="math inline">\(\hat\beta\)</span> in the direction of the alternative, <span class="math inline">\(p \in [0.055, 0.09]\)</span>: <strong>Reject</strong>.</li>
+<li><span class="math inline">\(\hat\beta\)</span> in the direction of the alternative, <span class="math inline">\(p \in [0.12, 0.40]\)</span>: <strong>Do not reject</strong>.</li>
+<li><span class="math inline">\(\hat\beta\)</span> in the region of the null, <span class="math inline">\(p \in [0.001, 0.04]\)</span>: <strong>Do not reject</strong>.</li>
+</ol>
+<p><strong>Worked example.</strong> Women earn less: <span class="math inline">\(\hat\beta = -0.11\)</span>, <span class="math inline">\(p = 0.07\)</span>; the one-sided p is 0.035, so <strong>Reject <span class="math inline">\(H_0: \beta_{true} \ge 0\)</span></strong>.</p>
+<p><strong>Feedback.</strong> Don’t reject if the estimate is in the region of the null. Otherwise, halve the two-sided p-value. Note that the two-sided test in the case study does not reject, while this one-sided test does.</p>
+</section>
+<section id="hard-t-statistic-for-the-difference-of-two-coefficients" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-t-statistic-for-the-difference-of-two-coefficients">09.25.Hard: t-statistic for the difference of two coefficients</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ14, PQ15, Bk 9.5</p>
+<p><strong>Template.</strong> The same regression is estimated in two independent samples (two cities). The slopes are <span class="math inline">\(\hat\beta_1\)</span> (SE <span class="math inline">\(s_1\)</span>) and <span class="math inline">\(\hat\beta_2\)</span> (SE <span class="math inline">\(s_2\)</span>). Compute the t-statistic for <span class="math inline">\(H_0: \beta_{1,true} - \beta_{2,true} = 0\)</span>. Round to two decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(\hat\beta_1, \hat\beta_2 \in [-0.5, 0]\)</span>; <span class="math inline">\(s_1, s_2 \in [0.02, 0.07]\)</span>; <span class="math inline">\(\lvert t \rvert \notin [1.8, 2.2]\)</span>.</p>
+<p><strong>Answer.</strong> <span class="math inline">\((\hat\beta_1 - \hat\beta_2)/\sqrt{s_1^2 + s_2^2}\)</span>.</p>
+<p><strong>Worked examples.</strong></p>
+<ul>
+<li>Vienna <span class="math inline">\(-0.31\)</span> (0.038) vs Barcelona <span class="math inline">\(-0.06\)</span> (0.034): <span class="math inline">\(-0.25/0.051 =\)</span> <strong><span class="math inline">\(-4.90\)</span></strong>; reject.</li>
+<li>Vienna vs Amsterdam <span class="math inline">\(-0.27\)</span> (0.040): <span class="math inline">\(-0.04/0.055 =\)</span> <strong><span class="math inline">\(-0.72\)</span></strong>; do not reject.</li>
+</ul>
+<p><strong>Feedback.</strong> With independent samples, the variance of the difference is the sum of the variances. The trap is using <span class="math inline">\(s_1 + s_2\)</span> or <span class="math inline">\(s_1 - s_2\)</span> as the SE.</p>
+</section>
+<section id="hard-comparing-two-coefficients-with-their-cis" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-comparing-two-coefficients-with-their-cis">09.26.Hard: Comparing two coefficients with their CIs</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ14, PQ15, Bk 9.A3</p>
+<p><strong>Template.</strong> Two slope estimates are <span class="math inline">\(\hat\beta_1\)</span> with 95% CI <span class="math inline">\([L_1, U_1]\)</span> and <span class="math inline">\(\hat\beta_2\)</span> with 95% CI <span class="math inline">\([L_2, U_2]\)</span>. What can you conclude about whether they are equal in the general pattern?</p>
+<p><strong>Options (fixed)</strong></p>
+<ul>
+<li>They are different: the CIs do not overlap.</li>
+<li>We cannot reject that they are equal: each estimate lies inside the other’s CI.</li>
+<li>The CIs cannot tell: a formal test is needed.</li>
+<li>They are equal: the CIs overlap.</li>
+</ul>
+<p><strong>Parameters (three version types)</strong></p>
+<ol type="1">
+<li>CIs do not overlap.</li>
+<li>Each estimate lies inside the other’s CI.</li>
+<li>Each estimate lies outside the other’s CI, but the CIs overlap.</li>
+</ol>
+<p><strong>Worked examples.</strong></p>
+<ul>
+<li>Spline slopes 0.06 <span class="math inline">\([0.035, 0.089]\)</span> and 0.02 <span class="math inline">\([-0.003, 0.036]\)</span>: <strong>a formal test is needed</strong> (it gives <span class="math inline">\(p = 0.03\)</span>).</li>
+<li>Vienna <span class="math inline">\([-0.39, -0.23]\)</span> and Barcelona <span class="math inline">\([-0.13, 0.01]\)</span>: <strong>They are different</strong>.</li>
+</ul>
+<p><strong>Feedback.</strong> Non-overlapping CIs always mean different coefficients; estimates inside each other’s CIs always mean we cannot reject equality. In between, checking estimates against the other CI is too harsh, and checking overlap is too lenient: test formally.</p>
+</section>
+<section id="medium-hypotheses-with-more-than-one-coefficient" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-hypotheses-with-more-than-one-coefficient">09.27.Medium: Hypotheses with more than one coefficient</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> Bk 9.5</p>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>To test whether two slopes are equal, the null is <span class="math inline">\(\beta_{1,true} - \beta_{2,true} = 0\)</span>.</li>
+<li>A joint null, such as both spline slopes being zero, is rejected if at least one of them is not zero.</li>
+<li>For joint hypotheses, we rely on the p-value computed by statistical software.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>To test whether two slopes are equal, test each one against zero separately.</li>
+<li>A joint null is rejected only if all the coefficients differ from zero.</li>
+<li>Joint hypotheses cannot be tested.</li>
+<li>The SE of the difference of two coefficients is the difference of their SEs.</li>
+<li>Two slopes are equal if their t-statistics are equal.</li>
+</ul>
+<p><strong>Feedback.</strong> Write the null as “something equals zero”, get the SE of that something, and test as usual. Joint nulls (<span class="math inline">\(\beta_1 = 0\)</span> and <span class="math inline">\(\beta_2 = 0\)</span>) have the alternative “at least one is not zero”.</p>
+</section>
+</section>
+<section id="e.-presenting-regression-results" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="e.-presenting-regression-results"><span class="header-section-number">9.6</span> E. Presenting regression results</h2>
+<section id="easy-presenting-regression-tables" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-presenting-regression-tables">09.28.Easy: Presenting regression tables</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S46–47, Bk 9.6, Bk 9.A4</p>
+<p><strong>Question:</strong> Which statements about standard regression tables are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Standard errors are usually shown in parentheses below the coefficients.</li>
+<li>The number of observations and the R-squared are usually shown at the bottom.</li>
+<li>Notes should say whether the SEs are robust and what the stars mean.</li>
+<li>In the book’s tables, one star means significant at 5% and two stars at 1%.</li>
+<li>Showing too many digits of a coefficient gives a false impression of precision.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Stars show that a coefficient is economically important.</li>
+<li>The constant is never shown in a regression table.</li>
+<li>SEs and CIs carry different information, so both must always be shown.</li>
+<li>A coefficient with two stars is twice as large as one with one star.</li>
+<li>The column heading shows the name of the explanatory variable.</li>
+</ul>
+<p><strong>Feedback.</strong> The column heading is the dependent variable; rows are the right-hand-side variables and the constant. SEs make it easy to build CIs at any level and t-statistics for any null.</p>
+</section>
+<section id="medium-case-study-reading-a-table-of-three-specifications" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-reading-a-table-of-three-specifications">09.29.Medium: Case study: reading a table of three specifications</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S47, Bk 9.A4</p>
+<p><strong>Setting (shown in every version).</strong> Log hourly wage on age, 281 market analysts; robust SE in parentheses.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">(1) linear</th>
+<th style="text-align: left;">(2) quadratic</th>
+<th style="text-align: left;">(3) spline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">age</td>
+<td style="text-align: left;">0.014** (0.003)</td>
+<td style="text-align: left;">0.096** (0.018)</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">age squared</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(-0.001\)</span>** (0.000)</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">age spline &lt;30</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">0.062** (0.014)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">age spline 30–40</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">0.017 (0.010)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">age spline 40&lt;</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(-0.003\)</span> (0.006)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Constant</td>
+<td style="text-align: left;">2.732** (0.101)</td>
+<td style="text-align: left;">1.193** (0.341)</td>
+<td style="text-align: left;">1.383** (0.369)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R-squared</td>
+<td style="text-align: left;">0.098</td>
+<td style="text-align: left;">0.168</td>
+<td style="text-align: left;">0.173</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>In column (1), market analysts one year older earn about 1.4% more, on average.</li>
+<li>In column (2), the negative coefficient on age squared shows a concave pattern.</li>
+<li>In column (3), among analysts below 30, one year older goes with about 6% higher earnings, significant at 1%.</li>
+<li>In column (3), the slopes for ages 30–40 and above 40 are not statistically different from zero.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>In column (2), analysts one year older earn 9.6% more at every age.</li>
+<li>In column (3), the slope above 40 shows that earnings fall significantly with age.</li>
+<li>Column (3) has the highest R-squared, so its slopes are causal effects.</li>
+<li>The constant in column (1) shows that newborns earn 2.732 dollars per hour.</li>
+<li>The SE of age squared is shown as 0.000, so the coefficient cannot be significant.</li>
+</ul>
+<p><strong>Feedback.</strong> The linear slope is an average across a nonlinear pattern. The quadratic’s linear term has no interpretation on its own; the spline gives interpretable slopes by segment, with their own CIs.</p>
+</section>
+</section>
+<section id="f.-external-validity" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="f.-external-validity"><span class="header-section-number">9.7</span> F. External validity</h2>
+<section id="easy-data-analysis-to-help-assess-external-validity" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-data-analysis-to-help-assess-external-validity">09.30.Easy: Data analysis to help assess external validity</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S25–26, Bk 9.7</p>
+<p><strong>Question:</strong> Which statement about assessing external validity is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>External validity cannot be assessed with our own data, but other data can help.</li>
+<li>We can estimate the slope in other years, places or groups and see whether it is stable.</li>
+<li>The three common dimensions of generalization are time, space and other groups.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>External validity can be measured exactly with robust SEs.</li>
+<li>More observations from the same city and date show whether results hold in other cities.</li>
+<li>If the slope is statistically significant, external validity is high.</li>
+<li>External validity concerns only the intercept.</li>
+<li>Comparing slopes across groups says nothing about external validity.</li>
+</ul>
+<p><strong>Feedback.</strong> Re-estimating the same regression on other data shows whether the slope is stable, or whether its changes follow a pattern, such as across more or less open economies.</p>
+</section>
+<section id="medium-case-study-hotel-pricedistance-across-dates" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-hotel-pricedistance-across-dates">09.31.Medium: Case study: hotel price–distance across dates</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S27–32, Bk 9.B1</p>
+<p><strong>Setting (shown in every version).</strong> Vienna, log price on a distance spline (knot at 2 miles).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Nov weekday</th>
+<th style="text-align: left;">Nov weekend</th>
+<th style="text-align: left;">Dec holiday</th>
+<th style="text-align: left;">June weekend</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Slope below 2 miles</td>
+<td style="text-align: left;"><span class="math inline">\(-0.31\)</span> (0.038)</td>
+<td style="text-align: left;"><span class="math inline">\(-0.44\)</span> (0.052)</td>
+<td style="text-align: left;"><span class="math inline">\(-0.36\)</span> (0.041)</td>
+<td style="text-align: left;"><span class="math inline">\(-0.31\)</span> (0.037)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Constant</td>
+<td style="text-align: left;">5.02</td>
+<td style="text-align: left;">5.51</td>
+<td style="text-align: left;">5.13</td>
+<td style="text-align: left;">5.16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hotels</td>
+<td style="text-align: left;">207</td>
+<td style="text-align: left;">125</td>
+<td style="text-align: left;">189</td>
+<td style="text-align: left;">181</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Test of equal slopes, weekday vs weekend: <span class="math inline">\(p = 0.035\)</span>.</li>
+<li>With the same 98 hotels on all dates, the slopes are <span class="math inline">\(-0.28\)</span>, <span class="math inline">\(-0.44\)</span>, <span class="math inline">\(-0.40\)</span> and <span class="math inline">\(-0.28\)</span>.</li>
+</ul>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The weekday and weekend CIs overlap, but a formal test rejects equal slopes at 5%.</li>
+<li>Different hotels have rooms available on different dates, so comparing the same 98 hotels avoids selection bias.</li>
+<li>Prices are higher overall on the weekend (higher intercept), so predicting weekend prices with weekday coefficients may be far off.</li>
+<li>Beyond 2 miles, the slope is close to zero on all dates.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Since the CIs overlap, the weekday and weekend slopes must be equal.</li>
+<li>The number of hotels does not matter, since each regression covers all hotels in Vienna.</li>
+<li>The intercepts differ, but this does not matter for predicting prices.</li>
+<li>On the weekend, hotels farther from the center are more expensive.</li>
+<li>The slopes are identical on all dates, so external validity across time is perfect.</li>
+</ul>
+<p><strong>Feedback.</strong> The pattern is fairly, but not fully, stable over time. Comparisons across dates should use the same observations, and both slopes and intercepts matter for prediction.</p>
+</section>
+<section id="medium-case-study-across-cities-and-accommodation-types" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-across-cities-and-accommodation-types">09.32.Medium: Case study: across cities and accommodation types</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ14, PQ15, Bk 9.B1</p>
+<p><strong>Setting (shown in every version).</strong> November 2017 weekday, slope of log price on distance below 2 miles:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Vienna hotels</th>
+<th style="text-align: left;">Amsterdam hotels</th>
+<th style="text-align: left;">Barcelona hotels</th>
+<th style="text-align: left;">Vienna apartments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(-0.31\)</span> (0.038)</td>
+<td style="text-align: left;"><span class="math inline">\(-0.27\)</span> (0.040)</td>
+<td style="text-align: left;"><span class="math inline">\(-0.06\)</span> (0.034)</td>
+<td style="text-align: left;"><span class="math inline">\(-0.26\)</span> (0.069)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Vienna and Amsterdam have similar slopes, but Barcelona’s is close to zero, and its CI does not overlap with Vienna’s.</li>
+<li>External validity of the Vienna results seems weaker across cities than across dates or accommodation types.</li>
+<li>Hotels and apartments in Vienna show similar slopes within 2 miles of the center.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Since all three cities are in Europe, the Vienna slope applies to all of them.</li>
+<li>Barcelona’s slope shows that its hotel data is mismeasured.</li>
+<li>The apartment slope has a larger SE because apartments are more expensive.</li>
+<li>The Vienna–Amsterdam difference is statistically significant because the estimates differ.</li>
+<li>External validity across space is perfect.</li>
+</ul>
+<p><strong>Feedback.</strong> The Vienna–Amsterdam difference is small relative to its SE (<span class="math inline">\(t \approx -0.7\)</span>). Barcelona is clearly different, perhaps because of a different city structure. The apartment SE is larger mainly because there are fewer apartments (92).</p>
+</section>
+<section id="medium-interpret-a-spline-coefficient-and-its-ci" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interpret-a-spline-coefficient-and-its-ci">09.33.Medium: Interpret a spline coefficient and its CI</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ13, Bk 9.B1</p>
+<p><strong>Template.</strong> In a regression of log price on a distance spline (knot at 2 miles), using data on <em>[accommodation, city, date]</em>, the slope below 2 miles is <span class="math inline">\(b\)</span> with robust SE <span class="math inline">\(s\)</span>. Which interpretation is correct?</p>
+<p><strong>Parameters.</strong> One column from Tables 9.3, 9.5 or 9.6 (7 versions: Vienna on four dates, Amsterdam, Barcelona, Vienna apartments).</p>
+<p><strong>Options (4 forms, filled in; CI bounds <span class="math inline">\(L = b - 2s\)</span>, <span class="math inline">\(U = b + 2s\)</span>)</strong></p>
+<ul>
+<li>Correct: Among those within 2 miles of the center, those 1 mile farther away are about <span class="math inline">\(\lvert 100b \rvert\)</span>% cheaper on average; with 95% confidence, the difference is between <span class="math inline">\(100L\)</span>% and <span class="math inline">\(100U\)</span>% in the general pattern the data represents.</li>
+<li>Individuals: 95% of those 1 mile farther away are between <span class="math inline">\(\lvert 100U \rvert\)</span>% and <span class="math inline">\(\lvert 100L \rvert\)</span>% cheaper.</li>
+<li>Wrong unit: Those 1 mile farther away are <span class="math inline">\(\lvert b \rvert\)</span> dollars cheaper on average.</li>
+<li>General: In any city and on any date, prices are <span class="math inline">\(\lvert 100b \rvert\)</span>% lower for each additional mile.</li>
+</ul>
+<p><strong>Worked example.</strong> Vienna, <span class="math inline">\(-0.31\)</span> (0.038): “about 31% cheaper; between <span class="math inline">\(-39\)</span>% and <span class="math inline">\(-23\)</span>% with 95% confidence.”</p>
+<p><strong>Feedback.</strong> With log price on the left, the slope is read as a percent difference (approximately, here 31 log points). The CI concerns the general pattern behind the data, not individual hotels or other cities.</p>
+</section>
+<section id="medium-under-the-hood-lln-clt-degrees-of-freedom" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-under-the-hood-lln-clt-degrees-of-freedom">09.34.Medium: Under the hood: LLN, CLT, degrees of freedom</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S6, Bk 9.U1–9.U4</p>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>By the law of large numbers, <span class="math inline">\(\hat\beta\)</span> is very close to the true <span class="math inline">\(\beta\)</span> in large samples.</li>
+<li>By the central limit theorem, <span class="math inline">\(\hat\beta\)</span> is approximately normal across repeated large samples, which gives its SE.</li>
+<li>Software uses <span class="math inline">\(n - 2\)</span> degrees of freedom in the SE of the slope; this matters little in simple regressions.</li>
+<li>The SE of the intercept is larger the farther <span class="math inline">\(\bar{x}\)</span> is from zero.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The central limit theorem requires y to be normally distributed.</li>
+<li>Degrees-of-freedom adjustments change the coefficient estimates.</li>
+<li>The SE of the intercept does not depend on <span class="math inline">\(\bar{x}\)</span>.</li>
+<li>The law of large numbers says that <span class="math inline">\(\hat\beta\)</span> equals <span class="math inline">\(\beta\)</span> in every sample with more than 30 observations.</li>
+<li>The simple SE formula follows from the general formula without any extra assumption.</li>
+</ul>
+<p><strong>Feedback.</strong> <span class="math inline">\(\hat\beta\)</span> is a ratio of two averages, so the LLN and CLT apply. The general (robust) formula reduces to the simple one only under homoskedasticity.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/ch08.html" class="pagination-link" aria-label="Complicated Patterns and Messy Data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Complicated Patterns and Messy Data</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/ch10.html" class="pagination-link" aria-label="Multiple Linear Regression">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

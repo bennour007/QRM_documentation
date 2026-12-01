@@ -143,7 +143,9 @@
 
 **Feedback.** A parametric regression has a formula with parameters to estimate. A non-parametric one computes averages for values, bins or smoothed neighbourhoods of x, with no formula imposed.
 
-### 07.05.Easy: $E[y \mid x]$ with few x values {-}
+### 07.05.Easy: Conditional mean with few x values {-}
+
+$E[y \mid x]$ with few x values 
 
 **Type:** SC · **Pattern:** A · **Source:** PQ1, S10, Bk 7.3
 
