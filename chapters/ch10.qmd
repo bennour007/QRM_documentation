@@ -477,7 +477,9 @@ Round to two decimals.
 
 **Feedback.** The interaction term is the product of two variables. Binary, qualitative, quantitative, spline and polynomial variables can all be interacted.
 
-### 10.21.Medium: Binary $\times$ binary interaction: group averages {-}
+### 10.21.Medium: Binary by binary interaction: group averages {-}
+
+Binary $\times$ binary interaction: group averages
 
 **Type:** SC · **Pattern:** C · **Source:** PQ4, PQ5, S47, Bk 10.10
 
@@ -499,7 +501,9 @@ Round to two decimals.
 
 **Feedback.** $\beta_1$ is the $D_1$ difference when $D_2 = 0$; $\beta_1 + \beta_3$ is the $D_1$ difference when $D_2 = 1$. So $\beta_3$ shows how much the $D_1$ difference itself differs between the two $D_2$ groups.
 
-### 10.22.Medium: Binary $\times$ continuous interaction: slopes and gaps {-}
+### 10.22.Medium: Binary by continuous interaction: slopes and gaps {-}
+
+Binary $\times$ continuous interaction: slopes and gaps
 
 **Type:** NUM (tolerance 0.001) · **Pattern:** C · **Source:** S45, S50, Bk 10.10, Bk 10.A5
 
@@ -688,7 +692,9 @@ SEs are 0.012; the R-squared rises from 0.036 to 0.195.
 
 ## G. Prediction
 
-### 10.30.Easy: The $\hat{y}$–y plot {-}
+### 10.30.Easy: The y-hat vs y plot {-}
+
+The $\hat{y}$–y plot
 
 **Type:** SC · **Pattern:** A · **Source:** PQ6, S66, Bk 10.12
 
@@ -756,7 +762,9 @@ SEs are 0.012; the R-squared rises from 0.036 to 0.195.
 
 **Feedback.** R-squared, $Var[\hat{y}]/Var[y]$, is a useful description of fit, but an imperfect guide to choosing a prediction model.
 
-### 10.33.Medium: Reading a point on the $\hat{y}$–y plot {-}
+### 10.33.Medium: Reading a point on the y-hat vs y plot {-}
+
+Reading a point on the $\hat{y}$–y plot
 
 **Type:** SC · **Pattern:** C · **Source:** S66, S69, Bk 10.12, Bk 10.B1
 

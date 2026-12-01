@@ -371,7 +371,9 @@ $E[y \mid x]$ with few x values
 
 **Feedback.** The comparison of conditional means is always true. "Increase" may be right for a regression of changes on changes in time series; "effect" needs additional assumptions and evidence. State the comparison first, then any ambitious interpretation with its assumptions.
 
-### 07.15.Medium: Interpret $\alpha$ and $\beta$ with a binary x {-}
+### 07.15.Medium: Interpret alpha and beta with a binary x {-}
+
+Interpret $\alpha$ and $\beta$ with a binary x
 
 **Type:** SC · **Pattern:** C · **Source:** PQ4, S25, Bk 7.6
 

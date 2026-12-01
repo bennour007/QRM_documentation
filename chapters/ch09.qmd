@@ -120,7 +120,9 @@
 
 **Feedback.** The SE of $\hat\beta$ is the standard deviation of its sampling distribution, conceptually the same as for any statistic. The 95% CI uses 2 (precisely 1.96) SE on each side.
 
-### 09.04.Medium: What makes $SE(\hat\beta)$ larger or smaller {-}
+### 09.04.Medium: What makes SE(beta-hat) larger or smaller {-}
+
+What makes $SE(\hat\beta)$ larger or smaller
 
 **Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ1–PQ3, S6–7, Bk 9.2
 
@@ -218,7 +220,9 @@
 
 **Feedback.** Lower confidence needs a smaller multiplier (1.6 for 90%, 2 for 95%, 2.6 for 99%), so the interval is narrower. The trade-off: we are less confident that it contains the true value.
 
-### 09.09.Medium: CI bounds for $\hat\beta$ {-}
+### 09.09.Medium: CI bounds for beta-hat {-}
+
+CI bounds for $\hat\beta$
 
 **Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ4, S5, S8
 
@@ -291,7 +295,9 @@
 
 ## C. Intervals for predicted values
 
-### 09.12.Medium: The CI of $\hat{y}$ is narrowest near $\bar{x}$ {-}
+### 09.12.Medium: The CI of y-hat is narrowest near x-bar {-}
+
+The CI of $\hat{y}$ is narrowest near $\bar{x}$
 
 **Type:** SC · **Pattern:** A · **Source:** PQ5, S19, Bk 9.3
 
@@ -313,7 +319,9 @@
 
 **Feedback.** $SE(\hat{y}_j) = Std[e]\sqrt{1/n + (x_j - \bar{x})^2/(n\,Var[x])}$. A different slope would tilt the line around $(\bar{x}, \bar{y})$, moving its ends more than its middle.
 
-### 09.13.Medium: Prediction interval vs CI of $\hat{y}$ {-}
+### 09.13.Medium: Prediction interval vs CI of y-hat {-}
+
+Prediction interval vs CI of $\hat{y}$
 
 **Type:** SC · **Pattern:** A · **Source:** PQ6, S21–23, Bk 9.3
 
@@ -335,7 +343,9 @@
 
 **Feedback.** $SPE(\hat{y}_j)$ has an extra 1 under the square root compared with $SE(\hat{y}_j)$, which does not vanish as n grows. Its simple formula assumes homoskedasticity.
 
-### 09.14.Hard: SE of $\hat{y}$ and standard prediction error {-}
+### 09.14.Hard: SE of y-hat and standard prediction error {-}
+
+SE of $\hat{y}$ and standard prediction error
 
 **Type:** NUM (tolerance 0.001) · **Pattern:** C · **Source:** S19, S23, Bk 9.3
 
@@ -426,7 +436,9 @@
 
 ## D. Testing hypotheses about coefficients
 
-### 09.18.Easy: False positive or false negative for $H_0: \beta = 0$ {-}
+### 09.18.Easy: False positive or false negative for H0: beta = 0 {-}
+
+False positive or false negative for $H_0: \beta = 0$
 
 **Type:** SC · **Pattern:** B · **Source:** PQ7, PQ8, S10
 
