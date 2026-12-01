@@ -39,6 +39,9 @@ format:
   pdf:
     documentclass: scrreprt
     colorlinks: true
+    hyperrefoptions:
+      - pdfencoding=auto
+      - psdextra
 
 
 
