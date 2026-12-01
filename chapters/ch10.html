@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Multiple Linear Regression – Quantitative Research Methods: Question Bank</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/ch0N_proposals.html" rel="next">
+<link href="../chapters/ch09.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-66c9649715f74f1e4324758aa2390964.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ch10.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Quantitative Research Methods: Question Bank</a> 
+        <div class="sidebar-tools-main">
+    <a href="../Quantitative-Research-Methods--Question-Bank.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introductory details</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conventions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1: Origins of Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparing Data for Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exploratory Data Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Comparison and Correlation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Generalizing from Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Testing Hypotheses</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simple Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Complicated Patterns and Messy Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Generalizing Results of a Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch10.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch0N_proposals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questions-only proposals (pilot)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../issues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Open Issues to check and rectify</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary"><span class="header-section-number">10.1</span> Summary</a></li>
+  <li><a href="#a.-multiple-regression-and-its-interpretation" id="toc-a.-multiple-regression-and-its-interpretation" class="nav-link" data-scroll-target="#a.-multiple-regression-and-its-interpretation"><span class="header-section-number">10.2</span> A. Multiple regression and its interpretation</a>
+  <ul class="collapse">
+  <li><a href="#easy-why-multiple-regression" id="toc-easy-why-multiple-regression" class="nav-link" data-scroll-target="#easy-why-multiple-regression">10.01.Easy: Why multiple regression?</a></li>
+  <li><a href="#easy-interpreting-coefficients" id="toc-easy-interpreting-coefficients" class="nav-link" data-scroll-target="#easy-interpreting-coefficients">10.02.Easy: Interpreting coefficients</a></li>
+  <li><a href="#medium-interpret-a-coefficient-in-a-log-hotel-price-regression" id="toc-medium-interpret-a-coefficient-in-a-log-hotel-price-regression" class="nav-link" data-scroll-target="#medium-interpret-a-coefficient-in-a-log-hotel-price-regression">10.03.Medium: Interpret a coefficient in a log hotel price regression</a></li>
+  <li><a href="#medium-interpret-slopes-with-units-airline-prices" id="toc-medium-interpret-slopes-with-units-airline-prices" class="nav-link" data-scroll-target="#medium-interpret-slopes-with-units-airline-prices">10.04.Medium: Interpret slopes with units: airline prices</a></li>
+  </ul></li>
+  <li><a href="#b.-omitted-variable-bias" id="toc-b.-omitted-variable-bias" class="nav-link" data-scroll-target="#b.-omitted-variable-bias"><span class="header-section-number">10.3</span> B. Omitted variable bias</a>
+  <ul class="collapse">
+  <li><a href="#medium-what-omitted-variable-bias-is" id="toc-medium-what-omitted-variable-bias-is" class="nav-link" data-scroll-target="#medium-what-omitted-variable-bias-is">10.05.Medium: What omitted variable bias is</a></li>
+  <li><a href="#hard-simple-vs-multiple-slope" id="toc-hard-simple-vs-multiple-slope" class="nav-link" data-scroll-target="#hard-simple-vs-multiple-slope">10.06.Hard: Simple vs multiple slope</a></li>
+  <li><a href="#hard-direction-of-the-omitted-variable-bias" id="toc-hard-direction-of-the-omitted-variable-bias" class="nav-link" data-scroll-target="#hard-direction-of-the-omitted-variable-bias">10.07.Hard: Direction of the omitted variable bias</a></li>
+  <li><a href="#medium-interpret-a-dummy-before-and-after-adding-a-control" id="toc-medium-interpret-a-dummy-before-and-after-adding-a-control" class="nav-link" data-scroll-target="#medium-interpret-a-dummy-before-and-after-adding-a-control">10.08.Medium: Interpret a dummy before and after adding a control</a></li>
+  <li><a href="#hard-infer-the-xx-slope-from-the-coefficient-change" id="toc-hard-infer-the-xx-slope-from-the-coefficient-change" class="nav-link" data-scroll-target="#hard-infer-the-xx-slope-from-the-coefficient-change">10.09.Hard: Infer the x–x slope from the coefficient change</a></li>
+  <li><a href="#medium-case-study-gender-gap-conditioning-on-age" id="toc-medium-case-study-gender-gap-conditioning-on-age" class="nav-link" data-scroll-target="#medium-case-study-gender-gap-conditioning-on-age">10.10.Medium: Case study: gender gap, conditioning on age</a></li>
+  </ul></li>
+  <li><a href="#c.-inference-in-multiple-regression" id="toc-c.-inference-in-multiple-regression" class="nav-link" data-scroll-target="#c.-inference-in-multiple-regression"><span class="header-section-number">10.4</span> C. Inference in multiple regression</a>
+  <ul class="collapse">
+  <li><a href="#medium-what-makes-the-ci-of-a-coefficient-wider-or-narrower" id="toc-medium-what-makes-the-ci-of-a-coefficient-wider-or-narrower" class="nav-link" data-scroll-target="#medium-what-makes-the-ci-of-a-coefficient-wider-or-narrower">10.11.Medium: What makes the CI of a coefficient wider or narrower</a></li>
+  <li><a href="#medium-se-of-a-coefficient-with-correlated-regressors" id="toc-medium-se-of-a-coefficient-with-correlated-regressors" class="nav-link" data-scroll-target="#medium-se-of-a-coefficient-with-correlated-regressors">10.12.Medium: SE of a coefficient with correlated regressors</a></li>
+  <li><a href="#medium-perfect-collinearity-and-multicollinearity" id="toc-medium-perfect-collinearity-and-multicollinearity" class="nav-link" data-scroll-target="#medium-perfect-collinearity-and-multicollinearity">10.13.Medium: Perfect collinearity and multicollinearity</a></li>
+  <li><a href="#medium-95-ci-of-a-coefficient" id="toc-medium-95-ci-of-a-coefficient" class="nav-link" data-scroll-target="#medium-95-ci-of-a-coefficient">10.14.Medium: 95% CI of a coefficient</a></li>
+  <li><a href="#medium-joint-hypotheses-and-the-f-test" id="toc-medium-joint-hypotheses-and-the-f-test" class="nav-link" data-scroll-target="#medium-joint-hypotheses-and-the-f-test">10.15.Medium: Joint hypotheses and the F-test</a></li>
+  </ul></li>
+  <li><a href="#d.-nonlinear-patterns-and-qualitative-variables" id="toc-d.-nonlinear-patterns-and-qualitative-variables" class="nav-link" data-scroll-target="#d.-nonlinear-patterns-and-qualitative-variables"><span class="header-section-number">10.5</span> D. Nonlinear patterns and qualitative variables</a>
+  <ul class="collapse">
+  <li><a href="#medium-nonlinear-patterns-in-multiple-regression" id="toc-medium-nonlinear-patterns-in-multiple-regression" class="nav-link" data-scroll-target="#medium-nonlinear-patterns-in-multiple-regression">10.16.Medium: Nonlinear patterns in multiple regression</a></li>
+  <li><a href="#easy-qualitative-right-hand-side-variables" id="toc-easy-qualitative-right-hand-side-variables" class="nav-link" data-scroll-target="#easy-qualitative-right-hand-side-variables">10.17.Easy: Qualitative right-hand-side variables</a></li>
+  <li><a href="#medium-comparisons-between-categories-changing-the-reference" id="toc-medium-comparisons-between-categories-changing-the-reference" class="nav-link" data-scroll-target="#medium-comparisons-between-categories-changing-the-reference">10.18.Medium: Comparisons between categories; changing the reference</a></li>
+  <li><a href="#medium-case-study-graduate-degree-categories" id="toc-medium-case-study-graduate-degree-categories" class="nav-link" data-scroll-target="#medium-case-study-graduate-degree-categories">10.19.Medium: Case study: graduate degree categories</a></li>
+  </ul></li>
+  <li><a href="#e.-interactions" id="toc-e.-interactions" class="nav-link" data-scroll-target="#e.-interactions"><span class="header-section-number">10.6</span> E. Interactions</a>
+  <ul class="collapse">
+  <li><a href="#easy-what-interactions-do" id="toc-easy-what-interactions-do" class="nav-link" data-scroll-target="#easy-what-interactions-do">10.20.Easy: What interactions do</a></li>
+  <li><a href="#medium-binary-times-binary-interaction-group-averages" id="toc-medium-binary-times-binary-interaction-group-averages" class="nav-link" data-scroll-target="#medium-binary-times-binary-interaction-group-averages">10.21.Medium: Binary <span class="math inline">\(\times\)</span> binary interaction: group averages</a></li>
+  <li><a href="#medium-binary-times-continuous-interaction-slopes-and-gaps" id="toc-medium-binary-times-continuous-interaction-slopes-and-gaps" class="nav-link" data-scroll-target="#medium-binary-times-continuous-interaction-slopes-and-gaps">10.22.Medium: Binary <span class="math inline">\(\times\)</span> continuous interaction: slopes and gaps</a></li>
+  <li><a href="#medium-pooled-regression-with-interaction-vs-separate-regressions" id="toc-medium-pooled-regression-with-interaction-vs-separate-regressions" class="nav-link" data-scroll-target="#medium-pooled-regression-with-interaction-vs-separate-regressions">10.23.Medium: Pooled regression with interaction vs separate regressions</a></li>
+  <li><a href="#hard-case-study-a-non-significant-female-coefficient" id="toc-hard-case-study-a-non-significant-female-coefficient" class="nav-link" data-scroll-target="#hard-case-study-a-non-significant-female-coefficient">10.24.Hard: Case study: a non-significant female coefficient</a></li>
+  <li><a href="#hard-interpret-an-interaction-and-its-significance" id="toc-hard-interpret-an-interaction-and-its-significance" class="nav-link" data-scroll-target="#hard-interpret-an-interaction-and-its-significance">10.25.Hard: Interpret an interaction and its significance</a></li>
+  </ul></li>
+  <li><a href="#f.-multiple-regression-and-causality" id="toc-f.-multiple-regression-and-causality" class="nav-link" data-scroll-target="#f.-multiple-regression-and-causality"><span class="header-section-number">10.7</span> F. Multiple regression and causality</a>
+  <ul class="collapse">
+  <li><a href="#easy-ceteris-paribus" id="toc-easy-ceteris-paribus" class="nav-link" data-scroll-target="#easy-ceteris-paribus">10.26.Easy: Ceteris paribus?</a></li>
+  <li><a href="#medium-good-or-bad-control-variable" id="toc-medium-good-or-bad-control-variable" class="nav-link" data-scroll-target="#medium-good-or-bad-control-variable">10.27.Medium: Good or bad control variable?</a></li>
+  <li><a href="#medium-case-study-what-may-cause-the-gender-gap" id="toc-medium-case-study-what-may-cause-the-gender-gap" class="nav-link" data-scroll-target="#medium-case-study-what-may-cause-the-gender-gap">10.28.Medium: Case study: what may cause the gender gap?</a></li>
+  <li><a href="#hard-more-controls-and-interactions-in-a-causal-regression" id="toc-hard-more-controls-and-interactions-in-a-causal-regression" class="nav-link" data-scroll-target="#hard-more-controls-and-interactions-in-a-causal-regression">10.29.Hard: More controls and interactions in a causal regression</a></li>
+  </ul></li>
+  <li><a href="#g.-prediction" id="toc-g.-prediction" class="nav-link" data-scroll-target="#g.-prediction"><span class="header-section-number">10.8</span> G. Prediction</a>
+  <ul class="collapse">
+  <li><a href="#easy-the-hatyy-plot" id="toc-easy-the-hatyy-plot" class="nav-link" data-scroll-target="#easy-the-hatyy-plot">10.30.Easy: The <span class="math inline">\(\hat{y}\)</span>–y plot</a></li>
+  <li><a href="#medium-10-or-100-variables-for-prediction" id="toc-medium-10-or-100-variables-for-prediction" class="nav-link" data-scroll-target="#medium-10-or-100-variables-for-prediction">10.31.Medium: 10 or 100 variables for prediction?</a></li>
+  <li><a href="#easy-r-squared-and-overfitting" id="toc-easy-r-squared-and-overfitting" class="nav-link" data-scroll-target="#easy-r-squared-and-overfitting">10.32.Easy: R-squared and overfitting</a></li>
+  <li><a href="#medium-reading-a-point-on-the-hatyy-plot" id="toc-medium-reading-a-point-on-the-hatyy-plot" class="nav-link" data-scroll-target="#medium-reading-a-point-on-the-hatyy-plot">10.33.Medium: Reading a point on the <span class="math inline">\(\hat{y}\)</span>–y plot</a></li>
+  <li><a href="#medium-case-study-good-deals-with-multiple-regression" id="toc-medium-case-study-good-deals-with-multiple-regression" class="nav-link" data-scroll-target="#medium-case-study-good-deals-with-multiple-regression">10.34.Medium: Case study: good deals with multiple regression</a></li>
+  </ul></li>
+  <li><a href="#h.-under-the-hood" id="toc-h.-under-the-hood" class="nav-link" data-scroll-target="#h.-under-the-hood"><span class="header-section-number">10.9</span> H. Under the hood</a>
+  <ul class="collapse">
+  <li><a href="#medium-under-the-hood-the-two-step-procedure" id="toc-medium-under-the-hood-the-two-step-procedure" class="nav-link" data-scroll-target="#medium-under-the-hood-the-two-step-procedure">10.35.Medium: Under the hood: the two-step procedure</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="summary" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="summary"><span class="header-section-number">10.1</span> Summary</h2>
+<table class="caption-top table">
+<caption>Chapter 10 questions. 7 Easy, 22 Medium, 6 Hard; 27 SC, 2 MC, 6 NUM. Vers. = number of distinct versions the pool can generate (“many” = generated numbers).</caption>
+<colgroup>
+<col style="width: 7%">
+<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 48%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Diff.</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Pat.</th>
+<th style="text-align: left;">Vers.</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">10.01</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Why multiple regression?</td>
+<td style="text-align: left;">S2, S6, Bk 10.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.02</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Interpreting coefficients; conditioning, covariates, confounders</td>
+<td style="text-align: left;">S7, S13–14, Bk 10.2, Bk 10.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.03</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Interpret a coefficient in a log hotel price regression</td>
+<td style="text-align: left;">PQ12, S19, Bk 10.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.04</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Interpret slopes with units: airline prices</td>
+<td style="text-align: left;">PQ14, S19, Bk 10.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.05</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">What omitted variable bias is</td>
+<td style="text-align: left;">PQ3, S8–10, Bk 10.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.06</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Simple vs multiple slope: <span class="math inline">\(\beta = \beta_1 + \delta\beta_2\)</span></td>
+<td style="text-align: left;">PQ3, S8, S11, Bk 10.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.07</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">18</td>
+<td style="text-align: left;">Direction of the omitted variable bias</td>
+<td style="text-align: left;">PQ3, S10, S12, Bk 10.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.08</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Interpret a dummy before and after adding a control</td>
+<td style="text-align: left;">PQ10, Bk 10.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.09</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Infer the x–x slope from the coefficient change</td>
+<td style="text-align: left;">PQ11, Bk 10.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.10</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: gender gap, conditioning on age</td>
+<td style="text-align: left;">S25–30, Bk 10.A1–10.A2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.11</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">What makes the CI of a coefficient wider or narrower</td>
+<td style="text-align: left;">PQ1, PQ2, S15, S19, Bk 10.5, Bk 10.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.12</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">SE of a coefficient with correlated regressors</td>
+<td style="text-align: left;">S15, S19, Bk 10.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.13</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Perfect collinearity and multicollinearity</td>
+<td style="text-align: left;">S16–17, S20, Bk 10.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.14</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">95% CI of a coefficient</td>
+<td style="text-align: left;">PQ13, Bk 10.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.15</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Joint hypotheses and the F-test</td>
+<td style="text-align: left;">S18, Bk 10.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.16</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Nonlinear patterns in multiple regression</td>
+<td style="text-align: left;">S21, S31–32, Bk 10.8, Bk 10.A3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.17</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Qualitative right-hand-side variables</td>
+<td style="text-align: left;">S34–38, Bk 10.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.18</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Comparisons between categories; changing the reference</td>
+<td style="text-align: left;">S41, Bk 10.9, Bk 10.A4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.19</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: graduate degree categories</td>
+<td style="text-align: left;">S40–41, Bk 10.A4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.20</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">What interactions do</td>
+<td style="text-align: left;">S42–45, Bk 10.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.21</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Binary <span class="math inline">\(\times\)</span> binary interaction: group averages</td>
+<td style="text-align: left;">PQ4, PQ5, S47, Bk 10.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.22</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Binary <span class="math inline">\(\times\)</span> continuous interaction: slopes and gaps</td>
+<td style="text-align: left;">S45, S50, Bk 10.10, Bk 10.A5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.23</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Pooled regression with interaction vs separate regressions</td>
+<td style="text-align: left;">S46, S50, Bk 10.10, Bk 10.A5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.24</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">Case study: a non-significant female coefficient</td>
+<td style="text-align: left;">S50, Bk 10.A5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.25</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Interpret an interaction and its significance</td>
+<td style="text-align: left;">PQ15, S48, Bk 10.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.26</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Ceteris paribus?</td>
+<td style="text-align: left;">PQ9, S55–57, Bk 10.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.27</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Good or bad control variable?</td>
+<td style="text-align: left;">S58, Bk 10.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.28</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: what may cause the gender gap?</td>
+<td style="text-align: left;">S60–64, Bk 10.A6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.29</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">More controls and interactions in a causal regression</td>
+<td style="text-align: left;">PQ8, S72, Bk 10.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.30</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">The <span class="math inline">\(\hat{y}\)</span>–y plot</td>
+<td style="text-align: left;">PQ6, S66, Bk 10.12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.31</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">10 or 100 variables for prediction?</td>
+<td style="text-align: left;">PQ7, S67, S74, Bk 10.12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.32</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">R-squared and overfitting</td>
+<td style="text-align: left;">S67, Bk 10.12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.33</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Reading a point on the <span class="math inline">\(\hat{y}\)</span>–y plot</td>
+<td style="text-align: left;">S66, S69, Bk 10.12, Bk 10.B1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10.34</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: good deals with multiple regression</td>
+<td style="text-align: left;">S68–70, Bk 10.B1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10.35</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Under the hood: the two-step procedure</td>
+<td style="text-align: left;">Bk 10.U1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a.-multiple-regression-and-its-interpretation" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="a.-multiple-regression-and-its-interpretation"><span class="header-section-number">10.2</span> A. Multiple regression and its interpretation</h2>
+<section id="easy-why-multiple-regression" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-why-multiple-regression">10.01.Easy: Why multiple regression?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S2, S6, Bk 10.1</p>
+<p><strong>Question:</strong> Which is a reason to estimate a multiple regression instead of a simple regression?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>To uncover more patterns of association, often to generate questions for further analysis.</li>
+<li>To make better predictions, by using more x variables to explain more of the variation in y.</li>
+<li>To get closer to a causal interpretation, by comparing observations that are similar in other variables.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>To guarantee that the slope on x shows a causal effect.</li>
+<li>Because simple regression cannot be estimated with cross-sectional data.</li>
+<li>To reduce the number of observations needed.</li>
+<li>To make the R-squared smaller.</li>
+<li>Because a multiple regression needs no variation in x.</li>
+</ul>
+<p><strong>Feedback.</strong> The three reasons are exploration, prediction and getting closer to causality. Getting closer is not the same as getting there.</p>
+</section>
+<section id="easy-interpreting-coefficients" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-interpreting-coefficients">10.02.Easy: Interpreting coefficients</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S7, S13–14, Bk 10.2, Bk 10.4</p>
+<p><strong>Question:</strong> Consider <span class="math inline">\(y^E = \beta_0 + \beta_1 x_1 + \beta_2 x_2\)</span>. Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li><span class="math inline">\(\beta_1\)</span> shows how much larger y is, on average, for observations with one unit larger <span class="math inline">\(x_1\)</span> but the same <span class="math inline">\(x_2\)</span>.</li>
+<li>Including <span class="math inline">\(x_2\)</span> means that we condition on, or control for, <span class="math inline">\(x_2\)</span> when comparing observations by <span class="math inline">\(x_1\)</span>.</li>
+<li>When the focus is on <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span> is a covariate; if omitting it changes the slope on <span class="math inline">\(x_1\)</span>, it is a confounder.</li>
+<li><span class="math inline">\(\beta_0\)</span> is average y for observations with both <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> equal to zero.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li><span class="math inline">\(\beta_1\)</span> shows how much larger y is for one unit larger <span class="math inline">\(x_1\)</span>, whatever the value of <span class="math inline">\(x_2\)</span>.</li>
+<li><span class="math inline">\(\beta_1\)</span> equals the slope of a simple regression of y on <span class="math inline">\(x_1\)</span>.</li>
+<li>Controlling for <span class="math inline">\(x_2\)</span> means dropping the observations with different <span class="math inline">\(x_2\)</span>.</li>
+<li>A covariate is the dependent variable of the regression.</li>
+<li><span class="math inline">\(\beta_0\)</span> is average y in the data.</li>
+</ul>
+<p><strong>Feedback.</strong> Multiple regression compares observations that differ in one x but are the same in the other x variables: a conditional, or controlled, difference.</p>
+</section>
+<section id="medium-interpret-a-coefficient-in-a-log-hotel-price-regression" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interpret-a-coefficient-in-a-log-hotel-price-regression">10.03.Medium: Interpret a coefficient in a log hotel price regression</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ12, S19, Bk 10.7</p>
+<p><strong>Template.</strong> Log hotel price is regressed on distance to the center (miles), average customer rating and the number of stars, using a cross-section of hotels in a city. The coefficient on <em>[stars | rating | distance]</em> is <span class="math inline">\(b\)</span>. Which interpretation is correct?</p>
+<p><strong>Parameters.</strong> Stars: <span class="math inline">\(b \in [0.10, 0.30]\)</span>; rating: <span class="math inline">\(b \in [0.10, 0.50]\)</span>; distance: <span class="math inline">\(b \in [-0.20, -0.05]\)</span>.</p>
+<p><strong>Options (4 forms, filled in)</strong></p>
+<ul>
+<li>Correct: Comparing hotels with the same <em>[other two variables]</em>, those with one <em>[unit]</em> more <em>[variable]</em> are about <span class="math inline">\(\lvert 100b \rvert\)</span>% <em>[more | less]</em> expensive, on average.</li>
+<li>Unconditional: Comparing all hotels, without regard to their <em>[other two variables]</em>, those with one <em>[unit]</em> more <em>[variable]</em> are about <span class="math inline">\(\lvert 100b \rvert\)</span>% <em>[more | less]</em> expensive, on average.</li>
+<li>Wrong unit: Comparing hotels with the same <em>[other two variables]</em>, those with one <em>[unit]</em> more <em>[variable]</em> are <span class="math inline">\(\lvert b \rvert\)</span> dollars <em>[more | less]</em> expensive, on average.</li>
+<li>Causal: Changing a hotel’s <em>[variable]</em> by one <em>[unit]</em> would make its price <span class="math inline">\(\lvert 100b \rvert\)</span>% <em>[higher | lower]</em>.</li>
+</ul>
+<p><strong>Worked example.</strong> Stars, <span class="math inline">\(b = 0.2\)</span>: “Comparing hotels with the same distance and rating, those with one more star are about 20% more expensive, on average.”</p>
+<p><strong>Feedback.</strong> In a multiple regression the comparison holds the other right-hand-side variables fixed. With log price, the coefficient is (approximately) a percent difference.</p>
+</section>
+<section id="medium-interpret-slopes-with-units-airline-prices" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interpret-slopes-with-units-airline-prices">10.04.Medium: Interpret slopes with units: airline prices</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ14, S19, Bk 10.7</p>
+<p><strong>Template.</strong> For the most popular US airline routes in 2018: <span class="math inline">\((\ln price)^E = 4.4 + b_d \, distance + b_p \, passengers\)</span>, where distance is in thousand miles and passengers is thousand passengers per day. Interpret the coefficient on <em>[distance | passengers]</em>.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(b_d \in [0.1, 0.5]\)</span>; <span class="math inline">\(b_p \in [-0.10, -0.02]\)</span>.</p>
+<p><strong>Options (4 forms, filled in)</strong></p>
+<ul>
+<li>Correct: Comparing routes with the same <em>[other variable]</em>, those with 1000 more <em>[miles | daily passengers]</em> are about <span class="math inline">\(\lvert 100b \rvert\)</span>% <em>[more | less]</em> expensive, on average.</li>
+<li>Wrong scale: Comparing routes with the same <em>[other variable]</em>, those with one more <em>[mile | daily passenger]</em> are about <span class="math inline">\(\lvert 100b \rvert\)</span>% <em>[more | less]</em> expensive, on average.</li>
+<li>Wrong unit: Comparing routes with the same <em>[other variable]</em>, those with 1000 more <em>[miles | daily passengers]</em> are <span class="math inline">\(\lvert b \rvert\)</span> dollars <em>[more | less]</em> expensive, on average.</li>
+<li>Causal: Adding 1000 <em>[miles | daily passengers]</em> to a route would make its price <span class="math inline">\(\lvert 100b \rvert\)</span>% <em>[higher | lower]</em>.</li>
+</ul>
+<p><strong>Worked example.</strong> Passengers, <span class="math inline">\(-0.06\)</span>: “Comparing routes of the same distance, those with 1000 more daily passengers are about 6% cheaper, on average.”</p>
+<p><strong>Feedback.</strong> Read the units of each variable before interpreting: here one unit is a thousand miles, or a thousand passengers per day.</p>
+</section>
+</section>
+<section id="b.-omitted-variable-bias" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="b.-omitted-variable-bias"><span class="header-section-number">10.3</span> B. Omitted variable bias</h2>
+<section id="medium-what-omitted-variable-bias-is" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-what-omitted-variable-bias-is">10.05.Medium: What omitted variable bias is</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ3, S8–10, Bk 10.3</p>
+<p><strong>Question:</strong> What is the difference between <span class="math inline">\(\beta\)</span> in <span class="math inline">\(y^E = \alpha + \beta x_1\)</span> and <span class="math inline">\(\beta_1\)</span> in <span class="math inline">\(y^E = \beta_0 + \beta_1 x_1 + \beta_2 x_2\)</span>?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li><span class="math inline">\(\beta\)</span> compares observations that differ in <span class="math inline">\(x_1\)</span>, whatever their <span class="math inline">\(x_2\)</span>; <span class="math inline">\(\beta_1\)</span> compares observations that differ in <span class="math inline">\(x_1\)</span> but have the same <span class="math inline">\(x_2\)</span>.</li>
+<li>The difference is <span class="math inline">\(\beta - \beta_1 = \delta\beta_2\)</span>, where <span class="math inline">\(\delta\)</span> is the slope in the regression of <span class="math inline">\(x_2\)</span> on <span class="math inline">\(x_1\)</span>.</li>
+<li>It is called omitted variable bias because, if we want the slope with <span class="math inline">\(x_2\)</span> held fixed, the simple regression is off because it omits <span class="math inline">\(x_2\)</span>.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The two slopes are always equal.</li>
+<li>The difference is due to sampling error only.</li>
+<li>The difference equals <span class="math inline">\(\beta_2\)</span>, whatever the correlation between <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>.</li>
+<li>Omitted variable bias arises only when <span class="math inline">\(x_2\)</span> is uncorrelated with <span class="math inline">\(x_1\)</span>.</li>
+<li>Omitted variable bias means that the multiple regression is biased.</li>
+</ul>
+<p><strong>Feedback.</strong> The two slopes differ unless <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> are uncorrelated (<span class="math inline">\(\delta = 0\)</span>) or <span class="math inline">\(x_2\)</span> is unrelated to y given <span class="math inline">\(x_1\)</span> (<span class="math inline">\(\beta_2 = 0\)</span>).</p>
+</section>
+<section id="hard-simple-vs-multiple-slope" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-simple-vs-multiple-slope">10.06.Hard: Simple vs multiple slope</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ3, S8, S11, Bk 10.3</p>
+<p><strong>Template (two variants)</strong></p>
+<ul>
+<li><ol type="a">
+<li>In the multiple regression, <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\beta_2\)</span> are given; the slope of <span class="math inline">\(x_2\)</span> on <span class="math inline">\(x_1\)</span> is <span class="math inline">\(\delta\)</span>. What is the slope of <span class="math inline">\(x_1\)</span> in the simple regression?</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>The simple slope <span class="math inline">\(\beta\)</span>, <span class="math inline">\(\beta_2\)</span> and <span class="math inline">\(\delta\)</span> are given. What is <span class="math inline">\(\beta_1\)</span>?</li>
+</ol></li>
+</ul>
+<p>Round to two decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(\beta_1, \beta_2 \in [-3, 3]\)</span>; <span class="math inline">\(\delta \in [-1.5, 1.5]\)</span>, one or two decimals. Contexts: sales on own price and competitor price; wage on female and age; hotel price on distance and quality.</p>
+<p><strong>Answers.</strong> (a) <span class="math inline">\(\beta_1 + \delta\beta_2\)</span>; (b) <span class="math inline">\(\beta - \delta\beta_2\)</span>.</p>
+<p><strong>Worked example.</strong> (a) Own price <span class="math inline">\(\beta_1 = -3\)</span>, competitor price <span class="math inline">\(\beta_2 = 3\)</span>, <span class="math inline">\(\delta = 0.83\)</span>: <span class="math inline">\(-3 + 2.49 =\)</span> <strong><span class="math inline">\(-0.51\)</span></strong>.</p>
+<p><strong>Feedback.</strong> The simple slope mixes the direct comparison (<span class="math inline">\(\beta_1\)</span>) with what typically comes along with <span class="math inline">\(x_1\)</span>: <span class="math inline">\(\delta\)</span> units of <span class="math inline">\(x_2\)</span>, each worth <span class="math inline">\(\beta_2\)</span>.</p>
+</section>
+<section id="hard-direction-of-the-omitted-variable-bias" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-direction-of-the-omitted-variable-bias">10.07.Hard: Direction of the omitted variable bias</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ3, S10, S12, Bk 10.3</p>
+<p><strong>Template.</strong> <em>[Context]</em>. In the multiple regression of y on <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, the slope on <span class="math inline">\(x_2\)</span> is <em>[positive | negative | zero]</em>. <span class="math inline">\(x_2\)</span> is <em>[positively | negatively | not]</em> correlated with <span class="math inline">\(x_1\)</span>. Compared with <span class="math inline">\(\beta_1\)</span> in the multiple regression, the slope of <span class="math inline">\(x_1\)</span> in the simple regression of y on <span class="math inline">\(x_1\)</span> is…</p>
+<p><strong>Options (fixed):</strong> Larger (more positive or less negative) · Smaller (more negative or less positive) · The same · It cannot be told without the data</p>
+<p><strong>Parameters.</strong> Sign combinations (correlation, <span class="math inline">\(\beta_2\)</span>): <span class="math inline">\((+,+)\)</span>, <span class="math inline">\((-,-)\)</span>: larger; <span class="math inline">\((+,-)\)</span>, <span class="math inline">\((-,+)\)</span>: smaller; <span class="math inline">\((0,+)\)</span>, <span class="math inline">\((+,0)\)</span>: the same. Each with 3 contexts (sales and prices; wages, gender and age; hotel price, distance and quality): 18 versions.</p>
+<p><strong>Worked example.</strong> Own price and competitor price are positively correlated, and competitor price has a positive slope: <strong>Larger</strong> (in the book, <span class="math inline">\(-0.5\)</span> vs <span class="math inline">\(-3\)</span>).</p>
+<p><strong>Feedback.</strong> <span class="math inline">\(\beta - \beta_1 = \delta\beta_2\)</span>: the bias is positive when <span class="math inline">\(\delta\)</span> and <span class="math inline">\(\beta_2\)</span> have the same sign, negative when opposite, and zero if either is zero.</p>
+</section>
+<section id="medium-interpret-a-dummy-before-and-after-adding-a-control" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interpret-a-dummy-before-and-after-adding-a-control">10.08.Medium: Interpret a dummy before and after adding a control</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ10, Bk 10.3</p>
+<p><strong>Template.</strong> Using a cross-section of cars advertised online, log price is regressed on a dummy that is 1 if the ad is from a dealer. The coefficient is <span class="math inline">\(b_s\)</span>. After adding the age of the car, it is <span class="math inline">\(b_l\)</span>. Which interpretation is correct?</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(b_s \in [0.05, 0.25]\)</span>; <span class="math inline">\(b_l\)</span> positive and different from <span class="math inline">\(b_s\)</span> by at least 0.03.</p>
+<p><strong>Options (4 forms, filled in)</strong></p>
+<ul>
+<li>Correct: Dealer-advertised cars are about <span class="math inline">\(100b_s\)</span>% more expensive on average; comparing cars of the same age, they are about <span class="math inline">\(100b_l\)</span>% more expensive.</li>
+<li>Swapped: Dealer-advertised cars are about <span class="math inline">\(100b_l\)</span>% more expensive on average; comparing cars of the same age, they are about <span class="math inline">\(100b_s\)</span>% more expensive.</li>
+<li>Causal: Selling through a dealer raises a car’s price by <span class="math inline">\(100b_l\)</span>%, so the <span class="math inline">\(100b_s\)</span>% is wrong.</li>
+<li>Wrong unit: Dealer-advertised cars are <span class="math inline">\(b_s\)</span> dollars more expensive on average; comparing cars of the same age, they are <span class="math inline">\(b_l\)</span> dollars more expensive.</li>
+</ul>
+<p><strong>Worked example.</strong> <span class="math inline">\(b_s = 0.1\)</span>, <span class="math inline">\(b_l = 0.05\)</span>: “Dealer cars are about 10% more expensive on average, and about 5% more expensive than cars of the same age.”</p>
+<p><strong>Feedback.</strong> Both numbers are correct comparisons; they answer different questions. The change reflects how dealer and owner cars differ in age.</p>
+</section>
+<section id="hard-infer-the-xx-slope-from-the-coefficient-change" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-infer-the-xx-slope-from-the-coefficient-change">10.09.Hard: Infer the x–x slope from the coefficient change</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ11, Bk 10.3</p>
+<p><strong>Template.</strong> Continuing 10.08: the dealer coefficient is <span class="math inline">\(b_s\)</span> without and <span class="math inline">\(b_l\)</span> with car age in the regression, and the coefficient on age (years) is <span class="math inline">\(b_a\)</span>. By how many years are dealer-advertised cars older, on average, than cars advertised by owners? (A negative answer means younger.) Round to two decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(b_s, b_l \in [0.03, 0.25]\)</span>, different; <span class="math inline">\(b_a \in [-0.20, -0.05]\)</span>.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(\delta = (b_s - b_l)/b_a\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(b_s = 0.10\)</span>, <span class="math inline">\(b_l = 0.05\)</span>, <span class="math inline">\(b_a = -0.10\)</span>: <span class="math inline">\(0.05/(-0.10) =\)</span> <strong><span class="math inline">\(-0.50\)</span></strong>: dealer cars are half a year younger on average.</p>
+<p><strong>Feedback.</strong> From <span class="math inline">\(b_s - b_l = \delta \, b_a\)</span>: dealer cars look more expensive partly because they are younger, and younger cars are more expensive. The sign of <span class="math inline">\(\delta\)</span> follows from the signs of the change and of <span class="math inline">\(b_a\)</span>.</p>
+</section>
+<section id="medium-case-study-gender-gap-conditioning-on-age" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-gender-gap-conditioning-on-age">10.10.Medium: Case study: gender gap, conditioning on age</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S25–30, Bk 10.A1–10.A2</p>
+<p><strong>Setting (shown in every version).</strong> Employees with a graduate degree, USA 2014 (N = 18,241); robust SE in parentheses.</p>
+<ul>
+<li><ol type="1">
+<li>ln wage on female: <span class="math inline">\(-0.195\)</span> (0.008).</li>
+</ol></li>
+<li><ol start="2" type="1">
+<li>ln wage on female and age: female <span class="math inline">\(-0.185\)</span> (0.008), age 0.007 (0.000).</li>
+</ol></li>
+<li><ol start="3" type="1">
+<li>age on female: <span class="math inline">\(-1.484\)</span> (0.159).</li>
+</ol></li>
+</ul>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Comparing employees of the same age, women earn about 18.5% less than men, on average.</li>
+<li>The difference between <span class="math inline">\(-0.195\)</span> and <span class="math inline">\(-0.185\)</span> equals <span class="math inline">\(-1.48 \times 0.007 \approx -0.01\)</span>: women are younger on average, and younger employees earn less.</li>
+<li>Age accounts for only about 5% of the gender gap here.</li>
+<li>The 95% CI of the conditional gap, about <span class="math inline">\([-0.20, -0.17]\)</span>, contains <span class="math inline">\(-0.195\)</span>, so the two gaps may not differ in the population.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Women in the sample are older than men, on average.</li>
+<li>Controlling for age makes the gender gap disappear.</li>
+<li>The <span class="math inline">\(-0.195\)</span> estimate is wrong, and <span class="math inline">\(-0.185\)</span> is the true gender gap.</li>
+<li>The coefficient on age shows that age causes higher wages, for women only.</li>
+<li>Since the two coefficients differ in the data, they must differ in the population.</li>
+</ul>
+<p><strong>Feedback.</strong> The omitted variable formula holds exactly in the data. Women with graduate degrees are younger because fewer women born before 1970 earned graduate degrees.</p>
+</section>
+</section>
+<section id="c.-inference-in-multiple-regression" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="c.-inference-in-multiple-regression"><span class="header-section-number">10.4</span> C. Inference in multiple regression</h2>
+<section id="medium-what-makes-the-ci-of-a-coefficient-wider-or-narrower" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-what-makes-the-ci-of-a-coefficient-wider-or-narrower">10.11.Medium: What makes the CI of a coefficient wider or narrower</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ1, PQ2, S15, S19, Bk 10.5, Bk 10.7</p>
+<p><strong>Question:</strong> Which statements about the 95% CI of a slope coefficient <span class="math inline">\(\hat\beta_k\)</span> in a multiple regression are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A larger R-squared means smaller residuals, which makes the SE smaller and the CI narrower.</li>
+<li>The more <span class="math inline">\(x_k\)</span> is correlated with the other right-hand-side variables, the wider its CI.</li>
+<li>Strong correlation among right-hand-side variables means that few observations differ in <span class="math inline">\(x_k\)</span> but not in the others.</li>
+<li>More observations make the CI narrower.</li>
+<li>A larger standard deviation of <span class="math inline">\(x_k\)</span> makes the CI narrower.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A larger R-squared makes the CI wider.</li>
+<li>Correlation among the right-hand-side variables makes the CI narrower.</li>
+<li>The width of the CI does not depend on the other right-hand-side variables.</li>
+<li>Strong correlation among the right-hand-side variables biases the coefficient estimates.</li>
+<li>The width of the CI depends only on the number of observations.</li>
+</ul>
+<p><strong>Feedback.</strong> <span class="math inline">\(SE(\hat\beta_k) = Std[e]/(\sqrt{n}\,Std[x_k]\sqrt{1 - R_k^2})\)</span>, where <span class="math inline">\(R_k^2\)</span> is the R-squared of <span class="math inline">\(x_k\)</span> on the other x variables. High <span class="math inline">\(R_k^2\)</span> plays the same role as few observations.</p>
+</section>
+<section id="medium-se-of-a-coefficient-with-correlated-regressors" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-se-of-a-coefficient-with-correlated-regressors">10.12.Medium: SE of a coefficient with correlated regressors</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.001) · <strong>Pattern:</strong> C · <strong>Source:</strong> S15, S19, Bk 10.5</p>
+<p><strong>Template.</strong> In a multiple regression with <span class="math inline">\(n\)</span> observations, <span class="math inline">\(Std[e] = s_e\)</span> and <span class="math inline">\(Std[x_1] = s_x\)</span>. The R-squared of <span class="math inline">\(x_1\)</span> regressed on the other x variables is <span class="math inline">\(R_1^2\)</span>. Using the simple formula, what is <span class="math inline">\(SE(\hat\beta_1)\)</span>? Round to three decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(n \in \{100, 400, 900, 2500\}\)</span>; <span class="math inline">\(s_e \in [0.2, 2]\)</span>; <span class="math inline">\(s_x \in [0.5, 10]\)</span>; <span class="math inline">\(R_1^2 \in \{0, 0.36, 0.64, 0.75, 0.84, 0.91, 0.96, 0.99\}\)</span>, so that <span class="math inline">\(\sqrt{1 - R_1^2}\)</span> is a round number; answer at least 0.005.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(s_e/(\sqrt{n}\, s_x \sqrt{1 - R_1^2})\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(s_e = 0.5\)</span>, <span class="math inline">\(n = 100\)</span>, <span class="math inline">\(s_x = 2\)</span>, <span class="math inline">\(R_1^2 = 0.75\)</span>: <span class="math inline">\(0.5/(10 \times 2 \times 0.5) =\)</span> <strong>0.050</strong>.</p>
+<p><strong>Feedback.</strong> Compared with simple regression, the new factor is <span class="math inline">\(\sqrt{1 - R_1^2}\)</span>. With <span class="math inline">\(R_1^2 = 0.75\)</span>, the SE doubles; with <span class="math inline">\(R_1^2 = 0.99\)</span>, it is ten times as large.</p>
+</section>
+<section id="medium-perfect-collinearity-and-multicollinearity" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-perfect-collinearity-and-multicollinearity">10.13.Medium: Perfect collinearity and multicollinearity</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S16–17, S20, Bk 10.5</p>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>With perfect collinearity (one x is an exact linear function of others), the coefficients cannot be computed.</li>
+<li>With strong but imperfect correlation (multicollinearity), the coefficients can be computed, but their SEs are large.</li>
+<li>Multicollinearity has a similar effect to having too few observations.</li>
+<li>If our own price and competitors’ prices move together, we need both in the regression to avoid omitted variable bias, but that makes the own-price coefficient imprecise.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Multicollinearity makes the coefficient estimates biased.</li>
+<li>With perfect collinearity, the SEs are large but can still be computed.</li>
+<li>Including both <span class="math inline">\(x\)</span> and <span class="math inline">\(x^2\)</span> is a case of perfect collinearity.</li>
+<li>Multicollinearity can always be fixed, without changing the question, by dropping one of the variables.</li>
+<li>Multicollinearity makes the R-squared negative.</li>
+</ul>
+<p><strong>Feedback.</strong> Dropping one of the correlated variables gives a different regression, which may or may not answer our question. <span class="math inline">\(x^2\)</span> is not a linear function of <span class="math inline">\(x\)</span>, so the two can both be included.</p>
+</section>
+<section id="medium-95-ci-of-a-coefficient" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-95-ci-of-a-coefficient">10.14.Medium: 95% CI of a coefficient</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ13, Bk 10.5</p>
+<p><strong>Template.</strong> In a multiple regression, the coefficient on <em>[variable]</em> is <span class="math inline">\(\hat\beta\)</span> with SE <span class="math inline">\(s\)</span>. What is the <em>[lower | upper]</em> bound of its 95% CI? Round to two decimals.</p>
+<p><strong>Parameters.</strong> Contexts: stars in a log hotel price regression (<span class="math inline">\(\hat\beta \in [0.1, 0.3]\)</span>, <span class="math inline">\(s \in [0.02, 0.08]\)</span>); female in a log wage regression (<span class="math inline">\(\hat\beta \in [-0.25, -0.10]\)</span>, <span class="math inline">\(s \in [0.008, 0.03]\)</span>); others in similar ranges.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(\hat\beta \mp 2s\)</span>.</p>
+<p><strong>Worked example.</strong> Stars, 0.2, SE 0.05: CI <span class="math inline">\([0.10, 0.30]\)</span>, so the lower bound is <strong>0.10</strong>. With 95% confidence, comparing hotels with the same distance and rating, one more star goes with 10% to 30% higher prices in the general pattern the data represents.</p>
+<p><strong>Feedback.</strong> The CI is built as in simple regression; its interpretation keeps the conditioning on the other variables.</p>
+</section>
+<section id="medium-joint-hypotheses-and-the-f-test" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-joint-hypotheses-and-the-f-test">10.15.Medium: Joint hypotheses and the F-test</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S18, Bk 10.6</p>
+<p><strong>Question:</strong> Which statement about testing joint hypotheses is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Joint hypotheses, such as all coefficients on regional dummies being zero, are tested with an F-test.</li>
+<li>Coefficients may be individually not significant but jointly significant.</li>
+<li>In practice, we use the p-value reported by the software, computed with robust SEs in cross-sectional data.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The global F-test asks whether the intercept is zero.</li>
+<li>If no coefficient is individually significant, they cannot be jointly significant.</li>
+<li>An F-test is a series of t-tests at 5%, one for each coefficient.</li>
+<li>The F-test needs no standard errors.</li>
+<li>A joint null is rejected only if every coefficient differs from zero.</li>
+</ul>
+<p><strong>Feedback.</strong> The global F-test asks whether all slope coefficients are zero. The logic is as usual: reject if the p-value is below the level of significance.</p>
+</section>
+</section>
+<section id="d.-nonlinear-patterns-and-qualitative-variables" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="d.-nonlinear-patterns-and-qualitative-variables"><span class="header-section-number">10.5</span> D. Nonlinear patterns and qualitative variables</h2>
+<section id="medium-nonlinear-patterns-in-multiple-regression" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-nonlinear-patterns-in-multiple-regression">10.16.Medium: Nonlinear patterns in multiple regression</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S21, S31–32, Bk 10.8, Bk 10.A3</p>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Splines and polynomials are multiple regressions technically: their coefficients, SEs and tests are computed the same way.</li>
+<li>With a spline, testing whether adjacent slopes are equal helps decide whether to merge two segments.</li>
+<li>Polynomial terms are often strongly correlated, which leads to large SEs.</li>
+<li>If a variable is only a covariate, its functional form matters only if it changes the coefficient of interest; the gender gap is <span class="math inline">\(-0.185\)</span> to <span class="math inline">\(-0.183\)</span> whatever the form of age.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The coefficients of a spline or polynomial are interpreted like multiple regression coefficients, holding the other terms fixed.</li>
+<li><span class="math inline">\(x\)</span> and <span class="math inline">\(x^2\)</span> are perfectly collinear, so they cannot both be included.</li>
+<li>The functional form of every covariate must always be captured precisely.</li>
+<li>The higher R-squared of a fourth-order age polynomial shows that its gender gap estimate is better.</li>
+<li>Polynomial terms are never correlated with each other.</li>
+</ul>
+<p><strong>Feedback.</strong> Substantively, a spline or polynomial in one x is not a multiple regression: we cannot compare observations with the same x but a different <span class="math inline">\(x^2\)</span>. Nonlinearity matters for prediction; for a single coefficient of interest, often it does not.</p>
+</section>
+<section id="easy-qualitative-right-hand-side-variables" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-qualitative-right-hand-side-variables">10.17.Easy: Qualitative right-hand-side variables</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S34–38, Bk 10.9</p>
+<p><strong>Question:</strong> Which statement about qualitative right-hand-side variables is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A qualitative variable with <span class="math inline">\(k\)</span> categories enters as <span class="math inline">\(k - 1\)</span> binary (dummy) variables.</li>
+<li>The left-out category is the reference; each dummy’s coefficient compares its category with the reference.</li>
+<li>The intercept is average y in the reference category (with the other x variables at zero).</li>
+<li>A reference category with many observations gives smaller SEs.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A qualitative variable with <span class="math inline">\(k\)</span> categories enters as <span class="math inline">\(k\)</span> dummies plus the intercept.</li>
+<li>A qualitative variable is entered as one variable coded 1, 2, 3, and so on.</li>
+<li>Each dummy’s coefficient compares its category with the average of all categories.</li>
+<li>Changing the reference category changes which comparisons the data allows.</li>
+<li>The reference category should have as few observations as possible.</li>
+</ul>
+<p><strong>Feedback.</strong> Any other comparison can be computed from the coefficients, e.g., high vs medium is <span class="math inline">\(\beta_{high} - \beta_{medium}\)</span>. Choose the reference substantively (home country, lowest group) and, statistically, with many observations.</p>
+</section>
+<section id="medium-comparisons-between-categories-changing-the-reference" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-comparisons-between-categories-changing-the-reference">10.18.Medium: Comparisons between categories; changing the reference</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.001) · <strong>Pattern:</strong> C · <strong>Source:</strong> S41, Bk 10.9, Bk 10.A4</p>
+<p><strong>Template.</strong> A regression includes dummies for categories B and C of a qualitative variable (A is the reference), with coefficients <span class="math inline">\(b_B\)</span> and <span class="math inline">\(b_C\)</span>. Round to three decimals.</p>
+<ul>
+<li><ol type="a">
+<li>What is the difference in average y between C and B?</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>If C were the reference category, what would the coefficient on A be?</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>If C were the reference category, what would the coefficient on B be?</li>
+</ol></li>
+</ul>
+<p><strong>Parameters.</strong> <span class="math inline">\(b_B, b_C \in [-0.3, 0.3]\)</span>, three decimals. Contexts: graduate degrees (MA, professional, PhD); regions; firm size groups.</p>
+<p><strong>Answers.</strong> (a) <span class="math inline">\(b_C - b_B\)</span>; (b) <span class="math inline">\(-b_C\)</span>; (c) <span class="math inline">\(b_B - b_C\)</span>.</p>
+<p><strong>Worked example.</strong> MA is the reference, professional 0.134 and PhD 0.136. With PhD as the reference: MA <strong><span class="math inline">\(-0.136\)</span></strong>, professional <strong><span class="math inline">\(-0.002\)</span></strong> (as in Table 10.3).</p>
+<p><strong>Feedback.</strong> All coefficients compare with the same reference, which drops out of their difference.</p>
+</section>
+<section id="medium-case-study-graduate-degree-categories" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-graduate-degree-categories">10.19.Medium: Case study: graduate degree categories</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S40–41, Bk 10.A4</p>
+<p><strong>Setting (shown in every version).</strong> ln wage, employees with a graduate degree, USA 2014.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">(1)</th>
+<th style="text-align: left;">(2)</th>
+<th style="text-align: left;">(3)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">female</td>
+<td style="text-align: left;"><span class="math inline">\(-0.195\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.182\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.182\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ed_Profess</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">0.134</td>
+<td style="text-align: left;"><span class="math inline">\(-0.002\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ed_PhD</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">0.136</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ed_MA</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(-0.136\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Comparing employees of the same gender, those with a PhD earn about 13.6% more than those with an MA, on average.</li>
+<li>Professional degree holders and PhDs earn about the same, on average, as column (3) shows.</li>
+<li>Columns (2) and (3) are the same regression with different reference categories, so the female coefficient is the same.</li>
+<li>The female coefficient shrinks a little, partly because women are more likely to hold MA degrees, which pay less.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>In column (3), the reference category is the MA degree.</li>
+<li>Changing the reference category changed the gender gap.</li>
+<li>MA holders earn 13.6% more than PhDs, on average.</li>
+<li>Professional degree holders earn 13.4% more than PhDs, on average.</li>
+<li>Education fully explains the gender gap.</li>
+</ul>
+<p><strong>Feedback.</strong> Column (2) compares with MAs, column (3) with PhDs; the information is the same. Education explains only a small part of the gap here, partly because the measure is coarse.</p>
+</section>
+</section>
+<section id="e.-interactions" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="e.-interactions"><span class="header-section-number">10.6</span> E. Interactions</h2>
+<section id="easy-what-interactions-do" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-what-interactions-do">10.20.Easy: What interactions do</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S42–45, Bk 10.10</p>
+<p><strong>Question:</strong> Which statement about interactions is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Without an interaction, a regression on <span class="math inline">\(x_1\)</span> and a binary <span class="math inline">\(x_2\)</span> gives two parallel lines: the same slope, different intercepts.</li>
+<li>Adding the interaction term <span class="math inline">\(x_1 x_2\)</span> allows the slope of <span class="math inline">\(x_1\)</span> to differ between the two groups.</li>
+<li>A variable that changes how x relates to y, such as smoking changing a drug’s effect, is called a moderator.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Without an interaction, the two groups have different slopes.</li>
+<li>An interaction term is the sum of two variables.</li>
+<li>Interactions can be formed only from two binary variables.</li>
+<li>With an interaction, the intercepts of the two groups must be equal.</li>
+<li>An interaction shows how <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> are correlated.</li>
+</ul>
+<p><strong>Feedback.</strong> The interaction term is the product of two variables. Binary, qualitative, quantitative, spline and polynomial variables can all be interacted.</p>
+</section>
+<section id="medium-binary-times-binary-interaction-group-averages" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-binary-times-binary-interaction-group-averages">10.21.Medium: Binary <span class="math inline">\(\times\)</span> binary interaction: group averages</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ4, PQ5, S47, Bk 10.10</p>
+<p><strong>Template.</strong> <span class="math inline">\(y^E = \beta_0 + \beta_1 D_1 + \beta_2 D_2 + \beta_3 D_1 D_2\)</span>, where <span class="math inline">\(D_1\)</span> and <span class="math inline">\(D_2\)</span> are binary. With <span class="math inline">\(\beta_0, \beta_1, \beta_2, \beta_3\)</span> given, what is average y for observations with <span class="math inline">\(D_1 = d_1\)</span> and <span class="math inline">\(D_2 = d_2\)</span>?</p>
+<p><strong>Contexts.</strong></p>
+<ul>
+<li>Monthly spending on cigarettes; <span class="math inline">\(D_1\)</span> = high income, <span class="math inline">\(D_2\)</span> = high education.</li>
+<li>ln wage; <span class="math inline">\(D_1\)</span> = female, <span class="math inline">\(D_2\)</span> = PhD.</li>
+<li>Weekly sales; <span class="math inline">\(D_1\)</span> = promotion, <span class="math inline">\(D_2\)</span> = weekend.</li>
+</ul>
+<p><strong>Parameters.</strong> <span class="math inline">\(\beta_0\)</span> positive; <span class="math inline">\(\beta_1, \beta_2, \beta_3\)</span> of either sign; the cell drawn from the four <span class="math inline">\((d_1, d_2)\)</span> combinations, mostly <span class="math inline">\((1,1)\)</span>.</p>
+<p><strong>Options.</strong> The correct sum, plus three wrong sums from <span class="math inline">\(\{\beta_0 + \beta_3,\ \beta_0 + \beta_1 + \beta_2,\ \beta_1 + \beta_2 + \beta_3,\ \beta_0 + \beta_1,\ \beta_0 + \beta_2\}\)</span>, all numerically different.</p>
+<p><strong>Answer.</strong> <span class="math inline">\((0,0)\)</span>: <span class="math inline">\(\beta_0\)</span>; <span class="math inline">\((1,0)\)</span>: <span class="math inline">\(\beta_0 + \beta_1\)</span>; <span class="math inline">\((0,1)\)</span>: <span class="math inline">\(\beta_0 + \beta_2\)</span>; <span class="math inline">\((1,1)\)</span>: <span class="math inline">\(\beta_0 + \beta_1 + \beta_2 + \beta_3\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(\beta_0 = 40\)</span>, <span class="math inline">\(\beta_1 = 10\)</span>, <span class="math inline">\(\beta_2 = -15\)</span>, <span class="math inline">\(\beta_3 = -5\)</span>, cell <span class="math inline">\((1,1)\)</span>: <strong>30</strong>.</p>
+<p><strong>Feedback.</strong> <span class="math inline">\(\beta_1\)</span> is the <span class="math inline">\(D_1\)</span> difference when <span class="math inline">\(D_2 = 0\)</span>; <span class="math inline">\(\beta_1 + \beta_3\)</span> is the <span class="math inline">\(D_1\)</span> difference when <span class="math inline">\(D_2 = 1\)</span>. So <span class="math inline">\(\beta_3\)</span> shows how much the <span class="math inline">\(D_1\)</span> difference itself differs between the two <span class="math inline">\(D_2\)</span> groups.</p>
+</section>
+<section id="medium-binary-times-continuous-interaction-slopes-and-gaps" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-binary-times-continuous-interaction-slopes-and-gaps">10.22.Medium: Binary <span class="math inline">\(\times\)</span> continuous interaction: slopes and gaps</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.001) · <strong>Pattern:</strong> C · <strong>Source:</strong> S45, S50, Bk 10.10, Bk 10.A5</p>
+<p><strong>Template.</strong> <span class="math inline">\((\ln w)^E = \beta_0 + \beta_1 \, age + \beta_2 \, female + \beta_3 \, female \times age\)</span>. Round to three decimals.</p>
+<ul>
+<li><ol type="a">
+<li>What is the slope of ln wage on age for women?</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>What is the average gender difference in ln wage at age <span class="math inline">\(a\)</span>?</li>
+</ol></li>
+</ul>
+<p><strong>Parameters.</strong> <span class="math inline">\(\beta_1 \in [0.004, 0.015]\)</span>; <span class="math inline">\(\beta_3 \in [-0.006, 0.002]\)</span>; <span class="math inline">\(\beta_2 \in [-0.10, 0.05]\)</span>; <span class="math inline">\(a \in \{25, 30, 35, 40, 45, 50, 55\}\)</span>.</p>
+<p><strong>Answers.</strong> (a) <span class="math inline">\(\beta_1 + \beta_3\)</span>; (b) <span class="math inline">\(\beta_2 + \beta_3 a\)</span>.</p>
+<p><strong>Worked examples.</strong> <span class="math inline">\(\beta_1 = 0.009\)</span>, <span class="math inline">\(\beta_2 = -0.036\)</span>, <span class="math inline">\(\beta_3 = -0.003\)</span>: (a) <strong>0.006</strong>; (b) at 45: <span class="math inline">\(-0.036 - 0.135 =\)</span> <strong><span class="math inline">\(-0.171\)</span></strong>.</p>
+<p><strong>Feedback.</strong> With an interaction, the female coefficient is the gap at age zero; the gap at other ages adds <span class="math inline">\(\beta_3\)</span> times age.</p>
+</section>
+<section id="medium-pooled-regression-with-interaction-vs-separate-regressions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-pooled-regression-with-interaction-vs-separate-regressions">10.23.Medium: Pooled regression with interaction vs separate regressions</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S46, S50, Bk 10.10, Bk 10.A5</p>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A pooled regression with an interaction gives exactly the same lines as separate regressions for the two groups.</li>
+<li>The pooled regression allows a direct t-test of whether the slopes differ (<span class="math inline">\(H_0: \beta_3 = 0\)</span>).</li>
+<li>In the case study, the age slope is 0.003 lower for women, with 95% CI <span class="math inline">\([-0.005, -0.001]\)</span>, so the difference is significant at 5%.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Separate regressions give different slopes from the pooled regression with interaction.</li>
+<li>The pooled regression with interaction assumes the same slope in both groups.</li>
+<li>Separate regressions allow a direct test of whether the slopes are equal.</li>
+<li>In the case study, the age slope is higher for women than for men.</li>
+<li>The interaction coefficient shows the average gender gap.</li>
+</ul>
+<p><strong>Feedback.</strong> Separate regressions are easier to interpret (women 0.006, men 0.009); the pooled version gives the difference (<span class="math inline">\(-0.003\)</span>) and its SE directly.</p>
+</section>
+<section id="hard-case-study-a-non-significant-female-coefficient" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-case-study-a-non-significant-female-coefficient">10.24.Hard: Case study: a non-significant female coefficient</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S50, Bk 10.A5</p>
+<p><strong>Setting (shown in every version).</strong> <span class="math inline">\((\ln w)^E = 3.117 + 0.009\,age - 0.036\,female - 0.003\,female \times age\)</span>; the SE of the female coefficient is 0.035.</p>
+<p><strong>Question:</strong> The female coefficient is small and not significant. Does this mean there is no gender gap?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>No: <span class="math inline">\(-0.036\)</span> is the gender gap at age zero, which is meaningless; the gap at a given age is <span class="math inline">\(-0.036 - 0.003 \times age\)</span>.</li>
+<li>No: the implied gap is about <span class="math inline">\(-0.11\)</span> at age 25 and about <span class="math inline">\(-0.17\)</span> at age 45.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Yes: the female coefficient is the average gender gap.</li>
+<li>Yes: once age is interacted with gender, gender does not matter.</li>
+<li>Yes, at all ages, because the interaction coefficient is small.</li>
+<li>No: the gap is <span class="math inline">\(-0.036\)</span> at every age.</li>
+<li>No, because the female coefficient should always be ignored.</li>
+</ul>
+<p><strong>Feedback.</strong> With an interaction, main-effect coefficients refer to the other variable at zero. Here the gender gap widens with age, which only the interaction reveals.</p>
+</section>
+<section id="hard-interpret-an-interaction-and-its-significance" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-interpret-an-interaction-and-its-significance">10.25.Hard: Interpret an interaction and its significance</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ15, S48, Bk 10.10</p>
+<p><strong>Template.</strong> The airline regression of 10.04 adds the interaction distance <span class="math inline">\(\times\)</span> passengers, with coefficient <span class="math inline">\(c\)</span> and SE <span class="math inline">\(s\)</span>. Which statement is correct?</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(c \in [-0.010, 0.010]\)</span>, non-zero; <span class="math inline">\(s\)</span> such that <span class="math inline">\(\lvert c/s \rvert \notin [1.6, 2.4]\)</span>.</p>
+<p><strong>Options (4 forms, filled in)</strong></p>
+<ul>
+<li>Correct: Among routes with 1000 more daily passengers, the price difference that goes with 1000 more miles is <span class="math inline">\(\lvert 100c \rvert\)</span> percentage points <em>[smaller | larger]</em>; this is <em>[not]</em> statistically significant at 5%.</li>
+<li>Wrong significance: The same interpretation, with the opposite significance statement.</li>
+<li>Main-effect reading: Routes with 1000 more passengers are <span class="math inline">\(\lvert 100c \rvert\)</span>% <em>[cheaper | more expensive]</em>, on average.</li>
+<li>Overreach: Since the interaction is <em>[not]</em> significant, distance has <em>[no | a strong]</em> association with price.</li>
+</ul>
+<p><strong>Worked example.</strong> <span class="math inline">\(c = -0.002\)</span>, <span class="math inline">\(s = 0.002\)</span> (<span class="math inline">\(t = -1\)</span>): “The price–distance difference is 0.2 percentage points smaller on routes with 1000 more passengers; this is not statistically significant at 5%.”</p>
+<p><strong>Feedback.</strong> An interaction between two quantitative variables shows how the slope of one differs with the other. Here we cannot reject that the price–distance pattern is the same on busier and less busy routes; distance itself is still strongly related to price.</p>
+</section>
+</section>
+<section id="f.-multiple-regression-and-causality" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="f.-multiple-regression-and-causality"><span class="header-section-number">10.7</span> F. Multiple regression and causality</h2>
+<section id="easy-ceteris-paribus" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-ceteris-paribus">10.26.Easy: Ceteris paribus?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ9, S55–57, Bk 10.11</p>
+<p><strong>Question:</strong> True or false: “Multiple regression analysis of observational data shows expected differences in y corresponding to differences in an x variable, ceteris paribus.”</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>False: it conditions only on the variables included, as they are measured in the data.</li>
+<li>False: ceteris paribus would need conditioning on every relevant confounder, which is impossible in general.</li>
+<li>It can bring us closer to comparing like with like, but getting closer is not getting there.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>True: including covariates always gives ceteris paribus comparisons.</li>
+<li>True, as long as the R-squared is high.</li>
+<li>True, if robust SEs are used.</li>
+<li>False: multiple regression never gets closer to causal comparisons than simple regression.</li>
+<li>True, because all omitted variables average out in large samples.</li>
+</ul>
+<p><strong>Feedback.</strong> Ceteris paribus says what we want to condition on; a multiple regression conditions on what the data has. In observational data, use comparison language, not “effect”.</p>
+</section>
+<section id="medium-good-or-bad-control-variable" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-good-or-bad-control-variable">10.27.Medium: Good or bad control variable?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> S58, Bk 10.11</p>
+<p><strong>Template.</strong> We want the effect of <em>[x]</em> on <em>[y]</em>. Should we condition on <em>[z]</em>?</p>
+<p><strong>Options (fixed):</strong> Yes: it is a confounder · No: it is part of the causal mechanism (bad control)</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Training program on employee performance; z = employees’ skills before the program. [Yes]</li>
+<li>Training program on employee performance; z = how much participants learned in the program. [No]</li>
+<li>TV advertising on sales; z = holiday season. [Yes]</li>
+<li>TV advertising on sales; z = number of people who saw the ad. [No]</li>
+<li>A drug on recovery; z = the patient’s age. [Yes]</li>
+<li>A drug on recovery; z = the drug level in the blood after treatment. [No]</li>
+<li>Hotel distance to the center on price; z = hotel quality (stars). [Yes]</li>
+<li>A price cut on revenue; z = the number of units sold. [No]</li>
+<li>Education on earnings; z = parents’ education. [Yes]</li>
+<li>A new website design on purchases; z = the number of clicks on the new “buy” button. [No]</li>
+</ol>
+<p><strong>Feedback.</strong> Condition on variables that affect both x and y (confounders). Variables through which x affects y are part of the effect; conditioning on them hides part of what we want to measure.</p>
+</section>
+<section id="medium-case-study-what-may-cause-the-gender-gap" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-what-may-cause-the-gender-gap">10.28.Medium: Case study: what may cause the gender gap?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S60–64, Bk 10.A6</p>
+<p><strong>Setting (shown in every version).</strong> Employees aged 40–60 with a graduate degree (N = 9816); female coefficient in ln wage regressions:</p>
+<ul>
+<li><ol type="1">
+<li>no covariates: <span class="math inline">\(-0.224\)</span>;</li>
+</ol></li>
+<li><ol start="2" type="1">
+<li>age and education: <span class="math inline">\(-0.212\)</span>;</li>
+</ol></li>
+<li><ol start="3" type="1">
+<li>plus family, demographics, job characteristics (occupation, industry, hours, union, employer type): <span class="math inline">\(-0.151\)</span>;</li>
+</ol></li>
+<li><ol start="4" type="1">
+<li>plus age and hours polynomials: <span class="math inline">\(-0.141\)</span>.</li>
+</ol></li>
+</ul>
+<p>SEs are 0.012; the R-squared rises from 0.036 to 0.195.</p>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Comparing employees with the same measured characteristics (column 4), women earn about 14% less than men, on average.</li>
+<li>For a narrow notion of labor market discrimination we want to condition on occupation; for a broader notion of gender inequality we would not.</li>
+<li>The 14.1% cannot be attributed to discrimination: productivity is poorly measured, and some covariates may themselves reflect discrimination or preferences.</li>
+<li>The gap is largest among middle-aged employees, which fits several explanations, such as glass ceilings or preferences for flexible jobs.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The 14.1% is the effect of discrimination.</li>
+<li>Adding covariates reduced the gap, which proves that there is no discrimination.</li>
+<li>Since the R-squared rose to 0.195, the regression captures all relevant differences.</li>
+<li>Occupation should always be controlled for, whatever notion of discrimination we study.</li>
+<li>Women earn 14.1% less than men at every age.</li>
+</ul>
+<p><strong>Feedback.</strong> Which covariates to include depends on the question (narrow vs broad discrimination). Multiple regression narrowed the comparison but could not pin down the causes.</p>
+</section>
+<section id="hard-more-controls-and-interactions-in-a-causal-regression" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-more-controls-and-interactions-in-a-causal-regression">10.29.Hard: More controls and interactions in a causal regression</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ8, S72, Bk 10.11</p>
+<p><strong>Setting (shown in every version).</strong> To estimate the effect of x on y, we condition on 10 z variables: the coefficient on x is 0.40 (SE 0.05). Adding many of their interactions: 0.35 (SE 0.10).</p>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The richer regression may compare more similar observations, getting closer to the effect, but its estimate is much less precise.</li>
+<li>The two estimates are close relative to their SEs, so the conclusion is robust; we can present one and report the other as a robustness check.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The richer regression must be better, since it includes more variables.</li>
+<li>The simpler regression must be better, since its SE is smaller.</li>
+<li>The difference of 0.05 shows that the interactions reduce the effect of x.</li>
+<li>The doubled SE shows that the richer regression is biased.</li>
+<li>Adding interactions makes the comparison ceteris paribus.</li>
+</ul>
+<p><strong>Feedback.</strong> More controls can reduce omitted variable bias, but many correlated controls inflate SEs. When the main coefficient barely changes, the choice matters little; report it.</p>
+</section>
+</section>
+<section id="g.-prediction" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="g.-prediction"><span class="header-section-number">10.8</span> G. Prediction</h2>
+<section id="easy-the-hatyy-plot" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-the-hatyy-plot">10.30.Easy: The <span class="math inline">\(\hat{y}\)</span>–y plot</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ6, S66, Bk 10.12</p>
+<p><strong>Question:</strong> Which statement about the <span class="math inline">\(\hat{y}\)</span>–y plot is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>It plots actual y (vertical axis) against predicted <span class="math inline">\(\hat{y}\)</span> (horizontal axis), together with the 45 degree line.</li>
+<li>It shows the fit of a multiple regression, which a single x–y scatterplot cannot show.</li>
+<li>Observations far below the 45 degree line have large negative residuals, such as hotels much cheaper than predicted.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>It plots y against each x variable separately.</li>
+<li>The 45 degree line is drawn for reference only; it is not a regression line.</li>
+<li>Points above the 45 degree line are overpredictions.</li>
+<li>It can be used only with a single x variable.</li>
+<li>A good fit shows up as points far from the 45 degree line.</li>
+</ul>
+<p><strong>Feedback.</strong> The 45 degree line is the regression of y on <span class="math inline">\(\hat{y}\)</span>. Points below it are overpredictions (<span class="math inline">\(\hat{y} &gt; y\)</span>); points above it are underpredictions.</p>
+</section>
+<section id="medium-10-or-100-variables-for-prediction" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-10-or-100-variables-for-prediction">10.31.Medium: 10 or 100 variables for prediction?</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ7, S67, S74, Bk 10.12</p>
+<p><strong>Question:</strong> To predict y, a regression with 10 x variables gives an R-squared of 0.40. Adding many interactions, a regression with 100 variables gives 0.43. Which statements are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The 100-variable regression fits the data somewhat better.</li>
+<li>Adding variables never lowers the R-squared, so 0.43 vs 0.40 is not enough to prefer it.</li>
+<li>The 100-variable regression has a higher risk of overfitting: capturing patterns that are not in the general pattern.</li>
+<li>The 10-variable regression is simpler, easier to explain and likely more robust.</li>
+<li>A systematic choice needs measures beyond R-squared that take the number of variables into account.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The 100-variable regression will predict better outside the data, since its R-squared is higher.</li>
+<li>The 10-variable regression cannot overfit.</li>
+<li>Adding variables usually lowers the R-squared, so the rise to 0.43 shows that the interactions matter a lot.</li>
+<li>With 100 variables, the R-squared measures fit outside the data.</li>
+<li>More variables always mean better predictions.</li>
+</ul>
+<p><strong>Feedback.</strong> What matters is the fit in the general pattern of the target observations, not in the data. A small gain in R-squared from 90 extra variables is a warning sign of overfitting.</p>
+</section>
+<section id="easy-r-squared-and-overfitting" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-r-squared-and-overfitting">10.32.Easy: R-squared and overfitting</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S67, Bk 10.12</p>
+<p><strong>Question:</strong> Which statement about R-squared in multiple regression is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Adding right-hand-side variables never lowers the R-squared.</li>
+<li>A regression with a dummy for each observation has an R-squared of one but is useless for prediction.</li>
+<li>Overfitting means finding patterns in the data that are not true in the general pattern.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A higher R-squared always means better predictions outside the data.</li>
+<li>Adding variables can lower the R-squared.</li>
+<li>An R-squared of one shows the best possible prediction model.</li>
+<li>Overfitting means that the regression fits the data badly.</li>
+<li>In multiple regression, the R-squared is the squared correlation of y with <span class="math inline">\(x_1\)</span>.</li>
+</ul>
+<p><strong>Feedback.</strong> R-squared, <span class="math inline">\(Var[\hat{y}]/Var[y]\)</span>, is a useful description of fit, but an imperfect guide to choosing a prediction model.</p>
+</section>
+<section id="medium-reading-a-point-on-the-hatyy-plot" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-reading-a-point-on-the-hatyy-plot">10.33.Medium: Reading a point on the <span class="math inline">\(\hat{y}\)</span>–y plot</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> S66, S69, Bk 10.12, Bk 10.B1</p>
+<p><strong>Template.</strong> In the <span class="math inline">\(\hat{y}\)</span>–y plot of a log hotel price regression, a hotel has predicted ln price <span class="math inline">\(\hat{y}\)</span> and actual ln price <span class="math inline">\(y\)</span>. Where is it, and what does it mean?</p>
+<p><strong>Options (fixed)</strong></p>
+<ul>
+<li>Below the 45 degree line: cheaper than predicted, a candidate good deal.</li>
+<li>Above the 45 degree line: more expensive than predicted.</li>
+<li>On the 45 degree line: priced as predicted.</li>
+<li>It cannot be told without the R-squared.</li>
+</ul>
+<p><strong>Parameters.</strong> <span class="math inline">\(\hat{y} \in [4.0, 5.5]\)</span>; <span class="math inline">\(y = \hat{y} + d\)</span> with <span class="math inline">\(\lvert d \rvert \in [0.1, 0.6]\)</span>; half negative.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(\hat{y} = 4.66\)</span>, <span class="math inline">\(y = 4.09\)</span>: <strong>Below the line</strong>, a candidate good deal (residual <span class="math inline">\(-0.57\)</span>).</p>
+<p><strong>Feedback.</strong> The vertical distance from the 45 degree line is the residual. Large negative residuals mark the good deals.</p>
+</section>
+<section id="medium-case-study-good-deals-with-multiple-regression" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-good-deals-with-multiple-regression">10.34.Medium: Case study: good deals with multiple regression</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S68–70, Bk 10.B1</p>
+<p><strong>Setting (shown in every version).</strong></p>
+<ul>
+<li>Log price of Vienna hotels on: a distance spline (knots at 1 and 4 miles), a rating spline (knot at 3.5), and dummies for 3.5 and 4 stars.</li>
+<li>R-squared 0.55, vs 0.37 with the distance spline alone.</li>
+<li>The best deal: a 4-star hotel 1.1 miles from the center, rated 4.1, costing 60 dollars, with residual <span class="math inline">\(-0.565\)</span>.</li>
+</ul>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The best deals are the hotels with the most negative residuals: lowest price for their distance, stars and rating.</li>
+<li>Adding stars and rating raised the R-squared from 0.37 to 0.55.</li>
+<li>Only two hotels from the distance-only list remain: the others were cheap partly because of low quality.</li>
+<li>The list is a shortlist: the quality measures are imperfect, so details and photos should be checked.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The best deals are the cheapest hotels in the data.</li>
+<li>The regression captures everything about quality, so the top hotel is certainly the best deal.</li>
+<li>The 3-star category is included as a dummy, next to 3.5 and 4 stars.</li>
+<li>A residual of <span class="math inline">\(-0.565\)</span> means the hotel is 0.565 dollars cheaper than predicted.</li>
+<li>Adding stars and rating cannot change which hotels are good deals.</li>
+</ul>
+<p><strong>Feedback.</strong> With log price, a residual of <span class="math inline">\(-0.565\)</span> means the price is about 43% below the predicted price (exactly, <span class="math inline">\(e^{-0.565} - 1\)</span>), or 57 log points. Better prediction gives a better shortlist; it does not replace a closer look.</p>
+</section>
+</section>
+<section id="h.-under-the-hood" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="h.-under-the-hood"><span class="header-section-number">10.9</span> H. Under the hood</h2>
+<section id="medium-under-the-hood-the-two-step-procedure" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-under-the-hood-the-two-step-procedure">10.35.Medium: Under the hood: the two-step procedure</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> Bk 10.U1</p>
+<p><strong>Question:</strong> Which statement about the two-step procedure for <span class="math inline">\(\hat\beta_1\)</span> in <span class="math inline">\(y^E = \beta_0 + \beta_1 x_1 + \beta_2 x_2\)</span> is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li><span class="math inline">\(\hat\beta_1\)</span> equals the slope from regressing y on the residual of a regression of <span class="math inline">\(x_1\)</span> on <span class="math inline">\(x_2\)</span>.</li>
+<li>That residual is the part of <span class="math inline">\(x_1\)</span> not related to <span class="math inline">\(x_2\)</span>, so <span class="math inline">\(\beta_1\)</span> uses only this variation in <span class="math inline">\(x_1\)</span>.</li>
+<li>The procedure gives the right coefficient but wrong SEs, so in practice we run the multiple regression.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li><span class="math inline">\(\hat\beta_1\)</span> equals the sum of the simple slopes of y on <span class="math inline">\(x_1\)</span> and of y on <span class="math inline">\(x_2\)</span>.</li>
+<li>The procedure gives the right SEs but the wrong coefficient.</li>
+<li>The residual of <span class="math inline">\(x_1\)</span> on <span class="math inline">\(x_2\)</span> is the part of <span class="math inline">\(x_1\)</span> explained by <span class="math inline">\(x_2\)</span>.</li>
+<li>The procedure works only with exactly two right-hand-side variables.</li>
+<li><span class="math inline">\(\hat\beta_1\)</span> equals the average of the simple slopes of y on <span class="math inline">\(x_1\)</span> and on <span class="math inline">\(x_2\)</span>.</li>
+</ul>
+<p><strong>Feedback.</strong> With more variables, regress <span class="math inline">\(x_1\)</span> on all the other x variables in the first step. This shows what “holding the others fixed” means: comparing observations by the part of <span class="math inline">\(x_1\)</span> the others do not predict.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/ch09.html" class="pagination-link" aria-label="Generalizing Results of a Regression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Generalizing Results of a Regression</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/ch0N_proposals.html" class="pagination-link" aria-label="Questions-only proposals (pilot)">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questions-only proposals (pilot)</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

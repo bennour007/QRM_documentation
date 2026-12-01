@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Complicated Patterns and Messy Data – Quantitative Research Methods: Question Bank</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/ch09.html" rel="next">
+<link href="../chapters/ch07.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-66c9649715f74f1e4324758aa2390964.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ch08.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Complicated Patterns and Messy Data</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Quantitative Research Methods: Question Bank</a> 
+        <div class="sidebar-tools-main">
+    <a href="../Quantitative-Research-Methods--Question-Bank.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introductory details</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conventions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1: Origins of Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparing Data for Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exploratory Data Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Comparison and Correlation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Generalizing from Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Testing Hypotheses</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simple Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch08.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Complicated Patterns and Messy Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Generalizing Results of a Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch0N_proposals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questions-only proposals (pilot)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../issues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Open Issues to check and rectify</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary"><span class="header-section-number">8.1</span> Summary</a></li>
+  <li><a href="#a.-when-the-shape-matters" id="toc-a.-when-the-shape-matters" class="nav-link" data-scroll-target="#a.-when-the-shape-matters"><span class="header-section-number">8.2</span> A. When the shape matters</a>
+  <ul class="collapse">
+  <li><a href="#easy-when-the-shape-of-the-pattern-matters" id="toc-easy-when-the-shape-of-the-pattern-matters" class="nav-link" data-scroll-target="#easy-when-the-shape-of-the-pattern-matters">08.01.Easy: When the shape of the pattern matters</a></li>
+  <li><a href="#medium-does-the-shape-matter-for-this-goal" id="toc-medium-does-the-shape-matter-for-this-goal" class="nav-link" data-scroll-target="#medium-does-the-shape-matter-for-this-goal">08.02.Medium: Does the shape matter for this goal?</a></li>
+  </ul></li>
+  <li><a href="#b.-logs" id="toc-b.-logs" class="nav-link" data-scroll-target="#b.-logs"><span class="header-section-number">8.3</span> B. Logs</a>
+  <ul class="collapse">
+  <li><a href="#easy-when-and-why-to-take-logs" id="toc-easy-when-and-why-to-take-logs" class="nav-link" data-scroll-target="#easy-when-and-why-to-take-logs">08.03.Easy: When and why to take logs</a></li>
+  <li><a href="#medium-log-differences-vs-exact-percent-differences" id="toc-medium-log-differences-vs-exact-percent-differences" class="nav-link" data-scroll-target="#medium-log-differences-vs-exact-percent-differences">08.04.Medium: Log differences vs exact percent differences</a></li>
+  <li><a href="#medium-how-good-is-the-log-approximation" id="toc-medium-how-good-is-the-log-approximation" class="nav-link" data-scroll-target="#medium-how-good-is-the-log-approximation">08.05.Medium: How good is the log approximation?</a></li>
+  <li><a href="#medium-features-of-the-log-transformation" id="toc-medium-features-of-the-log-transformation" class="nav-link" data-scroll-target="#medium-features-of-the-log-transformation">08.06.Medium: Features of the log transformation</a></li>
+  <li><a href="#medium-logs-with-zero-or-negative-values" id="toc-medium-logs-with-zero-or-negative-values" class="nav-link" data-scroll-target="#medium-logs-with-zero-or-negative-values">08.07.Medium: Logs with zero or negative values</a></li>
+  <li><a href="#medium-interpret-a-loglog-slope" id="toc-medium-interpret-a-loglog-slope" class="nav-link" data-scroll-target="#medium-interpret-a-loglog-slope">08.08.Medium: Interpret a log–log slope</a></li>
+  <li><a href="#medium-interpret-a-loglevel-slope" id="toc-medium-interpret-a-loglevel-slope" class="nav-link" data-scroll-target="#medium-interpret-a-loglevel-slope">08.09.Medium: Interpret a log–level slope</a></li>
+  <li><a href="#medium-interpret-a-levellog-slope" id="toc-medium-interpret-a-levellog-slope" class="nav-link" data-scroll-target="#medium-interpret-a-levellog-slope">08.10.Medium: Interpret a level–log slope</a></li>
+  <li><a href="#hard-which-regression-supports-this-sentence" id="toc-hard-which-regression-supports-this-sentence" class="nav-link" data-scroll-target="#hard-which-regression-supports-this-sentence">08.11.Hard: Which regression supports this sentence?</a></li>
+  <li><a href="#medium-intercepts-in-regressions-with-logs" id="toc-medium-intercepts-in-regressions-with-logs" class="nav-link" data-scroll-target="#medium-intercepts-in-regressions-with-logs">08.12.Medium: Intercepts in regressions with logs</a></li>
+  <li><a href="#medium-quantify-a-10-or-one-unit-difference" id="toc-medium-quantify-a-10-or-one-unit-difference" class="nav-link" data-scroll-target="#medium-quantify-a-10-or-one-unit-difference">08.13.Medium: Quantify a 10% or one-unit difference</a></li>
+  <li><a href="#medium-case-study-four-hotel-price-regressions" id="toc-medium-case-study-four-hotel-price-regressions" class="nav-link" data-scroll-target="#medium-case-study-four-hotel-price-regressions">08.14.Medium: Case study: four hotel price regressions</a></li>
+  </ul></li>
+  <li><a href="#c.-ratios-and-per-capita-measures" id="toc-c.-ratios-and-per-capita-measures" class="nav-link" data-scroll-target="#c.-ratios-and-per-capita-measures"><span class="header-section-number">8.4</span> C. Ratios and per capita measures</a>
+  <ul class="collapse">
+  <li><a href="#easy-per-capita-measures-and-ratios" id="toc-easy-per-capita-measures-and-ratios" class="nav-link" data-scroll-target="#easy-per-capita-measures-and-ratios">08.15.Easy: Per capita measures and ratios</a></li>
+  <li><a href="#medium-case-study-life-expectancy-and-log-gdp-per-capita" id="toc-medium-case-study-life-expectancy-and-log-gdp-per-capita" class="nav-link" data-scroll-target="#medium-case-study-life-expectancy-and-log-gdp-per-capita">08.16.Medium: Case study: life expectancy and log GDP per capita</a></li>
+  </ul></li>
+  <li><a href="#d.-splines-and-polynomials" id="toc-d.-splines-and-polynomials" class="nav-link" data-scroll-target="#d.-splines-and-polynomials"><span class="header-section-number">8.5</span> D. Splines and polynomials</a>
+  <ul class="collapse">
+  <li><a href="#medium-what-a-piecewise-linear-spline-can-capture" id="toc-medium-what-a-piecewise-linear-spline-can-capture" class="nav-link" data-scroll-target="#medium-what-a-piecewise-linear-spline-can-capture">08.17.Medium: What a piecewise linear spline can capture</a></li>
+  <li><a href="#easy-piecewise-linear-spline-basics" id="toc-easy-piecewise-linear-spline-basics" class="nav-link" data-scroll-target="#easy-piecewise-linear-spline-basics">08.18.Easy: Piecewise linear spline basics</a></li>
+  <li><a href="#medium-interpret-spline-slopes" id="toc-medium-interpret-spline-slopes" class="nav-link" data-scroll-target="#medium-interpret-spline-slopes">08.19.Medium: Interpret spline slopes</a></li>
+  <li><a href="#hard-predicted-value-from-a-spline" id="toc-hard-predicted-value-from-a-spline" class="nav-link" data-scroll-target="#hard-predicted-value-from-a-spline">08.20.Hard: Predicted value from a spline</a></li>
+  <li><a href="#easy-quadratic-regression-basics" id="toc-easy-quadratic-regression-basics" class="nav-link" data-scroll-target="#easy-quadratic-regression-basics">08.21.Easy: Quadratic regression basics</a></li>
+  <li><a href="#medium-slope-of-a-quadratic-at-a-given-x" id="toc-medium-slope-of-a-quadratic-at-a-given-x" class="nav-link" data-scroll-target="#medium-slope-of-a-quadratic-at-a-given-x">08.22.Medium: Slope of a quadratic at a given x</a></li>
+  <li><a href="#hard-turning-point-of-a-quadratic" id="toc-hard-turning-point-of-a-quadratic" class="nav-link" data-scroll-target="#hard-turning-point-of-a-quadratic">08.23.Hard: Turning point of a quadratic</a></li>
+  <li><a href="#hard-spline-vs-quadratic-on-the-same-data" id="toc-hard-spline-vs-quadratic-on-the-same-data" class="nav-link" data-scroll-target="#hard-spline-vs-quadratic-on-the-same-data">08.24.Hard: Spline vs quadratic on the same data</a></li>
+  <li><a href="#medium-case-study-spline-and-quadratic-for-life-expectancy" id="toc-medium-case-study-spline-and-quadratic-for-life-expectancy" class="nav-link" data-scroll-target="#medium-case-study-spline-and-quadratic-for-life-expectancy">08.25.Medium: Case study: spline and quadratic for life expectancy</a></li>
+  <li><a href="#medium-choosing-a-functional-form" id="toc-medium-choosing-a-functional-form" class="nav-link" data-scroll-target="#medium-choosing-a-functional-form">08.26.Medium: Choosing a functional form</a></li>
+  </ul></li>
+  <li><a href="#e.-extreme-values-and-influential-observations" id="toc-e.-extreme-values-and-influential-observations" class="nav-link" data-scroll-target="#e.-extreme-values-and-influential-observations"><span class="header-section-number">8.6</span> E. Extreme values and influential observations</a>
+  <ul class="collapse">
+  <li><a href="#easy-extreme-values-vs-influential-observations" id="toc-easy-extreme-values-vs-influential-observations" class="nav-link" data-scroll-target="#easy-extreme-values-vs-influential-observations">08.27.Easy: Extreme values vs influential observations</a></li>
+  <li><a href="#medium-should-extreme-values-be-discarded" id="toc-medium-should-extreme-values-be-discarded" class="nav-link" data-scroll-target="#medium-should-extreme-values-be-discarded">08.28.Medium: Should extreme values be discarded?</a></li>
+  <li><a href="#medium-drop-or-keep-these-observations" id="toc-medium-drop-or-keep-these-observations" class="nav-link" data-scroll-target="#medium-drop-or-keep-these-observations">08.29.Medium: Drop or keep these observations?</a></li>
+  </ul></li>
+  <li><a href="#f.-measurement-error" id="toc-f.-measurement-error" class="nav-link" data-scroll-target="#f.-measurement-error"><span class="header-section-number">8.7</span> F. Measurement error</a>
+  <ul class="collapse">
+  <li><a href="#easy-classical-measurement-error" id="toc-easy-classical-measurement-error" class="nav-link" data-scroll-target="#easy-classical-measurement-error">08.30.Easy: Classical measurement error</a></li>
+  <li><a href="#medium-classical-measurement-error-or-not" id="toc-medium-classical-measurement-error-or-not" class="nav-link" data-scroll-target="#medium-classical-measurement-error-or-not">08.31.Medium: Classical measurement error or not?</a></li>
+  <li><a href="#hard-classical-error-in-y-vs-in-x-effect-on-the-slope" id="toc-hard-classical-error-in-y-vs-in-x-effect-on-the-slope" class="nav-link" data-scroll-target="#hard-classical-error-in-y-vs-in-x-effect-on-the-slope">08.32.Hard: Classical error in y vs in x: effect on the slope</a></li>
+  <li><a href="#medium-size-of-the-attenuation-bias" id="toc-medium-size-of-the-attenuation-bias" class="nav-link" data-scroll-target="#medium-size-of-the-attenuation-bias">08.33.Medium: Size of the attenuation bias</a></li>
+  <li><a href="#medium-measurement-error-fit-and-intercept" id="toc-medium-measurement-error-fit-and-intercept" class="nav-link" data-scroll-target="#medium-measurement-error-fit-and-intercept">08.34.Medium: Measurement error: fit and intercept</a></li>
+  <li><a href="#medium-case-study-hotel-ratings-and-measurement-error" id="toc-medium-case-study-hotel-ratings-and-measurement-error" class="nav-link" data-scroll-target="#medium-case-study-hotel-ratings-and-measurement-error">08.35.Medium: Case study: hotel ratings and measurement error</a></li>
+  <li><a href="#easy-latent-and-proxy-variables-non-classical-error" id="toc-easy-latent-and-proxy-variables-non-classical-error" class="nav-link" data-scroll-target="#easy-latent-and-proxy-variables-non-classical-error">08.36.Easy: Latent and proxy variables, non-classical error</a></li>
+  </ul></li>
+  <li><a href="#g.-weights" id="toc-g.-weights" class="nav-link" data-scroll-target="#g.-weights"><span class="header-section-number">8.8</span> G. Weights</a>
+  <ul class="collapse">
+  <li><a href="#medium-interpret-weighted-and-unweighted-slopes" id="toc-medium-interpret-weighted-and-unweighted-slopes" class="nav-link" data-scroll-target="#medium-interpret-weighted-and-unweighted-slopes">08.37.Medium: Interpret weighted and unweighted slopes</a></li>
+  <li><a href="#medium-should-the-regression-use-size-weights" id="toc-medium-should-the-regression-use-size-weights" class="nav-link" data-scroll-target="#medium-should-the-regression-use-size-weights">08.38.Medium: Should the regression use size weights?</a></li>
+  <li><a href="#medium-case-study-weighting-by-population" id="toc-medium-case-study-weighting-by-population" class="nav-link" data-scroll-target="#medium-case-study-weighting-by-population">08.39.Medium: Case study: weighting by population</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Complicated Patterns and Messy Data</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="summary" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="summary"><span class="header-section-number">8.1</span> Summary</h2>
+<table class="caption-top table">
+<caption>Chapter 8 questions. 8 Easy, 26 Medium, 5 Hard; 31 SC, 2 MC, 6 NUM. Vers. = number of distinct versions the pool can generate (“many” = generated numbers).</caption>
+<colgroup>
+<col style="width: 7%">
+<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 48%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Diff.</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Pat.</th>
+<th style="text-align: left;">Vers.</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">08.01</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">When the shape of the pattern matters</td>
+<td style="text-align: left;">S5, Bk 8.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.02</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Does the shape matter for this goal?</td>
+<td style="text-align: left;">S5, S46, Bk 8.1, Bk 8.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.03</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">When and why to take logs</td>
+<td style="text-align: left;">PQ1, S13, S16, Bk 8.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.04</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Log differences vs exact percent differences</td>
+<td style="text-align: left;">S9–12, Bk 8.2, Bk 8.U1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.05</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">How good is the log approximation?</td>
+<td style="text-align: left;">S11–12, Bk 8.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.06</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Features of the log transformation</td>
+<td style="text-align: left;">S8, Bk 8.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.07</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Logs with zero or negative values</td>
+<td style="text-align: left;">S17, Bk 8.3, Bk 8.A1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.08</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Interpret a log–log slope</td>
+<td style="text-align: left;">PQ2, S14, Bk 8.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.09</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Interpret a log–level slope</td>
+<td style="text-align: left;">PQ3, S14, Bk 8.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.10</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Interpret a level–log slope</td>
+<td style="text-align: left;">PQ4, S14, Bk 8.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.11</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Which regression supports this sentence?</td>
+<td style="text-align: left;">PQ2–PQ4, S23, Bk 8.A1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.12</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Intercepts in regressions with logs</td>
+<td style="text-align: left;">S14, Bk 8.4, Bk 8.A1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.13</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Quantify a 10% or one-unit difference</td>
+<td style="text-align: left;">S15, S23, S41, Bk 8.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.14</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: four hotel price regressions</td>
+<td style="text-align: left;">S18–25, Bk 8.A1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.15</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Per capita measures and ratios</td>
+<td style="text-align: left;">S35, Bk 8.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.16</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: life expectancy and log GDP per capita</td>
+<td style="text-align: left;">S36–42, Bk 8.B1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.17</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">What a piecewise linear spline can capture</td>
+<td style="text-align: left;">PQ5, S31, Bk 8.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.18</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Piecewise linear spline basics</td>
+<td style="text-align: left;">S26–27, S30–31, Bk 8.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.19</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Interpret spline slopes</td>
+<td style="text-align: left;">PQ6, S28, Bk 8.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.20</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Predicted value from a spline</td>
+<td style="text-align: left;">S28–29, Bk 8.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.21</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Quadratic regression basics</td>
+<td style="text-align: left;">S33–34, Bk 8.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.22</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Slope of a quadratic at a given x</td>
+<td style="text-align: left;">PQ7, S34, Bk 8.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.23</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Turning point of a quadratic</td>
+<td style="text-align: left;">PQ7, Bk 8.7, Bk 8.B2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.24</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">Spline vs quadratic on the same data</td>
+<td style="text-align: left;">PQ8, S31, S33, Bk 8.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.25</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: spline and quadratic for life expectancy</td>
+<td style="text-align: left;">S43–45, Bk 8.B2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.26</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Choosing a functional form; robustness checks</td>
+<td style="text-align: left;">S46–47, Bk 8.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.27</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Extreme values vs influential observations</td>
+<td style="text-align: left;">S50–51, Bk 8.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.28</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Should extreme values be discarded?</td>
+<td style="text-align: left;">PQ9, S52, Bk 8.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.29</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Drop or keep these observations?</td>
+<td style="text-align: left;">S52, Bk 8.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.30</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Classical measurement error</td>
+<td style="text-align: left;">S54, S63, Bk 8.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.31</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">14</td>
+<td style="text-align: left;">Classical measurement error or not?</td>
+<td style="text-align: left;">PQ10, PQ11, S54, S65, Bk 8.11–8.12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.32</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Classical error in y vs in x: effect on the slope</td>
+<td style="text-align: left;">PQ12, PQ13, PQ15, S55, S67</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.33</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Size of the attenuation bias</td>
+<td style="text-align: left;">S59–60, S63, Bk 8.11, Bk 8.U2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.34</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Measurement error: fit and intercept</td>
+<td style="text-align: left;">S57, S61–62, Bk 8.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.35</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: hotel ratings and measurement error</td>
+<td style="text-align: left;">S68–72, Bk 8.C1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.36</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Latent and proxy variables, non-classical error</td>
+<td style="text-align: left;">S65–66, Bk 8.10, Bk 8.12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.37</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Interpret weighted and unweighted slopes</td>
+<td style="text-align: left;">PQ14, S73, Bk 8.13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">08.38</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Should the regression use size weights?</td>
+<td style="text-align: left;">S73, Bk 8.13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">08.39</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Case study: weighting by population</td>
+<td style="text-align: left;">S74, Bk 8.B3</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a.-when-the-shape-matters" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="a.-when-the-shape-matters"><span class="header-section-number">8.2</span> A. When the shape matters</h2>
+<section id="easy-when-the-shape-of-the-pattern-matters" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-when-the-shape-of-the-pattern-matters">08.01.Easy: When the shape of the pattern matters</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S5, Bk 8.1</p>
+<p><strong>Question:</strong> When should a regression capture the nonlinear shape of the association between y and x?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>When the goal is prediction or the analysis of residuals.</li>
+<li>When we want to learn how the association differs across values of x, beyond its average.</li>
+<li>When we care only about the average association, but the linear regression approximates it badly, for example because of strong skewness or extreme values.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Whenever the scatterplot is not perfectly linear, even if we care only about the average association and the line approximates it well.</li>
+<li>Never: a linear regression always captures what matters.</li>
+<li>Only when the data has fewer than 30 observations.</li>
+<li>Only when the explanatory variable is binary.</li>
+<li>Mainly when the goal is causal analysis.</li>
+</ul>
+<p><strong>Feedback.</strong> How closely to approximate a nonlinear pattern is a choice guided by the goal. Nonlinear shapes matter for prediction, residuals and how associations vary. They can be ignored if we want the average association and the line approximates it well.</p>
+</section>
+<section id="medium-does-the-shape-matter-for-this-goal" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-does-the-shape-matter-for-this-goal">08.02.Medium: Does the shape matter for this goal?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> S5, S46, Bk 8.1, Bk 8.8</p>
+<p><strong>Template.</strong> <em>[Goal]</em>. Does it matter to capture the nonlinear shape of the pattern?</p>
+<p><strong>Options (fixed):</strong> Yes · No</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Predicting the price of hotels not in the data from their distance. [Yes]</li>
+<li>Finding hotels that are underpriced for their distance, using residuals. [Yes]</li>
+<li>Identifying countries with unusually long lives for their income. [Yes]</li>
+<li>Learning whether the price–distance association is stronger close to the center than further away. [Yes]</li>
+<li>Learning the average association, when y is very skewed and the line is pulled by a few extreme values. [Yes]</li>
+<li>Learning how the wage–age pattern differs between young and old workers. [Yes]</li>
+<li>Forecasting next month’s sales from advertising spending. [Yes]</li>
+<li>Learning the average association, when the line approximates it well. [No]</li>
+<li>Summarizing in one number how sales differ with advertising, when the line captures the average pattern well. [No]</li>
+<li>Reporting the sign of the average association, when the line approximates it well. [No]</li>
+<li>Describing the average association between hours studied and test scores, when the lowess curve is close to a line. [No]</li>
+<li>Reporting the average price difference per mile, when the scatterplot is roughly linear. [No]</li>
+</ol>
+<p><strong>Feedback.</strong> Prediction, residuals and differences across values of x need the shape. An average association that the line approximates well does not.</p>
+</section>
+</section>
+<section id="b.-logs" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="b.-logs"><span class="header-section-number">8.3</span> B. Logs</h2>
+<section id="easy-when-and-why-to-take-logs" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-when-and-why-to-take-logs">08.03.Easy: When and why to take logs</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ1, S13, S16, Bk 8.2</p>
+<p><strong>Question:</strong> When and why may it make sense to take the natural log of a variable in a regression?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>When comparisons make more sense in relative terms, as for prices, incomes, sales or size.</li>
+<li>When the variable is skewed with a long right tail: its log is closer to normal, which helps linear regression approximate the average slope.</li>
+<li>When the variable is likely affected in multiplicative rather than additive ways.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>When the variable has many zero or negative values.</li>
+<li>When the variable is likely affected in additive ways.</li>
+<li>Only in time series data, where there is a natural base for comparison.</li>
+<li>To make a symmetric distribution skewed.</li>
+<li>To make the regression nonlinear in its coefficients.</li>
+</ul>
+<p><strong>Feedback.</strong> There are two reasons, usually aligned. The substantive one: relative differences are unit-free, more stable and closer to how decision makers think. The statistical one: logs of right-skewed variables are closer to normal.</p>
+</section>
+<section id="medium-log-differences-vs-exact-percent-differences" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-log-differences-vs-exact-percent-differences">08.04.Medium: Log differences vs exact percent differences</h3>
+<p><strong>Type:</strong> NUM · <strong>Pattern:</strong> C · <strong>Source:</strong> S9–12, Bk 8.2, Bk 8.U1</p>
+<p><strong>Template (two variants)</strong></p>
+<ul>
+<li><ol type="a">
+<li><span class="math inline">\(\ln x_2 - \ln x_1 = d\)</span>. By exactly what percent is <span class="math inline">\(x_2\)</span> larger than <span class="math inline">\(x_1\)</span>? Round to one decimal (tolerance 0.1).</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li><span class="math inline">\(x_2\)</span> is <span class="math inline">\(D\)</span>% larger than <span class="math inline">\(x_1\)</span>. What is <span class="math inline">\(\ln x_2 - \ln x_1\)</span> exactly? Round to three decimals (tolerance 0.001).</li>
+</ol></li>
+</ul>
+<p><strong>Parameters.</strong> <span class="math inline">\(d \in \{-1, -0.7, -0.5, -0.3, -0.1, 0.1, 0.3, 0.5, 0.7, 1\}\)</span>; <span class="math inline">\(D \in \{-50, -30, -10, 10, 30, 50, 100\}\)</span>.</p>
+<p><strong>Answers.</strong> (a) <span class="math inline">\(100(e^d - 1)\)</span>; (b) <span class="math inline">\(\ln(1 + D/100)\)</span>.</p>
+<p><strong>Worked examples.</strong> (a) <span class="math inline">\(d = 1\)</span>: <strong>171.8</strong>; <span class="math inline">\(d = -1\)</span>: <strong><span class="math inline">\(-63.2\)</span></strong>. (b) <span class="math inline">\(D = 10\)</span>: <strong>0.095</strong>.</p>
+<p><strong>Feedback.</strong> The exact relation is <span class="math inline">\(x_2/x_1 = e^{d}\)</span>. For small differences <span class="math inline">\(d\)</span> is close to the relative difference; for large ones it is not, which is why the book speaks of “log points” there.</p>
+</section>
+<section id="medium-how-good-is-the-log-approximation" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-how-good-is-the-log-approximation">08.05.Medium: How good is the log approximation?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S11–12, Bk 8.2</p>
+<p><strong>Question:</strong> Which statement about log differences as approximations of percent differences is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>For differences of about 30% or less, the log difference is close to the relative difference.</li>
+<li>For large positive differences, the log difference is smaller than the relative difference: a log difference of 1 corresponds to about +170%.</li>
+<li>For large negative differences, the log difference is larger in absolute value: a log difference of <span class="math inline">\(-1\)</span> corresponds to about <span class="math inline">\(-63\)</span>%.</li>
+<li>A log difference of 0.1 is 10 log points, which corresponds to about a 10% difference.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The approximation is exact for differences of any size.</li>
+<li>A log difference of 1 corresponds to a 100% difference.</li>
+<li>The approximation works well only for differences above 50%.</li>
+<li>For large negative differences, the log difference is smaller in absolute value than the relative difference.</li>
+<li>Log points and percent are the same for differences of any size.</li>
+</ul>
+<p><strong>Feedback.</strong> <span class="math inline">\(\ln(1 + d) \approx d\)</span> only for small <span class="math inline">\(d\)</span>. With large differences, compute the exact percent difference, or speak of log points.</p>
+</section>
+<section id="medium-features-of-the-log-transformation" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-features-of-the-log-transformation">08.06.Medium: Features of the log transformation</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S8, Bk 8.2</p>
+<p><strong>Question:</strong> Which statements about taking the natural log of a variable are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Log differences do not depend on the unit of measurement, as long as the units are multiples of each other (dollars, euros, thousand dollars).</li>
+<li>Taking logs keeps the ordering of the observations.</li>
+<li>The average of the log values is not equal to the log of the average value.</li>
+<li>Logs can be taken of positive values only.</li>
+<li>Logs make most sense for ratio variables.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A 10% difference is the same whether temperature is measured in Fahrenheit or in Celsius.</li>
+<li>Taking logs changes the ordering of the observations.</li>
+<li>The average of <span class="math inline">\(\ln x\)</span> equals <span class="math inline">\(\ln \bar{x}\)</span>.</li>
+<li>Taking logs makes right-skewed distributions even more skewed.</li>
+<li>Logs can be taken of zero values.</li>
+</ul>
+<p><strong>Feedback.</strong> The log is monotonic, so quantiles are preserved but averages are not: <span class="math inline">\(\overline{\ln x} \neq \ln \bar{x}\)</span>. Units that differ by an additive constant (Celsius, Fahrenheit) do not give the same relative differences.</p>
+</section>
+<section id="medium-logs-with-zero-or-negative-values" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-logs-with-zero-or-negative-values">08.07.Medium: Logs with zero or negative values</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S17, Bk 8.3, Bk 8.A1</p>
+<p><strong>Question:</strong> A variable we would like to take the log of has some zero or negative values. Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>If the zeros come from rounding, replace them with a plausible small value, as the book does for a hotel with a rounded distance of 0 (replaced by 0.05).</li>
+<li>If x is zero for a non-negligible minority, add a binary variable for <span class="math inline">\(x = 0\)</span>, set <span class="math inline">\(\ln x\)</span> to zero for those observations, and include both in the regression.</li>
+<li>If only a tiny share of observations has zeros, we may simply drop them.</li>
+<li>If most observations are zero, whether the value is positive may be the key information, so a binary variable may be better.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The same fixes work for the y variable as for the x variable.</li>
+<li>Negative values can be logged after taking their absolute value.</li>
+<li>Setting <span class="math inline">\(\ln x\)</span> to zero for zero values, without a binary indicator, is good practice.</li>
+<li><span class="math inline">\(\ln(x + 1)\)</span> is a good solution in principle for any variable.</li>
+<li>Observations with zeros should always be dropped, whatever their share.</li>
+</ul>
+<p><strong>Feedback.</strong> The right fix depends on why values are non-positive, how common they are, and whether the variable is y or x. There is no one-size-fits-all tool.</p>
+</section>
+<section id="medium-interpret-a-loglog-slope" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interpret-a-loglog-slope">08.08.Medium: Interpret a log–log slope</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ2, S14, Bk 8.4</p>
+<p><strong>Template.</strong> In a regression of <span class="math inline">\(\ln\)</span> <em>[y]</em> on <span class="math inline">\(\ln\)</span> <em>[x]</em>, using data on <em>[units]</em>, the slope is <span class="math inline">\(\beta\)</span>. Which interpretation is correct?</p>
+<p><strong>Contexts (used in 08.08–08.11)</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Units</th>
+<th style="text-align: left;">y (unit)</th>
+<th style="text-align: left;">x (unit)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">hotels</td>
+<td style="text-align: left;">price (dollars)</td>
+<td style="text-align: left;">distance to the center (miles)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">countries</td>
+<td style="text-align: left;">life expectancy (years)</td>
+<td style="text-align: left;">GDP per capita (thousand dollars)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">stores</td>
+<td style="text-align: left;">sales (thousand dollars)</td>
+<td style="text-align: left;">advertising (thousand dollars)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">employees</td>
+<td style="text-align: left;">hourly wage (dollars)</td>
+<td style="text-align: left;">firm size (employees)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">apartments</td>
+<td style="text-align: left;">price (dollars)</td>
+<td style="text-align: left;">size (square meters)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameters.</strong> <span class="math inline">\(\beta \in [-0.8, 0.8]\)</span>, two decimals, <span class="math inline">\(\lvert\beta\rvert \ge 0.05\)</span>.</p>
+<p><strong>Options (4 forms, filled in; the same forms are used in 08.09 and 08.10)</strong></p>
+<ul>
+<li>% per %: <em>[y]</em> is <span class="math inline">\(\lvert\beta\rvert\)</span>% <em>[higher | lower]</em>, on average, for <em>[units]</em> with 1% higher <em>[x]</em>.</li>
+<li>% per unit: <em>[y]</em> is <span class="math inline">\(100\lvert\beta\rvert\)</span>% <em>[higher | lower]</em>, on average, for <em>[units]</em> with one <em>[x unit]</em> higher <em>[x]</em>.</li>
+<li>unit per %: <em>[y]</em> is <span class="math inline">\(\lvert\beta\rvert/100\)</span> <em>[y units]</em> <em>[higher | lower]</em>, on average, for <em>[units]</em> with 1% higher <em>[x]</em>.</li>
+<li>unit per unit: <em>[y]</em> is <span class="math inline">\(\lvert\beta\rvert\)</span> <em>[y units]</em> <em>[higher | lower]</em>, on average, for <em>[units]</em> with one <em>[x unit]</em> higher <em>[x]</em>.</li>
+</ul>
+<p><strong>Answer.</strong> % per %.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(\beta = 0.5\)</span>: “y is 0.5% higher, on average, for observations with 1% higher x.”</p>
+<p><strong>Feedback.</strong> With logs on both sides, the slope compares percent differences: an elasticity. The other forms belong to the other three specifications.</p>
+</section>
+<section id="medium-interpret-a-loglevel-slope" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interpret-a-loglevel-slope">08.09.Medium: Interpret a log–level slope</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ3, S14, Bk 8.4</p>
+<p><strong>Template.</strong> In a regression of <span class="math inline">\(\ln\)</span> <em>[y]</em> on <em>[x]</em>, using data on <em>[units]</em>, the slope is <span class="math inline">\(\beta\)</span>. Which interpretation is correct?</p>
+<p><strong>Parameters.</strong> Contexts as in 08.08; <span class="math inline">\(\beta \in [-0.2, 0.2]\)</span>, two decimals, non-zero.</p>
+<p><strong>Options.</strong> The 4 forms of 08.08. <strong>Answer:</strong> % per unit.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(\beta = 0.2\)</span>: “y is 20% higher, on average, for observations with one unit higher x.”</p>
+<p><strong>Feedback.</strong> In a log–level regression, <span class="math inline">\(\ln y\)</span> is <span class="math inline">\(\beta\)</span> higher per unit of x, so y is about <span class="math inline">\(100\beta\)</span>% higher. The approximation is good for <span class="math inline">\(\lvert\beta\rvert\)</span> up to about 0.3.</p>
+</section>
+<section id="medium-interpret-a-levellog-slope" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interpret-a-levellog-slope">08.10.Medium: Interpret a level–log slope</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ4, S14, Bk 8.4</p>
+<p><strong>Template.</strong> In a regression of <em>[y]</em> on <span class="math inline">\(\ln\)</span> <em>[x]</em>, using data on <em>[units]</em>, the slope is <span class="math inline">\(\beta\)</span>. Which interpretation is correct?</p>
+<p><strong>Parameters.</strong> Contexts as in 08.08; <span class="math inline">\(\beta \in [-30, 30]\)</span>, integer, non-zero.</p>
+<p><strong>Options.</strong> The 4 forms of 08.08. <strong>Answer:</strong> unit per %.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(\beta = 5\)</span>: “y is 0.05 units higher, on average, for observations with 1% higher x.”</p>
+<p><strong>Feedback.</strong> A 1% higher x is a 0.01 higher <span class="math inline">\(\ln x\)</span>, so y is <span class="math inline">\(\beta/100\)</span> units higher. Comparisons of 10% differences (<span class="math inline">\(\beta/10\)</span>) are often easier to communicate.</p>
+</section>
+<section id="hard-which-regression-supports-this-sentence" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-which-regression-supports-this-sentence">08.11.Hard: Which regression supports this sentence?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ2–PQ4, S23, Bk 8.A1</p>
+<p><strong>Template.</strong> An analyst writes: “<em>[sentence]</em>”. Which regression, with which slope, supports this sentence?</p>
+<p><strong>Parameters.</strong> Draw a context from 08.08, a specification (log–log, log–level, level–log, level–level) and a slope; write the sentence with the interpretation of that specification. For log–log and level–log sentences, use a 10% difference in x.</p>
+<p><strong>Options.</strong> The correct specification and slope, plus the other three specifications, each with the slope a student would get by misreading the sentence: the number in the sentence, scaled by 10 or by 1/100 as needed to fit that specification.</p>
+<p><strong>Worked example.</strong> “Hotels that are 10% farther from the center are 2.5 dollars cheaper, on average.”</p>
+<ul>
+<li><strong>price on ln(distance), slope <span class="math inline">\(-25\)</span></strong> (correct)</li>
+<li>ln(price) on ln(distance), slope <span class="math inline">\(-0.25\)</span></li>
+<li>ln(price) on distance, slope <span class="math inline">\(-0.025\)</span></li>
+<li>price on distance, slope <span class="math inline">\(-2.5\)</span></li>
+</ul>
+<p><strong>Feedback.</strong> Percent in y means <span class="math inline">\(\ln y\)</span>; percent in x means <span class="math inline">\(\ln x\)</span>. Then rescale: a 10% difference in x is 0.1 in <span class="math inline">\(\ln x\)</span>, so 2.5 dollars per 10% means a slope of <span class="math inline">\(-25\)</span>.</p>
+</section>
+<section id="medium-intercepts-in-regressions-with-logs" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-intercepts-in-regressions-with-logs">08.12.Medium: Intercepts in regressions with logs</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S14, Bk 8.4, Bk 8.A1</p>
+<p><strong>Question:</strong> Which statement about intercepts in regressions with log variables is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>In a log–level or log–log regression, the intercept is average <span class="math inline">\(\ln y\)</span> when x (or <span class="math inline">\(\ln x\)</span>) is zero, which is rarely meaningful.</li>
+<li>In a level–log regression, the intercept is average y for observations with <span class="math inline">\(x = 1\)</span>, since <span class="math inline">\(\ln 1 = 0\)</span>.</li>
+<li>In the hotel level–log regression, an intercept of 112 means that hotels 1 mile from the center cost 112 dollars on average.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>In a level–log regression, the intercept is average y when x is zero.</li>
+<li>In a log–level regression, the intercept is the average percent value of y.</li>
+<li>In a log–log regression, the intercept is an elasticity.</li>
+<li>In the hotel level–log regression, 112 dollars is the average price of hotels right in the center.</li>
+<li>The intercept of any regression with logs is average y in the data.</li>
+</ul>
+<p><strong>Feedback.</strong> The intercept is the value of the left-hand-side variable where the right-hand-side variable is zero. With <span class="math inline">\(\ln x\)</span>, that happens at <span class="math inline">\(x = 1\)</span>; with <span class="math inline">\(\ln y\)</span> on the left, the intercept is in log units.</p>
+</section>
+<section id="medium-quantify-a-10-or-one-unit-difference" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-quantify-a-10-or-one-unit-difference">08.13.Medium: Quantify a 10% or one-unit difference</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> S15, S23, S41, Bk 8.4</p>
+<p><strong>Template (three variants).</strong> Using the usual log approximation, round to two decimals:</p>
+<ul>
+<li><ol type="a">
+<li>Log–level slope <span class="math inline">\(\beta\)</span>. By how many percent is y higher, on average, for observations with <span class="math inline">\(\Delta\)</span> units higher x?</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Level–log slope <span class="math inline">\(\beta\)</span>. By how many units is y higher, on average, for observations with 10% higher x?</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Log–log slope <span class="math inline">\(\beta\)</span>. By how many percent is y higher, on average, for observations with 10% higher x?</li>
+</ol></li>
+</ul>
+<p><strong>Parameters.</strong> (a) <span class="math inline">\(\beta \in [-0.15, 0.15]\)</span>, <span class="math inline">\(\Delta \in \{1, 2\}\)</span>, with <span class="math inline">\(\lvert 100\beta\Delta \rvert \le 30\)</span>; (b) <span class="math inline">\(\beta \in [-30, 30]\)</span>; (c) <span class="math inline">\(\beta \in [-0.8, 0.8]\)</span>. A negative answer means lower.</p>
+<p><strong>Answers.</strong> (a) <span class="math inline">\(100\beta\Delta\)</span>; (b) <span class="math inline">\(\beta/10\)</span>; (c) <span class="math inline">\(10\beta\)</span>.</p>
+<p><strong>Worked examples.</strong></p>
+<ul>
+<li><ol start="2" type="a">
+<li>Life expectancy on ln GDP per capita, <span class="math inline">\(\beta = 5.3\)</span>: <strong>0.53</strong> years.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Hotel log–log, <span class="math inline">\(\beta = -0.225\)</span>: <strong><span class="math inline">\(-2.25\)</span></strong>%.</li>
+</ol></li>
+</ul>
+<p><strong>Feedback.</strong> Translate the difference in x into log units (10% is about 0.1), multiply by the slope, and express the result in the units of y (percent if y is in logs).</p>
+</section>
+<section id="medium-case-study-four-hotel-price-regressions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-four-hotel-price-regressions">08.14.Medium: Case study: four hotel price regressions</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S18–25, Bk 8.A1</p>
+<p><strong>Setting (shown in every version).</strong> 207 Vienna hotels; prices in dollars, distance in miles.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">(1) price</th>
+<th style="text-align: left;">(2) ln(price)</th>
+<th style="text-align: left;">(3) price</th>
+<th style="text-align: left;">(4) ln(price)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Distance</td>
+<td style="text-align: left;"><span class="math inline">\(-14.41\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.13\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ln(distance)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(-24.77\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.22\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Constant</td>
+<td style="text-align: left;">132.02</td>
+<td style="text-align: left;">4.84</td>
+<td style="text-align: left;">112.42</td>
+<td style="text-align: left;">4.66</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R-squared</td>
+<td style="text-align: left;">0.157</td>
+<td style="text-align: left;">0.205</td>
+<td style="text-align: left;">0.280</td>
+<td style="text-align: left;">0.334</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>In regression (2), hotels 1 mile farther from the center are about 13% cheaper, on average.</li>
+<li>Comparing the R-squared of (1) and (2) is unfair, because their dependent variables differ.</li>
+<li>The book prefers (2): log price because price is skewed, and distance in level because travel time and cost grow with distance in miles.</li>
+<li>In regression (4), hotels 10% farther from the center are about 2.2% cheaper, on average.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Regression (4) is the best because it has the highest R-squared.</li>
+<li>In regression (2), hotels 1 mile farther away are 0.13 dollars cheaper, on average.</li>
+<li>In regression (3), hotels right at the center cost 112 dollars, on average.</li>
+<li>In regression (1), hotels 10% farther away are 14 dollars cheaper, on average.</li>
+<li>Taking the log of price removed the cluster of large negative residuals around 1 mile.</li>
+</ul>
+<p><strong>Feedback.</strong> R-squared compares fit only for the same y. The choice combines the distribution of the variables with the interpretation that serves the question. The log–level line still misses the steeper decline near the center.</p>
+</section>
+</section>
+<section id="c.-ratios-and-per-capita-measures" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="c.-ratios-and-per-capita-measures"><span class="header-section-number">8.4</span> C. Ratios and per capita measures</h2>
+<section id="easy-per-capita-measures-and-ratios" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-per-capita-measures-and-ratios">08.15.Easy: Per capita measures and ratios</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S35, Bk 8.5</p>
+<p><strong>Question:</strong> Which statement about per capita measures is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Totals mix size into the association: large countries have both more GDP and more emissions.</li>
+<li>Per capita measures divide totals by population; other ratios divide by area, GDP or labor force.</li>
+<li>The log of a ratio equals the difference of the two logs, but it is usually treated as a single variable.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Totals are better than per capita measures, because they vary more.</li>
+<li><span class="math inline">\(\ln(GDP/Pop) = \ln GDP / \ln Pop\)</span>.</li>
+<li>Per capita measures cannot be logged.</li>
+<li>Per capita measures are needed only for skewed variables.</li>
+<li>With totals, a strong association shows a substantive link between the two variables.</li>
+</ul>
+<p><strong>Feedback.</strong> Even with no substantive link, totals of two sum-like variables are positively associated through size (China is large, Singapore is small). Dividing by population removes that.</p>
+</section>
+<section id="medium-case-study-life-expectancy-and-log-gdp-per-capita" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-life-expectancy-and-log-gdp-per-capita">08.16.Medium: Case study: life expectancy and log GDP per capita</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S36–42, Bk 8.B1</p>
+<p><strong>Setting (shown in every version).</strong></p>
+<ul>
+<li>182 countries in 2017; GDP per capita has a mean of 19 and a median of 12 thousand dollars.</li>
+<li>Life expectancy regressed on GDP per capita: R-squared 0.44.</li>
+<li>On ln GDP per capita: slope 5.3, R-squared 0.68.</li>
+<li>On ln total GDP: R-squared 0.14.</li>
+</ul>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>With ln GDP per capita the pattern is close to linear and the fit is better; comparing 0.44 and 0.68 is fair because y is the same.</li>
+<li>Countries with 10% higher GDP per capita have about half a year higher life expectancy, on average.</li>
+<li>The regression on ln total GDP is misleading: it mixes the association with average income and the association with country size.</li>
+<li>Countries far below the regression line have shorter lives than expected for their income.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Countries with 1% higher GDP per capita have 5.3 years higher life expectancy, on average.</li>
+<li>The R-squared values of the level and the log GDP per capita regressions cannot be compared.</li>
+<li>The regression on ln total GDP fits the scatterplot reasonably, so it answers the question as well.</li>
+<li>Logs cannot be used here, because some countries have ln GDP per capita below zero.</li>
+<li>With ln GDP per capita on the right-hand side, the slope shows life expectancy in percent.</li>
+</ul>
+<p><strong>Feedback.</strong> GDP was transformed twice: per capita to remove size, and logs to deal with skewness. Since the regression is level–log, a 10% difference in GDP per capita goes with <span class="math inline">\(5.3/10 = 0.53\)</span> years.</p>
+</section>
+</section>
+<section id="d.-splines-and-polynomials" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="d.-splines-and-polynomials"><span class="header-section-number">8.5</span> D. Splines and polynomials</h2>
+<section id="medium-what-a-piecewise-linear-spline-can-capture" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-what-a-piecewise-linear-spline-can-capture">08.17.Medium: What a piecewise linear spline can capture</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ5, S31, Bk 8.6</p>
+<p><strong>Question:</strong> What kind of pattern can a regression with a piecewise linear spline with one knot capture?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A pattern whose slope differs between two ranges of x, such as steeper at low x and flatter at high x.</li>
+<li>A non-monotonic pattern, such as a positive slope below the knot and a negative slope above it.</li>
+<li>For example, life expectancy rising with ln GDP per capita up to 50 thousand dollars, and flat above it.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Only patterns that are exactly linear.</li>
+<li>A jump in average y at the knot, with the same slope on both sides.</li>
+<li>Patterns in which the two line segments are not connected.</li>
+<li>Only U-shaped patterns that are symmetric around the knot.</li>
+<li>Any pattern, without the analyst choosing where the knot is.</li>
+</ul>
+<p><strong>Feedback.</strong> A spline is a set of connected line segments with possibly different slopes. The analyst chooses the knot; the data decides the slopes.</p>
+</section>
+<section id="easy-piecewise-linear-spline-basics" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-piecewise-linear-spline-basics">08.18.Easy: Piecewise linear spline basics</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S26–27, S30–31, Bk 8.6</p>
+<p><strong>Question:</strong> Which statement about piecewise linear splines is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A piecewise linear spline consists of connected line segments, each for an interval of x.</li>
+<li>With <span class="math inline">\(m\)</span> line segments, there are <span class="math inline">\(m - 1\)</span> knots.</li>
+<li>The analyst chooses the number and place of the knots; the regression estimates the slopes.</li>
+<li>A spline regression is estimated as a linear regression, since it is linear in its coefficients.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A spline is the same as separate linear regressions for each range of x.</li>
+<li>With <span class="math inline">\(m\)</span> line segments, there are <span class="math inline">\(m\)</span> knots.</li>
+<li>The data determines where the knots are.</li>
+<li>A spline regression cannot be estimated by OLS.</li>
+<li>A spline forces the slope to be the same in each segment.</li>
+</ul>
+<p><strong>Feedback.</strong> Separate regressions give unconnected segments; a spline connects them at the knots. Choose knots where a non-parametric regression suggests the shape changes, with enough observations in each segment.</p>
+</section>
+<section id="medium-interpret-spline-slopes" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interpret-spline-slopes">08.19.Medium: Interpret spline slopes</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ6, S28, Bk 8.6</p>
+<p><strong>Template.</strong> A regression of y on x uses a piecewise linear spline with a knot at <span class="math inline">\(k\)</span>. Each segment’s slope is reported, as in the book: <span class="math inline">\(\beta_1\)</span> below the knot and <span class="math inline">\(\beta_2\)</span> above it. Which interpretation is correct?</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(k \in \{2, 5, 10, 20, 50\}\)</span>; <span class="math inline">\(\beta_1, \beta_2\)</span> one-decimal or integer values, different from each other; negative in some versions.</p>
+<p><strong>Options (4 forms, filled in)</strong></p>
+<ul>
+<li>Correct: Among observations with x below <span class="math inline">\(k\)</span>, y is <span class="math inline">\(\beta_1\)</span> higher on average per one unit higher x; among those above <span class="math inline">\(k\)</span>, it is <span class="math inline">\(\beta_2\)</span> higher per unit.</li>
+<li>Cumulative: Among observations with x above <span class="math inline">\(k\)</span>, y is <span class="math inline">\(\beta_1 + \beta_2\)</span> higher on average per one unit higher x.</li>
+<li>Difference: Above <span class="math inline">\(k\)</span>, the slope is <span class="math inline">\(\beta_2\)</span> steeper than below <span class="math inline">\(k\)</span>.</li>
+<li>Levels: Average y is <span class="math inline">\(\beta_1\)</span> for observations below <span class="math inline">\(k\)</span> and <span class="math inline">\(\beta_2\)</span> for those above.</li>
+</ul>
+<p><strong>Worked example.</strong> <span class="math inline">\(k = 5\)</span>, <span class="math inline">\(\beta_1 = 2\)</span>, <span class="math inline">\(\beta_2 = 1\)</span>: “Below 5, y is 2 units higher per unit of x; above 5, it is 1 unit higher.”</p>
+<p><strong>Feedback.</strong> Each segment has its own slope, interpreted like a simple regression slope within its range. Some software instead reports slope differences from a reference segment: check which presentation the output uses.</p>
+</section>
+<section id="hard-predicted-value-from-a-spline" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-predicted-value-from-a-spline">08.20.Hard: Predicted value from a spline</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> S28–29, Bk 8.6</p>
+<p><strong>Template.</strong> A piecewise linear spline regression has knots at <span class="math inline">\(k_1\)</span> and <span class="math inline">\(k_2\)</span>, intercept <span class="math inline">\(\alpha_1\)</span>, and segment slopes <span class="math inline">\(\beta_1\)</span>, <span class="math inline">\(\beta_2\)</span>, <span class="math inline">\(\beta_3\)</span>. What is the predicted value of y at <span class="math inline">\(x_0\)</span>? Round to two decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(0 &lt; k_1 &lt; k_2\)</span>, integers; <span class="math inline">\(\alpha_1\)</span> integer; slopes with one decimal; <span class="math inline">\(x_0\)</span> in any of the three segments, mostly in the second or third.</p>
+<p><strong>Answer.</strong> Follow the connected segments from <span class="math inline">\(x = 0\)</span>:</p>
+<ul>
+<li><span class="math inline">\(x_0 \le k_1\)</span>: <span class="math inline">\(\alpha_1 + \beta_1 x_0\)</span></li>
+<li><span class="math inline">\(k_1 &lt; x_0 \le k_2\)</span>: <span class="math inline">\(\alpha_1 + \beta_1 k_1 + \beta_2 (x_0 - k_1)\)</span></li>
+<li><span class="math inline">\(x_0 &gt; k_2\)</span>: <span class="math inline">\(\alpha_1 + \beta_1 k_1 + \beta_2 (k_2 - k_1) + \beta_3 (x_0 - k_2)\)</span></li>
+</ul>
+<p><strong>Worked example (S29).</strong> Knots 20 and 40, <span class="math inline">\(\alpha_1 = 10\)</span>, slopes 0.2, 0.7, 0.0. At <span class="math inline">\(x_0 = 30\)</span>: <span class="math inline">\(10 + 4 + 7 =\)</span> <strong>21.00</strong>. At <span class="math inline">\(x_0 = 50\)</span>: <span class="math inline">\(10 + 4 + 14 + 0 =\)</span> <strong>28.00</strong>.</p>
+<p><strong>Feedback.</strong> Segments are connected, so each segment starts where the previous one ends. The trap is applying the last slope to the whole distance from zero.</p>
+</section>
+<section id="easy-quadratic-regression-basics" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-quadratic-regression-basics">08.21.Easy: Quadratic regression basics</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S33–34, Bk 8.7</p>
+<p><strong>Question:</strong> In the regression <span class="math inline">\(y^E = \alpha + \beta_1 x + \beta_2 x^2\)</span>, which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li><span class="math inline">\(\alpha\)</span> is average y when <span class="math inline">\(x = 0\)</span>.</li>
+<li><span class="math inline">\(\beta_1\)</span> on its own has no meaningful interpretation.</li>
+<li><span class="math inline">\(\beta_2 &gt; 0\)</span> means a U-shaped (convex) curve; <span class="math inline">\(\beta_2 &lt; 0\)</span> means an inverted U-shaped (concave) curve.</li>
+<li>The slope differs across values of x: it is <span class="math inline">\(\beta_1 + 2\beta_2 x\)</span>.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li><span class="math inline">\(\beta_1\)</span> is the slope of the curve at every value of x.</li>
+<li><span class="math inline">\(\beta_2 &gt; 0\)</span> means an inverted U-shaped curve.</li>
+<li><span class="math inline">\(\beta_2\)</span> is the difference in average y per unit of <span class="math inline">\(x^2\)</span>, which is easy to interpret.</li>
+<li>The slope is <span class="math inline">\(\beta_1 + \beta_2 x\)</span>.</li>
+<li>A quadratic regression cannot be estimated by OLS.</li>
+</ul>
+<p><strong>Feedback.</strong> A quadratic fits a parabola. Only the sign of <span class="math inline">\(\beta_2\)</span> is directly interpretable; the slope at a given x needs the derivative.</p>
+</section>
+<section id="medium-slope-of-a-quadratic-at-a-given-x" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-slope-of-a-quadratic-at-a-given-x">08.22.Medium: Slope of a quadratic at a given x</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ7, S34, Bk 8.7</p>
+<p><strong>Template.</strong> A quadratic regression has coefficients <span class="math inline">\(\beta_1\)</span> on x and <span class="math inline">\(\beta_2\)</span> on <span class="math inline">\(x^2\)</span>. Comparing two observations at <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x_0 + 1\)</span>, by how much is y expected to differ, using the slope at <span class="math inline">\(x_0\)</span>? Round to two decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(\beta_1 \in [0.5, 10]\)</span>; <span class="math inline">\(\beta_2 \in [-0.5, 0.5]\)</span>, non-zero; <span class="math inline">\(x_0\)</span> an integer in a realistic range.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(\beta_1 + 2\beta_2 x_0\)</span>.</p>
+<p><strong>Worked examples.</strong> <span class="math inline">\(\beta_1 = 2\)</span>, <span class="math inline">\(\beta_2 = -0.1\)</span>, <span class="math inline">\(x_0 = 5\)</span>: <strong>1.00</strong>. Life expectancy: <span class="math inline">\(\beta_1 = 6.3\)</span>, <span class="math inline">\(\beta_2 = -0.22\)</span>, <span class="math inline">\(x_0 = 3\)</span>: <strong>4.98</strong>.</p>
+<p><strong>Feedback.</strong> The slope of a quadratic is <span class="math inline">\(\beta_1 + 2\beta_2 x\)</span>, so it changes with x. The traps are forgetting the 2, or reporting <span class="math inline">\(\beta_1\)</span> as the slope.</p>
+</section>
+<section id="hard-turning-point-of-a-quadratic" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-turning-point-of-a-quadratic">08.23.Hard: Turning point of a quadratic</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.1) · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ7, Bk 8.7, Bk 8.B2</p>
+<p><strong>Template.</strong> A quadratic regression of y on x has coefficients <span class="math inline">\(\beta_1\)</span> on x and <span class="math inline">\(\beta_2\)</span> on <span class="math inline">\(x^2\)</span>. At what value of x does the slope become zero? Round to one decimal.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\beta_2\)</span> of opposite signs, chosen so that the turning point is between 1 and 50.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(x^* = -\beta_1/(2\beta_2)\)</span>.</p>
+<p><strong>Worked examples.</strong> <span class="math inline">\(\beta_1 = 2\)</span>, <span class="math inline">\(\beta_2 = -0.1\)</span>: <strong>10.0</strong>; the relationship is positive below 10 and negative above. Life expectancy: <span class="math inline">\(\beta_1 = 6.3\)</span>, <span class="math inline">\(\beta_2 = -0.22\)</span>: <strong>14.3</strong> (in ln GDP per capita), far beyond the data.</p>
+<p><strong>Feedback.</strong> Set the slope <span class="math inline">\(\beta_1 + 2\beta_2 x\)</span> to zero. Whether the turning point matters depends on whether it falls within the range of x in the data.</p>
+</section>
+<section id="hard-spline-vs-quadratic-on-the-same-data" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-spline-vs-quadratic-on-the-same-data">08.24.Hard: Spline vs quadratic on the same data</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ8, S31, S33, Bk 8.7</p>
+<p><strong>Question:</strong> A piecewise linear spline shows a steeper positive slope in the lower 90% of the range of x and a flatter, still positive slope in the top 10%. Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A quadratic on the same data would likely be concave: steeper at low x and flatter at high x.</li>
+<li>The spline needs the analyst to choose the knot but lets the slopes differ freely; the quadratic needs no knot but forces the shape of a parabola.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A quadratic on the same data would be convex (U-shaped).</li>
+<li>The quadratic would show a kink at the same place as the spline’s knot.</li>
+<li>The spline’s coefficients are hard to interpret, while the quadratic’s are easy.</li>
+<li>The quadratic gives a single slope that applies at every value of x.</li>
+<li>Both specifications are non-parametric regressions.</li>
+</ul>
+<p><strong>Feedback.</strong> Splines have interpretable slopes but need knots. Polynomials let the data decide where the curve bends, but have a rigid shape and coefficients that are hard to interpret.</p>
+</section>
+<section id="medium-case-study-spline-and-quadratic-for-life-expectancy" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-spline-and-quadratic-for-life-expectancy">08.25.Medium: Case study: spline and quadratic for life expectancy</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S43–45, Bk 8.B2</p>
+<p><strong>Setting (shown in every version).</strong> Life expectancy on ln GDP per capita, 182 countries.</p>
+<ul>
+<li>Linear: R-squared 0.68.</li>
+<li>Spline with a knot at 50 thousand dollars: slopes 5.5 and <span class="math inline">\(-0.3\)</span>; R-squared 0.69.</li>
+<li>Quadratic: coefficients 6.3 and <span class="math inline">\(-0.22\)</span>; R-squared 0.69.</li>
+</ul>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Above 50 thousand dollars, the spline suggests practically no association: a 10% difference in GDP per capita goes with 0.03 years.</li>
+<li>The R-squared barely improves, since the spline fits better for only a few countries.</li>
+<li>The quadratic is concave, but its turning point is far beyond the observed GDP levels, so the pattern is positive throughout the data.</li>
+<li>The lists of countries with unusually long or short lives are similar across specifications.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The spline must fit worse than the single line, since it has a negative segment.</li>
+<li>The quadratic shows that life expectancy falls with income for most countries.</li>
+<li>The spline slope of <span class="math inline">\(-0.3\)</span> means life expectancy is 0.3 years lower per additional thousand dollars.</li>
+<li>Since the R-squared improves only a little, the spline is wrong.</li>
+<li>The R-squared values cannot be compared, because the dependent variables differ.</li>
+</ul>
+<p><strong>Feedback.</strong> A spline nests the single line, so its fit cannot be worse. Here both nonlinear versions change little, so the residual-based conclusions are robust. The slope of <span class="math inline">\(-0.3\)</span> is per unit of ln GDP, not per thousand dollars.</p>
+</section>
+<section id="medium-choosing-a-functional-form" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-choosing-a-functional-form">08.26.Medium: Choosing a functional form</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S46–47, Bk 8.8</p>
+<p><strong>Question:</strong> Which statements about choosing a functional form are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The choice should be guided by the goal of the analysis.</li>
+<li>Start by examining the scatterplot or a non-parametric regression such as lowess.</li>
+<li>Simpler models are easier to interpret and tend to be more robust.</li>
+<li>Robustness checks compare results across several reasonable specifications.</li>
+<li>Statistics can help, but they never substitute for thinking about the question.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Always choose the specification with the highest R-squared.</li>
+<li>Always choose the most flexible specification.</li>
+<li>A robustness check means re-running the same regression on the same data.</li>
+<li>Once a nonlinear specification is chosen, linear approximations are never useful.</li>
+<li>R-squared can be compared across regressions with different dependent variables.</li>
+</ul>
+<p><strong>Feedback.</strong> There is rarely a single best choice. Decide whether the shape matters for the goal, look at the data, try a few sensible specifications, and check whether the main conclusion changes.</p>
+</section>
+</section>
+<section id="e.-extreme-values-and-influential-observations" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="e.-extreme-values-and-influential-observations"><span class="header-section-number">8.6</span> E. Extreme values and influential observations</h2>
+<section id="easy-extreme-values-vs-influential-observations" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-extreme-values-vs-influential-observations">08.27.Easy: Extreme values vs influential observations</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S50–51, Bk 8.9</p>
+<p><strong>Question:</strong> Which statement about extreme values and influential observations is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Influential observations are those whose inclusion or exclusion changes the regression line.</li>
+<li>Not all extreme values are influential observations.</li>
+<li>The book avoids the term “outliers”, as it suggests the observations do not belong in the analysis.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>All extreme values are influential observations.</li>
+<li>Influential observations are always errors.</li>
+<li>Influential observations do not affect the slope.</li>
+<li>An extreme value is any value above the mean.</li>
+<li>Influential observations should always be dropped.</li>
+</ul>
+<p><strong>Feedback.</strong> Extreme values are very small or very large values, separated from the rest. Only those that tilt the regression line matter for regression analysis.</p>
+</section>
+<section id="medium-should-extreme-values-be-discarded" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-should-extreme-values-be-discarded">08.28.Medium: Should extreme values be discarded?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ9, S52, Bk 8.9</p>
+<p><strong>Question:</strong> Observations with extreme values are often called outliers and discarded before the analysis. Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>This is not good practice: drop extreme values if they are errors; otherwise they belong to the distribution.</li>
+<li>A better approach is to think about why they are extreme and what the question is, and to check whether results change when they are dropped.</li>
+<li>Taking logs or ratios often makes extreme values no longer extreme, so they should not be dropped before transforming.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>It is good practice: extreme values always distort results.</li>
+<li>It is good practice, as long as observations are dropped based on the value of y.</li>
+<li>It makes no difference, so it is harmless.</li>
+<li>It is bad practice only because it reduces the sample size.</li>
+<li>It is good practice, because it increases the R-squared.</li>
+</ul>
+<p><strong>Feedback.</strong> Drop if error; keep if genuine. Restricting by x can be fine (the analysis then says nothing about such x values), but dropping by y “explains” variation in y without analysis. Be transparent and run robustness checks.</p>
+</section>
+<section id="medium-drop-or-keep-these-observations" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-drop-or-keep-these-observations">08.29.Medium: Drop or keep these observations?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> S52, Bk 8.9</p>
+<p><strong>Template.</strong> <em>[Situation]</em>. Is it fine to drop these observations?</p>
+<p><strong>Options (fixed):</strong> Fine to drop · Should be kept</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>A hotel price of 10,000 dollars that turns out to be a typing error. [Fine to drop]</li>
+<li>A survey respondent recorded as 250 years old. [Fine to drop]</li>
+<li>A firm recorded with a negative number of employees. [Fine to drop]</li>
+<li>Hotels more than 8 miles from the center, because the question is about central hotels. [Fine to drop]</li>
+<li>Hotels with fewer than 3 stars, because the question is about 3- and 4-star hotels. [Fine to drop]</li>
+<li>A genuine luxury hotel price of 380 dollars. [Should be kept]</li>
+<li>Hotels with prices above 250 dollars, because they are far above the regression line. [Should be kept]</li>
+<li>Countries with very low life expectancy, because they pull the line down. [Should be kept]</li>
+<li>Luxembourg and Qatar in a regression on ln GDP per capita, because their GDP per capita is very high. [Should be kept]</li>
+<li>The few markets with large price differences in an analysis of prices and sales. [Should be kept]</li>
+<li>China and the USA, because their total GDP is extreme, before computing GDP per capita. [Should be kept]</li>
+<li>The countries with the largest residuals, to improve the fit. [Should be kept]</li>
+</ol>
+<p><strong>Feedback.</strong> Errors go; genuine extreme values stay, especially if they carry informative variation. Restricting the range of x for the question is fine; dropping based on y or residuals is not.</p>
+</section>
+</section>
+<section id="f.-measurement-error" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="f.-measurement-error"><span class="header-section-number">8.7</span> F. Measurement error</h2>
+<section id="easy-classical-measurement-error" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-classical-measurement-error">08.30.Easy: Classical measurement error</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S54, S63, Bk 8.11</p>
+<p><strong>Question:</strong> Which statement about classical measurement error is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Classical measurement error is zero on average and independent of all other relevant variables, including the error-free variable.</li>
+<li>With classical error in x, <span class="math inline">\(Var[x] = Var[x^*] + Var[e]\)</span>.</li>
+<li>The noise-to-signal ratio is <span class="math inline">\(Var[e]/Var[x^*]\)</span>.</li>
+<li>Classical error leaves the average of the variable unchanged.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Classical error is larger for larger error-free values.</li>
+<li>Classical error reduces the variance of the measured variable.</li>
+<li>The noise-to-signal ratio is <span class="math inline">\(Var[x^*]/Var[e]\)</span>.</li>
+<li>Classical error shifts the average of the variable.</li>
+<li>Classical error arises only when we use latent variables.</li>
+</ul>
+<p><strong>Feedback.</strong> Classical error is pure noise added to the true value: same mean, larger variance. Its importance is captured by the noise-to-signal ratio.</p>
+</section>
+<section id="medium-classical-measurement-error-or-not" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-classical-measurement-error-or-not">08.31.Medium: Classical measurement error or not?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ10, PQ11, S54, S65, Bk 8.11–8.12</p>
+<p><strong>Template.</strong> <em>[Situation]</em>. Is this classical measurement error?</p>
+<p><strong>Options (fixed):</strong> Classical · Not classical</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>People give rough answers on commuting time; those with long commutes are no more likely to over- or understate than those with short ones. [Classical]</li>
+<li>Random typing mistakes when entering survey answers. [Classical]</li>
+<li>County unemployment rates estimated from small random survey samples. [Classical]</li>
+<li>Hotel average ratings computed from few, randomly arriving customers. [Classical]</li>
+<li>Party support estimated from small random polls in each county. [Classical]</li>
+<li>A scale that randomly adds or subtracts a few grams. [Classical]</li>
+<li>A sensor with random noise around the true temperature. [Classical]</li>
+<li>Heavy drinkers understate how much and how often they drink. [Not classical]</li>
+<li>Survey incomes that vary less than incomes in tax records. [Not classical]</li>
+<li>Customers give higher ratings to cheaper hotels of the same quality. [Not classical]</li>
+<li>Firms underreport sales to reduce taxes, more so the larger they are. [Not classical]</li>
+<li>People round their weight down, more so the heavier they are. [Not classical]</li>
+<li>Students overstate their study hours, more so the less they study. [Not classical]</li>
+<li>Respondents leave out some sources of income when reporting income. [Not classical]</li>
+</ol>
+<p><strong>Feedback.</strong> Classical error averages zero and is unrelated to the true value and other variables. Systematic under- or over-reporting, or error related to the true value, is not classical.</p>
+</section>
+<section id="hard-classical-error-in-y-vs-in-x-effect-on-the-slope" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-classical-error-in-y-vs-in-x-effect-on-the-slope">08.32.Hard: Classical error in y vs in x: effect on the slope</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ12, PQ13, PQ15, S55, S67</p>
+<p><strong>Template.</strong> <em>[Regression]</em>. <em>[Variable]</em> is measured with classical error. Compared with an error-free measure, the slope is expected to be…</p>
+<p><strong>Options (fixed):</strong> The same · Closer to zero · Further from zero · Of the opposite sign</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Commuting time regressed on education; commuting time is noisy. [The same]</li>
+<li>Log earnings regressed on commuting time; commuting time is noisy. [Closer to zero]</li>
+<li>Credit card debt regressed on log household income; income is noisy. [Closer to zero]</li>
+<li>County party support regressed on the unemployment rate; party support is noisy. [The same]</li>
+<li>County party support regressed on the unemployment rate; the unemployment rate is noisy. [Closer to zero]</li>
+<li>Log hotel price regressed on average rating; average rating is noisy. [Closer to zero]</li>
+<li>Average rating regressed on hotel price; average rating is noisy. [The same]</li>
+<li>Sales regressed on advertising; sales contain random recording errors. [The same]</li>
+<li>Sales regressed on advertising; advertising contains random recording errors. [Closer to zero]</li>
+<li>Wages regressed on a test score as a proxy for skills; the score has random noise. [Closer to zero]</li>
+<li>Test scores regressed on hours studied; test scores have random noise. [The same]</li>
+<li>Life expectancy regressed on ln GDP per capita; GDP is estimated with random noise. [Closer to zero]</li>
+</ol>
+<p><strong>Feedback.</strong> Noise in y is not related to x, so it averages out: worse fit, same expected slope. Noise in x inflates <span class="math inline">\(Var[x]\)</span> in the denominator of the slope: attenuation bias, with the same sign but a smaller magnitude.</p>
+</section>
+<section id="medium-size-of-the-attenuation-bias" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-size-of-the-attenuation-bias">08.33.Medium: Size of the attenuation bias</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> S59–60, S63, Bk 8.11, Bk 8.U2</p>
+<p><strong>Template (two variants).</strong> x is measured with classical error. Round to two decimals.</p>
+<ul>
+<li><ol type="a">
+<li>The slope with an error-free x would be <span class="math inline">\(\beta^*\)</span>; <span class="math inline">\(Var[x^*] = V\)</span> and <span class="math inline">\(Var[e] = W\)</span>. What slope do we expect with the error-ridden x?</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>The slope with an error-free x would be <span class="math inline">\(\beta^*\)</span>, and the noise-to-signal ratio is <span class="math inline">\(r\)</span>. What slope do we expect?</li>
+</ol></li>
+</ul>
+<p><strong>Parameters.</strong> <span class="math inline">\(\beta^* \in [-2, 2]\)</span>, non-zero; <span class="math inline">\(V, W\)</span> positive with <span class="math inline">\(W/V \in [0.1, 1]\)</span>; <span class="math inline">\(r \in \{0.1, 0.25, 0.5, 1\}\)</span>.</p>
+<p><strong>Answers.</strong> (a) <span class="math inline">\(\beta^* V/(V + W)\)</span>; (b) <span class="math inline">\(\beta^*/(1 + r)\)</span>.</p>
+<p><strong>Worked example.</strong> (b) <span class="math inline">\(\beta^* = 0.55\)</span>, <span class="math inline">\(r = 0.5\)</span>: <strong>0.37</strong>.</p>
+<p><strong>Feedback.</strong> <span class="math inline">\(\beta = \beta^* \, Var[x^*]/(Var[x^*] + Var[e])\)</span>: the factor is between 0 and 1, so the slope keeps its sign but shrinks. The larger the noise-to-signal ratio, the stronger the attenuation.</p>
+</section>
+<section id="medium-measurement-error-fit-and-intercept" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-measurement-error-fit-and-intercept">08.34.Medium: Measurement error: fit and intercept</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S57, S61–62, Bk 8.11</p>
+<p><strong>Question:</strong> Which statement about the consequences of classical measurement error is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Classical error in y makes the fit worse but leaves the expected slope unchanged.</li>
+<li>With classical error in x, the slope is biased toward zero and the intercept is biased in the other direction.</li>
+<li>With and without classical error in x, the regression line goes through the same point of average x and average y.</li>
+<li>Measurement error almost always makes the fit of the regression worse.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Classical error in y makes the slope closer to zero.</li>
+<li>Classical error in x makes the slope steeper.</li>
+<li>Classical error in x leaves the intercept unchanged.</li>
+<li>Measurement error improves the fit, because it adds variation.</li>
+<li>Classical error in y changes the sign of the slope.</li>
+</ul>
+<p><strong>Feedback.</strong> Regressions do not fit noise, so the R-squared falls. With error in x, the line pivots around <span class="math inline">\((\bar{x}, \bar{y})\)</span>: a flatter slope means the intercept moves the other way.</p>
+</section>
+<section id="medium-case-study-hotel-ratings-and-measurement-error" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-hotel-ratings-and-measurement-error">08.35.Medium: Case study: hotel ratings and measurement error</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S68–72, Bk 8.C1</p>
+<p><strong>Setting (shown in every version).</strong> Log hotel price is regressed on average customer rating, separately by the number of ratings behind the average.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hotels</th>
+<th style="text-align: left;">N</th>
+<th style="text-align: left;">Std of average rating</th>
+<th style="text-align: left;">Slope</th>
+<th style="text-align: left;">Intercept</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">fewer than 100 ratings</td>
+<td style="text-align: left;">77</td>
+<td style="text-align: left;">0.42</td>
+<td style="text-align: left;">0.35</td>
+<td style="text-align: left;">3.14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">more than 200 ratings</td>
+<td style="text-align: left;">72</td>
+<td style="text-align: left;">0.26</td>
+<td style="text-align: left;">0.55</td>
+<td style="text-align: left;">2.39</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The flatter slope among hotels with few ratings is what classical measurement error in ratings would produce.</li>
+<li>The larger spread of ratings among hotels with few ratings is consistent with more noise.</li>
+<li>If customers rate cheaper hotels higher for the same quality, that error is not classical.</li>
+<li>To study the effect of ratings, one could drop hotels with fewer than a minimum number of ratings, trying several thresholds.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The steeper slope among hotels with many ratings shows that their ratings are noisier.</li>
+<li>Averages from few customers have less noise, since fewer people can make mistakes.</li>
+<li>Measurement error in ratings leaves the slope unchanged, since ratings are the x variable.</li>
+<li>The higher intercept among hotels with few ratings shows that these hotels are more expensive.</li>
+<li>Since average ratings are similar across the groups, there can be no measurement error.</li>
+</ul>
+<p><strong>Feedback.</strong> Averages of few ratings are noisier (Chapter 5), so the noise-to-signal ratio is larger there: flatter slope, higher intercept. Ratings may also contain non-classical error, which is harder to assess.</p>
+</section>
+<section id="easy-latent-and-proxy-variables-non-classical-error" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-latent-and-proxy-variables-non-classical-error">08.36.Easy: Latent and proxy variables, non-classical error</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S65–66, Bk 8.10, Bk 8.12</p>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>A latent variable is one we would like to analyze but is not in the data, such as skills or productivity.</li>
+<li>A proxy variable is an observed variable used instead of a latent one, such as test scores for skills.</li>
+<li>Most measurement errors in real data are not classical; survey incomes, for example, vary less than incomes in tax records.</li>
+<li>Better measurement means high validity and high reliability.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>A proxy variable measures the latent variable without error.</li>
+<li>A latent variable is one with many missing values.</li>
+<li>Measurement errors in real data are almost always classical.</li>
+<li>Reliability means that the measured content is close to the intended content.</li>
+<li>Non-classical errors always leave regression slopes unchanged.</li>
+</ul>
+<p><strong>Feedback.</strong> Proxies are erroneous measures of latent concepts. Validity is about content (intended vs actual); reliability is about consistency (repeated measurement gives similar values).</p>
+</section>
+</section>
+<section id="g.-weights" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="g.-weights"><span class="header-section-number">8.8</span> G. Weights</h2>
+<section id="medium-interpret-weighted-and-unweighted-slopes" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-interpret-weighted-and-unweighted-slopes">08.37.Medium: Interpret weighted and unweighted slopes</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A (the question variant decides which statements are correct) · <strong>Source:</strong> PQ14, S73, Bk 8.13</p>
+<p><strong>Setting (shown in every version).</strong> In data on firms, the percent of employees leaving within a year is regressed on the average number of paid holidays. The slope is <span class="math inline">\(-0.1\)</span> without weights and <span class="math inline">\(-0.2\)</span> when weighted by the number of employees.</p>
+<p><strong>Question variants:</strong> Interpret (a) the <strong>unweighted</strong> slope; (b) the <strong>weighted</strong> slope.</p>
+<p><strong>Unweighted</strong> (correct in a)</p>
+<ul>
+<li>Comparing firms, the share of employees leaving is 0.1 percentage points lower, on average, in firms with one more paid holiday.</li>
+<li>Each firm counts equally, whatever its size.</li>
+</ul>
+<p><strong>Weighted</strong> (correct in b)</p>
+<ul>
+<li>Comparing employees, the share leaving their firm is 0.2 percentage points lower, on average, for those in firms with one more paid holiday.</li>
+<li>Larger firms count more, in proportion to their number of employees.</li>
+</ul>
+<p><strong>Always wrong</strong></p>
+<ul>
+<li>The weighted slope is wrong, since the unweighted slope is the true one.</li>
+<li>The difference shows that paid holidays cause lower turnover.</li>
+<li>Size weights are used only when firms were sampled with unequal probabilities.</li>
+</ul>
+<p><strong>Rule.</strong> Draw 1 statement of the asked variant, then 3 from the other variant and the always-wrong list.</p>
+<p><strong>Feedback.</strong> Without weights, the regression compares the aggregate units; with size weights, it approximates comparisons of the individuals within them. Here the difference suggests that the association is stronger in larger firms.</p>
+</section>
+<section id="medium-should-the-regression-use-size-weights" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-should-the-regression-use-size-weights">08.38.Medium: Should the regression use size weights?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> S73, Bk 8.13</p>
+<p><strong>Template.</strong> Using aggregate data, the question is: <em>[question]</em>. Should the regression be weighted by the size of the units?</p>
+<p><strong>Options (fixed):</strong> Yes: the question is about the individuals in the units · No: the question is about the units themselves</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>How vaccination rates relate to the chance that people get a disease, using country data. [Yes]</li>
+<li>How long people live in relation to the average income where they live, using country data. [Yes]</li>
+<li>How employees’ turnover relates to their paid holidays, using firm averages. [Yes]</li>
+<li>How students’ test scores relate to class size, using school averages. [Yes]</li>
+<li>How voters’ turnout relates to local unemployment, using county data. [Yes]</li>
+<li>How tax policy affects income inequality across countries. [No]</li>
+<li>Whether countries more open to trade grow faster. [No]</li>
+<li>How firms’ management practices relate to firm productivity, comparing firms. [No]</li>
+<li>Whether regions with more subsidies attract more new firms, comparing regions. [No]</li>
+<li>Whether city governments with larger budgets build more parks, comparing cities. [No]</li>
+</ol>
+<p><strong>Feedback.</strong> Use size weights when the outcome makes sense for individuals and we want comparisons of people; do not use them when each unit (country, firm, region) is the object of interest. When unsure, compare both.</p>
+</section>
+<section id="medium-case-study-weighting-by-population" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-weighting-by-population">08.39.Medium: Case study: weighting by population</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S74, Bk 8.B3</p>
+<p><strong>Setting (shown in every version).</strong> Life expectancy regressed on ln GDP per capita across 182 countries:</p>
+<ul>
+<li>unweighted: slope 5.3, R-squared 0.68;</li>
+<li>weighted by population: slope 5.8, R-squared 0.66.</li>
+</ul>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The unweighted regression compares countries; the weighted one compares people living in different countries.</li>
+<li>The slopes are similar because the largest countries, such as India and China, are in the middle of the income distribution.</li>
+<li>People in countries with 10% higher GDP per capita live about 0.6 years longer, on average.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The weighted slope is correct and the unweighted one is wrong.</li>
+<li>Weighting by population turns life expectancy into total life-years.</li>
+<li>In the weighted regression, every country counts equally.</li>
+<li>The similar slopes show that weights never matter.</li>
+<li>In the weighted regression, countries with 10% higher GDP per capita have 5.8 years higher life expectancy.</li>
+</ul>
+<p><strong>Feedback.</strong> Weights change what is compared, not the variables. Large countries do not tilt the line much here, so the conclusions are robust to weighting.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/ch07.html" class="pagination-link" aria-label="Simple Regression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simple Regression</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/ch09.html" class="pagination-link" aria-label="Generalizing Results of a Regression">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Generalizing Results of a Regression</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Testing Hypotheses – Quantitative Research Methods: Question Bank</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/ch07.html" rel="next">
+<link href="../chapters/ch05.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-66c9649715f74f1e4324758aa2390964.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ch06.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Testing Hypotheses</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Quantitative Research Methods: Question Bank</a> 
+        <div class="sidebar-tools-main">
+    <a href="../Quantitative-Research-Methods--Question-Bank.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introductory details</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conventions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter 1: Origins of Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparing Data for Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exploratory Data Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Comparison and Correlation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Generalizing from Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch06.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Testing Hypotheses</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simple Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Complicated Patterns and Messy Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Generalizing Results of a Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch0N_proposals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questions-only proposals (pilot)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../issues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Open Issues to check and rectify</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary"><span class="header-section-number">6.1</span> Summary</a></li>
+  <li><a href="#a.-hypotheses" id="toc-a.-hypotheses" class="nav-link" data-scroll-target="#a.-hypotheses"><span class="header-section-number">6.2</span> A. Hypotheses</a>
+  <ul class="collapse">
+  <li><a href="#easy-what-hypothesis-testing-is" id="toc-easy-what-hypothesis-testing-is" class="nav-link" data-scroll-target="#easy-what-hypothesis-testing-is">06.01.Easy: What hypothesis testing is</a></li>
+  <li><a href="#medium-write-the-null-and-the-alternative" id="toc-medium-write-the-null-and-the-alternative" class="nav-link" data-scroll-target="#medium-write-the-null-and-the-alternative">06.02.Medium: Write the null and the alternative</a></li>
+  <li><a href="#medium-one-sided-or-two-sided-alternative" id="toc-medium-one-sided-or-two-sided-alternative" class="nav-link" data-scroll-target="#medium-one-sided-or-two-sided-alternative">06.03.Medium: One-sided or two-sided alternative?</a></li>
+  <li><a href="#easy-the-null-is-protected" id="toc-easy-the-null-is-protected" class="nav-link" data-scroll-target="#easy-the-null-is-protected">06.04.Easy: The null is protected</a></li>
+  </ul></li>
+  <li><a href="#b.-the-t-test-and-the-decision" id="toc-b.-the-t-test-and-the-decision" class="nav-link" data-scroll-target="#b.-the-t-test-and-the-decision"><span class="header-section-number">6.3</span> B. The t-test and the decision</a>
+  <ul class="collapse">
+  <li><a href="#easy-what-the-t-statistic-measures" id="toc-easy-what-the-t-statistic-measures" class="nav-link" data-scroll-target="#easy-what-the-t-statistic-measures">06.05.Easy: What the t-statistic measures</a></li>
+  <li><a href="#medium-computing-a-t-statistic" id="toc-medium-computing-a-t-statistic" class="nav-link" data-scroll-target="#medium-computing-a-t-statistic">06.06.Medium: Computing a t-statistic</a></li>
+  <li><a href="#medium-decision-from-the-t-statistic" id="toc-medium-decision-from-the-t-statistic" class="nav-link" data-scroll-target="#medium-decision-from-the-t-statistic">06.07.Medium: Decision from the t-statistic</a></li>
+  </ul></li>
+  <li><a href="#c.-errors-size-and-power" id="toc-c.-errors-size-and-power" class="nav-link" data-scroll-target="#c.-errors-size-and-power"><span class="header-section-number">6.4</span> C. Errors, size and power</a>
+  <ul class="collapse">
+  <li><a href="#easy-tp-tn-fp-or-fn" id="toc-easy-tp-tn-fp-or-fn" class="nav-link" data-scroll-target="#easy-tp-tn-fp-or-fn">06.08.Easy: TP, TN, FP or FN?</a></li>
+  <li><a href="#medium-false-positive-and-false-negative-in-context" id="toc-medium-false-positive-and-false-negative-in-context" class="nav-link" data-scroll-target="#medium-false-positive-and-false-negative-in-context">06.09.Medium: False positive and false negative in context</a></li>
+  <li><a href="#easy-size-and-significance-level-power-critical-value" id="toc-easy-size-and-significance-level-power-critical-value" class="nav-link" data-scroll-target="#easy-size-and-significance-level-power-critical-value">06.10.Easy: Size and significance level, power, critical value</a></li>
+  <li><a href="#medium-what-increases-the-power-of-a-test" id="toc-medium-what-increases-the-power-of-a-test" class="nav-link" data-scroll-target="#medium-what-increases-the-power-of-a-test">06.11.Medium: What increases the power of a test</a></li>
+  <li><a href="#medium-critical-values-and-significance-levels" id="toc-medium-critical-values-and-significance-levels" class="nav-link" data-scroll-target="#medium-critical-values-and-significance-levels">06.12.Medium: Critical values and significance levels</a></li>
+  </ul></li>
+  <li><a href="#d.-p-values-one-sided-tests-and-confidence-intervals" id="toc-d.-p-values-one-sided-tests-and-confidence-intervals" class="nav-link" data-scroll-target="#d.-p-values-one-sided-tests-and-confidence-intervals"><span class="header-section-number">6.5</span> D. p-values, one-sided tests and confidence intervals</a>
+  <ul class="collapse">
+  <li><a href="#easy-what-the-p-value-is" id="toc-easy-what-the-p-value-is" class="nav-link" data-scroll-target="#easy-what-the-p-value-is">06.13.Easy: What the p-value is</a></li>
+  <li><a href="#medium-decision-from-the-p-value" id="toc-medium-decision-from-the-p-value" class="nav-link" data-scroll-target="#medium-decision-from-the-p-value">06.14.Medium: Decision from the p-value</a></li>
+  <li><a href="#hard-reading-a-small-p-value" id="toc-hard-reading-a-small-p-value" class="nav-link" data-scroll-target="#hard-reading-a-small-p-value">06.15.Hard: Reading a small p-value</a></li>
+  <li><a href="#medium-one-sided-p-value" id="toc-medium-one-sided-p-value" class="nav-link" data-scroll-target="#medium-one-sided-p-value">06.16.Medium: One-sided p-value</a></li>
+  <li><a href="#hard-one-sided-test-decision" id="toc-hard-one-sided-test-decision" class="nav-link" data-scroll-target="#hard-one-sided-test-decision">06.17.Hard: One-sided test decision</a></li>
+  <li><a href="#medium-testing-with-a-confidence-interval" id="toc-medium-testing-with-a-confidence-interval" class="nav-link" data-scroll-target="#medium-testing-with-a-confidence-interval">06.18.Medium: Testing with a confidence interval</a></li>
+  </ul></li>
+  <li><a href="#e.-rare-events-steps-and-the-case-study" id="toc-e.-rare-events-steps-and-the-case-study" class="nav-link" data-scroll-target="#e.-rare-events-steps-and-the-case-study"><span class="header-section-number">6.6</span> E. Rare events, steps and the case study</a>
+  <ul class="collapse">
+  <li><a href="#hard-rare-events-t-statistic-for-two-rates" id="toc-hard-rare-events-t-statistic-for-two-rates" class="nav-link" data-scroll-target="#hard-rare-events-t-statistic-for-two-rates">06.19.Hard: Rare events: t-statistic for two rates</a></li>
+  <li><a href="#easy-steps-of-hypothesis-testing" id="toc-easy-steps-of-hypothesis-testing" class="nav-link" data-scroll-target="#easy-steps-of-hypothesis-testing">06.20.Easy: Steps of hypothesis testing</a></li>
+  <li><a href="#medium-case-study-online-vs-offline-prices" id="toc-medium-case-study-online-vs-offline-prices" class="nav-link" data-scroll-target="#medium-case-study-online-vs-offline-prices">06.21.Medium: Case study: online vs offline prices</a></li>
+  </ul></li>
+  <li><a href="#f.-multiple-testing-p-hacking-and-big-data" id="toc-f.-multiple-testing-p-hacking-and-big-data" class="nav-link" data-scroll-target="#f.-multiple-testing-p-hacking-and-big-data"><span class="header-section-number">6.7</span> F. Multiple testing, p-hacking and Big Data</a>
+  <ul class="collapse">
+  <li><a href="#medium-expected-false-positives" id="toc-medium-expected-false-positives" class="nav-link" data-scroll-target="#medium-expected-false-positives">06.22.Medium: Expected false positives</a></li>
+  <li><a href="#medium-bonferroni-threshold" id="toc-medium-bonferroni-threshold" class="nav-link" data-scroll-target="#medium-bonferroni-threshold">06.23.Medium: Bonferroni threshold</a></li>
+  <li><a href="#medium-why-testing-multiple-hypotheses-is-a-problem" id="toc-medium-why-testing-multiple-hypotheses-is-a-problem" class="nav-link" data-scroll-target="#medium-why-testing-multiple-hypotheses-is-a-problem">06.24.Medium: Why testing multiple hypotheses is a problem</a></li>
+  <li><a href="#easy-what-p-hacking-is" id="toc-easy-what-p-hacking-is" class="nav-link" data-scroll-target="#easy-what-p-hacking-is">06.25.Easy: What p-hacking is</a></li>
+  <li><a href="#medium-is-this-p-hacking" id="toc-medium-is-this-p-hacking" class="nav-link" data-scroll-target="#medium-is-this-p-hacking">06.26.Medium: Is this p-hacking?</a></li>
+  <li><a href="#hard-publication-bias" id="toc-hard-publication-bias" class="nav-link" data-scroll-target="#hard-publication-bias">06.27.Hard: Publication bias</a></li>
+  <li><a href="#medium-testing-with-big-data" id="toc-medium-testing-with-big-data" class="nav-link" data-scroll-target="#medium-testing-with-big-data">06.28.Medium: Testing with Big Data</a></li>
+  </ul></li>
+  <li><a href="#g.-probabilities-and-ai" id="toc-g.-probabilities-and-ai" class="nav-link" data-scroll-target="#g.-probabilities-and-ai"><span class="header-section-number">6.8</span> G. Probabilities and AI</a>
+  <ul class="collapse">
+  <li><a href="#medium-testing-a-probability" id="toc-medium-testing-a-probability" class="nav-link" data-scroll-target="#medium-testing-a-probability">06.29.Medium: Testing a probability</a></li>
+  <li><a href="#easy-generative-ai-and-test-formulas" id="toc-easy-generative-ai-and-test-formulas" class="nav-link" data-scroll-target="#easy-generative-ai-and-test-formulas">06.30.Easy: Generative AI and test formulas</a></li>
+  </ul></li>
+  <li><a href="#h.-additional-questions" id="toc-h.-additional-questions" class="nav-link" data-scroll-target="#h.-additional-questions"><span class="header-section-number">6.9</span> H. Additional questions</a>
+  <ul class="collapse">
+  <li><a href="#easy-type-i-and-type-ii-errors" id="toc-easy-type-i-and-type-ii-errors" class="nav-link" data-scroll-target="#easy-type-i-and-type-ii-errors">06.31.Easy: Type-I and Type-II errors</a></li>
+  <li><a href="#medium-what-not-rejecting-the-null-means" id="toc-medium-what-not-rejecting-the-null-means" class="nav-link" data-scroll-target="#medium-what-not-rejecting-the-null-means">06.32.Medium: What not rejecting the null means</a></li>
+  <li><a href="#hard-case-study-16-retailers-tested-one-by-one" id="toc-hard-case-study-16-retailers-tested-one-by-one" class="nav-link" data-scroll-target="#hard-case-study-16-retailers-tested-one-by-one">06.33.Hard: Case study: 16 retailers tested one by one</a></li>
+  <li><a href="#medium-why-a-critical-value-of-2-means-5" id="toc-medium-why-a-critical-value-of-2-means-5" class="nav-link" data-scroll-target="#medium-why-a-critical-value-of-2-means-5">06.34.Medium: Why a critical value of 2 means 5%</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Testing Hypotheses</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="summary" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="summary"><span class="header-section-number">6.1</span> Summary</h2>
+<table class="caption-top table">
+<caption>Chapter 6 questions. 10 Easy, 19 Medium, 5 Hard; 25 SC, 4 MC, 5 NUM. Vers. = number of distinct versions the pool can generate (“many” = generated numbers).</caption>
+<colgroup>
+<col style="width: 7%">
+<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 48%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Diff.</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Pat.</th>
+<th style="text-align: left;">Vers.</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">06.01</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">What hypothesis testing is; reject vs not reject</td>
+<td style="text-align: left;">S4–5, Bk 6.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.02</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">Write the null and the alternative</td>
+<td style="text-align: left;">PQ1, PQ2, PQ10–PQ13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.03</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">One-sided or two-sided alternative?</td>
+<td style="text-align: left;">S11, S64, Bk 6.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.04</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">The null is protected (court analogy)</td>
+<td style="text-align: left;">S9–10, Bk 6.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.05</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">What the t-statistic measures</td>
+<td style="text-align: left;">S21–23, Bk 6.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.06</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Computing a t-statistic</td>
+<td style="text-align: left;">S22, Bk 6.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.07</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Decision from the t-statistic (5%, two-sided)</td>
+<td style="text-align: left;">S27, S31, Bk 6.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.08</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">24</td>
+<td style="text-align: left;">TP, TN, FP or FN?</td>
+<td style="text-align: left;">S28–29, Table 6.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.09</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">What a false positive or negative means here</td>
+<td style="text-align: left;">PQ3, PQ10–PQ13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.10</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">120</td>
+<td style="text-align: left;">Size and significance level, power, critical value</td>
+<td style="text-align: left;">PQ4, S27, S37</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.11</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">What increases the power of a test</td>
+<td style="text-align: left;">PQ5, S36–37, Bk 6.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.12</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Critical values and significance levels</td>
+<td style="text-align: left;">S31–32, Bk 6.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.13</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">What the p-value is</td>
+<td style="text-align: left;">PQ6, S40, Bk 6.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.14</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Decision from the p-value</td>
+<td style="text-align: left;">PQ12, S42, Bk 6.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.15</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">150</td>
+<td style="text-align: left;">Reading a small p-value</td>
+<td style="text-align: left;">PQ6, S42, Bk 6.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.16</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">One-sided p-value from the two-sided one</td>
+<td style="text-align: left;">PQ15, S45, Bk 6.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.17</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">One-sided test decision</td>
+<td style="text-align: left;">PQ15, S66, Bk 6.7, Bk 6.B1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.18</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Testing with a confidence interval</td>
+<td style="text-align: left;">Bk 6.A2, Bk 6.B1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.19</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Rare events in Big Data: t-statistic for two rates</td>
+<td style="text-align: left;">PQ14, Bk 6.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.20</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Steps of hypothesis testing</td>
+<td style="text-align: left;">PQ13, Bk 6.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.21</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Case study: online vs offline prices</td>
+<td style="text-align: left;">S46–48, Bk 6.A2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.22</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">many</td>
+<td style="text-align: left;">Expected false positives with many tests</td>
+<td style="text-align: left;">S56, Bk 6.8, Bk 6.A3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.23</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">NUM</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">24</td>
+<td style="text-align: left;">Bonferroni threshold</td>
+<td style="text-align: left;">S58</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.24</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Why testing multiple hypotheses is a problem</td>
+<td style="text-align: left;">PQ7, S51, S56, Bk 6.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.25</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">What p-hacking is</td>
+<td style="text-align: left;">PQ8, S57, Bk 6.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.26</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">14</td>
+<td style="text-align: left;">Is this p-hacking?</td>
+<td style="text-align: left;">PQ8, Bk 6.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.27</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">Publication bias and reading the literature</td>
+<td style="text-align: left;">PQ9, Bk 6.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.28</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">Testing with Big Data</td>
+<td style="text-align: left;">S59, Bk 6.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.29</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Testing a probability as the mean of a binary variable</td>
+<td style="text-align: left;">Bk 6.B1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.30</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">MC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">48</td>
+<td style="text-align: left;">Generative AI: asking for a test formula</td>
+<td style="text-align: left;">S60–61, Bk 6.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.31</td>
+<td style="text-align: left;">Easy</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">Type-I and Type-II errors</td>
+<td style="text-align: left;">S28–29, Table 6.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.32</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">What not rejecting the null means</td>
+<td style="text-align: left;">S12, S47, Bk 6.1, Bk 6.A2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06.33</td>
+<td style="text-align: left;">Hard</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Case study: 16 retailers tested one by one</td>
+<td style="text-align: left;">Bk 6.A3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06.34</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">SC</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">Why a critical value of 2 means 5%</td>
+<td style="text-align: left;">S33–35, Bk 6.4</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a.-hypotheses" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="a.-hypotheses"><span class="header-section-number">6.2</span> A. Hypotheses</h2>
+<section id="easy-what-hypothesis-testing-is" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-what-hypothesis-testing-is">06.01.Easy: What hypothesis testing is</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S4–5, Bk 6.1</p>
+<p><strong>Question:</strong> Which statement about hypothesis testing is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Hypothesis testing means analyzing the data to decide whether to reject a hypothesis about the population, or general pattern, the data represents.</li>
+<li>We reject the hypothesis if there is enough evidence against it, and do not reject it otherwise.</li>
+<li>We may fail to reject a hypothesis because it is true, or because it is false but the evidence against it is weak.</li>
+<li>Rejecting a hypothesis is a more conclusive decision than not rejecting it.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Hypothesis testing proves that a hypothesis is true.</li>
+<li>A hypothesis is a statement about the values in our data.</li>
+<li>Not rejecting a hypothesis shows that it is true.</li>
+<li>Not rejecting a hypothesis is a more conclusive decision than rejecting it.</li>
+<li>Hypothesis testing removes the need to assess external validity.</li>
+</ul>
+<p><strong>Feedback.</strong> A test decides between two outcomes: reject (enough evidence against the hypothesis) or do not reject (not enough evidence). Not rejecting is the weaker decision. Testing is a form of inference about the general pattern behind the data, so external validity still needs assessing.</p>
+</section>
+<section id="medium-write-the-null-and-the-alternative" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-write-the-null-and-the-alternative">06.02.Medium: Write the null and the alternative</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ1, PQ2, PQ10–PQ13</p>
+<p><strong>Template.</strong> <em>[Question]</em>. Let <span class="math inline">\(s\)</span> be <em>[statistic]</em>. Which pair of hypotheses fits the question?</p>
+<p><strong>Pair forms (options).</strong> The correct pair plus 3 drawn from the other five.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Form</th>
+<th style="text-align: left;"><span class="math inline">\(H_0\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(H_A\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">P1</td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} = 0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} \neq 0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2</td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} \le 0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} &gt; 0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P3</td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} \ge 0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} &lt; 0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P4</td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} \neq 0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} = 0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P5</td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} &gt; 0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} \le 0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P6</td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} &lt; 0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(s_{true} \ge 0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scenario pool (correct form in brackets)</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Statistic <span class="math inline">\(s\)</span></th>
+<th style="text-align: left;">Correct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Do online and offline prices of the same products differ, on average?</td>
+<td style="text-align: left;">average online minus offline price</td>
+<td style="text-align: left;">P1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Is the average starting wage of women different from that of men?</td>
+<td style="text-align: left;">women’s minus men’s average wage</td>
+<td style="text-align: left;">P1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Did the training program have any effect on customer satisfaction?</td>
+<td style="text-align: left;">trained minus untrained employees’ average satisfaction score</td>
+<td style="text-align: left;">P1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Is the likelihood of bankruptcy different for young and old firms?</td>
+<td style="text-align: left;">young minus old firms’ bankruptcy rate</td>
+<td style="text-align: left;">P1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Did the advertising campaign increase average spending?</td>
+<td style="text-align: left;">exposed minus non-exposed customers’ average spending</td>
+<td style="text-align: left;">P2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Do firms with young managers grow faster than firms with old managers?</td>
+<td style="text-align: left;">young minus old managers’ firms’ average growth</td>
+<td style="text-align: left;">P2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Is the average hotel price in the city above 100 euros?</td>
+<td style="text-align: left;">average price minus 100</td>
+<td style="text-align: left;">P2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Does the new ad lead to more follow-ups than the old one?</td>
+<td style="text-align: left;">new minus old follow-up rate</td>
+<td style="text-align: left;">P2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">Do daily losses of 5% or more occur on less than 1% of days?</td>
+<td style="text-align: left;">proportion of such days minus 0.01</td>
+<td style="text-align: left;">P3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Is the share of defective products below 2%?</td>
+<td style="text-align: left;">share of defective products minus 0.02</td>
+<td style="text-align: left;">P3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Feedback.</strong> The hypotheses are about the true value of the statistic. What we want to show goes into the alternative, and the equality always goes into the null. “Different” means a two-sided alternative; “more”, “above” or “below” means a one-sided one.</p>
+</section>
+<section id="medium-one-sided-or-two-sided-alternative" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-one-sided-or-two-sided-alternative">06.03.Medium: One-sided or two-sided alternative?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> S11, S64, Bk 6.2</p>
+<p><strong>Template.</strong> <em>[Question]</em>. Which alternative hypothesis fits this question?</p>
+<p><strong>Options (fixed):</strong> Two-sided · One-sided</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Do online and offline prices of the same products differ, on average? [Two-sided]</li>
+<li>Is the starting wage of women different from that of men? [Two-sided]</li>
+<li>Did the training program have any effect on customer satisfaction? [Two-sided]</li>
+<li>Do firms with young and old managers grow at different rates? [Two-sided]</li>
+<li>Is the likelihood of bankruptcy the same for young and old firms? [Two-sided]</li>
+<li>Does the new version of the ad have a different follow-up rate from the old one? [Two-sided]</li>
+<li>Is the average hotel price in the city equal to 100 euros? [Two-sided]</li>
+<li>Do hotel prices differ between weekdays and weekends? [Two-sided]</li>
+<li>Do management scores differ between exporting and non-exporting firms? [Two-sided]</li>
+<li>Is the average customer rating the same for two hotel chains? [Two-sided]</li>
+<li>Do daily losses of 5% or more occur on less than 1% of days? [One-sided]</li>
+<li>Does the new ad lead to more follow-ups than the old one? [One-sided]</li>
+<li>Did the advertising campaign increase average spending? [One-sided]</li>
+<li>Is the average delivery time longer than 3 days? [One-sided]</li>
+<li>Do firms with young managers grow faster than firms with old managers? [One-sided]</li>
+<li>Is the share of defective products below 2%? [One-sided]</li>
+<li>Are online prices lower than offline prices, on average? [One-sided]</li>
+<li>Does the training program raise customer satisfaction? [One-sided]</li>
+<li>Is the average monthly return on the portfolio above zero? [One-sided]</li>
+<li>Do exporting firms have higher management scores than non-exporters? [One-sided]</li>
+</ol>
+<p><strong>Feedback.</strong> A two-sided alternative (<span class="math inline">\(s_{true} \neq 0\)</span>) fits when we care about any difference. A one-sided alternative fits when the question has a direction (larger, smaller, above, below).</p>
+</section>
+<section id="easy-the-null-is-protected" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-the-null-is-protected">06.04.Easy: The null is protected</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S9–10, Bk 6.2</p>
+<p><strong>Question:</strong> Which statement about the null hypothesis is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The null is protected: it should not be easy to reject it, otherwise the conclusions of testing would not be strong.</li>
+<li>Like an accused person who is presumed innocent, the null is maintained unless there is enough evidence against it.</li>
+<li>In the criminal court analogy, the null is that the accused is innocent, and the alternative is that they are guilty.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>In the criminal court analogy, the null is that the accused is guilty.</li>
+<li>Because the null is protected, it can never be rejected.</li>
+<li>The null is the hypothesis we believe is true before the analysis.</li>
+<li>The null is the hypothesis we want to prove.</li>
+<li>Protecting the null means that false negatives are treated as the bigger mistake.</li>
+</ul>
+<p><strong>Feedback.</strong> Testing asks whether the evidence is strong enough to reject the null. As at court, a person is judged guilty only with enough evidence, even though they were brought to court because of suspicion. Wrongly rejecting the null (a false positive) is the bigger mistake.</p>
+</section>
+</section>
+<section id="b.-the-t-test-and-the-decision" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="b.-the-t-test-and-the-decision"><span class="header-section-number">6.3</span> B. The t-test and the decision</h2>
+<section id="easy-what-the-t-statistic-measures" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-what-the-t-statistic-measures">06.05.Easy: What the t-statistic measures</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S21–23, Bk 6.3</p>
+<p><strong>Question:</strong> Which statement about the t-statistic is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>It measures how far the estimate is from the value stated in the null, in units of standard error.</li>
+<li>It is the estimated value of the statistic, minus the value in the null, divided by its standard error.</li>
+<li>A t-statistic of 1 means that the estimate is one standard error away from the value in the null.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>It measures the distance of the estimate from zero in the units of the variable.</li>
+<li>It is the standard error divided by the estimate.</li>
+<li>It is always positive.</li>
+<li>It measures how far the estimate is from the true value.</li>
+<li>It is the probability that the null is true.</li>
+</ul>
+<p><strong>Feedback.</strong> The t-statistic standardizes the distance of <span class="math inline">\(\hat{s}\)</span> from its value under the null by dividing it by <span class="math inline">\(SE(\hat{s})\)</span>. Its sign is the sign of the difference; with a two-sided alternative, only its magnitude matters.</p>
+</section>
+<section id="medium-computing-a-t-statistic" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-computing-a-t-statistic">06.06.Medium: Computing a t-statistic</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> S22, Bk 6.3</p>
+<p><strong>Template (2 contexts)</strong></p>
+<ul>
+<li><em>Average vs a number:</em> the average <em>[price | rating | growth rate]</em> in the data is <span class="math inline">\(\bar{x}\)</span>, with standard error <span class="math inline">\(SE\)</span>. Compute the t-statistic for <span class="math inline">\(H_0\)</span>: the true average equals <span class="math inline">\(c\)</span>.</li>
+<li><em>Difference of two averages:</em> the difference between the average <em>[x]</em> in group A and group B is <span class="math inline">\(\bar{x}_A - \bar{x}_B\)</span>, with standard error <span class="math inline">\(SE\)</span>. Compute the t-statistic for <span class="math inline">\(H_0\)</span>: no difference.</li>
+</ul>
+<p>Round to two decimals.</p>
+<p><strong>Parameters.</strong> Draw the estimate, the hypothesized value and the SE so that <span class="math inline">\(\lvert t \rvert \le 5\)</span>, and the sign is positive in half the versions and negative in the other half.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(t = (\hat{s} - c)/SE\)</span>, with <span class="math inline">\(c = 0\)</span> for the difference.</p>
+<p><strong>Worked examples.</strong></p>
+<ul>
+<li><span class="math inline">\(\bar{x} = 103.5\)</span>, <span class="math inline">\(c = 100\)</span>, <span class="math inline">\(SE = 1.4\)</span>: <span class="math inline">\(t = 3.5/1.4 =\)</span> <strong>2.50</strong>.</li>
+<li>Difference <span class="math inline">\(-0.054\)</span>, <span class="math inline">\(SE = 0.124\)</span>: <span class="math inline">\(t =\)</span> <strong><span class="math inline">\(-0.44\)</span></strong>.</li>
+</ul>
+<p><strong>Feedback.</strong> The t-statistic is the distance between the estimate and its value under the null, divided by the standard error. Keep the sign: a negative estimate gives a negative t.</p>
+</section>
+<section id="medium-decision-from-the-t-statistic" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-decision-from-the-t-statistic">06.07.Medium: Decision from the t-statistic</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> S27, S31, Bk 6.4</p>
+<p><strong>Template.</strong> You test <span class="math inline">\(H_0: s_{true} = 0\)</span> against <span class="math inline">\(H_A: s_{true} \neq 0\)</span> at the 5% level of significance. The t-statistic is <span class="math inline">\(t\)</span>. What is your decision?</p>
+<p><strong>Options (fixed):</strong> Reject <span class="math inline">\(H_0\)</span> · Do not reject <span class="math inline">\(H_0\)</span> · Accept that <span class="math inline">\(H_0\)</span> is true · Reject <span class="math inline">\(H_A\)</span></p>
+<p><strong>Parameters.</strong> <span class="math inline">\(t \in [-4, 4]\)</span>, rounded to two decimals, with <span class="math inline">\(\lvert t \rvert \notin [1.8, 2.2]\)</span>, so 2 and 1.96 give the same decision. Half the versions reject, and half of all versions have a negative <span class="math inline">\(t\)</span>.</p>
+<p><strong>Worked examples.</strong> <span class="math inline">\(t = -2.70\)</span>: <strong>Reject <span class="math inline">\(H_0\)</span></strong>. <span class="math inline">\(t = 1.20\)</span>: <strong>Do not reject <span class="math inline">\(H_0\)</span></strong>.</p>
+<p><strong>Feedback.</strong> With a two-sided alternative at 5%, reject the null if <span class="math inline">\(t\)</span> is below <span class="math inline">\(-2\)</span> or above <span class="math inline">\(+2\)</span>; the sign does not matter. Not rejecting never shows that the null is true, and the alternative is never “rejected”.</p>
+</section>
+</section>
+<section id="c.-errors-size-and-power" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="c.-errors-size-and-power"><span class="header-section-number">6.4</span> C. Errors, size and power</h2>
+<section id="easy-tp-tn-fp-or-fn" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-tp-tn-fp-or-fn">06.08.Easy: TP, TN, FP or FN?</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> S28–29, Table 6.1</p>
+<p><strong>Template.</strong> <em>[Context]</em>. The null hypothesis is that <em>[H0]</em>. Suppose that, in reality, the null is <em>[true | false]</em>, and the test <em>[rejects | does not reject]</em> it. What kind of decision is this?</p>
+<p><strong>Options (fixed):</strong> True positive · True negative · False positive · False negative</p>
+<p><strong>Contexts</strong> (each with all 4 truth-decision combinations: 6 <span class="math inline">\(\times\)</span> 4 = 24 versions)</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Context</th>
+<th style="text-align: left;"><span class="math inline">\(H_0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A criminal court</td>
+<td style="text-align: left;">the accused is innocent</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A medical test</td>
+<td style="text-align: left;">the person does not have the condition</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">An ad experiment</td>
+<td style="text-align: left;">the new and old ads have the same follow-up rate</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Online and offline prices</td>
+<td style="text-align: left;">online and offline prices are the same on average</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A training program</td>
+<td style="text-align: left;">the training has no effect on customer satisfaction</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Starting wages</td>
+<td style="text-align: left;">women’s and men’s average starting wages are the same</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer.</strong> Reject a true null = FP; reject a false null = TP; do not reject a true null = TN; do not reject a false null = FN.</p>
+<p><strong>Feedback.</strong> “Positive” means rejecting the null, the active decision; “false” means the decision is wrong.</p>
+</section>
+<section id="medium-false-positive-and-false-negative-in-context" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-false-positive-and-false-negative-in-context">06.09.Medium: False positive and false negative in context</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ3, PQ10–PQ13</p>
+<p><strong>Template.</strong> <em>[Context]</em>. What would a <em>[false positive | false negative]</em> be in this test?</p>
+<p><strong>Options.</strong> All four descriptions of the context, built from its two statements:</p>
+<ul>
+<li>FP: “We conclude that <em>[effect]</em>, but in fact <em>[no effect]</em>.”</li>
+<li>FN: “We conclude that <em>[no effect]</em>, but in fact <em>[effect]</em>.”</li>
+<li>TP: “We conclude that <em>[effect]</em>, and in fact <em>[effect]</em>.”</li>
+<li>TN: “We conclude that <em>[no effect]</em>, and in fact <em>[no effect]</em>.”</li>
+</ul>
+<p><strong>Contexts</strong> (8 contexts <span class="math inline">\(\times\)</span> 2 variants = 16 versions)</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Context</th>
+<th style="text-align: left;">No effect (<span class="math inline">\(H_0\)</span>)</th>
+<th style="text-align: left;">Effect (<span class="math inline">\(H_A\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Starting wages of new graduates</td>
+<td style="text-align: left;">women’s and men’s average starting wages are the same</td>
+<td style="text-align: left;">they differ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">An advertising campaign</td>
+<td style="text-align: left;">the campaign does not increase average spending</td>
+<td style="text-align: left;">it increases average spending</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A training program</td>
+<td style="text-align: left;">the training has no effect on customer satisfaction</td>
+<td style="text-align: left;">it has an effect</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A criminal court</td>
+<td style="text-align: left;">the accused is innocent</td>
+<td style="text-align: left;">the accused is guilty</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A medical test</td>
+<td style="text-align: left;">the person does not have the condition</td>
+<td style="text-align: left;">the person has the condition</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Online and offline prices</td>
+<td style="text-align: left;">they are the same on average</td>
+<td style="text-align: left;">they differ on average</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Firm age and bankruptcy</td>
+<td style="text-align: left;">young and old firms are equally likely to go bankrupt</td>
+<td style="text-align: left;">the likelihood differs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Manager age and firm growth</td>
+<td style="text-align: left;">firms with young and old managers grow at the same rate</td>
+<td style="text-align: left;">they grow at different rates</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Feedback.</strong> A false positive rejects a true null: we claim an effect that is not there. A false negative fails to reject a false null: we miss an effect that is there.</p>
+</section>
+<section id="easy-size-and-significance-level-power-critical-value" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-size-and-significance-level-power-critical-value">06.10.Easy: Size and significance level, power, critical value</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A (the question variant decides which statements are correct) · <strong>Source:</strong> PQ4, S27, S37</p>
+<p><strong>Question variants:</strong> What is (a) the <strong>size, or level of significance,</strong> of a test; (b) the <strong>power</strong> of a test; (c) the <strong>critical value</strong> of a test?</p>
+<p><strong>Size, or level of significance</strong> (correct in a)</p>
+<ul>
+<li>The probability of a false positive that we tolerate, usually fixed at 5%.</li>
+<li>The probability of rejecting the null when it is true.</li>
+</ul>
+<p><strong>Power</strong> (correct in b)</p>
+<ul>
+<li>The probability of avoiding a false negative.</li>
+<li>The probability of rejecting the null when it is false.</li>
+</ul>
+<p><strong>Critical value</strong> (correct in c)</p>
+<ul>
+<li>The threshold that the test statistic has to exceed for us to reject the null.</li>
+<li>A value fixed before looking at the data, such as 2 for a two-sided t-test at 5%.</li>
+</ul>
+<p><strong>Always wrong</strong></p>
+<ul>
+<li>The probability that the null is true.</li>
+<li>The probability of not rejecting the null when it is true.</li>
+</ul>
+<p><strong>Rule.</strong> Draw 1 statement of the asked concept, then 3 from the other two concepts and the always-wrong list.</p>
+<p><strong>Feedback.</strong> Size and level of significance concern false positives; power concerns false negatives. The critical value is the decision rule that sets the size.</p>
+</section>
+<section id="medium-what-increases-the-power-of-a-test" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-what-increases-the-power-of-a-test">06.11.Medium: What increases the power of a test</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ5, S36–37, Bk 6.4</p>
+<p><strong>Question:</strong> Holding everything else fixed, which changes increase the power of a test?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>More observations in the data.</li>
+<li>A true value further away from the value stated in the null.</li>
+<li>A smaller spread (standard deviation) of the variable.</li>
+<li>A smaller standard error of the estimate.</li>
+<li>A lower (less conservative) critical value.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Fewer observations in the data.</li>
+<li>A true value closer to the value stated in the null.</li>
+<li>A larger spread (standard deviation) of the variable.</li>
+<li>A stricter level of significance, such as 1% instead of 5%.</li>
+<li>Power does not depend on the number of observations.</li>
+</ul>
+<p><strong>Feedback.</strong> Power is the chance of rejecting a false null. It is higher when the estimate is precise (many observations, little spread, small SE) and when the truth is far from the null. A stricter critical value makes rejecting harder, so it lowers power.</p>
+</section>
+<section id="medium-critical-values-and-significance-levels" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-critical-values-and-significance-levels">06.12.Medium: Critical values and significance levels</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> S31–32, Bk 6.4</p>
+<p><strong>Template (two directions)</strong></p>
+<ul>
+<li>Forward: for a two-sided t-test at the <em>[10 | 5 | 1]</em>% level of significance, which critical value do we use? Options: <span class="math inline">\(\pm 1\)</span> · <span class="math inline">\(\pm 1.6\)</span> · <span class="math inline">\(\pm 2\)</span> · <span class="math inline">\(\pm 2.6\)</span>.</li>
+<li>Reverse: a two-sided t-test uses the critical values <em>[<span class="math inline">\(\pm 1.6\)</span> | <span class="math inline">\(\pm 2\)</span> | <span class="math inline">\(\pm 2.6\)</span>]</em>. What is the probability of a false positive? Options: 1% · 2.5% · 5% · 10%.</li>
+</ul>
+<p><strong>Answer.</strong> 10% with 1.6; 5% with 2; 1% with 2.6.</p>
+<p><strong>Feedback.</strong> Higher critical values make rejecting harder and false positives rarer. 2.5% is the probability in one tail beyond <span class="math inline">\(\pm 2\)</span>, not the level of the two-sided test.</p>
+</section>
+</section>
+<section id="d.-p-values-one-sided-tests-and-confidence-intervals" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="d.-p-values-one-sided-tests-and-confidence-intervals"><span class="header-section-number">6.5</span> D. p-values, one-sided tests and confidence intervals</h2>
+<section id="easy-what-the-p-value-is" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-what-the-p-value-is">06.13.Easy: What the p-value is</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ6, S40, Bk 6.5</p>
+<p><strong>Question:</strong> Which statement about the p-value is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>It is the smallest level of significance at which we can reject the null, given the test statistic in the data.</li>
+<li>It is the probability that the test statistic would be as large as, or larger than, the one in the data, if the null were true.</li>
+<li>It summarizes all the information we need for the decision: reject the null if it is below the level of significance we set.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>It is the probability that the null is true.</li>
+<li>It is the probability that the alternative is true.</li>
+<li>It is the level of significance we choose before the test.</li>
+<li>It is the power of the test.</li>
+<li>It is the share of observations that support the null.</li>
+</ul>
+<p><strong>Feedback.</strong> The p-value is computed as if the null were true. Comparing it with the pre-set level of significance replaces comparing the test statistic with a critical value.</p>
+</section>
+<section id="medium-decision-from-the-p-value" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-decision-from-the-p-value">06.14.Medium: Decision from the p-value</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ12, S42, Bk 6.5</p>
+<p><strong>Template.</strong> <em>[Context]</em>. The test of the null of no difference gives a p-value of <span class="math inline">\(p\)</span>. Your level of significance is <span class="math inline">\(\alpha\)</span>. What is your decision?</p>
+<p><strong>Options (fixed):</strong> Reject <span class="math inline">\(H_0\)</span> · Do not reject <span class="math inline">\(H_0\)</span> · Accept that <span class="math inline">\(H_0\)</span> is true · Reject <span class="math inline">\(H_A\)</span></p>
+<p><strong>Parameters.</strong></p>
+<ul>
+<li>Contexts: bankruptcy of young vs old firms; online vs offline prices; old vs new ad follow-ups; trained vs untrained employees.</li>
+<li><span class="math inline">\(p \in \{0.001, 0.004, 0.01, 0.02, 0.03, 0.08, 0.12, 0.20, 0.35, 0.66\}\)</span>; <span class="math inline">\(\alpha \in \{1, 5, 10\}\%\)</span>.</li>
+<li>Keep only pairs with <span class="math inline">\(p \le \alpha/2\)</span> or <span class="math inline">\(p \ge 2\alpha\)</span>, so no p-value sits near the threshold.</li>
+</ul>
+<p><strong>Worked examples.</strong> <span class="math inline">\(p = 0.001\)</span>, <span class="math inline">\(\alpha = 5\%\)</span>: <strong>Reject <span class="math inline">\(H_0\)</span></strong>. <span class="math inline">\(p = 0.20\)</span>, <span class="math inline">\(\alpha = 5\%\)</span>: <strong>Do not reject <span class="math inline">\(H_0\)</span></strong>.</p>
+<p><strong>Feedback.</strong> Reject the null if the p-value is below the level of significance set before the test; do not reject it otherwise. Not rejecting never proves the null.</p>
+</section>
+<section id="hard-reading-a-small-p-value" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-reading-a-small-p-value">06.15.Hard: Reading a small p-value</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A, with a parameter · <strong>Source:</strong> PQ6, S42, Bk 6.5</p>
+<p><strong>Template.</strong> A test of <span class="math inline">\(H_0: s_{true} = 0\)</span> against <span class="math inline">\(H_A: s_{true} \neq 0\)</span> gives a p-value of <span class="math inline">\(p\)</span>. Which statement is correct?</p>
+<p><strong>Parameter.</strong> <span class="math inline">\(p \in \{0.001, 0.002, 0.005, 0.01, 0.02\}\)</span> (5 values <span class="math inline">\(\times\)</span> 30 = 150 versions).</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The smallest level of significance at which we could reject the null is <span class="math inline">\(100p\)</span>%.</li>
+<li>If the null were true, a test statistic at least as large as ours would occur with probability <span class="math inline">\(p\)</span>.</li>
+<li>We reject the null at the 5% level of significance.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The probability that the null is true is <span class="math inline">\(p\)</span>.</li>
+<li>The probability that the alternative is true is <span class="math inline">\(1 - p\)</span>.</li>
+<li>The true value of the statistic must be large and economically important.</li>
+<li>If we repeated the study, we would reach the same decision with probability <span class="math inline">\(1 - p\)</span>.</li>
+<li>Only <span class="math inline">\(100p\)</span>% of the observations are consistent with the null.</li>
+</ul>
+<p><strong>Feedback.</strong> The p-value is computed assuming the null is true, so it is not the probability that the null (or the alternative) is true. A small p-value says the estimate is far from the null in SE units, not that the effect is large; with many observations, tiny effects give tiny p-values.</p>
+</section>
+<section id="medium-one-sided-p-value" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-one-sided-p-value">06.16.Medium: One-sided p-value</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.001) · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ15, S45, Bk 6.7</p>
+<p><strong>Template.</strong> You test <em>[context]</em> with <span class="math inline">\(H_0: s_{true} \le 0\)</span> against <span class="math inline">\(H_A: s_{true} &gt; 0\)</span>. The estimate is positive. The software reports a p-value of <span class="math inline">\(p\)</span> for the two-sided test of <span class="math inline">\(s_{true} = 0\)</span>. What is the p-value of the one-sided test? Round to three decimals.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(p \in [0.010, 0.200]\)</span>, three decimals, even in the third decimal so the answer is exact. Contexts: new vs old ad follow-ups; campaign effect on spending; young vs old managers’ firm growth.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(p/2\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(p = 0.070\)</span>: <strong>0.035</strong>.</p>
+<p><strong>Feedback.</strong> When the estimate is in the region of the alternative, a false positive can happen only on one side, so the one-sided p-value is half the two-sided one.</p>
+</section>
+<section id="hard-one-sided-test-decision" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-one-sided-test-decision">06.17.Hard: One-sided test decision</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ15, S66, Bk 6.7, Bk 6.B1</p>
+<p><strong>Template.</strong> You test <em>[context]</em> at the 5% level of significance. The estimate <span class="math inline">\(\hat{s}\)</span> is <em>[value]</em>. The p-value of the two-sided test of <span class="math inline">\(s_{true} = 0\)</span> is <span class="math inline">\(p\)</span>. What is your decision?</p>
+<p><strong>Contexts</strong></p>
+<ul>
+<li>New vs old ad: <span class="math inline">\(s\)</span> = new minus old follow-up rate; <span class="math inline">\(H_0: s_{true} \le 0\)</span>, <span class="math inline">\(H_A: s_{true} &gt; 0\)</span>.</li>
+<li>Large losses: <span class="math inline">\(s\)</span> = proportion of days with a 5%+ loss minus 0.01; <span class="math inline">\(H_0: s_{true} \ge 0\)</span>, <span class="math inline">\(H_A: s_{true} &lt; 0\)</span>.</li>
+</ul>
+<p><strong>Options (fixed):</strong> Reject <span class="math inline">\(H_0\)</span> · Do not reject <span class="math inline">\(H_0\)</span> · Accept that <span class="math inline">\(H_0\)</span> is true · It cannot be decided without the t-statistic</p>
+<p><strong>Parameters (three version types, equally likely)</strong></p>
+<ol type="1">
+<li><span class="math inline">\(\hat{s}\)</span> in the direction of the alternative, <span class="math inline">\(p \in [0.055, 0.090]\)</span>: <strong>Reject</strong> (<span class="math inline">\(p/2 &lt; 0.05\)</span>, although the two-sided test would not reject).</li>
+<li><span class="math inline">\(\hat{s}\)</span> in the direction of the alternative, <span class="math inline">\(p \in [0.12, 0.40]\)</span>: <strong>Do not reject</strong>.</li>
+<li><span class="math inline">\(\hat{s}\)</span> in the region of the null, <span class="math inline">\(p \in [0.001, 0.040]\)</span>: <strong>Do not reject</strong>, however small <span class="math inline">\(p\)</span> is.</li>
+</ol>
+<p><strong>Worked example.</strong> Ad context, <span class="math inline">\(\hat{s} = +0.00003\)</span>, <span class="math inline">\(p = 0.07\)</span>: one-sided p-value 0.035, so <strong>Reject <span class="math inline">\(H_0\)</span></strong>.</p>
+<p><strong>Feedback.</strong> Step 1: if the estimate is in the region of the null, do not reject, whatever the p-value. Step 2: otherwise, halve the two-sided p-value and compare it with the level of significance.</p>
+</section>
+<section id="medium-testing-with-a-confidence-interval" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-testing-with-a-confidence-interval">06.18.Medium: Testing with a confidence interval</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> C · <strong>Source:</strong> Bk 6.A2, Bk 6.B1</p>
+<p><strong>Template.</strong> The 95% CI of <em>[statistic]</em> is <span class="math inline">\([L, U]\)</span>. You test <span class="math inline">\(H_0\)</span>: the true value equals <span class="math inline">\(v\)</span>, against a two-sided alternative, at the 5% level. What is your decision?</p>
+<p><strong>Options (fixed):</strong> Reject <span class="math inline">\(H_0\)</span> · Do not reject <span class="math inline">\(H_0\)</span> · Accept that <span class="math inline">\(H_0\)</span> is true · It cannot be decided without the p-value</p>
+<p><strong>Parameters.</strong> Draw <span class="math inline">\(\hat{s}\)</span> and <span class="math inline">\(SE\)</span>; <span class="math inline">\([L, U] = \hat{s} \pm 2SE\)</span>. Draw <span class="math inline">\(v\)</span> with <span class="math inline">\(\lvert \hat{s} - v \rvert \le 1.6\,SE\)</span> (inside) or <span class="math inline">\(\ge 2.4\,SE\)</span> (outside), half and half.</p>
+<p><strong>Worked examples.</strong></p>
+<ul>
+<li>Price difference CI <span class="math inline">\([-0.30, 0.19]\)</span>, <span class="math inline">\(v = 0\)</span>: <strong>Do not reject <span class="math inline">\(H_0\)</span></strong>.</li>
+<li>Share of large-loss days CI <span class="math inline">\([0.22\%, 0.78\%]\)</span>, <span class="math inline">\(v = 1\%\)</span>: <strong>Reject <span class="math inline">\(H_0\)</span></strong>.</li>
+</ul>
+<p><strong>Feedback.</strong> The 95% CI contains the values we cannot reject at 5%. If the hypothesized value is outside it, reject the null. The CI says more than the test: it also shows how far the true value is likely to be from the null.</p>
+</section>
+</section>
+<section id="e.-rare-events-steps-and-the-case-study" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="e.-rare-events-steps-and-the-case-study"><span class="header-section-number">6.6</span> E. Rare events, steps and the case study</h2>
+<section id="hard-rare-events-t-statistic-for-two-rates" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-rare-events-t-statistic-for-two-rates">06.19.Hard: Rare events: t-statistic for two rates</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.01) · <strong>Pattern:</strong> C · <strong>Source:</strong> PQ14, Bk 6.10</p>
+<p><strong>Template.</strong> Two versions of an online ad were each shown to 1 million people. Of those who saw the old version, <span class="math inline">\(k_{old}\)</span> followed up; of those who saw the new version, <span class="math inline">\(k_{new}\)</span>. The standard error of the difference in follow-up rates is <span class="math inline">\(SE\)</span>. Compute the t-statistic for <span class="math inline">\(H_0: r_{new} - r_{old} = 0\)</span>. Round to two decimals.</p>
+<p><strong>Parameters.</strong></p>
+<ul>
+<li><span class="math inline">\(k_{old} \in [50, 200]\)</span>; <span class="math inline">\(k_{new} - k_{old} \in [10, 80]\)</span>.</li>
+<li><span class="math inline">\(SE = \sqrt{r_{old}(1-r_{old})/n + r_{new}(1-r_{new})/n}\)</span>, with <span class="math inline">\(n = 10^6\)</span>, shown to three significant digits.</li>
+<li>The answer is computed from the SE as shown.</li>
+</ul>
+<p><strong>Answer.</strong> <span class="math inline">\(t = \dfrac{(k_{new} - k_{old})/10^6}{SE}\)</span>.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(k_{old} = 80\)</span>, <span class="math inline">\(k_{new} = 120\)</span>, <span class="math inline">\(SE = 0.0000141\)</span>: <span class="math inline">\(t = 0.00004/0.0000141 =\)</span> <strong>2.84</strong>.</p>
+<p><strong>Feedback.</strong> The rates are tiny (per million), and so is the difference, but so is the SE. Two million observations do not make the test trivial when the event is rare. The trap is the conversion: the rates are counts divided by one million.</p>
+</section>
+<section id="easy-steps-of-hypothesis-testing" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-steps-of-hypothesis-testing">06.20.Easy: Steps of hypothesis testing</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ13, Bk 6.6</p>
+<p><strong>Question:</strong> Which statements describe the steps of hypothesis testing correctly?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The first step is defining the statistic that corresponds to the question.</li>
+<li>External validity is assessed before stating the hypotheses, to see if it makes sense to continue.</li>
+<li>External validity is assessed again at the end, to see if the decision holds for the situation we care about.</li>
+<li>The critical value, or level of significance, is chosen before calculating the test statistic.</li>
+<li>Instead of a test statistic and critical value, we can compare the p-value with a pre-set level of significance.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The level of significance is chosen after seeing the p-value.</li>
+<li>External validity is assessed only at the very end.</li>
+<li>The hypotheses are stated after calculating the test statistic.</li>
+<li>The last step is calculating the p-value.</li>
+<li>The hypotheses are statements about the estimated value of the statistic in the data.</li>
+</ul>
+<p><strong>Feedback.</strong> Define the statistic, check external validity, state <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_A\)</span>, fix the critical value or level of significance, compute the test statistic or p-value, decide, interpret, and finally reassess external validity.</p>
+</section>
+<section id="medium-case-study-online-vs-offline-prices" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-case-study-online-vs-offline-prices">06.21.Medium: Case study: online vs offline prices</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S46–48, Bk 6.A2</p>
+<p><strong>Setting (shown in every version).</strong></p>
+<ul>
+<li>Online minus offline prices of 6439 products at large US retailers, 2015–2016.</li>
+<li>Average difference <span class="math inline">\(-0.054\)</span> dollars, standard error 0.124.</li>
+<li><span class="math inline">\(t = -0.44\)</span>; the p-value is 0.66; the 95% CI is <span class="math inline">\([-0.30, 0.19]\)</span>.</li>
+</ul>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>We do not reject the null that online and offline prices are the same, on average.</li>
+<li>With over six thousand products the test likely has high power, so the true average difference is zero or very small.</li>
+<li>The CI suggests that the true average difference is unlikely to be below <span class="math inline">\(-30\)</span> cents or above <span class="math inline">\(+20\)</span> cents.</li>
+<li>Whether the result holds for another country or year is a question of external validity.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Online and offline prices are equal for every product.</li>
+<li>We reject the null, because the t-statistic is negative.</li>
+<li>There is a 66% probability that the null is true.</li>
+<li>The test shows that the data contains errors.</li>
+<li>With a standard deviation of 10 dollars, the difference must be significant.</li>
+</ul>
+<p><strong>Feedback.</strong> <span class="math inline">\(\lvert t \rvert &lt; 2\)</span> and <span class="math inline">\(p &gt; 0.05\)</span> both mean not rejecting the null. Not rejecting with a large sample suggests a zero or tiny true difference. The test is about the average difference in the general pattern behind the data, not about individual products.</p>
+</section>
+</section>
+<section id="f.-multiple-testing-p-hacking-and-big-data" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="f.-multiple-testing-p-hacking-and-big-data"><span class="header-section-number">6.7</span> F. Multiple testing, p-hacking and Big Data</h2>
+<section id="medium-expected-false-positives" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-expected-false-positives">06.22.Medium: Expected false positives</h3>
+<p><strong>Type:</strong> NUM (tolerance 0.05) · <strong>Pattern:</strong> C · <strong>Source:</strong> S56, Bk 6.8, Bk 6.A3</p>
+<p><strong>Template.</strong> You test <span class="math inline">\(m\)</span> null hypotheses, each at the <em>[1 | 5 | 10]</em>% level of significance. Suppose all <span class="math inline">\(m\)</span> nulls are true. How many of them do you expect to reject? Round to one decimal.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(m \in [10, 200]\)</span>, integer. Contexts: product groups, retailers, lifestyle factors, management scores.</p>
+<p><strong>Answer.</strong> <span class="math inline">\(m \alpha\)</span>.</p>
+<p><strong>Worked example.</strong> 16 retailers at 5%: <span class="math inline">\(16 \times 0.05 =\)</span> <strong>0.8</strong>.</p>
+<p><strong>Feedback.</strong> Each true null is rejected with probability <span class="math inline">\(\alpha\)</span>, so across <span class="math inline">\(m\)</span> tests we expect <span class="math inline">\(m\alpha\)</span> false positives. Picking those out as “findings” is a mistake.</p>
+</section>
+<section id="medium-bonferroni-threshold" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-bonferroni-threshold">06.23.Medium: Bonferroni threshold</h3>
+<p><strong>Type:</strong> NUM (tolerance 0) · <strong>Pattern:</strong> C · <strong>Source:</strong> S58</p>
+<p><strong>Template.</strong> You test <span class="math inline">\(m\)</span> hypotheses and aim for an overall level of significance of <span class="math inline">\(\alpha\)</span>. With the Bonferroni correction, what p-value threshold do you use for each test? Give the answer in percent.</p>
+<p><strong>Parameters.</strong> <span class="math inline">\(m \in \{5, 8, 10, 20, 25, 40, 50, 100\}\)</span>; <span class="math inline">\(\alpha \in \{1, 5, 10\}\%\)</span> (24 versions, all with exact answers of at most three decimals).</p>
+<p><strong>Answer.</strong> <span class="math inline">\(\alpha/m\)</span>, in percent.</p>
+<p><strong>Worked example.</strong> <span class="math inline">\(m = 20\)</span>, <span class="math inline">\(\alpha = 5\%\)</span>: <strong>0.25</strong>%.</p>
+<p><strong>Feedback.</strong> The Bonferroni correction divides the single-test level by the number of hypotheses. It is a very strict rule.</p>
+</section>
+<section id="medium-why-testing-multiple-hypotheses-is-a-problem" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-why-testing-multiple-hypotheses-is-a-problem">06.24.Medium: Why testing multiple hypotheses is a problem</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ7, S51, S56, Bk 6.8</p>
+<p><strong>Question:</strong> Which statements about testing multiple hypotheses are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The p-value is designed for a single null hypothesis tested by itself.</li>
+<li>If many nulls are all true, some will be rejected by chance alone.</li>
+<li>The probability that at least one true null is wrongly rejected is larger than the level of significance of each test.</li>
+<li>It is good practice to use a stricter level of significance, such as 1% or lower.</li>
+<li>Reporting only the hypotheses that happen to be rejected among many tests is misleading.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Testing many hypotheses reduces the chance of false positives.</li>
+<li>Each p-value automatically takes the other tests into account.</li>
+<li>With many tests, a more lenient level, such as 10%, is good practice.</li>
+<li>The problem arises only in small samples.</li>
+<li>If all the nulls are true, no test will reject them at 5%.</li>
+</ul>
+<p><strong>Feedback.</strong> With 20 true nulls tested at 5%, we expect about one rejection. The single-test p-value answers a different question from “is any of these nulls wrongly rejected?”, so use more conservative criteria.</p>
+</section>
+<section id="easy-what-p-hacking-is" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-what-p-hacking-is">06.25.Easy: What p-hacking is</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ8, S57, Bk 6.9</p>
+<p><strong>Question:</strong> Which statement about p-hacking is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>p-hacking is carrying out tests on different versions of the data or analysis and presenting only the results that lead to the preferred decision.</li>
+<li>p-hacking is presenting only results that reinforce prior beliefs, while other, similarly meaningful results are not shown.</li>
+<li>A good way to reduce its perils is to report robustness checks next to the main results.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>p-hacking is using a wrong formula for the p-value.</li>
+<li>p-hacking is reporting the p-value with too many decimals.</li>
+<li>p-hacking is using a 5% level of significance.</li>
+<li>p-hacking can be avoided by using more observations.</li>
+<li>p-hacking is any test that rejects the null.</li>
+</ul>
+<p><strong>Feedback.</strong> The methods in p-hacking are fine, but not everything is shown. That is what makes it a dangerous way to mislead, including ourselves.</p>
+</section>
+<section id="medium-is-this-p-hacking" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-is-this-p-hacking">06.26.Medium: Is this p-hacking?</h3>
+<p><strong>Type:</strong> SC (2 options) · <strong>Pattern:</strong> B · <strong>Source:</strong> PQ8, Bk 6.9</p>
+<p><strong>Template.</strong> <em>[Practice]</em>. Is this p-hacking?</p>
+<p><strong>Options (fixed):</strong> Yes · No</p>
+<p><strong>Scenario pool (correct answer in brackets)</strong></p>
+<ol type="1">
+<li>Running the test with and without extreme values, and reporting only the version that rejects the null. [Yes]</li>
+<li>Testing 20 product groups and reporting only those where the null is rejected. [Yes]</li>
+<li>Trying several definitions of the outcome and showing only the one with the smallest p-value. [Yes]</li>
+<li>Dropping a year of data because the result becomes significant without it, and not mentioning this. [Yes]</li>
+<li>Trying several time periods and presenting only the one where the test rejects the null. [Yes]</li>
+<li>Analyzing several groups of retailers and presenting only those where online and offline prices differ. [Yes]</li>
+<li>Reporting only the cleaning choice that supports your prior view, when an equally sensible choice gives the opposite decision. [Yes]</li>
+<li>Fixing the 5% level before the test and reporting the decision whatever it is. [No]</li>
+<li>Reporting the main result with robustness checks using different cleaning choices next to it. [No]</li>
+<li>Noting that including extreme values leads to a weaker conclusion. [No]</li>
+<li>Testing 16 retailers and reporting all 16 p-values. [No]</li>
+<li>Deciding how to treat extreme values before looking at the test results, and reporting the choice. [No]</li>
+<li>Reporting a failure to reject the null as the main finding. [No]</li>
+<li>Using a stricter 1% level because many hypotheses are tested. [No]</li>
+</ol>
+<p><strong>Feedback.</strong> p-hacking means choosing what to show based on the test result. Showing all results, or robustness checks next to the main result, is the remedy.</p>
+</section>
+<section id="hard-publication-bias" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-publication-bias">06.27.Hard: Publication bias</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> PQ9, Bk 6.9</p>
+<p><strong>Question:</strong> Which statement about publication bias is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>If mostly significant results get published, the published evidence can show an effect that does not exist.</li>
+<li>Published results are worth reading, but with healthy skepticism: they may not give the final answer.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>If many published studies find an effect, the effect must be real.</li>
+<li>At a 5% level of significance, at most 5% of published results can be false positives.</li>
+<li>Publication bias makes published p-values too large.</li>
+<li>Because of publication bias, reading the literature is useless.</li>
+<li>Publication bias arises only when researchers fabricate data.</li>
+</ul>
+<p><strong>Feedback.</strong> Suppose 100 experiments test an intervention with no effect. About 5 reject the null by chance; if only those 5 are published, all published studies show an effect. The 5% applies to all tests run, not to the ones that get published.</p>
+</section>
+<section id="medium-testing-with-big-data" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-testing-with-big-data">06.28.Medium: Testing with Big Data</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S59, Bk 6.10</p>
+<p><strong>Question:</strong> Which statement about testing hypotheses with Big Data is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>With very many observations, we reject the null whenever the estimate is not literally equal to the value in the null.</li>
+<li>Big Data does not help with external validity: whether the decision holds where we care is a separate question.</li>
+<li>With rare events, such as tiny follow-up rates, small differences still need proper testing, even with millions of observations.</li>
+<li>With very many variables, multiple testing becomes a serious problem, and very conservative levels of significance are needed.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>With many observations, external validity is automatically high.</li>
+<li>With very many variables, the conventional 5% level works well.</li>
+<li>With Big Data, test statistics are always small.</li>
+<li>With millions of observations, rare events can never be tested.</li>
+<li>With Big Data, p-values are always above 5%.</li>
+</ul>
+<p><strong>Feedback.</strong> Many observations make SEs tiny, so the null is almost always rejected. Two caveats: rare events make the data effectively smaller, and many variables mean many tests. External validity is not helped by size.</p>
+</section>
+</section>
+<section id="g.-probabilities-and-ai" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="g.-probabilities-and-ai"><span class="header-section-number">6.8</span> G. Probabilities and AI</h2>
+<section id="medium-testing-a-probability" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-testing-a-probability">06.29.Medium: Testing a probability</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> Bk 6.B1</p>
+<p><strong>Question:</strong> You want to test whether daily losses of 5% or more occur on less than 1% of days. Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The proportion of such days is the average of a binary indicator variable, so the t-test for averages applies.</li>
+<li>With <span class="math inline">\(s\)</span> = proportion minus 0.01, the hypotheses are <span class="math inline">\(H_0: s_{true} \ge 0\)</span> and <span class="math inline">\(H_A: s_{true} &lt; 0\)</span>.</li>
+<li>The SE of the proportion can be estimated by formula or by bootstrap, as for any average.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The t-test cannot be used for probabilities, because they are not averages.</li>
+<li>The hypothesis we want to show (below 1%) goes into the null.</li>
+<li>The SE of a proportion is always zero, because the variable takes only two values.</li>
+<li>In a one-sided test, the equality goes into the alternative.</li>
+<li>A probability can be assessed only with a CI, never with a test.</li>
+</ul>
+<p><strong>Feedback.</strong> A relative frequency is the mean of a 0/1 variable. What we want to establish (losses are rarer than 1%) goes into the alternative; the null contains the equality.</p>
+</section>
+<section id="easy-generative-ai-and-test-formulas" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-generative-ai-and-test-formulas">06.30.Easy: Generative AI and test formulas</h3>
+<p><strong>Type:</strong> MC (5 shown, 2–3 correct) · <strong>Pattern:</strong> A · <strong>Source:</strong> S60–61, Bk 6.3</p>
+<p><strong>Question:</strong> You ask a generative AI for the formula of a t-test for the difference of two means. Which statements are correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>The denominator is the SE of the difference, which has its own formula.</li>
+<li>The AI’s formula combines the standard deviations and sample sizes of both groups.</li>
+<li>AI answers are mostly correct but need checking.</li>
+<li>Statistical software has this formula built in.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The SE of the difference is the SE of one of the two group means.</li>
+<li>The AI’s formula can be used without checking.</li>
+<li>A t-statistic for a difference of means needs no standard error.</li>
+<li>There is no formula; only the bootstrap works.</li>
+</ul>
+<p><strong>Feedback.</strong> The t-statistic for <span class="math inline">\(\bar{x}_A - \bar{x}_B\)</span> divides by <span class="math inline">\(SE(\bar{x}_A - \bar{x}_B)\)</span>, which uses both groups’ spread and size. AI can produce it, but you should be able to check it.</p>
+</section>
+</section>
+<section id="h.-additional-questions" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="h.-additional-questions"><span class="header-section-number">6.9</span> H. Additional questions</h2>
+<section id="easy-type-i-and-type-ii-errors" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="easy-type-i-and-type-ii-errors">06.31.Easy: Type-I and Type-II errors</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A (the question variant decides which statements are correct) · <strong>Source:</strong> S28–29, Table 6.1</p>
+<p><strong>Question variants:</strong> What is (a) a <strong>Type-I error</strong>; (b) a <strong>Type-II error</strong>?</p>
+<p><strong>Type-I error</strong> (correct in a)</p>
+<ul>
+<li>A false positive.</li>
+<li>Rejecting the null when it is true.</li>
+</ul>
+<p><strong>Type-II error</strong> (correct in b)</p>
+<ul>
+<li>A false negative.</li>
+<li>Not rejecting the null when it is false.</li>
+</ul>
+<p><strong>Always wrong</strong></p>
+<ul>
+<li>Rejecting the null when it is false.</li>
+<li>Not rejecting the null when it is true.</li>
+</ul>
+<p><strong>Rule.</strong> Draw 1 statement of the asked error, then 3 from the other error and the always-wrong list.</p>
+<p><strong>Feedback.</strong> Type-I = false positive (wrongly rejecting); Type-II = false negative (wrongly not rejecting). The other two cells of Table 6.1 are correct decisions.</p>
+</section>
+<section id="medium-what-not-rejecting-the-null-means" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-what-not-rejecting-the-null-means">06.32.Medium: What not rejecting the null means</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S12, S47, Bk 6.1, Bk 6.A2</p>
+<p><strong>Question:</strong> A test does not reject the null. Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>Either the null is true, or it is false but the evidence against it is too weak.</li>
+<li>We cannot conclude that the null is true.</li>
+<li>If the test has high power (for example, many observations), the true value is likely equal or close to the value in the null.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The null is proven true.</li>
+<li>The alternative is proven false.</li>
+<li>We made a false negative.</li>
+<li>The data must contain errors.</li>
+<li>The estimate in the data is exactly equal to the value in the null.</li>
+</ul>
+<p><strong>Feedback.</strong> Not rejecting is the weaker decision: it can come from a true null or from low power. With high power, it suggests that any departure from the null is small.</p>
+</section>
+<section id="hard-case-study-16-retailers-tested-one-by-one" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="hard-case-study-16-retailers-tested-one-by-one">06.33.Hard: Case study: 16 retailers tested one by one</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> Bk 6.A3</p>
+<p><strong>Setting (shown in every version).</strong></p>
+<ul>
+<li>Pooling all products, the test of zero average online–offline price difference gives a p-value of 0.66.</li>
+<li>Testing each of the 16 retailers separately, 8 have p-values below 0.05 (5 with negative and 3 with positive differences), and 4 are below 0.01.</li>
+</ul>
+<p><strong>Question:</strong> Which statement is correct?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>If all 16 nulls were true, we would expect fewer than one rejection at 5%, so 8 is more than chance alone would give.</li>
+<li>The pooled average can be close to zero while some retailers’ averages are not, because positive and negative differences cancel out.</li>
+<li>The retailer-level differences may reflect measurement error, such as time lags between collecting online and offline prices.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>The pooled test must be wrong, because half of the retailers show significant differences.</li>
+<li>With 16 tests at 5%, we expect about 8 rejections by chance.</li>
+<li>Since 8 of 16 tests reject, the average over all retailers must differ from zero.</li>
+<li>Because of multiple testing, none of the 16 tests can be interpreted.</li>
+<li>Using a 1% level instead of 5% would lead to more rejections.</li>
+</ul>
+<p><strong>Feedback.</strong> <span class="math inline">\(16 \times 0.05 = 0.8\)</span>, so 8 rejections is far above chance, and even at 1% four nulls are rejected. The single pooled test and the 16 retailer tests answer different questions, so they are not in conflict.</p>
+</section>
+<section id="medium-why-a-critical-value-of-2-means-5" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="medium-why-a-critical-value-of-2-means-5">06.34.Medium: Why a critical value of 2 means 5%</h3>
+<p><strong>Type:</strong> SC · <strong>Pattern:</strong> A · <strong>Source:</strong> S33–35, Bk 6.4</p>
+<p><strong>Question:</strong> Why does a critical value of <span class="math inline">\(\pm 2\)</span> give a 5% probability of a false positive?</p>
+<p><strong>Correct statements</strong></p>
+<ul>
+<li>If the null is true, the t-statistic is approximately standard normal, and the probability of it falling below <span class="math inline">\(-2\)</span> or above <span class="math inline">\(+2\)</span> is about 5%.</li>
+<li>Under the null, the t-statistic has mean zero and standard deviation one, with about 2.5% probability beyond each of <span class="math inline">\(-2\)</span> and <span class="math inline">\(+2\)</span>.</li>
+<li>The sampling distribution of an average is approximately normal, and dividing by the SE makes the t-statistic’s standard deviation one.</li>
+</ul>
+<p><strong>Distractors</strong></p>
+<ul>
+<li>Because 95% of the observations in the data lie within two standard deviations of the mean.</li>
+<li>Because the t-statistic is uniformly distributed between <span class="math inline">\(-2\)</span> and <span class="math inline">\(+2\)</span>.</li>
+<li>Because the critical value is estimated from the data.</li>
+<li>Because the t-statistic is standard normal when the alternative is true.</li>
+<li>Because two standard errors equal 5% of the estimate.</li>
+</ul>
+<p><strong>Feedback.</strong> The 5% comes from the sampling distribution of the t-statistic if the null were true: N(0, 1), with 2.5% in each tail beyond <span class="math inline">\(\pm 2\)</span>. It concerns repeated samples, not the observations in one dataset.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/ch05.html" class="pagination-link" aria-label="Generalizing from Data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Generalizing from Data</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/ch07.html" class="pagination-link" aria-label="Simple Regression">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simple Regression</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
