@@ -1,0 +1,836 @@
+# Testing Hypotheses
+
+## Summary
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source |
+|:---|:---|:---|:---|:---|:---|:---|
+| 06.01 | Easy | SC | A | 40 | What hypothesis testing is; reject vs not reject | S4–5, Bk 6.1 |
+| 06.02 | Medium | SC | B | 100 | Write the null and the alternative | PQ1, PQ2, PQ10–PQ13 |
+| 06.03 | Medium | SC | B | 20 | One-sided or two-sided alternative? | S11, S64, Bk 6.2 |
+| 06.04 | Easy | SC | A | 30 | The null is protected (court analogy) | S9–10, Bk 6.2 |
+| 06.05 | Easy | SC | A | 30 | What the t-statistic measures | S21–23, Bk 6.3 |
+| 06.06 | Medium | NUM | C | many | Computing a t-statistic | S22, Bk 6.3 |
+| 06.07 | Medium | SC | C | many | Decision from the t-statistic (5%, two-sided) | S27, S31, Bk 6.4 |
+| 06.08 | Easy | SC | B | 24 | TP, TN, FP or FN? | S28–29, Table 6.1 |
+| 06.09 | Medium | SC | B | 16 | What a false positive or negative means here | PQ3, PQ10–PQ13 |
+| 06.10 | Easy | SC | A | 120 | Size and significance level, power, critical value | PQ4, S27, S37 |
+| 06.11 | Medium | MC | A | 200 | What increases the power of a test | PQ5, S36–37, Bk 6.4 |
+| 06.12 | Medium | SC | C | 6 | Critical values and significance levels | S31–32, Bk 6.4 |
+| 06.13 | Easy | SC | A | 30 | What the p-value is | PQ6, S40, Bk 6.5 |
+| 06.14 | Medium | SC | C | many | Decision from the p-value | PQ12, S42, Bk 6.5 |
+| 06.15 | Hard | SC | A | 150 | Reading a small p-value | PQ6, S42, Bk 6.5 |
+| 06.16 | Medium | NUM | C | many | One-sided p-value from the two-sided one | PQ15, S45, Bk 6.7 |
+| 06.17 | Hard | SC | C | many | One-sided test decision | PQ15, S66, Bk 6.7, Bk 6.B1 |
+| 06.18 | Medium | SC | C | many | Testing with a confidence interval | Bk 6.A2, Bk 6.B1 |
+| 06.19 | Hard | NUM | C | many | Rare events in Big Data: t-statistic for two rates | PQ14, Bk 6.10 |
+| 06.20 | Easy | MC | A | 200 | Steps of hypothesis testing | PQ13, Bk 6.6 |
+| 06.21 | Medium | SC | A | 40 | Case study: online vs offline prices | S46–48, Bk 6.A2 |
+| 06.22 | Medium | NUM | C | many | Expected false positives with many tests | S56, Bk 6.8, Bk 6.A3 |
+| 06.23 | Medium | NUM | C | 24 | Bonferroni threshold | S58 |
+| 06.24 | Medium | MC | A | 200 | Why testing multiple hypotheses is a problem | PQ7, S51, S56, Bk 6.8 |
+| 06.25 | Easy | SC | A | 30 | What p-hacking is | PQ8, S57, Bk 6.9 |
+| 06.26 | Medium | SC | B | 14 | Is this p-hacking? | PQ8, Bk 6.9 |
+| 06.27 | Hard | SC | A | 20 | Publication bias and reading the literature | PQ9, Bk 6.9 |
+| 06.28 | Medium | SC | A | 40 | Testing with Big Data | S59, Bk 6.10 |
+| 06.29 | Medium | SC | A | 30 | Testing a probability as the mean of a binary variable | Bk 6.B1 |
+| 06.30 | Easy | MC | A | 48 | Generative AI: asking for a test formula | S60–61, Bk 6.3 |
+| 06.31 | Easy | SC | A | 16 | Type-I and Type-II errors | S28–29, Table 6.1 |
+| 06.32 | Medium | SC | A | 30 | What not rejecting the null means | S12, S47, Bk 6.1, Bk 6.A2 |
+| 06.33 | Hard | SC | A | 30 | Case study: 16 retailers tested one by one | Bk 6.A3 |
+| 06.34 | Medium | SC | A | 30 | Why a critical value of 2 means 5% | S33–35, Bk 6.4 |
+
+: Chapter 6 questions. 10 Easy, 19 Medium, 5 Hard; 25 SC, 4 MC, 5 NUM. Vers. = number of distinct versions the pool can generate ("many" = generated numbers). {tbl-colwidths="[7,8,6,5,6,48,20]"}
+
+\newpage
+
+## A. Hypotheses
+
+### 06.01.Easy: What hypothesis testing is {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S4–5, Bk 6.1
+
+**Question:** Which statement about hypothesis testing is correct?
+
+**Correct statements**
+
+- Hypothesis testing means analyzing the data to decide whether to reject a hypothesis about the population, or general pattern, the data represents.
+- We reject the hypothesis if there is enough evidence against it, and do not reject it otherwise.
+- We may fail to reject a hypothesis because it is true, or because it is false but the evidence against it is weak.
+- Rejecting a hypothesis is a more conclusive decision than not rejecting it.
+
+**Distractors**
+
+- Hypothesis testing proves that a hypothesis is true.
+- A hypothesis is a statement about the values in our data.
+- Not rejecting a hypothesis shows that it is true.
+- Not rejecting a hypothesis is a more conclusive decision than rejecting it.
+- Hypothesis testing removes the need to assess external validity.
+
+**Feedback.** A test decides between two outcomes: reject (enough evidence against the hypothesis) or do not reject (not enough evidence). Not rejecting is the weaker decision. Testing is a form of inference about the general pattern behind the data, so external validity still needs assessing.
+
+### 06.02.Medium: Write the null and the alternative {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ1, PQ2, PQ10–PQ13
+
+**Template.** *[Question]*. Let $s$ be *[statistic]*. Which pair of hypotheses fits the question?
+
+**Pair forms (options).** The correct pair plus 3 drawn from the other five.
+
+| Form | $H_0$ | $H_A$ |
+|:---|:---|:---|
+| P1 | $s_{true} = 0$ | $s_{true} \neq 0$ |
+| P2 | $s_{true} \le 0$ | $s_{true} > 0$ |
+| P3 | $s_{true} \ge 0$ | $s_{true} < 0$ |
+| P4 | $s_{true} \neq 0$ | $s_{true} = 0$ |
+| P5 | $s_{true} > 0$ | $s_{true} \le 0$ |
+| P6 | $s_{true} < 0$ | $s_{true} \ge 0$ |
+
+**Scenario pool (correct form in brackets)**
+
+| # | Question | Statistic $s$ | Correct |
+|:---|:---|:---|:---|
+| 1 | Do online and offline prices of the same products differ, on average? | average online minus offline price | P1 |
+| 2 | Is the average starting wage of women different from that of men? | women's minus men's average wage | P1 |
+| 3 | Did the training program have any effect on customer satisfaction? | trained minus untrained employees' average satisfaction score | P1 |
+| 4 | Is the likelihood of bankruptcy different for young and old firms? | young minus old firms' bankruptcy rate | P1 |
+| 5 | Did the advertising campaign increase average spending? | exposed minus non-exposed customers' average spending | P2 |
+| 6 | Do firms with young managers grow faster than firms with old managers? | young minus old managers' firms' average growth | P2 |
+| 7 | Is the average hotel price in the city above 100 euros? | average price minus 100 | P2 |
+| 8 | Does the new ad lead to more follow-ups than the old one? | new minus old follow-up rate | P2 |
+| 9 | Do daily losses of 5% or more occur on less than 1% of days? | proportion of such days minus 0.01 | P3 |
+| 10 | Is the share of defective products below 2%? | share of defective products minus 0.02 | P3 |
+
+**Feedback.** The hypotheses are about the true value of the statistic. What we want to show goes into the alternative, and the equality always goes into the null. "Different" means a two-sided alternative; "more", "above" or "below" means a one-sided one.
+
+### 06.03.Medium: One-sided or two-sided alternative? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S11, S64, Bk 6.2
+
+**Template.** *[Question]*. Which alternative hypothesis fits this question?
+
+**Options (fixed):** Two-sided · One-sided
+
+**Scenario pool (correct answer in brackets)**
+
+1. Do online and offline prices of the same products differ, on average? [Two-sided]
+2. Is the starting wage of women different from that of men? [Two-sided]
+3. Did the training program have any effect on customer satisfaction? [Two-sided]
+4. Do firms with young and old managers grow at different rates? [Two-sided]
+5. Is the likelihood of bankruptcy the same for young and old firms? [Two-sided]
+6. Does the new version of the ad have a different follow-up rate from the old one? [Two-sided]
+7. Is the average hotel price in the city equal to 100 euros? [Two-sided]
+8. Do hotel prices differ between weekdays and weekends? [Two-sided]
+9. Do management scores differ between exporting and non-exporting firms? [Two-sided]
+10. Is the average customer rating the same for two hotel chains? [Two-sided]
+11. Do daily losses of 5% or more occur on less than 1% of days? [One-sided]
+12. Does the new ad lead to more follow-ups than the old one? [One-sided]
+13. Did the advertising campaign increase average spending? [One-sided]
+14. Is the average delivery time longer than 3 days? [One-sided]
+15. Do firms with young managers grow faster than firms with old managers? [One-sided]
+16. Is the share of defective products below 2%? [One-sided]
+17. Are online prices lower than offline prices, on average? [One-sided]
+18. Does the training program raise customer satisfaction? [One-sided]
+19. Is the average monthly return on the portfolio above zero? [One-sided]
+20. Do exporting firms have higher management scores than non-exporters? [One-sided]
+
+**Feedback.** A two-sided alternative ($s_{true} \neq 0$) fits when we care about any difference. A one-sided alternative fits when the question has a direction (larger, smaller, above, below).
+
+### 06.04.Easy: The null is protected {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S9–10, Bk 6.2
+
+**Question:** Which statement about the null hypothesis is correct?
+
+**Correct statements**
+
+- The null is protected: it should not be easy to reject it, otherwise the conclusions of testing would not be strong.
+- Like an accused person who is presumed innocent, the null is maintained unless there is enough evidence against it.
+- In the criminal court analogy, the null is that the accused is innocent, and the alternative is that they are guilty.
+
+**Distractors**
+
+- In the criminal court analogy, the null is that the accused is guilty.
+- Because the null is protected, it can never be rejected.
+- The null is the hypothesis we believe is true before the analysis.
+- The null is the hypothesis we want to prove.
+- Protecting the null means that false negatives are treated as the bigger mistake.
+
+**Feedback.** Testing asks whether the evidence is strong enough to reject the null. As at court, a person is judged guilty only with enough evidence, even though they were brought to court because of suspicion. Wrongly rejecting the null (a false positive) is the bigger mistake.
+
+\newpage
+
+## B. The t-test and the decision
+
+### 06.05.Easy: What the t-statistic measures {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S21–23, Bk 6.3
+
+**Question:** Which statement about the t-statistic is correct?
+
+**Correct statements**
+
+- It measures how far the estimate is from the value stated in the null, in units of standard error.
+- It is the estimated value of the statistic, minus the value in the null, divided by its standard error.
+- A t-statistic of 1 means that the estimate is one standard error away from the value in the null.
+
+**Distractors**
+
+- It measures the distance of the estimate from zero in the units of the variable.
+- It is the standard error divided by the estimate.
+- It is always positive.
+- It measures how far the estimate is from the true value.
+- It is the probability that the null is true.
+
+**Feedback.** The t-statistic standardizes the distance of $\hat{s}$ from its value under the null by dividing it by $SE(\hat{s})$. Its sign is the sign of the difference; with a two-sided alternative, only its magnitude matters.
+
+### 06.06.Medium: Computing a t-statistic {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S22, Bk 6.3
+
+**Template (2 contexts)**
+
+- *Average vs a number:* the average *[price | rating | growth rate]* in the data is $\bar{x}$, with standard error $SE$. Compute the t-statistic for $H_0$: the true average equals $c$.
+- *Difference of two averages:* the difference between the average *[x]* in group A and group B is $\bar{x}_A - \bar{x}_B$, with standard error $SE$. Compute the t-statistic for $H_0$: no difference.
+
+Round to two decimals.
+
+**Parameters.** Draw the estimate, the hypothesized value and the SE so that $\lvert t \rvert \le 5$, and the sign is positive in half the versions and negative in the other half.
+
+**Answer.** $t = (\hat{s} - c)/SE$, with $c = 0$ for the difference.
+
+**Worked examples.**
+
+- $\bar{x} = 103.5$, $c = 100$, $SE = 1.4$: $t = 3.5/1.4 =$ **2.50**.
+- Difference $-0.054$, $SE = 0.124$: $t =$ **$-0.44$**.
+
+**Feedback.** The t-statistic is the distance between the estimate and its value under the null, divided by the standard error. Keep the sign: a negative estimate gives a negative t.
+
+### 06.07.Medium: Decision from the t-statistic {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S27, S31, Bk 6.4
+
+**Template.** You test $H_0: s_{true} = 0$ against $H_A: s_{true} \neq 0$ at the 5% level of significance. The t-statistic is $t$. What is your decision?
+
+**Options (fixed):** Reject $H_0$ · Do not reject $H_0$ · Accept that $H_0$ is true · Reject $H_A$
+
+**Parameters.** $t \in [-4, 4]$, rounded to two decimals, with $\lvert t \rvert \notin [1.8, 2.2]$, so 2 and 1.96 give the same decision. Half the versions reject, and half of all versions have a negative $t$.
+
+**Worked examples.** $t = -2.70$: **Reject $H_0$**. $t = 1.20$: **Do not reject $H_0$**.
+
+**Feedback.** With a two-sided alternative at 5%, reject the null if $t$ is below $-2$ or above $+2$; the sign does not matter. Not rejecting never shows that the null is true, and the alternative is never "rejected".
+
+\newpage
+
+## C. Errors, size and power
+
+### 06.08.Easy: TP, TN, FP or FN? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** S28–29, Table 6.1
+
+**Template.** *[Context]*. The null hypothesis is that *[H0]*. Suppose that, in reality, the null is *[true | false]*, and the test *[rejects | does not reject]* it. What kind of decision is this?
+
+**Options (fixed):** True positive · True negative · False positive · False negative
+
+**Contexts** (each with all 4 truth-decision combinations: 6 $\times$ 4 = 24 versions)
+
+| Context | $H_0$ |
+|:---|:---|
+| A criminal court | the accused is innocent |
+| A medical test | the person does not have the condition |
+| An ad experiment | the new and old ads have the same follow-up rate |
+| Online and offline prices | online and offline prices are the same on average |
+| A training program | the training has no effect on customer satisfaction |
+| Starting wages | women's and men's average starting wages are the same |
+
+**Answer.** Reject a true null = FP; reject a false null = TP; do not reject a true null = TN; do not reject a false null = FN.
+
+**Feedback.** "Positive" means rejecting the null, the active decision; "false" means the decision is wrong.
+
+### 06.09.Medium: False positive and false negative in context {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ3, PQ10–PQ13
+
+**Template.** *[Context]*. What would a *[false positive | false negative]* be in this test?
+
+**Options.** All four descriptions of the context, built from its two statements:
+
+- FP: "We conclude that *[effect]*, but in fact *[no effect]*."
+- FN: "We conclude that *[no effect]*, but in fact *[effect]*."
+- TP: "We conclude that *[effect]*, and in fact *[effect]*."
+- TN: "We conclude that *[no effect]*, and in fact *[no effect]*."
+
+**Contexts** (8 contexts $\times$ 2 variants = 16 versions)
+
+| Context | No effect ($H_0$) | Effect ($H_A$) |
+|:---|:---|:---|
+| Starting wages of new graduates | women's and men's average starting wages are the same | they differ |
+| An advertising campaign | the campaign does not increase average spending | it increases average spending |
+| A training program | the training has no effect on customer satisfaction | it has an effect |
+| A criminal court | the accused is innocent | the accused is guilty |
+| A medical test | the person does not have the condition | the person has the condition |
+| Online and offline prices | they are the same on average | they differ on average |
+| Firm age and bankruptcy | young and old firms are equally likely to go bankrupt | the likelihood differs |
+| Manager age and firm growth | firms with young and old managers grow at the same rate | they grow at different rates |
+
+**Feedback.** A false positive rejects a true null: we claim an effect that is not there. A false negative fails to reject a false null: we miss an effect that is there.
+
+### 06.10.Easy: Size and significance level, power, critical value {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** PQ4, S27, S37
+
+**Question variants:** What is (a) the **size, or level of significance,** of a test; (b) the **power** of a test; (c) the **critical value** of a test?
+
+**Size, or level of significance** (correct in a)
+
+- The probability of a false positive that we tolerate, usually fixed at 5%.
+- The probability of rejecting the null when it is true.
+
+**Power** (correct in b)
+
+- The probability of avoiding a false negative.
+- The probability of rejecting the null when it is false.
+
+**Critical value** (correct in c)
+
+- The threshold that the test statistic has to exceed for us to reject the null.
+- A value fixed before looking at the data, such as 2 for a two-sided t-test at 5%.
+
+**Always wrong**
+
+- The probability that the null is true.
+- The probability of not rejecting the null when it is true.
+
+**Rule.** Draw 1 statement of the asked concept, then 3 from the other two concepts and the always-wrong list.
+
+**Feedback.** Size and level of significance concern false positives; power concerns false negatives. The critical value is the decision rule that sets the size.
+
+### 06.11.Medium: What increases the power of a test {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ5, S36–37, Bk 6.4
+
+**Question:** Holding everything else fixed, which changes increase the power of a test?
+
+**Correct statements**
+
+- More observations in the data.
+- A true value further away from the value stated in the null.
+- A smaller spread (standard deviation) of the variable.
+- A smaller standard error of the estimate.
+- A lower (less conservative) critical value.
+
+**Distractors**
+
+- Fewer observations in the data.
+- A true value closer to the value stated in the null.
+- A larger spread (standard deviation) of the variable.
+- A stricter level of significance, such as 1% instead of 5%.
+- Power does not depend on the number of observations.
+
+**Feedback.** Power is the chance of rejecting a false null. It is higher when the estimate is precise (many observations, little spread, small SE) and when the truth is far from the null. A stricter critical value makes rejecting harder, so it lowers power.
+
+### 06.12.Medium: Critical values and significance levels {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S31–32, Bk 6.4
+
+**Template (two directions)**
+
+- Forward: for a two-sided t-test at the *[10 | 5 | 1]*% level of significance, which critical value do we use? Options: $\pm 1$ · $\pm 1.6$ · $\pm 2$ · $\pm 2.6$.
+- Reverse: a two-sided t-test uses the critical values *[$\pm 1.6$ | $\pm 2$ | $\pm 2.6$]*. What is the probability of a false positive? Options: 1% · 2.5% · 5% · 10%.
+
+**Answer.** 10% with 1.6; 5% with 2; 1% with 2.6.
+
+**Feedback.** Higher critical values make rejecting harder and false positives rarer. 2.5% is the probability in one tail beyond $\pm 2$, not the level of the two-sided test.
+
+\newpage
+
+## D. p-values, one-sided tests and confidence intervals
+
+### 06.13.Easy: What the p-value is {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ6, S40, Bk 6.5
+
+**Question:** Which statement about the p-value is correct?
+
+**Correct statements**
+
+- It is the smallest level of significance at which we can reject the null, given the test statistic in the data.
+- It is the probability that the test statistic would be as large as, or larger than, the one in the data, if the null were true.
+- It summarizes all the information we need for the decision: reject the null if it is below the level of significance we set.
+
+**Distractors**
+
+- It is the probability that the null is true.
+- It is the probability that the alternative is true.
+- It is the level of significance we choose before the test.
+- It is the power of the test.
+- It is the share of observations that support the null.
+
+**Feedback.** The p-value is computed as if the null were true. Comparing it with the pre-set level of significance replaces comparing the test statistic with a critical value.
+
+### 06.14.Medium: Decision from the p-value {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ12, S42, Bk 6.5
+
+**Template.** *[Context]*. The test of the null of no difference gives a p-value of $p$. Your level of significance is $\alpha$. What is your decision?
+
+**Options (fixed):** Reject $H_0$ · Do not reject $H_0$ · Accept that $H_0$ is true · Reject $H_A$
+
+**Parameters.**
+
+- Contexts: bankruptcy of young vs old firms; online vs offline prices; old vs new ad follow-ups; trained vs untrained employees.
+- $p \in \{0.001, 0.004, 0.01, 0.02, 0.03, 0.08, 0.12, 0.20, 0.35, 0.66\}$; $\alpha \in \{1, 5, 10\}\%$.
+- Keep only pairs with $p \le \alpha/2$ or $p \ge 2\alpha$, so no p-value sits near the threshold.
+
+**Worked examples.** $p = 0.001$, $\alpha = 5\%$: **Reject $H_0$**. $p = 0.20$, $\alpha = 5\%$: **Do not reject $H_0$**.
+
+**Feedback.** Reject the null if the p-value is below the level of significance set before the test; do not reject it otherwise. Not rejecting never proves the null.
+
+### 06.15.Hard: Reading a small p-value {-}
+
+**Type:** SC · **Pattern:** A, with a parameter · **Source:** PQ6, S42, Bk 6.5
+
+**Template.** A test of $H_0: s_{true} = 0$ against $H_A: s_{true} \neq 0$ gives a p-value of $p$. Which statement is correct?
+
+**Parameter.** $p \in \{0.001, 0.002, 0.005, 0.01, 0.02\}$ (5 values $\times$ 30 = 150 versions).
+
+**Correct statements**
+
+- The smallest level of significance at which we could reject the null is $100p$%.
+- If the null were true, a test statistic at least as large as ours would occur with probability $p$.
+- We reject the null at the 5% level of significance.
+
+**Distractors**
+
+- The probability that the null is true is $p$.
+- The probability that the alternative is true is $1 - p$.
+- The true value of the statistic must be large and economically important.
+- If we repeated the study, we would reach the same decision with probability $1 - p$.
+- Only $100p$% of the observations are consistent with the null.
+
+**Feedback.** The p-value is computed assuming the null is true, so it is not the probability that the null (or the alternative) is true. A small p-value says the estimate is far from the null in SE units, not that the effect is large; with many observations, tiny effects give tiny p-values.
+
+### 06.16.Medium: One-sided p-value {-}
+
+**Type:** NUM (tolerance 0.001) · **Pattern:** C · **Source:** PQ15, S45, Bk 6.7
+
+**Template.** You test *[context]* with $H_0: s_{true} \le 0$ against $H_A: s_{true} > 0$. The estimate is positive. The software reports a p-value of $p$ for the two-sided test of $s_{true} = 0$. What is the p-value of the one-sided test? Round to three decimals.
+
+**Parameters.** $p \in [0.010, 0.200]$, three decimals, even in the third decimal so the answer is exact. Contexts: new vs old ad follow-ups; campaign effect on spending; young vs old managers' firm growth.
+
+**Answer.** $p/2$.
+
+**Worked example.** $p = 0.070$: **0.035**.
+
+**Feedback.** When the estimate is in the region of the alternative, a false positive can happen only on one side, so the one-sided p-value is half the two-sided one.
+
+### 06.17.Hard: One-sided test decision {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ15, S66, Bk 6.7, Bk 6.B1
+
+**Template.** You test *[context]* at the 5% level of significance. The estimate $\hat{s}$ is *[value]*. The p-value of the two-sided test of $s_{true} = 0$ is $p$. What is your decision?
+
+**Contexts**
+
+- New vs old ad: $s$ = new minus old follow-up rate; $H_0: s_{true} \le 0$, $H_A: s_{true} > 0$.
+- Large losses: $s$ = proportion of days with a 5%+ loss minus 0.01; $H_0: s_{true} \ge 0$, $H_A: s_{true} < 0$.
+
+**Options (fixed):** Reject $H_0$ · Do not reject $H_0$ · Accept that $H_0$ is true · It cannot be decided without the t-statistic
+
+**Parameters (three version types, equally likely)**
+
+1. $\hat{s}$ in the direction of the alternative, $p \in [0.055, 0.090]$: **Reject** ($p/2 < 0.05$, although the two-sided test would not reject).
+2. $\hat{s}$ in the direction of the alternative, $p \in [0.12, 0.40]$: **Do not reject**.
+3. $\hat{s}$ in the region of the null, $p \in [0.001, 0.040]$: **Do not reject**, however small $p$ is.
+
+**Worked example.** Ad context, $\hat{s} = +0.00003$, $p = 0.07$: one-sided p-value 0.035, so **Reject $H_0$**.
+
+**Feedback.** Step 1: if the estimate is in the region of the null, do not reject, whatever the p-value. Step 2: otherwise, halve the two-sided p-value and compare it with the level of significance.
+
+### 06.18.Medium: Testing with a confidence interval {-}
+
+**Type:** SC · **Pattern:** C · **Source:** Bk 6.A2, Bk 6.B1
+
+**Template.** The 95% CI of *[statistic]* is $[L, U]$. You test $H_0$: the true value equals $v$, against a two-sided alternative, at the 5% level. What is your decision?
+
+**Options (fixed):** Reject $H_0$ · Do not reject $H_0$ · Accept that $H_0$ is true · It cannot be decided without the p-value
+
+**Parameters.** Draw $\hat{s}$ and $SE$; $[L, U] = \hat{s} \pm 2SE$. Draw $v$ with $\lvert \hat{s} - v \rvert \le 1.6\,SE$ (inside) or $\ge 2.4\,SE$ (outside), half and half.
+
+**Worked examples.**
+
+- Price difference CI $[-0.30, 0.19]$, $v = 0$: **Do not reject $H_0$**.
+- Share of large-loss days CI $[0.22\%, 0.78\%]$, $v = 1\%$: **Reject $H_0$**.
+
+**Feedback.** The 95% CI contains the values we cannot reject at 5%. If the hypothesized value is outside it, reject the null. The CI says more than the test: it also shows how far the true value is likely to be from the null.
+
+\newpage
+
+## E. Rare events, steps and the case study
+
+### 06.19.Hard: Rare events: t-statistic for two rates {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ14, Bk 6.10
+
+**Template.** Two versions of an online ad were each shown to 1 million people. Of those who saw the old version, $k_{old}$ followed up; of those who saw the new version, $k_{new}$. The standard error of the difference in follow-up rates is $SE$. Compute the t-statistic for $H_0: r_{new} - r_{old} = 0$. Round to two decimals.
+
+**Parameters.**
+
+- $k_{old} \in [50, 200]$; $k_{new} - k_{old} \in [10, 80]$.
+- $SE = \sqrt{r_{old}(1-r_{old})/n + r_{new}(1-r_{new})/n}$, with $n = 10^6$, shown to three significant digits.
+- The answer is computed from the SE as shown.
+
+**Answer.** $t = \dfrac{(k_{new} - k_{old})/10^6}{SE}$.
+
+**Worked example.** $k_{old} = 80$, $k_{new} = 120$, $SE = 0.0000141$: $t = 0.00004/0.0000141 =$ **2.84**.
+
+**Feedback.** The rates are tiny (per million), and so is the difference, but so is the SE. Two million observations do not make the test trivial when the event is rare. The trap is the conversion: the rates are counts divided by one million.
+
+### 06.20.Easy: Steps of hypothesis testing {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ13, Bk 6.6
+
+**Question:** Which statements describe the steps of hypothesis testing correctly?
+
+**Correct statements**
+
+- The first step is defining the statistic that corresponds to the question.
+- External validity is assessed before stating the hypotheses, to see if it makes sense to continue.
+- External validity is assessed again at the end, to see if the decision holds for the situation we care about.
+- The critical value, or level of significance, is chosen before calculating the test statistic.
+- Instead of a test statistic and critical value, we can compare the p-value with a pre-set level of significance.
+
+**Distractors**
+
+- The level of significance is chosen after seeing the p-value.
+- External validity is assessed only at the very end.
+- The hypotheses are stated after calculating the test statistic.
+- The last step is calculating the p-value.
+- The hypotheses are statements about the estimated value of the statistic in the data.
+
+**Feedback.** Define the statistic, check external validity, state $H_0$ and $H_A$, fix the critical value or level of significance, compute the test statistic or p-value, decide, interpret, and finally reassess external validity.
+
+### 06.21.Medium: Case study: online vs offline prices {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S46–48, Bk 6.A2
+
+**Setting (shown in every version).**
+
+- Online minus offline prices of 6439 products at large US retailers, 2015–2016.
+- Average difference $-0.054$ dollars, standard error 0.124.
+- $t = -0.44$; the p-value is 0.66; the 95% CI is $[-0.30, 0.19]$.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- We do not reject the null that online and offline prices are the same, on average.
+- With over six thousand products the test likely has high power, so the true average difference is zero or very small.
+- The CI suggests that the true average difference is unlikely to be below $-30$ cents or above $+20$ cents.
+- Whether the result holds for another country or year is a question of external validity.
+
+**Distractors**
+
+- Online and offline prices are equal for every product.
+- We reject the null, because the t-statistic is negative.
+- There is a 66% probability that the null is true.
+- The test shows that the data contains errors.
+- With a standard deviation of 10 dollars, the difference must be significant.
+
+**Feedback.** $\lvert t \rvert < 2$ and $p > 0.05$ both mean not rejecting the null. Not rejecting with a large sample suggests a zero or tiny true difference. The test is about the average difference in the general pattern behind the data, not about individual products.
+
+\newpage
+
+## F. Multiple testing, p-hacking and Big Data
+
+### 06.22.Medium: Expected false positives {-}
+
+**Type:** NUM (tolerance 0.05) · **Pattern:** C · **Source:** S56, Bk 6.8, Bk 6.A3
+
+**Template.** You test $m$ null hypotheses, each at the *[1 | 5 | 10]*% level of significance. Suppose all $m$ nulls are true. How many of them do you expect to reject? Round to one decimal.
+
+**Parameters.** $m \in [10, 200]$, integer. Contexts: product groups, retailers, lifestyle factors, management scores.
+
+**Answer.** $m \alpha$.
+
+**Worked example.** 16 retailers at 5%: $16 \times 0.05 =$ **0.8**.
+
+**Feedback.** Each true null is rejected with probability $\alpha$, so across $m$ tests we expect $m\alpha$ false positives. Picking those out as "findings" is a mistake.
+
+### 06.23.Medium: Bonferroni threshold {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** S58
+
+**Template.** You test $m$ hypotheses and aim for an overall level of significance of $\alpha$. With the Bonferroni correction, what p-value threshold do you use for each test? Give the answer in percent.
+
+**Parameters.** $m \in \{5, 8, 10, 20, 25, 40, 50, 100\}$; $\alpha \in \{1, 5, 10\}\%$ (24 versions, all with exact answers of at most three decimals).
+
+**Answer.** $\alpha/m$, in percent.
+
+**Worked example.** $m = 20$, $\alpha = 5\%$: **0.25**%.
+
+**Feedback.** The Bonferroni correction divides the single-test level by the number of hypotheses. It is a very strict rule.
+
+### 06.24.Medium: Why testing multiple hypotheses is a problem {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ7, S51, S56, Bk 6.8
+
+**Question:** Which statements about testing multiple hypotheses are correct?
+
+**Correct statements**
+
+- The p-value is designed for a single null hypothesis tested by itself.
+- If many nulls are all true, some will be rejected by chance alone.
+- The probability that at least one true null is wrongly rejected is larger than the level of significance of each test.
+- It is good practice to use a stricter level of significance, such as 1% or lower.
+- Reporting only the hypotheses that happen to be rejected among many tests is misleading.
+
+**Distractors**
+
+- Testing many hypotheses reduces the chance of false positives.
+- Each p-value automatically takes the other tests into account.
+- With many tests, a more lenient level, such as 10%, is good practice.
+- The problem arises only in small samples.
+- If all the nulls are true, no test will reject them at 5%.
+
+**Feedback.** With 20 true nulls tested at 5%, we expect about one rejection. The single-test p-value answers a different question from "is any of these nulls wrongly rejected?", so use more conservative criteria.
+
+### 06.25.Easy: What p-hacking is {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ8, S57, Bk 6.9
+
+**Question:** Which statement about p-hacking is correct?
+
+**Correct statements**
+
+- p-hacking is carrying out tests on different versions of the data or analysis and presenting only the results that lead to the preferred decision.
+- p-hacking is presenting only results that reinforce prior beliefs, while other, similarly meaningful results are not shown.
+- A good way to reduce its perils is to report robustness checks next to the main results.
+
+**Distractors**
+
+- p-hacking is using a wrong formula for the p-value.
+- p-hacking is reporting the p-value with too many decimals.
+- p-hacking is using a 5% level of significance.
+- p-hacking can be avoided by using more observations.
+- p-hacking is any test that rejects the null.
+
+**Feedback.** The methods in p-hacking are fine, but not everything is shown. That is what makes it a dangerous way to mislead, including ourselves.
+
+### 06.26.Medium: Is this p-hacking? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** PQ8, Bk 6.9
+
+**Template.** *[Practice]*. Is this p-hacking?
+
+**Options (fixed):** Yes · No
+
+**Scenario pool (correct answer in brackets)**
+
+1. Running the test with and without extreme values, and reporting only the version that rejects the null. [Yes]
+2. Testing 20 product groups and reporting only those where the null is rejected. [Yes]
+3. Trying several definitions of the outcome and showing only the one with the smallest p-value. [Yes]
+4. Dropping a year of data because the result becomes significant without it, and not mentioning this. [Yes]
+5. Trying several time periods and presenting only the one where the test rejects the null. [Yes]
+6. Analyzing several groups of retailers and presenting only those where online and offline prices differ. [Yes]
+7. Reporting only the cleaning choice that supports your prior view, when an equally sensible choice gives the opposite decision. [Yes]
+8. Fixing the 5% level before the test and reporting the decision whatever it is. [No]
+9. Reporting the main result with robustness checks using different cleaning choices next to it. [No]
+10. Noting that including extreme values leads to a weaker conclusion. [No]
+11. Testing 16 retailers and reporting all 16 p-values. [No]
+12. Deciding how to treat extreme values before looking at the test results, and reporting the choice. [No]
+13. Reporting a failure to reject the null as the main finding. [No]
+14. Using a stricter 1% level because many hypotheses are tested. [No]
+
+**Feedback.** p-hacking means choosing what to show based on the test result. Showing all results, or robustness checks next to the main result, is the remedy.
+
+### 06.27.Hard: Publication bias {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ9, Bk 6.9
+
+**Question:** Which statement about publication bias is correct?
+
+**Correct statements**
+
+- If mostly significant results get published, the published evidence can show an effect that does not exist.
+- Published results are worth reading, but with healthy skepticism: they may not give the final answer.
+
+**Distractors**
+
+- If many published studies find an effect, the effect must be real.
+- At a 5% level of significance, at most 5% of published results can be false positives.
+- Publication bias makes published p-values too large.
+- Because of publication bias, reading the literature is useless.
+- Publication bias arises only when researchers fabricate data.
+
+**Feedback.** Suppose 100 experiments test an intervention with no effect. About 5 reject the null by chance; if only those 5 are published, all published studies show an effect. The 5% applies to all tests run, not to the ones that get published.
+
+### 06.28.Medium: Testing with Big Data {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S59, Bk 6.10
+
+**Question:** Which statement about testing hypotheses with Big Data is correct?
+
+**Correct statements**
+
+- With very many observations, we reject the null whenever the estimate is not literally equal to the value in the null.
+- Big Data does not help with external validity: whether the decision holds where we care is a separate question.
+- With rare events, such as tiny follow-up rates, small differences still need proper testing, even with millions of observations.
+- With very many variables, multiple testing becomes a serious problem, and very conservative levels of significance are needed.
+
+**Distractors**
+
+- With many observations, external validity is automatically high.
+- With very many variables, the conventional 5% level works well.
+- With Big Data, test statistics are always small.
+- With millions of observations, rare events can never be tested.
+- With Big Data, p-values are always above 5%.
+
+**Feedback.** Many observations make SEs tiny, so the null is almost always rejected. Two caveats: rare events make the data effectively smaller, and many variables mean many tests. External validity is not helped by size.
+
+\newpage
+
+## G. Probabilities and AI
+
+### 06.29.Medium: Testing a probability {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 6.B1
+
+**Question:** You want to test whether daily losses of 5% or more occur on less than 1% of days. Which statement is correct?
+
+**Correct statements**
+
+- The proportion of such days is the average of a binary indicator variable, so the t-test for averages applies.
+- With $s$ = proportion minus 0.01, the hypotheses are $H_0: s_{true} \ge 0$ and $H_A: s_{true} < 0$.
+- The SE of the proportion can be estimated by formula or by bootstrap, as for any average.
+
+**Distractors**
+
+- The t-test cannot be used for probabilities, because they are not averages.
+- The hypothesis we want to show (below 1%) goes into the null.
+- The SE of a proportion is always zero, because the variable takes only two values.
+- In a one-sided test, the equality goes into the alternative.
+- A probability can be assessed only with a CI, never with a test.
+
+**Feedback.** A relative frequency is the mean of a 0/1 variable. What we want to establish (losses are rarer than 1%) goes into the alternative; the null contains the equality.
+
+### 06.30.Easy: Generative AI and test formulas {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S60–61, Bk 6.3
+
+**Question:** You ask a generative AI for the formula of a t-test for the difference of two means. Which statements are correct?
+
+**Correct statements**
+
+- The denominator is the SE of the difference, which has its own formula.
+- The AI's formula combines the standard deviations and sample sizes of both groups.
+- AI answers are mostly correct but need checking.
+- Statistical software has this formula built in.
+
+**Distractors**
+
+- The SE of the difference is the SE of one of the two group means.
+- The AI's formula can be used without checking.
+- A t-statistic for a difference of means needs no standard error.
+- There is no formula; only the bootstrap works.
+
+**Feedback.** The t-statistic for $\bar{x}_A - \bar{x}_B$ divides by $SE(\bar{x}_A - \bar{x}_B)$, which uses both groups' spread and size. AI can produce it, but you should be able to check it.
+
+\newpage
+
+## H. Additional questions
+
+### 06.31.Easy: Type-I and Type-II errors {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S28–29, Table 6.1
+
+**Question variants:** What is (a) a **Type-I error**; (b) a **Type-II error**?
+
+**Type-I error** (correct in a)
+
+- A false positive.
+- Rejecting the null when it is true.
+
+**Type-II error** (correct in b)
+
+- A false negative.
+- Not rejecting the null when it is false.
+
+**Always wrong**
+
+- Rejecting the null when it is false.
+- Not rejecting the null when it is true.
+
+**Rule.** Draw 1 statement of the asked error, then 3 from the other error and the always-wrong list.
+
+**Feedback.** Type-I = false positive (wrongly rejecting); Type-II = false negative (wrongly not rejecting). The other two cells of Table 6.1 are correct decisions.
+
+### 06.32.Medium: What not rejecting the null means {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S12, S47, Bk 6.1, Bk 6.A2
+
+**Question:** A test does not reject the null. Which statement is correct?
+
+**Correct statements**
+
+- Either the null is true, or it is false but the evidence against it is too weak.
+- We cannot conclude that the null is true.
+- If the test has high power (for example, many observations), the true value is likely equal or close to the value in the null.
+
+**Distractors**
+
+- The null is proven true.
+- The alternative is proven false.
+- We made a false negative.
+- The data must contain errors.
+- The estimate in the data is exactly equal to the value in the null.
+
+**Feedback.** Not rejecting is the weaker decision: it can come from a true null or from low power. With high power, it suggests that any departure from the null is small.
+
+### 06.33.Hard: Case study: 16 retailers tested one by one {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 6.A3
+
+**Setting (shown in every version).**
+
+- Pooling all products, the test of zero average online–offline price difference gives a p-value of 0.66.
+- Testing each of the 16 retailers separately, 8 have p-values below 0.05 (5 with negative and 3 with positive differences), and 4 are below 0.01.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- If all 16 nulls were true, we would expect fewer than one rejection at 5%, so 8 is more than chance alone would give.
+- The pooled average can be close to zero while some retailers' averages are not, because positive and negative differences cancel out.
+- The retailer-level differences may reflect measurement error, such as time lags between collecting online and offline prices.
+
+**Distractors**
+
+- The pooled test must be wrong, because half of the retailers show significant differences.
+- With 16 tests at 5%, we expect about 8 rejections by chance.
+- Since 8 of 16 tests reject, the average over all retailers must differ from zero.
+- Because of multiple testing, none of the 16 tests can be interpreted.
+- Using a 1% level instead of 5% would lead to more rejections.
+
+**Feedback.** $16 \times 0.05 = 0.8$, so 8 rejections is far above chance, and even at 1% four nulls are rejected. The single pooled test and the 16 retailer tests answer different questions, so they are not in conflict.
+
+### 06.34.Medium: Why a critical value of 2 means 5% {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S33–35, Bk 6.4
+
+**Question:** Why does a critical value of $\pm 2$ give a 5% probability of a false positive?
+
+**Correct statements**
+
+- If the null is true, the t-statistic is approximately standard normal, and the probability of it falling below $-2$ or above $+2$ is about 5%.
+- Under the null, the t-statistic has mean zero and standard deviation one, with about 2.5% probability beyond each of $-2$ and $+2$.
+- The sampling distribution of an average is approximately normal, and dividing by the SE makes the t-statistic's standard deviation one.
+
+**Distractors**
+
+- Because 95% of the observations in the data lie within two standard deviations of the mean.
+- Because the t-statistic is uniformly distributed between $-2$ and $+2$.
+- Because the critical value is estimated from the data.
+- Because the t-statistic is standard normal when the alternative is true.
+- Because two standard errors equal 5% of the estimate.
+
+**Feedback.** The 5% comes from the sampling distribution of the t-statistic if the null were true: N(0, 1), with 2.5% in each tail beyond $\pm 2$. It concerns repeated samples, not the observations in one dataset.

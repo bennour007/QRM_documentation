@@ -1,0 +1,693 @@
+# Generalizing from Data
+
+## Summary
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source |
+|:---|:---|:---|:---|:---|:---|:---|
+| 05.01 | Easy | SC | A | 40 | Inference and its two steps | PQ2, S3–4, S9, Bk 5.1 |
+| 05.02 | Medium | SC | B | 10 | Statistical inference or external validity? | PQ2, S9 |
+| 05.03 | Easy | SC | A | 30 | Representative samples and random sampling | PQ1, S6 |
+| 05.04 | Medium | SC | B | 5 | What does this data represent? | PQ4, PQ5, S6–7, Bk 5.1 |
+| 05.05 | Hard | SC | A | 20 | A CI with data on all countries | PQ6, Bk 5.1–5.2 |
+| 05.06 | Easy | SC | A | 30 | True value vs estimated value | Bk 5.1 |
+| 05.07 | Easy | SC | A | 120 | Repeated samples, sampling distribution, standard error | S13–15, Bk 5.2 |
+| 05.08 | Medium | MC | A | 200 | Properties of the sampling distribution | S16, Bk 5.3 |
+| 05.09 | Medium | NUM | C | many | Root-n convergence | Bk 5.3, Bk 5.A3 |
+| 05.10 | Medium | SC | A | 30 | Purpose of a simulation exercise | S18–21, Bk 5.A2 |
+| 05.11 | Easy | SC | A | 40 | What a confidence interval shows | PQ7, S24–26 |
+| 05.12 | Medium | NUM | C | many | CI bounds from estimate and SE | PQ13, PQ15, S26 |
+| 05.13 | Medium | SC | A | 40 | Interpreting a confidence interval | PQ8, PQ9 |
+| 05.14 | Hard | SC | A | 20 | "Confidence" vs probability | Bk 5.5 |
+| 05.15 | Medium | MC | A | 200 | The bootstrap procedure | PQ11, S37–41 |
+| 05.16 | Hard | MC | A | 200 | When the bootstrap works and fails | Bk 5.6 |
+| 05.17 | Easy | SC | A | 40 | The SE formula | PQ12, S28–29 |
+| 05.18 | Medium | NUM | C | many | SE of a mean from the formula | S28, Bk 5.7 |
+| 05.19 | Medium | SC | C | many | Which estimate has the larger SE? | Bk 5.7, DE3, DE4 |
+| 05.20 | Hard | NUM | C | many | 95% CI of a proportion | S30, Bk 5.A6 |
+| 05.21 | Easy | SC | A | 40 | External validity | PQ3, S8, S32 |
+| 05.22 | Medium | SC | B | 12 | Which situation has higher external validity? | PQ3, PQ10 |
+| 05.23 | Medium | SC | B | 12 | Time, space or subgroups? | PQ14, S33 |
+| 05.24 | Medium | MC | A | 200 | Statements about external validity | S32, Bk 5.8 |
+| 05.25 | Medium | SC | A | 30 | Big Data, inference and external validity | S36, Bk 5.9 |
+| 05.26 | Medium | SC | A | 40 | Case study: large losses on the S&P500 | S10–12, S30, S34 |
+| 05.27 | Hard | SC | A | 40 | Law of large numbers vs central limit theorem | Bk 5.U1 |
+| 05.28 | Easy | MC | A | 48 | Generative AI and generalization | S45 |
+| 05.29 | Medium | NUM | C | many | Sample size needed to shrink the SE | Bk 5.3, Bk 5.7 |
+
+: Chapter 5 questions. 8 Easy, 16 Medium, 5 Hard; 19 SC, 5 MC, 5 NUM. Vers. = number of distinct versions the pool can generate ("many" = generated numbers). {tbl-colwidths="[7,8,6,5,6,48,20]"}
+
+\newpage
+
+## A. Inference and what the data represents
+
+### 05.01.Easy: Inference and its two steps {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ2, S3–4, S9, Bk 5.1
+
+**Question:** Which statement about inference is correct?
+
+**Correct statements**
+
+- Inference is generalizing from our data to a more general pattern, to use that knowledge in another situation.
+- The first step is statistical inference: from the data to the population, or general pattern, it represents.
+- The second step is assessing external validity: how that general pattern compares to the one behind the situation we care about.
+- In practice, inference means conjecturing the true value of a statistic from its estimated value.
+
+**Distractors**
+
+- Inference means computing a statistic in the data; nothing beyond the data is involved.
+- Statistical inference alone tells us whether the results apply to another country.
+- External validity is assessed with confidence intervals.
+- The two steps of inference are data cleaning and data analysis.
+- Inference is needed only when the data covers an entire population.
+
+**Feedback.** Inference has two steps. Statistical inference generalizes to the general pattern the data represents, with tools that quantify uncertainty. External validity asks whether that pattern matches the situation we care about; it is a matter of knowledge, not statistics.
+
+### 05.02.Medium: Statistical inference or external validity? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** PQ2, S9
+
+**Template.** *[Concern]*. Is this a question of statistical inference or of external validity?
+
+**Options (fixed):** Statistical inference · External validity
+
+**Scenario pool (correct answer in brackets)**
+
+1. Our random sample of 500 firms might, by chance, overstate the average. [Statistical inference]
+2. With only 300 observations, the estimated proportion could differ from the true one. [Statistical inference]
+3. Another random draw from the same population would give a somewhat different mean. [Statistical inference]
+4. The CI of the average price is wide because the sample is small. [Statistical inference]
+5. The 11 years of returns could have turned out differently if history had played out differently. [Statistical inference]
+6. Our data is from 2006–2016, but we care about next year. [External validity]
+7. The survey covers Mexican firms, but we care about firms in our own country. [External validity]
+8. The experiment was run with call-centre staff, but we care about programmers. [External validity]
+9. The data includes the 2008 crisis but not the 2000–2001 dotcom crash. [External validity]
+10. Wage differences measured in 2015 may not hold five years from now. [External validity]
+
+**Feedback.** Statistical inference deals with the uncertainty from having one sample of the general pattern the data represents. External validity deals with differences between that pattern and the one we care about: in time, in space or across subgroups.
+
+### 05.03.Easy: Representative samples {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ1, S6
+
+**Question:** Which statement about representative samples is correct?
+
+**Correct statements**
+
+- A sample is representative if the distribution of all variables, including joint and conditional distributions, is very similar in the sample and the population.
+- Random sampling is the best way to achieve a representative sample.
+- A large enough random sample is representative with high likelihood.
+
+**Distractors**
+
+- A sample is representative if it is large, whatever the way it was selected.
+- A sample is representative if it includes at least 10% of the population.
+- Random sampling guarantees a perfectly representative sample.
+- A sample is representative if the mean of one variable matches the population.
+- Representativeness has nothing to do with how the sample was selected.
+
+**Feedback.** Representativeness concerns all distributions, not one number. Random sampling is the best way to get there, though any single random sample can still differ by chance.
+
+### 05.04.Medium: What does this data represent? {-}
+
+**Type:** SC · **Pattern:** B (each dataset has its own options) · **Source:** PQ4, PQ5, S6–7, Bk 5.1
+
+**Template.** What population, or general pattern, does *[dataset]* represent?
+
+**Scenario pool (correct option first, then distractors)**
+
+1. *The monthly unemployment rate in Chile, 2000–2018.*
+   - Correct: The general pattern that determined Chile's unemployment in that period, which could have turned out differently.
+   - Wrong: The unemployment rates of all countries. · Chile's unemployment in every future year, whatever happens. · Nothing: a time series is not a sample, so it represents nothing.
+2. *GDP of Vietnam, 1990–2020.*
+   - Correct: The general pattern behind Vietnam's GDP in that period, of which the observed history is one realization.
+   - Wrong: The GDP of all countries in that period. · Vietnam's GDP in every future year. · Nothing beyond the 31 observed values.
+3. *Data on all firms in India that were in business in 2016.*
+   - Correct: The general pattern behind firms in a country like India in a year like 2016.
+   - Wrong: Nothing, since the data covers the whole population. · Firms in every country in every year. · Only the firms selected at random from the data.
+4. *Daily returns on the S&P500, 2006–2016.*
+   - Correct: The general pattern that determined daily returns in those 11 years.
+   - Wrong: The returns of every stock in the world. · Returns in the coming year, with certainty. · Nothing: past returns represent nothing beyond themselves.
+5. *A random sample of market analysts in your country last year.*
+   - Correct: All market analysts in your country last year.
+   - Wrong: All employees in your country. · Market analysts in every country. · Only the analysts in the sample.
+
+**Feedback.** A random sample represents a population. Without a population (time series, or data covering everyone), the data is one realization of a general pattern that could have turned out differently.
+
+### 05.05.Hard: A CI with data on all countries {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ6, Bk 5.1–5.2
+
+**Question:** You computed a statistic from cross-country data that includes all countries in the world. Does it make sense to create a confidence interval for it?
+
+**Correct statements**
+
+- Yes: the data can be seen as one realization of a general pattern, and the CI shows where the true value of that pattern is likely to be.
+- Yes: even with all countries included, their values could have turned out differently, so there is uncertainty about the general pattern.
+
+**Distractors**
+
+- No: with all countries included, there is no uncertainty at all.
+- No: CIs can only be computed for random samples from a population.
+- Yes: the CI shows the range of the statistic across countries.
+- Yes: the CI shows how the statistic will change in the future.
+- No: CIs are only meaningful for time series data.
+
+**Feedback.** Even data that covers a whole population is one realization of what could have happened in a world like ours. Statistical inference then concerns that general pattern, which is usually what we care about.
+
+### 05.06.Easy: True value vs estimated value {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 5.1
+
+**Question:** Which statement about the true value and the estimated value of a statistic is correct?
+
+**Correct statements**
+
+- The true value is the value of the statistic in the population, or general pattern, that the data represents.
+- The estimated value is the value of the statistic computed from our data.
+- Statistical inference aims to uncover the true value, starting from the estimated value.
+
+**Distractors**
+
+- The true value is the value computed from the data after cleaning.
+- In large samples, the estimated value is always exactly equal to the true value.
+- The true value is the value in whatever situation we care about, regardless of what the data represents.
+- The estimated value is a guess made before looking at the data.
+- The true value is the average of all estimates published in the literature.
+
+**Feedback.** We compute the estimated value from the data to learn about the true value in the population, or general pattern, the data represents. Whether that true value also holds where we need it is a question of external validity.
+
+\newpage
+
+## B. Repeated samples and the sampling distribution
+
+### 05.07.Easy: Repeated samples, sampling distribution, standard error {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S13–15, Bk 5.2
+
+**Question variants:** What is (a) the idea of **repeated samples**, (b) the **sampling distribution**, (c) the **standard error**?
+
+**Repeated samples** (correct in a)
+
+- The idea that our data is one of many datasets that could have been observed.
+- Many samples of the same size drawn from the same population or general pattern.
+
+**Sampling distribution** (correct in b)
+
+- The distribution of the estimates of a statistic across repeated samples of the same size.
+- How the estimated value of a statistic varies from sample to sample.
+
+**Standard error** (correct in c)
+
+- The standard deviation of the sampling distribution.
+- The typical size of the error of an estimate relative to the true value.
+
+**Always wrong**
+
+- The standard deviation of the variable in the data.
+- The difference between the largest and the smallest value in the data.
+
+**Rule.** Draw 1 statement of the asked concept, then 3 from the other two concepts and the always-wrong list.
+
+**Feedback.** Our data is one of many possible samples. Across these, the estimate varies: that is its sampling distribution, and its standard deviation is the standard error.
+
+### 05.08.Medium: Properties of the sampling distribution {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S16, Bk 5.3
+
+**Question:** Which statements about the sampling distribution of an average are correct?
+
+**Correct statements**
+
+- Its mean is approximately equal to the true value (unbiasedness).
+- It is approximately normal (asymptotic normality).
+- Its standard deviation is smaller in larger samples, in proportion to the square root of the sample size (root-n convergence).
+- The approximations are better in larger samples.
+- These properties hold when the statistic is an average.
+
+**Distractors**
+
+- It has the same shape as the distribution of the variable itself.
+- The standard error is inversely proportional to the sample size itself.
+- It is approximately uniform.
+- Its mean is always zero.
+- The properties hold only if the variable is normally distributed.
+
+**Feedback.** For averages, the sampling distribution is centred on the true value, close to normal, and shrinks with $\sqrt{n}$, whatever the distribution of the variable, as long as the sample is large enough.
+
+### 05.09.Medium: Root-n convergence {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** Bk 5.3, Bk 5.A3
+
+**Template.** In samples of $n_1$ observations, the standard error of an average is $SE_1$. What is the standard error in samples of $n_2$ observations? Round to two decimals.
+
+**Parameters.** $n_1 \in \{100, 250, 500, 1000\}$; $n_2 = n_1 \times$ a factor in $\{1/4, 4, 9, 16\}$; $SE_1 \in [0.1, 5]$.
+
+**Answer.** $SE_1 \sqrt{n_1/n_2}$.
+
+**Worked example.** $SE_1 = 0.2$ with $n_1 = 1000$; $n_2 = 4000$: $0.2 \times \sqrt{1/4} =$ **0.10**.
+
+**Feedback.** The standard error is inversely proportional to $\sqrt{n}$: four times as many observations halve it. The trap is to scale by $n$ instead of $\sqrt{n}$.
+
+### 05.10.Medium: Purpose of a simulation exercise {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S18–21, Bk 5.A2
+
+**Question:** In the case study, the 11-year data was treated as the population, and many smaller random samples were drawn from it. What is the purpose of such a simulation exercise?
+
+**Correct statements**
+
+- To create an artificial world where the true value is known and see how estimates behave across repeated samples.
+- To illustrate the sampling distribution by drawing many samples from data treated as the population.
+- To check whether a method can uncover a known true value.
+
+**Distractors**
+
+- To replace the data with better data.
+- To find the true value of the statistic in the real world.
+- To show that every sample gives exactly the true value.
+- To increase the number of observations in the original data.
+- To test the external validity of the results.
+
+**Feedback.** We cannot re-run history. In a simulation we pretend we know the truth, draw many samples, and see how much the estimate varies: its sampling distribution and standard error.
+
+\newpage
+
+## C. Confidence intervals
+
+### 05.11.Easy: What a confidence interval shows {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ7, S24–26
+
+**Question:** Which statement about confidence intervals is correct?
+
+**Correct statements**
+
+- A CI gives a range where we can expect the true value of the statistic to be, with a chosen likelihood.
+- The most common choices are 95% and 90%.
+- The 95% CI is about the estimate plus or minus two standard errors.
+- A CI is a symmetric range around the estimated value.
+
+**Distractors**
+
+- A CI gives the range of values of the variable in the data.
+- A 95% CI contains 95% of the observations.
+- The usual choice is a 50% CI.
+- A CI is centred on the true value.
+- A CI gives the range where the estimate will be next year.
+
+**Feedback.** The CI is the main measure of statistical inference: estimate $\pm$ a multiple of the SE. For 95% the multiple is about 2 (1.96); for 90%, 1.6; for 99%, 2.6.
+
+### 05.12.Medium: CI bounds {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ13, PQ15, S26
+
+**Template.** The estimated *[statistic]* is $\hat{s}$, with standard error $SE$. What is the *[lower | upper]* bound of its *[90 | 95 | 99]*% confidence interval? Use the multipliers 1.6, 2 and 2.6. Round to two decimals.
+
+**Parameters.**
+
+- Contexts:
+  - a correlation coefficient (estimate $\hat{s} \in [0.2, 0.8]$, $SE \in [0.02, 0.08]$);
+  - an average price (estimate $\hat{s} \in [50, 300]$, $SE \in [1, 15]$).
+- Level and bound drawn at random.
+
+**Answer.** $\hat{s} \mp m \cdot SE$, with $m = 1.6$, 2 or 2.6.
+
+**Worked example.** Correlation 0.7, SE 0.05, 95%: $[0.60, 0.80]$, so the lower bound is **0.60**.
+
+**Feedback.** The CI is symmetric around the estimate: estimate $\pm$ multiplier $\times$ SE. Higher confidence needs a larger multiplier and a wider interval.
+
+### 05.13.Medium: Interpreting a confidence interval {-}
+
+**Type:** SC · **Pattern:** A (2 contexts, each with its own correct statements) · **Source:** PQ8, PQ9
+
+**Contexts and correct statements**
+
+- *The proportion of daily losses above 2% on a portfolio is 5% in the data; its 95% CI is [4, 6] percent.*
+  - In the data, 5% of days had such losses; in the general pattern behind the data, the true proportion is between 4% and 6% with 95% confidence.
+  - We can be 95% confident that the likelihood of such losses in the general pattern behind the data is between 4% and 6%.
+- *In a random sample of your country's population last year, 30-year-old market analysts earn 30% more than 25-year-olds; the 95% CI is [25, 35] percent.*
+  - The estimated difference is 30%; in the population of market analysts last year, it is between 25% and 35% with 95% confidence.
+  - We can be 95% confident that, among all market analysts in the country last year, the age difference in earnings was 25% to 35%.
+
+**Distractors (both contexts)**
+
+- 95% of the observations lie within the interval.
+- The interval contains next year's value with 95% probability, whatever changes.
+- The estimate is wrong, because it differs from the interval bounds.
+- There is a 95% chance that the data contains an error.
+- The true value is exactly the midpoint of the interval.
+
+**Feedback.** A CI speaks about the true value in the population, or general pattern, that the data represents. It says nothing about individual observations. Whether it holds for the future or elsewhere is a question of external validity.
+
+### 05.14.Hard: "Confidence" vs probability {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 5.5
+
+**Question:** Why do we speak of 95% *confidence* rather than 95% *probability* when interpreting a CI?
+
+**Correct statements**
+
+- The true value is not repeated, so the 95% is not a frequency; it expresses our degree of confidence, a subjective probability.
+- Treating the CI as a probability assumes that, before seeing the data, we had no prior idea about the true value.
+
+**Distractors**
+
+- Because the true value changes from sample to sample.
+- Because 95% is the share of observations inside the interval.
+- Because the population is repeated many times, which makes 95% a frequency.
+- Because confidence and probability are unrelated, so the 95% has no meaning.
+- Because the 95% holds only in Bayesian statistics.
+
+**Feedback.** Across repeated samples, 95% of such intervals contain the true value. For our single interval, the 95% is a statement of confidence. Interpreting it as a probability relies on having no prior idea about the true value.
+
+\newpage
+
+## D. Estimating the standard error
+
+### 05.15.Medium: The bootstrap procedure {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ11, S37–41
+
+**Question:** Which statements describe how to estimate the bootstrap SE of an average from cross-sectional data?
+
+**Correct statements**
+
+- Draw observations from the original data with replacement until the sample has the same size as the original.
+- Repeat this many times to get many bootstrap samples.
+- Compute the statistic in each bootstrap sample.
+- The bootstrap SE is the standard deviation of the statistic across the bootstrap samples.
+- A typical bootstrap sample includes some observations several times and leaves out others.
+
+**Distractors**
+
+- Draw observations without replacement, so each appears exactly once.
+- Each bootstrap sample is much smaller than the original data.
+- The bootstrap SE is the mean of the statistic across the bootstrap samples.
+- One bootstrap sample is enough.
+- The bootstrap creates new observations that are not in the original data.
+
+**Feedback.** Sampling with replacement, at the original size, gives samples that differ from each other but represent the same general pattern. The spread of the statistic across them approximates its sampling distribution.
+
+### 05.16.Hard: When the bootstrap works and fails {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** Bk 5.6
+
+**Question:** Which statements about the bootstrap are correct?
+
+**Correct statements**
+
+- It needs observations that are independent; the simple bootstrap does not work for time series with dependence across observations.
+- It gives standard errors that are far too small when the data has very extreme values.
+- It may give poor standard errors for medians or other quantiles in small samples.
+- In large datasets, it can give CIs for statistics other than averages, such as quantiles.
+- In moderately large data, more than a third of the original observations are typically left out of a bootstrap sample.
+
+**Distractors**
+
+- It works best when the data has very extreme values, as with a power-law distribution.
+- It requires the variable to be normally distributed.
+- It works only for averages.
+- It preserves the time order of the observations.
+- It always gives exactly the same SE as the formula.
+
+**Feedback.** Resampling observations one by one destroys any dependence between them, so independence is needed. Extreme values and small-sample quantiles are weak spots. In large data, the bootstrap's big advantage is that it works for statistics with no SE formula.
+
+### 05.17.Easy: The SE formula {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ12, S28–29
+
+**Question:** Which statement about the standard error formula for an average is correct?
+
+**Correct statements**
+
+- $SE(\bar{x}) = Std[x]/\sqrt{n}$.
+- The SE is larger when the sample is smaller.
+- The SE is larger when the variable is more spread out (larger standard deviation).
+- The formula assumes that the values of x are independent across observations.
+
+**Distractors**
+
+- $SE(\bar{x}) = Std[x] \times \sqrt{n}$.
+- The SE is larger when the sample is larger.
+- The SE does not depend on how spread out the variable is.
+- The formula works only for normally distributed variables.
+- The SE is the standard deviation of the variable in the data.
+
+**Feedback.** $SE(\bar{x}) = Std[x]/\sqrt{n}$ for independent observations. More observations and less spread in x both make the average more precise; if x never varied, the SE would be zero.
+
+### 05.18.Medium: SE of a mean {-}
+
+**Type:** NUM (tolerance 0.005) · **Pattern:** C · **Source:** S28, Bk 5.7
+
+**Template.** A variable has standard deviation $s$ in a sample of $n$ independent observations. What is the standard error of its average? Round to three decimals.
+
+**Parameters.** $s \in [1, 100]$; $n \in \{50, 100, 400, 900, 1600, 2500\}$ (perfect squares, so the root is easy).
+
+**Answer.** $s/\sqrt{n}$.
+
+**Worked example.** $s = 20$, $n = 400$: $20/20 =$ **1.000**.
+
+**Feedback.** The SE of an average is the standard deviation of the variable divided by the square root of the number of observations.
+
+### 05.19.Medium: Which estimate has the larger SE? {-}
+
+**Type:** SC · **Pattern:** C · **Source:** Bk 5.7, DE3, DE4
+
+**Template.** You estimate the average *[hotel price | management score]* in two groups. Group A has $n_A$ observations and standard deviation $s_A$; group B has $n_B$ and $s_B$. Which average has the larger standard error (and the wider CI)?
+
+**Parameters.** Draw ($n$, $s$) for each group so that the two values of $s/\sqrt{n}$ differ by at least 20%. In half of the versions, the group with more observations has the larger SE.
+
+**Options (fixed):** Group A · Group B · They are equal · It cannot be told without the means
+
+**Worked example.** A: $n = 400$, $s = 40$, so SE $= 2.0$. B: $n = 100$, $s = 30$, so SE $= 3.0$. Answer: **Group B**.
+
+**Feedback.** Compare $s/\sqrt{n}$, not the sample sizes alone: a larger sample can still have a larger SE if the variable is much more spread out.
+
+### 05.20.Hard: 95% CI of a proportion {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S30, Bk 5.A6
+
+**Template.** On $k$ of $n$ days, a portfolio lost more than *[threshold]* of its value. Assuming independence across days, compute the *[lower | upper]* bound of the 95% CI of the proportion of such days, in percent (use $\pm 2$ SE). Round to two decimals.
+
+**Parameters.** $n \in [500, 5000]$; the proportion $p = k/n$ between 0.5% and 10%.
+
+**Answer.**
+
+- $Std = \sqrt{p(1-p)}$ (the standard deviation of a 0/1 variable)
+- $SE = Std/\sqrt{n}$
+- bounds: $100(p \mp 2\,SE)$
+
+**Worked example.** 13 of 2519 days: $p = 0.5\%$, $Std = 0.07$, $SE = 0.14\%$; CI $[0.22\%, 0.78\%]$.
+
+**Feedback.** A proportion is the average of a binary variable, so the SE formula for an average applies. The standard deviation of a 0/1 variable is $\sqrt{p(1-p)}$.
+
+\newpage
+
+## E. External validity and Big Data
+
+### 05.21.Easy: External validity {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ3, S8, S32
+
+**Question:** Which statement about external validity is correct?
+
+**Correct statements**
+
+- External validity is high when the general pattern our data represents is the same as the one behind the situation we care about.
+- External validity is low when the two general patterns are very different.
+- With low external validity, the CI understates the true uncertainty.
+- Assessing external validity requires knowledge about the situations, not statistical methods alone.
+
+**Distractors**
+
+- External validity is high whenever the sample is large.
+- External validity is measured by the width of the CI.
+- External validity is about whether the data was cleaned correctly.
+- Low external validity makes the CI too wide.
+- External validity can be quantified exactly with the bootstrap.
+
+**Feedback.** External validity compares the general pattern the data represents with the one we care about. It is a continuum from high to low, and it is assessed by thinking and knowledge, not by statistical formulas.
+
+### 05.22.Medium: Which situation has higher external validity? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ3, PQ10
+
+**Template.** *[Data]*. For which situation would results from this data have higher external validity?
+
+**Options.** The two situations below, in random order, plus "Both equally" and "External validity cannot be compared at all". The correct answer is always situation 1.
+
+**Scenario pool**
+
+| Data | Situation 1 (higher) | Situation 2 (lower) |
+|:---|:---|:---|
+| Age differences in analysts' earnings, random sample in your country last year | Analysts in your country next year | Analysts in a very different country five years from now |
+| Management quality and exporting in medium-income countries | Firms in another medium-income country | Firms in a very low-income country |
+| A working-from-home experiment with call-centre staff in China | Call-centre staff at a similar Chinese firm | Programmers at an IT company in another country |
+| Rainfall and crop yields in a region over 20 years | The same region next year | A region with a very different climate |
+| Daily S&P500 returns, 2006–2016 | Next year, if markets work as in the data | A year with a kind of crisis never seen in the data |
+| Online–offline prices at large US retailers, 2015–2016 | The same retailers a year later | Small retailers in another country |
+
+**Feedback.** External validity is higher the more similar the situation we care about is to what the data represents: in time, in space, and in the kind of subjects.
+
+### 05.23.Medium: Time, space or subgroups? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ14, S33
+
+**Template.** *[Scenario]*. Which kind of stability is the main challenge to external validity here?
+
+**Options (fixed):** Stability in time · Stability in space · Stability across subgroups
+
+**Scenario pool (correct answer in brackets)**
+
+1. Data from 2006–2016 is used for next year. [Time]
+2. A 2015 survey is used to design a policy for 2030. [Time]
+3. Shopping data from before a major shock is used to plan for the years after it. [Time]
+4. Data that includes the 2008 crisis but not the 2000 crash is used for future crashes. [Time]
+5. Results on Mexican firms are used for firms in Germany. [Space]
+6. A study of one city is used for another city with very different transport. [Space]
+7. Gender earnings gaps in one country are applied to another. [Space]
+8. Results for US retailers are applied to retailers in India. [Space]
+9. An experiment on call-centre employees is applied to programmers. [Subgroups]
+10. Patterns among 25–30-year-olds are applied to people over 60. [Subgroups]
+11. Results for large firms are applied to small firms. [Subgroups]
+12. A study of one occupation is applied to all occupations. [Subgroups]
+
+**Feedback.** The general pattern we care about may differ from the one in the data because of time (data is from the past), space (another country or region) or subgroups (other kinds of people or firms).
+
+### 05.24.Medium: Statements about external validity {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S32, Bk 5.8
+
+**Question:** Which statements about external validity are correct?
+
+**Correct statements**
+
+- It is as important as statistical inference.
+- It is not a statistical question; it requires knowledge about the situations.
+- Benchmarking can help assess it, but cannot fully establish it.
+- With low external validity, the true uncertainty is larger than the CI suggests.
+- Its extra uncertainty is usually described in qualitative terms.
+
+**Distractors**
+
+- It can be quantified exactly with standard errors.
+- It improves automatically when the dataset is larger.
+- With low external validity, the CI is too wide.
+- It matters only for time series data.
+- Random sampling of the data guarantees high external validity for any situation.
+
+**Feedback.** No statistical method measures external validity directly. We describe it qualitatively, and with low external validity we should treat the CI as too narrow.
+
+### 05.25.Medium: Big Data, inference and external validity {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S36, Bk 5.9
+
+**Question:** Which statement about Big Data with very many observations is correct?
+
+**Correct statements**
+
+- With very many observations, CIs are very narrow, so statistical inference matters little.
+- Big Data does not change the need to assess external validity.
+- A smaller representative dataset may be better than a huge non-representative one.
+
+**Distractors**
+
+- With Big Data, external validity is automatically high.
+- With Big Data, CIs become wider.
+- With Big Data, the estimate always equals the value in the situation we care about.
+- Many observations make a non-representative sample representative.
+- Big Data removes the need to define the general pattern we care about.
+
+**Feedback.** Root-n convergence makes CIs tiny in Big Data, but external validity does not depend on the number of observations: many observations that poorly represent what we care about remain a problem.
+
+### 05.26.Medium: Large losses on the S&P500 {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S10–12, S30, S34
+
+**Setting (shown in every version).**
+
+- Daily returns on the S&P500 between August 2006 and August 2016: 2519 days.
+- On 13 days (0.5%) the index lost more than 5%; the largest daily loss was 9%.
+- The standard error is 0.14 percentage points, so the 95% CI is [0.22%, 0.78%].
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- In the general pattern behind these 11 years, we can be 95% confident that the chance of a 5%+ daily loss is between about 0.2% and 0.8%.
+- The data cannot tell the likelihood of a 20% daily loss, since the largest loss in it is 9%.
+- Because the period includes the 2008 crisis but not the 2000–2001 crash, the CI is likely too narrow for next year.
+- The proportion of large-loss days is the average of a binary variable, so the SE formula and the bootstrap apply.
+
+**Distractors**
+
+- There will be exactly 13 such days next year.
+- The chance of a 5%+ loss next year is certainly below 0.78%.
+- The CI is too wide, because 2519 days is a very large sample.
+- The data shows that daily losses above 10% are impossible.
+- The proportion cannot have a standard error, because it is not an average.
+
+**Feedback.** The CI captures statistical uncertainty about the general pattern of the past 11 years. Whether next year follows that pattern is uncertain, so sound decisions should allow for higher loss probabilities than the CI's upper end.
+
+### 05.27.Hard: LLN vs CLT {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** Bk 5.U1
+
+**Question variants:** What does (a) the **law of large numbers**, (b) the **central limit theorem** tell us?
+
+**Law of large numbers** (correct in a)
+
+- In large samples, the sample average is very likely to be very close to the true mean.
+- As the sample grows, the sample average gets as close to the expected value as we want, with probability as high as we want.
+
+**Central limit theorem** (correct in b)
+
+- In large samples, the sample average is approximately normally distributed around the true mean.
+- The variance of the sample average is approximately the variance of the variable divided by $n$.
+
+**Always wrong**
+
+- The variable itself becomes normally distributed in large samples.
+- The sample average equals the true mean in any sample of 30 or more observations.
+- Both theorems require the variable to be normally distributed.
+
+**Rule.** Draw 1 statement of the asked theorem, then 3 from the other theorem and the always-wrong list.
+
+**Feedback.** The LLN says the average gets close to the truth; the CLT says how close, by giving its approximately normal distribution with variance $Var[x]/n$, whatever the distribution of x.
+
+### 05.28.Easy: Generative AI and generalization {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S45
+
+**Question:** Which statements about using generative AI for generalizing from data are correct?
+
+**Correct statements**
+
+- It can explain the concepts again, e.g. what affects the SE and the CI.
+- It can calculate SEs and CIs with data.
+- It can suggest threats to external validity and examples of what may go wrong.
+- Its output needs review.
+
+**Distractors**
+
+- It can quantify the uncertainty from low external validity exactly.
+- Its calculations need no checking.
+- It knows the general pattern your data represents without being told.
+- It removes the need for statistical inference.
+
+**Feedback.** Generative AI helps explain, calculate and brainstorm threats to external validity. The analyst still checks its work and judges external validity.
+
+### 05.29.Medium: Sample size needed to shrink the SE {-}
+
+**Type:** NUM (tolerance 0) · **Pattern:** C · **Source:** Bk 5.3, Bk 5.7
+
+**Template.** With $n_1$ observations, the SE of an average is $SE_1$. How many observations would make the SE $k$ times smaller, with the variable's spread unchanged?
+
+**Parameters.** $n_1 \in \{100, 200, 250, 500, 1000\}$; $k \in \{2, 3, 4\}$.
+
+**Answer.** $k^2 n_1$.
+
+**Worked example.** $n_1 = 1000$, $k = 2$: **4000** observations.
+
+**Feedback.** Since $SE = Std/\sqrt{n}$, making the SE $k$ times smaller needs $k^2$ times as many observations. The trap is to multiply $n$ by $k$.

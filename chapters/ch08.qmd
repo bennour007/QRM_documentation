@@ -1,0 +1,958 @@
+# Complicated Patterns and Messy Data
+
+## Summary
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source |
+|:---|:---|:---|:---|:---|:---|:---|
+| 08.01 | Easy | SC | A | 30 | When the shape of the pattern matters | S5, Bk 8.1 |
+| 08.02 | Medium | SC | B | 12 | Does the shape matter for this goal? | S5, S46, Bk 8.1, Bk 8.8 |
+| 08.03 | Easy | SC | A | 30 | When and why to take logs | PQ1, S13, S16, Bk 8.2 |
+| 08.04 | Medium | NUM | C | many | Log differences vs exact percent differences | S9–12, Bk 8.2, Bk 8.U1 |
+| 08.05 | Medium | SC | A | 40 | How good is the log approximation? | S11–12, Bk 8.2 |
+| 08.06 | Medium | MC | A | 200 | Features of the log transformation | S8, Bk 8.2 |
+| 08.07 | Medium | SC | A | 40 | Logs with zero or negative values | S17, Bk 8.3, Bk 8.A1 |
+| 08.08 | Medium | SC | C | many | Interpret a log–log slope | PQ2, S14, Bk 8.4 |
+| 08.09 | Medium | SC | C | many | Interpret a log–level slope | PQ3, S14, Bk 8.4 |
+| 08.10 | Medium | SC | C | many | Interpret a level–log slope | PQ4, S14, Bk 8.4 |
+| 08.11 | Hard | SC | C | many | Which regression supports this sentence? | PQ2–PQ4, S23, Bk 8.A1 |
+| 08.12 | Medium | SC | A | 30 | Intercepts in regressions with logs | S14, Bk 8.4, Bk 8.A1 |
+| 08.13 | Medium | NUM | C | many | Quantify a 10% or one-unit difference | S15, S23, S41, Bk 8.4 |
+| 08.14 | Medium | SC | A | 40 | Case study: four hotel price regressions | S18–25, Bk 8.A1 |
+| 08.15 | Easy | SC | A | 30 | Per capita measures and ratios | S35, Bk 8.5 |
+| 08.16 | Medium | SC | A | 40 | Case study: life expectancy and log GDP per capita | S36–42, Bk 8.B1 |
+| 08.17 | Medium | SC | A | 30 | What a piecewise linear spline can capture | PQ5, S31, Bk 8.6 |
+| 08.18 | Easy | SC | A | 40 | Piecewise linear spline basics | S26–27, S30–31, Bk 8.6 |
+| 08.19 | Medium | SC | C | many | Interpret spline slopes | PQ6, S28, Bk 8.6 |
+| 08.20 | Hard | NUM | C | many | Predicted value from a spline | S28–29, Bk 8.6 |
+| 08.21 | Easy | SC | A | 40 | Quadratic regression basics | S33–34, Bk 8.7 |
+| 08.22 | Medium | NUM | C | many | Slope of a quadratic at a given x | PQ7, S34, Bk 8.7 |
+| 08.23 | Hard | NUM | C | many | Turning point of a quadratic | PQ7, Bk 8.7, Bk 8.B2 |
+| 08.24 | Hard | SC | A | 20 | Spline vs quadratic on the same data | PQ8, S31, S33, Bk 8.7 |
+| 08.25 | Medium | SC | A | 40 | Case study: spline and quadratic for life expectancy | S43–45, Bk 8.B2 |
+| 08.26 | Medium | MC | A | 200 | Choosing a functional form; robustness checks | S46–47, Bk 8.8 |
+| 08.27 | Easy | SC | A | 30 | Extreme values vs influential observations | S50–51, Bk 8.9 |
+| 08.28 | Medium | SC | A | 30 | Should extreme values be discarded? | PQ9, S52, Bk 8.9 |
+| 08.29 | Medium | SC | B | 12 | Drop or keep these observations? | S52, Bk 8.9 |
+| 08.30 | Easy | SC | A | 40 | Classical measurement error | S54, S63, Bk 8.11 |
+| 08.31 | Medium | SC | B | 14 | Classical measurement error or not? | PQ10, PQ11, S54, S65, Bk 8.11–8.12 |
+| 08.32 | Hard | SC | B | 12 | Classical error in y vs in x: effect on the slope | PQ12, PQ13, PQ15, S55, S67 |
+| 08.33 | Medium | NUM | C | many | Size of the attenuation bias | S59–60, S63, Bk 8.11, Bk 8.U2 |
+| 08.34 | Medium | SC | A | 40 | Measurement error: fit and intercept | S57, S61–62, Bk 8.11 |
+| 08.35 | Medium | SC | A | 40 | Case study: hotel ratings and measurement error | S68–72, Bk 8.C1 |
+| 08.36 | Easy | SC | A | 40 | Latent and proxy variables, non-classical error | S65–66, Bk 8.10, Bk 8.12 |
+| 08.37 | Medium | SC | A | 40 | Interpret weighted and unweighted slopes | PQ14, S73, Bk 8.13 |
+| 08.38 | Medium | SC | B | 10 | Should the regression use size weights? | S73, Bk 8.13 |
+| 08.39 | Medium | SC | A | 30 | Case study: weighting by population | S74, Bk 8.B3 |
+
+: Chapter 8 questions. 8 Easy, 26 Medium, 5 Hard; 31 SC, 2 MC, 6 NUM. Vers. = number of distinct versions the pool can generate ("many" = generated numbers). {tbl-colwidths="[7,8,6,5,6,48,20]"}
+
+\newpage
+
+## A. When the shape matters
+
+### 08.01.Easy: When the shape of the pattern matters {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S5, Bk 8.1
+
+**Question:** When should a regression capture the nonlinear shape of the association between y and x?
+
+**Correct statements**
+
+- When the goal is prediction or the analysis of residuals.
+- When we want to learn how the association differs across values of x, beyond its average.
+- When we care only about the average association, but the linear regression approximates it badly, for example because of strong skewness or extreme values.
+
+**Distractors**
+
+- Whenever the scatterplot is not perfectly linear, even if we care only about the average association and the line approximates it well.
+- Never: a linear regression always captures what matters.
+- Only when the data has fewer than 30 observations.
+- Only when the explanatory variable is binary.
+- Mainly when the goal is causal analysis.
+
+**Feedback.** How closely to approximate a nonlinear pattern is a choice guided by the goal. Nonlinear shapes matter for prediction, residuals and how associations vary. They can be ignored if we want the average association and the line approximates it well.
+
+### 08.02.Medium: Does the shape matter for this goal? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S5, S46, Bk 8.1, Bk 8.8
+
+**Template.** *[Goal]*. Does it matter to capture the nonlinear shape of the pattern?
+
+**Options (fixed):** Yes · No
+
+**Scenario pool (correct answer in brackets)**
+
+1. Predicting the price of hotels not in the data from their distance. [Yes]
+2. Finding hotels that are underpriced for their distance, using residuals. [Yes]
+3. Identifying countries with unusually long lives for their income. [Yes]
+4. Learning whether the price–distance association is stronger close to the center than further away. [Yes]
+5. Learning the average association, when y is very skewed and the line is pulled by a few extreme values. [Yes]
+6. Learning how the wage–age pattern differs between young and old workers. [Yes]
+7. Forecasting next month's sales from advertising spending. [Yes]
+8. Learning the average association, when the line approximates it well. [No]
+9. Summarizing in one number how sales differ with advertising, when the line captures the average pattern well. [No]
+10. Reporting the sign of the average association, when the line approximates it well. [No]
+11. Describing the average association between hours studied and test scores, when the lowess curve is close to a line. [No]
+12. Reporting the average price difference per mile, when the scatterplot is roughly linear. [No]
+
+**Feedback.** Prediction, residuals and differences across values of x need the shape. An average association that the line approximates well does not.
+
+\newpage
+
+## B. Logs
+
+### 08.03.Easy: When and why to take logs {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ1, S13, S16, Bk 8.2
+
+**Question:** When and why may it make sense to take the natural log of a variable in a regression?
+
+**Correct statements**
+
+- When comparisons make more sense in relative terms, as for prices, incomes, sales or size.
+- When the variable is skewed with a long right tail: its log is closer to normal, which helps linear regression approximate the average slope.
+- When the variable is likely affected in multiplicative rather than additive ways.
+
+**Distractors**
+
+- When the variable has many zero or negative values.
+- When the variable is likely affected in additive ways.
+- Only in time series data, where there is a natural base for comparison.
+- To make a symmetric distribution skewed.
+- To make the regression nonlinear in its coefficients.
+
+**Feedback.** There are two reasons, usually aligned. The substantive one: relative differences are unit-free, more stable and closer to how decision makers think. The statistical one: logs of right-skewed variables are closer to normal.
+
+### 08.04.Medium: Log differences vs exact percent differences {-}
+
+**Type:** NUM · **Pattern:** C · **Source:** S9–12, Bk 8.2, Bk 8.U1
+
+**Template (two variants)**
+
+- (a) $\ln x_2 - \ln x_1 = d$. By exactly what percent is $x_2$ larger than $x_1$? Round to one decimal (tolerance 0.1).
+- (b) $x_2$ is $D$% larger than $x_1$. What is $\ln x_2 - \ln x_1$ exactly? Round to three decimals (tolerance 0.001).
+
+**Parameters.** $d \in \{-1, -0.7, -0.5, -0.3, -0.1, 0.1, 0.3, 0.5, 0.7, 1\}$; $D \in \{-50, -30, -10, 10, 30, 50, 100\}$.
+
+**Answers.** (a) $100(e^d - 1)$; (b) $\ln(1 + D/100)$.
+
+**Worked examples.** (a) $d = 1$: **171.8**; $d = -1$: **$-63.2$**. (b) $D = 10$: **0.095**.
+
+**Feedback.** The exact relation is $x_2/x_1 = e^{d}$. For small differences $d$ is close to the relative difference; for large ones it is not, which is why the book speaks of "log points" there.
+
+### 08.05.Medium: How good is the log approximation? {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S11–12, Bk 8.2
+
+**Question:** Which statement about log differences as approximations of percent differences is correct?
+
+**Correct statements**
+
+- For differences of about 30% or less, the log difference is close to the relative difference.
+- For large positive differences, the log difference is smaller than the relative difference: a log difference of 1 corresponds to about +170%.
+- For large negative differences, the log difference is larger in absolute value: a log difference of $-1$ corresponds to about $-63$%.
+- A log difference of 0.1 is 10 log points, which corresponds to about a 10% difference.
+
+**Distractors**
+
+- The approximation is exact for differences of any size.
+- A log difference of 1 corresponds to a 100% difference.
+- The approximation works well only for differences above 50%.
+- For large negative differences, the log difference is smaller in absolute value than the relative difference.
+- Log points and percent are the same for differences of any size.
+
+**Feedback.** $\ln(1 + d) \approx d$ only for small $d$. With large differences, compute the exact percent difference, or speak of log points.
+
+### 08.06.Medium: Features of the log transformation {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S8, Bk 8.2
+
+**Question:** Which statements about taking the natural log of a variable are correct?
+
+**Correct statements**
+
+- Log differences do not depend on the unit of measurement, as long as the units are multiples of each other (dollars, euros, thousand dollars).
+- Taking logs keeps the ordering of the observations.
+- The average of the log values is not equal to the log of the average value.
+- Logs can be taken of positive values only.
+- Logs make most sense for ratio variables.
+
+**Distractors**
+
+- A 10% difference is the same whether temperature is measured in Fahrenheit or in Celsius.
+- Taking logs changes the ordering of the observations.
+- The average of $\ln x$ equals $\ln \bar{x}$.
+- Taking logs makes right-skewed distributions even more skewed.
+- Logs can be taken of zero values.
+
+**Feedback.** The log is monotonic, so quantiles are preserved but averages are not: $\overline{\ln x} \neq \ln \bar{x}$. Units that differ by an additive constant (Celsius, Fahrenheit) do not give the same relative differences.
+
+### 08.07.Medium: Logs with zero or negative values {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S17, Bk 8.3, Bk 8.A1
+
+**Question:** A variable we would like to take the log of has some zero or negative values. Which statement is correct?
+
+**Correct statements**
+
+- If the zeros come from rounding, replace them with a plausible small value, as the book does for a hotel with a rounded distance of 0 (replaced by 0.05).
+- If x is zero for a non-negligible minority, add a binary variable for $x = 0$, set $\ln x$ to zero for those observations, and include both in the regression.
+- If only a tiny share of observations has zeros, we may simply drop them.
+- If most observations are zero, whether the value is positive may be the key information, so a binary variable may be better.
+
+**Distractors**
+
+- The same fixes work for the y variable as for the x variable.
+- Negative values can be logged after taking their absolute value.
+- Setting $\ln x$ to zero for zero values, without a binary indicator, is good practice.
+- $\ln(x + 1)$ is a good solution in principle for any variable.
+- Observations with zeros should always be dropped, whatever their share.
+
+**Feedback.** The right fix depends on why values are non-positive, how common they are, and whether the variable is y or x. There is no one-size-fits-all tool.
+
+### 08.08.Medium: Interpret a log–log slope {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ2, S14, Bk 8.4
+
+**Template.** In a regression of $\ln$ *[y]* on $\ln$ *[x]*, using data on *[units]*, the slope is $\beta$. Which interpretation is correct?
+
+**Contexts (used in 08.08–08.11)**
+
+| Units | y (unit) | x (unit) |
+|:---|:---|:---|
+| hotels | price (dollars) | distance to the center (miles) |
+| countries | life expectancy (years) | GDP per capita (thousand dollars) |
+| stores | sales (thousand dollars) | advertising (thousand dollars) |
+| employees | hourly wage (dollars) | firm size (employees) |
+| apartments | price (dollars) | size (square meters) |
+
+**Parameters.** $\beta \in [-0.8, 0.8]$, two decimals, $\lvert\beta\rvert \ge 0.05$.
+
+**Options (4 forms, filled in; the same forms are used in 08.09 and 08.10)**
+
+- % per %: *[y]* is $\lvert\beta\rvert$% *[higher | lower]*, on average, for *[units]* with 1% higher *[x]*.
+- % per unit: *[y]* is $100\lvert\beta\rvert$% *[higher | lower]*, on average, for *[units]* with one *[x unit]* higher *[x]*.
+- unit per %: *[y]* is $\lvert\beta\rvert/100$ *[y units]* *[higher | lower]*, on average, for *[units]* with 1% higher *[x]*.
+- unit per unit: *[y]* is $\lvert\beta\rvert$ *[y units]* *[higher | lower]*, on average, for *[units]* with one *[x unit]* higher *[x]*.
+
+**Answer.** % per %.
+
+**Worked example.** $\beta = 0.5$: "y is 0.5% higher, on average, for observations with 1% higher x."
+
+**Feedback.** With logs on both sides, the slope compares percent differences: an elasticity. The other forms belong to the other three specifications.
+
+### 08.09.Medium: Interpret a log–level slope {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ3, S14, Bk 8.4
+
+**Template.** In a regression of $\ln$ *[y]* on *[x]*, using data on *[units]*, the slope is $\beta$. Which interpretation is correct?
+
+**Parameters.** Contexts as in 08.08; $\beta \in [-0.2, 0.2]$, two decimals, non-zero.
+
+**Options.** The 4 forms of 08.08. **Answer:** % per unit.
+
+**Worked example.** $\beta = 0.2$: "y is 20% higher, on average, for observations with one unit higher x."
+
+**Feedback.** In a log–level regression, $\ln y$ is $\beta$ higher per unit of x, so y is about $100\beta$% higher. The approximation is good for $\lvert\beta\rvert$ up to about 0.3.
+
+### 08.10.Medium: Interpret a level–log slope {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ4, S14, Bk 8.4
+
+**Template.** In a regression of *[y]* on $\ln$ *[x]*, using data on *[units]*, the slope is $\beta$. Which interpretation is correct?
+
+**Parameters.** Contexts as in 08.08; $\beta \in [-30, 30]$, integer, non-zero.
+
+**Options.** The 4 forms of 08.08. **Answer:** unit per %.
+
+**Worked example.** $\beta = 5$: "y is 0.05 units higher, on average, for observations with 1% higher x."
+
+**Feedback.** A 1% higher x is a 0.01 higher $\ln x$, so y is $\beta/100$ units higher. Comparisons of 10% differences ($\beta/10$) are often easier to communicate.
+
+### 08.11.Hard: Which regression supports this sentence? {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ2–PQ4, S23, Bk 8.A1
+
+**Template.** An analyst writes: "*[sentence]*". Which regression, with which slope, supports this sentence?
+
+**Parameters.** Draw a context from 08.08, a specification (log–log, log–level, level–log, level–level) and a slope; write the sentence with the interpretation of that specification. For log–log and level–log sentences, use a 10% difference in x.
+
+**Options.** The correct specification and slope, plus the other three specifications, each with the slope a student would get by misreading the sentence: the number in the sentence, scaled by 10 or by 1/100 as needed to fit that specification.
+
+**Worked example.** "Hotels that are 10% farther from the center are 2.5 dollars cheaper, on average."
+
+- **price on ln(distance), slope $-25$** (correct)
+- ln(price) on ln(distance), slope $-0.25$
+- ln(price) on distance, slope $-0.025$
+- price on distance, slope $-2.5$
+
+**Feedback.** Percent in y means $\ln y$; percent in x means $\ln x$. Then rescale: a 10% difference in x is 0.1 in $\ln x$, so 2.5 dollars per 10% means a slope of $-25$.
+
+### 08.12.Medium: Intercepts in regressions with logs {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S14, Bk 8.4, Bk 8.A1
+
+**Question:** Which statement about intercepts in regressions with log variables is correct?
+
+**Correct statements**
+
+- In a log–level or log–log regression, the intercept is average $\ln y$ when x (or $\ln x$) is zero, which is rarely meaningful.
+- In a level–log regression, the intercept is average y for observations with $x = 1$, since $\ln 1 = 0$.
+- In the hotel level–log regression, an intercept of 112 means that hotels 1 mile from the center cost 112 dollars on average.
+
+**Distractors**
+
+- In a level–log regression, the intercept is average y when x is zero.
+- In a log–level regression, the intercept is the average percent value of y.
+- In a log–log regression, the intercept is an elasticity.
+- In the hotel level–log regression, 112 dollars is the average price of hotels right in the center.
+- The intercept of any regression with logs is average y in the data.
+
+**Feedback.** The intercept is the value of the left-hand-side variable where the right-hand-side variable is zero. With $\ln x$, that happens at $x = 1$; with $\ln y$ on the left, the intercept is in log units.
+
+### 08.13.Medium: Quantify a 10% or one-unit difference {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S15, S23, S41, Bk 8.4
+
+**Template (three variants).** Using the usual log approximation, round to two decimals:
+
+- (a) Log–level slope $\beta$. By how many percent is y higher, on average, for observations with $\Delta$ units higher x?
+- (b) Level–log slope $\beta$. By how many units is y higher, on average, for observations with 10% higher x?
+- (c) Log–log slope $\beta$. By how many percent is y higher, on average, for observations with 10% higher x?
+
+**Parameters.** (a) $\beta \in [-0.15, 0.15]$, $\Delta \in \{1, 2\}$, with $\lvert 100\beta\Delta \rvert \le 30$; (b) $\beta \in [-30, 30]$; (c) $\beta \in [-0.8, 0.8]$. A negative answer means lower.
+
+**Answers.** (a) $100\beta\Delta$; (b) $\beta/10$; (c) $10\beta$.
+
+**Worked examples.**
+
+- (b) Life expectancy on ln GDP per capita, $\beta = 5.3$: **0.53** years.
+- (c) Hotel log–log, $\beta = -0.225$: **$-2.25$**%.
+
+**Feedback.** Translate the difference in x into log units (10% is about 0.1), multiply by the slope, and express the result in the units of y (percent if y is in logs).
+
+### 08.14.Medium: Case study: four hotel price regressions {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S18–25, Bk 8.A1
+
+**Setting (shown in every version).** 207 Vienna hotels; prices in dollars, distance in miles.
+
+| | (1) price | (2) ln(price) | (3) price | (4) ln(price) |
+|:---|:---|:---|:---|:---|
+| Distance | $-14.41$ | $-0.13$ | | |
+| ln(distance) | | | $-24.77$ | $-0.22$ |
+| Constant | 132.02 | 4.84 | 112.42 | 4.66 |
+| R-squared | 0.157 | 0.205 | 0.280 | 0.334 |
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- In regression (2), hotels 1 mile farther from the center are about 13% cheaper, on average.
+- Comparing the R-squared of (1) and (2) is unfair, because their dependent variables differ.
+- The book prefers (2): log price because price is skewed, and distance in level because travel time and cost grow with distance in miles.
+- In regression (4), hotels 10% farther from the center are about 2.2% cheaper, on average.
+
+**Distractors**
+
+- Regression (4) is the best because it has the highest R-squared.
+- In regression (2), hotels 1 mile farther away are 0.13 dollars cheaper, on average.
+- In regression (3), hotels right at the center cost 112 dollars, on average.
+- In regression (1), hotels 10% farther away are 14 dollars cheaper, on average.
+- Taking the log of price removed the cluster of large negative residuals around 1 mile.
+
+**Feedback.** R-squared compares fit only for the same y. The choice combines the distribution of the variables with the interpretation that serves the question. The log–level line still misses the steeper decline near the center.
+
+\newpage
+
+## C. Ratios and per capita measures
+
+### 08.15.Easy: Per capita measures and ratios {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S35, Bk 8.5
+
+**Question:** Which statement about per capita measures is correct?
+
+**Correct statements**
+
+- Totals mix size into the association: large countries have both more GDP and more emissions.
+- Per capita measures divide totals by population; other ratios divide by area, GDP or labor force.
+- The log of a ratio equals the difference of the two logs, but it is usually treated as a single variable.
+
+**Distractors**
+
+- Totals are better than per capita measures, because they vary more.
+- $\ln(GDP/Pop) = \ln GDP / \ln Pop$.
+- Per capita measures cannot be logged.
+- Per capita measures are needed only for skewed variables.
+- With totals, a strong association shows a substantive link between the two variables.
+
+**Feedback.** Even with no substantive link, totals of two sum-like variables are positively associated through size (China is large, Singapore is small). Dividing by population removes that.
+
+### 08.16.Medium: Case study: life expectancy and log GDP per capita {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S36–42, Bk 8.B1
+
+**Setting (shown in every version).**
+
+- 182 countries in 2017; GDP per capita has a mean of 19 and a median of 12 thousand dollars.
+- Life expectancy regressed on GDP per capita: R-squared 0.44.
+- On ln GDP per capita: slope 5.3, R-squared 0.68.
+- On ln total GDP: R-squared 0.14.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- With ln GDP per capita the pattern is close to linear and the fit is better; comparing 0.44 and 0.68 is fair because y is the same.
+- Countries with 10% higher GDP per capita have about half a year higher life expectancy, on average.
+- The regression on ln total GDP is misleading: it mixes the association with average income and the association with country size.
+- Countries far below the regression line have shorter lives than expected for their income.
+
+**Distractors**
+
+- Countries with 1% higher GDP per capita have 5.3 years higher life expectancy, on average.
+- The R-squared values of the level and the log GDP per capita regressions cannot be compared.
+- The regression on ln total GDP fits the scatterplot reasonably, so it answers the question as well.
+- Logs cannot be used here, because some countries have ln GDP per capita below zero.
+- With ln GDP per capita on the right-hand side, the slope shows life expectancy in percent.
+
+**Feedback.** GDP was transformed twice: per capita to remove size, and logs to deal with skewness. Since the regression is level–log, a 10% difference in GDP per capita goes with $5.3/10 = 0.53$ years.
+
+\newpage
+
+## D. Splines and polynomials
+
+### 08.17.Medium: What a piecewise linear spline can capture {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ5, S31, Bk 8.6
+
+**Question:** What kind of pattern can a regression with a piecewise linear spline with one knot capture?
+
+**Correct statements**
+
+- A pattern whose slope differs between two ranges of x, such as steeper at low x and flatter at high x.
+- A non-monotonic pattern, such as a positive slope below the knot and a negative slope above it.
+- For example, life expectancy rising with ln GDP per capita up to 50 thousand dollars, and flat above it.
+
+**Distractors**
+
+- Only patterns that are exactly linear.
+- A jump in average y at the knot, with the same slope on both sides.
+- Patterns in which the two line segments are not connected.
+- Only U-shaped patterns that are symmetric around the knot.
+- Any pattern, without the analyst choosing where the knot is.
+
+**Feedback.** A spline is a set of connected line segments with possibly different slopes. The analyst chooses the knot; the data decides the slopes.
+
+### 08.18.Easy: Piecewise linear spline basics {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S26–27, S30–31, Bk 8.6
+
+**Question:** Which statement about piecewise linear splines is correct?
+
+**Correct statements**
+
+- A piecewise linear spline consists of connected line segments, each for an interval of x.
+- With $m$ line segments, there are $m - 1$ knots.
+- The analyst chooses the number and place of the knots; the regression estimates the slopes.
+- A spline regression is estimated as a linear regression, since it is linear in its coefficients.
+
+**Distractors**
+
+- A spline is the same as separate linear regressions for each range of x.
+- With $m$ line segments, there are $m$ knots.
+- The data determines where the knots are.
+- A spline regression cannot be estimated by OLS.
+- A spline forces the slope to be the same in each segment.
+
+**Feedback.** Separate regressions give unconnected segments; a spline connects them at the knots. Choose knots where a non-parametric regression suggests the shape changes, with enough observations in each segment.
+
+### 08.19.Medium: Interpret spline slopes {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ6, S28, Bk 8.6
+
+**Template.** A regression of y on x uses a piecewise linear spline with a knot at $k$. Each segment's slope is reported, as in the book: $\beta_1$ below the knot and $\beta_2$ above it. Which interpretation is correct?
+
+**Parameters.** $k \in \{2, 5, 10, 20, 50\}$; $\beta_1, \beta_2$ one-decimal or integer values, different from each other; negative in some versions.
+
+**Options (4 forms, filled in)**
+
+- Correct: Among observations with x below $k$, y is $\beta_1$ higher on average per one unit higher x; among those above $k$, it is $\beta_2$ higher per unit.
+- Cumulative: Among observations with x above $k$, y is $\beta_1 + \beta_2$ higher on average per one unit higher x.
+- Difference: Above $k$, the slope is $\beta_2$ steeper than below $k$.
+- Levels: Average y is $\beta_1$ for observations below $k$ and $\beta_2$ for those above.
+
+**Worked example.** $k = 5$, $\beta_1 = 2$, $\beta_2 = 1$: "Below 5, y is 2 units higher per unit of x; above 5, it is 1 unit higher."
+
+**Feedback.** Each segment has its own slope, interpreted like a simple regression slope within its range. Some software instead reports slope differences from a reference segment: check which presentation the output uses.
+
+### 08.20.Hard: Predicted value from a spline {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S28–29, Bk 8.6
+
+**Template.** A piecewise linear spline regression has knots at $k_1$ and $k_2$, intercept $\alpha_1$, and segment slopes $\beta_1$, $\beta_2$, $\beta_3$. What is the predicted value of y at $x_0$? Round to two decimals.
+
+**Parameters.** $0 < k_1 < k_2$, integers; $\alpha_1$ integer; slopes with one decimal; $x_0$ in any of the three segments, mostly in the second or third.
+
+**Answer.** Follow the connected segments from $x = 0$:
+
+- $x_0 \le k_1$: $\alpha_1 + \beta_1 x_0$
+- $k_1 < x_0 \le k_2$: $\alpha_1 + \beta_1 k_1 + \beta_2 (x_0 - k_1)$
+- $x_0 > k_2$: $\alpha_1 + \beta_1 k_1 + \beta_2 (k_2 - k_1) + \beta_3 (x_0 - k_2)$
+
+**Worked example (S29).** Knots 20 and 40, $\alpha_1 = 10$, slopes 0.2, 0.7, 0.0. At $x_0 = 30$: $10 + 4 + 7 =$ **21.00**. At $x_0 = 50$: $10 + 4 + 14 + 0 =$ **28.00**.
+
+**Feedback.** Segments are connected, so each segment starts where the previous one ends. The trap is applying the last slope to the whole distance from zero.
+
+### 08.21.Easy: Quadratic regression basics {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S33–34, Bk 8.7
+
+**Question:** In the regression $y^E = \alpha + \beta_1 x + \beta_2 x^2$, which statement is correct?
+
+**Correct statements**
+
+- $\alpha$ is average y when $x = 0$.
+- $\beta_1$ on its own has no meaningful interpretation.
+- $\beta_2 > 0$ means a U-shaped (convex) curve; $\beta_2 < 0$ means an inverted U-shaped (concave) curve.
+- The slope differs across values of x: it is $\beta_1 + 2\beta_2 x$.
+
+**Distractors**
+
+- $\beta_1$ is the slope of the curve at every value of x.
+- $\beta_2 > 0$ means an inverted U-shaped curve.
+- $\beta_2$ is the difference in average y per unit of $x^2$, which is easy to interpret.
+- The slope is $\beta_1 + \beta_2 x$.
+- A quadratic regression cannot be estimated by OLS.
+
+**Feedback.** A quadratic fits a parabola. Only the sign of $\beta_2$ is directly interpretable; the slope at a given x needs the derivative.
+
+### 08.22.Medium: Slope of a quadratic at a given x {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ7, S34, Bk 8.7
+
+**Template.** A quadratic regression has coefficients $\beta_1$ on x and $\beta_2$ on $x^2$. Comparing two observations at $x_0$ and $x_0 + 1$, by how much is y expected to differ, using the slope at $x_0$? Round to two decimals.
+
+**Parameters.** $\beta_1 \in [0.5, 10]$; $\beta_2 \in [-0.5, 0.5]$, non-zero; $x_0$ an integer in a realistic range.
+
+**Answer.** $\beta_1 + 2\beta_2 x_0$.
+
+**Worked examples.** $\beta_1 = 2$, $\beta_2 = -0.1$, $x_0 = 5$: **1.00**. Life expectancy: $\beta_1 = 6.3$, $\beta_2 = -0.22$, $x_0 = 3$: **4.98**.
+
+**Feedback.** The slope of a quadratic is $\beta_1 + 2\beta_2 x$, so it changes with x. The traps are forgetting the 2, or reporting $\beta_1$ as the slope.
+
+### 08.23.Hard: Turning point of a quadratic {-}
+
+**Type:** NUM (tolerance 0.1) · **Pattern:** C · **Source:** PQ7, Bk 8.7, Bk 8.B2
+
+**Template.** A quadratic regression of y on x has coefficients $\beta_1$ on x and $\beta_2$ on $x^2$. At what value of x does the slope become zero? Round to one decimal.
+
+**Parameters.** $\beta_1$ and $\beta_2$ of opposite signs, chosen so that the turning point is between 1 and 50.
+
+**Answer.** $x^* = -\beta_1/(2\beta_2)$.
+
+**Worked examples.** $\beta_1 = 2$, $\beta_2 = -0.1$: **10.0**; the relationship is positive below 10 and negative above. Life expectancy: $\beta_1 = 6.3$, $\beta_2 = -0.22$: **14.3** (in ln GDP per capita), far beyond the data.
+
+**Feedback.** Set the slope $\beta_1 + 2\beta_2 x$ to zero. Whether the turning point matters depends on whether it falls within the range of x in the data.
+
+### 08.24.Hard: Spline vs quadratic on the same data {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ8, S31, S33, Bk 8.7
+
+**Question:** A piecewise linear spline shows a steeper positive slope in the lower 90% of the range of x and a flatter, still positive slope in the top 10%. Which statement is correct?
+
+**Correct statements**
+
+- A quadratic on the same data would likely be concave: steeper at low x and flatter at high x.
+- The spline needs the analyst to choose the knot but lets the slopes differ freely; the quadratic needs no knot but forces the shape of a parabola.
+
+**Distractors**
+
+- A quadratic on the same data would be convex (U-shaped).
+- The quadratic would show a kink at the same place as the spline's knot.
+- The spline's coefficients are hard to interpret, while the quadratic's are easy.
+- The quadratic gives a single slope that applies at every value of x.
+- Both specifications are non-parametric regressions.
+
+**Feedback.** Splines have interpretable slopes but need knots. Polynomials let the data decide where the curve bends, but have a rigid shape and coefficients that are hard to interpret.
+
+### 08.25.Medium: Case study: spline and quadratic for life expectancy {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S43–45, Bk 8.B2
+
+**Setting (shown in every version).** Life expectancy on ln GDP per capita, 182 countries.
+
+- Linear: R-squared 0.68.
+- Spline with a knot at 50 thousand dollars: slopes 5.5 and $-0.3$; R-squared 0.69.
+- Quadratic: coefficients 6.3 and $-0.22$; R-squared 0.69.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- Above 50 thousand dollars, the spline suggests practically no association: a 10% difference in GDP per capita goes with 0.03 years.
+- The R-squared barely improves, since the spline fits better for only a few countries.
+- The quadratic is concave, but its turning point is far beyond the observed GDP levels, so the pattern is positive throughout the data.
+- The lists of countries with unusually long or short lives are similar across specifications.
+
+**Distractors**
+
+- The spline must fit worse than the single line, since it has a negative segment.
+- The quadratic shows that life expectancy falls with income for most countries.
+- The spline slope of $-0.3$ means life expectancy is 0.3 years lower per additional thousand dollars.
+- Since the R-squared improves only a little, the spline is wrong.
+- The R-squared values cannot be compared, because the dependent variables differ.
+
+**Feedback.** A spline nests the single line, so its fit cannot be worse. Here both nonlinear versions change little, so the residual-based conclusions are robust. The slope of $-0.3$ is per unit of ln GDP, not per thousand dollars.
+
+### 08.26.Medium: Choosing a functional form {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S46–47, Bk 8.8
+
+**Question:** Which statements about choosing a functional form are correct?
+
+**Correct statements**
+
+- The choice should be guided by the goal of the analysis.
+- Start by examining the scatterplot or a non-parametric regression such as lowess.
+- Simpler models are easier to interpret and tend to be more robust.
+- Robustness checks compare results across several reasonable specifications.
+- Statistics can help, but they never substitute for thinking about the question.
+
+**Distractors**
+
+- Always choose the specification with the highest R-squared.
+- Always choose the most flexible specification.
+- A robustness check means re-running the same regression on the same data.
+- Once a nonlinear specification is chosen, linear approximations are never useful.
+- R-squared can be compared across regressions with different dependent variables.
+
+**Feedback.** There is rarely a single best choice. Decide whether the shape matters for the goal, look at the data, try a few sensible specifications, and check whether the main conclusion changes.
+
+\newpage
+
+## E. Extreme values and influential observations
+
+### 08.27.Easy: Extreme values vs influential observations {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S50–51, Bk 8.9
+
+**Question:** Which statement about extreme values and influential observations is correct?
+
+**Correct statements**
+
+- Influential observations are those whose inclusion or exclusion changes the regression line.
+- Not all extreme values are influential observations.
+- The book avoids the term "outliers", as it suggests the observations do not belong in the analysis.
+
+**Distractors**
+
+- All extreme values are influential observations.
+- Influential observations are always errors.
+- Influential observations do not affect the slope.
+- An extreme value is any value above the mean.
+- Influential observations should always be dropped.
+
+**Feedback.** Extreme values are very small or very large values, separated from the rest. Only those that tilt the regression line matter for regression analysis.
+
+### 08.28.Medium: Should extreme values be discarded? {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ9, S52, Bk 8.9
+
+**Question:** Observations with extreme values are often called outliers and discarded before the analysis. Which statement is correct?
+
+**Correct statements**
+
+- This is not good practice: drop extreme values if they are errors; otherwise they belong to the distribution.
+- A better approach is to think about why they are extreme and what the question is, and to check whether results change when they are dropped.
+- Taking logs or ratios often makes extreme values no longer extreme, so they should not be dropped before transforming.
+
+**Distractors**
+
+- It is good practice: extreme values always distort results.
+- It is good practice, as long as observations are dropped based on the value of y.
+- It makes no difference, so it is harmless.
+- It is bad practice only because it reduces the sample size.
+- It is good practice, because it increases the R-squared.
+
+**Feedback.** Drop if error; keep if genuine. Restricting by x can be fine (the analysis then says nothing about such x values), but dropping by y "explains" variation in y without analysis. Be transparent and run robustness checks.
+
+### 08.29.Medium: Drop or keep these observations? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S52, Bk 8.9
+
+**Template.** *[Situation]*. Is it fine to drop these observations?
+
+**Options (fixed):** Fine to drop · Should be kept
+
+**Scenario pool (correct answer in brackets)**
+
+1. A hotel price of 10,000 dollars that turns out to be a typing error. [Fine to drop]
+2. A survey respondent recorded as 250 years old. [Fine to drop]
+3. A firm recorded with a negative number of employees. [Fine to drop]
+4. Hotels more than 8 miles from the center, because the question is about central hotels. [Fine to drop]
+5. Hotels with fewer than 3 stars, because the question is about 3- and 4-star hotels. [Fine to drop]
+6. A genuine luxury hotel price of 380 dollars. [Should be kept]
+7. Hotels with prices above 250 dollars, because they are far above the regression line. [Should be kept]
+8. Countries with very low life expectancy, because they pull the line down. [Should be kept]
+9. Luxembourg and Qatar in a regression on ln GDP per capita, because their GDP per capita is very high. [Should be kept]
+10. The few markets with large price differences in an analysis of prices and sales. [Should be kept]
+11. China and the USA, because their total GDP is extreme, before computing GDP per capita. [Should be kept]
+12. The countries with the largest residuals, to improve the fit. [Should be kept]
+
+**Feedback.** Errors go; genuine extreme values stay, especially if they carry informative variation. Restricting the range of x for the question is fine; dropping based on y or residuals is not.
+
+\newpage
+
+## F. Measurement error
+
+### 08.30.Easy: Classical measurement error {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S54, S63, Bk 8.11
+
+**Question:** Which statement about classical measurement error is correct?
+
+**Correct statements**
+
+- Classical measurement error is zero on average and independent of all other relevant variables, including the error-free variable.
+- With classical error in x, $Var[x] = Var[x^*] + Var[e]$.
+- The noise-to-signal ratio is $Var[e]/Var[x^*]$.
+- Classical error leaves the average of the variable unchanged.
+
+**Distractors**
+
+- Classical error is larger for larger error-free values.
+- Classical error reduces the variance of the measured variable.
+- The noise-to-signal ratio is $Var[x^*]/Var[e]$.
+- Classical error shifts the average of the variable.
+- Classical error arises only when we use latent variables.
+
+**Feedback.** Classical error is pure noise added to the true value: same mean, larger variance. Its importance is captured by the noise-to-signal ratio.
+
+### 08.31.Medium: Classical measurement error or not? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** PQ10, PQ11, S54, S65, Bk 8.11–8.12
+
+**Template.** *[Situation]*. Is this classical measurement error?
+
+**Options (fixed):** Classical · Not classical
+
+**Scenario pool (correct answer in brackets)**
+
+1. People give rough answers on commuting time; those with long commutes are no more likely to over- or understate than those with short ones. [Classical]
+2. Random typing mistakes when entering survey answers. [Classical]
+3. County unemployment rates estimated from small random survey samples. [Classical]
+4. Hotel average ratings computed from few, randomly arriving customers. [Classical]
+5. Party support estimated from small random polls in each county. [Classical]
+6. A scale that randomly adds or subtracts a few grams. [Classical]
+7. A sensor with random noise around the true temperature. [Classical]
+8. Heavy drinkers understate how much and how often they drink. [Not classical]
+9. Survey incomes that vary less than incomes in tax records. [Not classical]
+10. Customers give higher ratings to cheaper hotels of the same quality. [Not classical]
+11. Firms underreport sales to reduce taxes, more so the larger they are. [Not classical]
+12. People round their weight down, more so the heavier they are. [Not classical]
+13. Students overstate their study hours, more so the less they study. [Not classical]
+14. Respondents leave out some sources of income when reporting income. [Not classical]
+
+**Feedback.** Classical error averages zero and is unrelated to the true value and other variables. Systematic under- or over-reporting, or error related to the true value, is not classical.
+
+### 08.32.Hard: Classical error in y vs in x: effect on the slope {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ12, PQ13, PQ15, S55, S67
+
+**Template.** *[Regression]*. *[Variable]* is measured with classical error. Compared with an error-free measure, the slope is expected to be...
+
+**Options (fixed):** The same · Closer to zero · Further from zero · Of the opposite sign
+
+**Scenario pool (correct answer in brackets)**
+
+1. Commuting time regressed on education; commuting time is noisy. [The same]
+2. Log earnings regressed on commuting time; commuting time is noisy. [Closer to zero]
+3. Credit card debt regressed on log household income; income is noisy. [Closer to zero]
+4. County party support regressed on the unemployment rate; party support is noisy. [The same]
+5. County party support regressed on the unemployment rate; the unemployment rate is noisy. [Closer to zero]
+6. Log hotel price regressed on average rating; average rating is noisy. [Closer to zero]
+7. Average rating regressed on hotel price; average rating is noisy. [The same]
+8. Sales regressed on advertising; sales contain random recording errors. [The same]
+9. Sales regressed on advertising; advertising contains random recording errors. [Closer to zero]
+10. Wages regressed on a test score as a proxy for skills; the score has random noise. [Closer to zero]
+11. Test scores regressed on hours studied; test scores have random noise. [The same]
+12. Life expectancy regressed on ln GDP per capita; GDP is estimated with random noise. [Closer to zero]
+
+**Feedback.** Noise in y is not related to x, so it averages out: worse fit, same expected slope. Noise in x inflates $Var[x]$ in the denominator of the slope: attenuation bias, with the same sign but a smaller magnitude.
+
+### 08.33.Medium: Size of the attenuation bias {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S59–60, S63, Bk 8.11, Bk 8.U2
+
+**Template (two variants).** x is measured with classical error. Round to two decimals.
+
+- (a) The slope with an error-free x would be $\beta^*$; $Var[x^*] = V$ and $Var[e] = W$. What slope do we expect with the error-ridden x?
+- (b) The slope with an error-free x would be $\beta^*$, and the noise-to-signal ratio is $r$. What slope do we expect?
+
+**Parameters.** $\beta^* \in [-2, 2]$, non-zero; $V, W$ positive with $W/V \in [0.1, 1]$; $r \in \{0.1, 0.25, 0.5, 1\}$.
+
+**Answers.** (a) $\beta^* V/(V + W)$; (b) $\beta^*/(1 + r)$.
+
+**Worked example.** (b) $\beta^* = 0.55$, $r = 0.5$: **0.37**.
+
+**Feedback.** $\beta = \beta^* \, Var[x^*]/(Var[x^*] + Var[e])$: the factor is between 0 and 1, so the slope keeps its sign but shrinks. The larger the noise-to-signal ratio, the stronger the attenuation.
+
+### 08.34.Medium: Measurement error: fit and intercept {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S57, S61–62, Bk 8.11
+
+**Question:** Which statement about the consequences of classical measurement error is correct?
+
+**Correct statements**
+
+- Classical error in y makes the fit worse but leaves the expected slope unchanged.
+- With classical error in x, the slope is biased toward zero and the intercept is biased in the other direction.
+- With and without classical error in x, the regression line goes through the same point of average x and average y.
+- Measurement error almost always makes the fit of the regression worse.
+
+**Distractors**
+
+- Classical error in y makes the slope closer to zero.
+- Classical error in x makes the slope steeper.
+- Classical error in x leaves the intercept unchanged.
+- Measurement error improves the fit, because it adds variation.
+- Classical error in y changes the sign of the slope.
+
+**Feedback.** Regressions do not fit noise, so the R-squared falls. With error in x, the line pivots around $(\bar{x}, \bar{y})$: a flatter slope means the intercept moves the other way.
+
+### 08.35.Medium: Case study: hotel ratings and measurement error {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S68–72, Bk 8.C1
+
+**Setting (shown in every version).** Log hotel price is regressed on average customer rating, separately by the number of ratings behind the average.
+
+| Hotels | N | Std of average rating | Slope | Intercept |
+|:---|:---|:---|:---|:---|
+| fewer than 100 ratings | 77 | 0.42 | 0.35 | 3.14 |
+| more than 200 ratings | 72 | 0.26 | 0.55 | 2.39 |
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- The flatter slope among hotels with few ratings is what classical measurement error in ratings would produce.
+- The larger spread of ratings among hotels with few ratings is consistent with more noise.
+- If customers rate cheaper hotels higher for the same quality, that error is not classical.
+- To study the effect of ratings, one could drop hotels with fewer than a minimum number of ratings, trying several thresholds.
+
+**Distractors**
+
+- The steeper slope among hotels with many ratings shows that their ratings are noisier.
+- Averages from few customers have less noise, since fewer people can make mistakes.
+- Measurement error in ratings leaves the slope unchanged, since ratings are the x variable.
+- The higher intercept among hotels with few ratings shows that these hotels are more expensive.
+- Since average ratings are similar across the groups, there can be no measurement error.
+
+**Feedback.** Averages of few ratings are noisier (Chapter 5), so the noise-to-signal ratio is larger there: flatter slope, higher intercept. Ratings may also contain non-classical error, which is harder to assess.
+
+### 08.36.Easy: Latent and proxy variables, non-classical error {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S65–66, Bk 8.10, Bk 8.12
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- A latent variable is one we would like to analyze but is not in the data, such as skills or productivity.
+- A proxy variable is an observed variable used instead of a latent one, such as test scores for skills.
+- Most measurement errors in real data are not classical; survey incomes, for example, vary less than incomes in tax records.
+- Better measurement means high validity and high reliability.
+
+**Distractors**
+
+- A proxy variable measures the latent variable without error.
+- A latent variable is one with many missing values.
+- Measurement errors in real data are almost always classical.
+- Reliability means that the measured content is close to the intended content.
+- Non-classical errors always leave regression slopes unchanged.
+
+**Feedback.** Proxies are erroneous measures of latent concepts. Validity is about content (intended vs actual); reliability is about consistency (repeated measurement gives similar values).
+
+\newpage
+
+## G. Weights
+
+### 08.37.Medium: Interpret weighted and unweighted slopes {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** PQ14, S73, Bk 8.13
+
+**Setting (shown in every version).** In data on firms, the percent of employees leaving within a year is regressed on the average number of paid holidays. The slope is $-0.1$ without weights and $-0.2$ when weighted by the number of employees.
+
+**Question variants:** Interpret (a) the **unweighted** slope; (b) the **weighted** slope.
+
+**Unweighted** (correct in a)
+
+- Comparing firms, the share of employees leaving is 0.1 percentage points lower, on average, in firms with one more paid holiday.
+- Each firm counts equally, whatever its size.
+
+**Weighted** (correct in b)
+
+- Comparing employees, the share leaving their firm is 0.2 percentage points lower, on average, for those in firms with one more paid holiday.
+- Larger firms count more, in proportion to their number of employees.
+
+**Always wrong**
+
+- The weighted slope is wrong, since the unweighted slope is the true one.
+- The difference shows that paid holidays cause lower turnover.
+- Size weights are used only when firms were sampled with unequal probabilities.
+
+**Rule.** Draw 1 statement of the asked variant, then 3 from the other variant and the always-wrong list.
+
+**Feedback.** Without weights, the regression compares the aggregate units; with size weights, it approximates comparisons of the individuals within them. Here the difference suggests that the association is stronger in larger firms.
+
+### 08.38.Medium: Should the regression use size weights? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S73, Bk 8.13
+
+**Template.** Using aggregate data, the question is: *[question]*. Should the regression be weighted by the size of the units?
+
+**Options (fixed):** Yes: the question is about the individuals in the units · No: the question is about the units themselves
+
+**Scenario pool (correct answer in brackets)**
+
+1. How vaccination rates relate to the chance that people get a disease, using country data. [Yes]
+2. How long people live in relation to the average income where they live, using country data. [Yes]
+3. How employees' turnover relates to their paid holidays, using firm averages. [Yes]
+4. How students' test scores relate to class size, using school averages. [Yes]
+5. How voters' turnout relates to local unemployment, using county data. [Yes]
+6. How tax policy affects income inequality across countries. [No]
+7. Whether countries more open to trade grow faster. [No]
+8. How firms' management practices relate to firm productivity, comparing firms. [No]
+9. Whether regions with more subsidies attract more new firms, comparing regions. [No]
+10. Whether city governments with larger budgets build more parks, comparing cities. [No]
+
+**Feedback.** Use size weights when the outcome makes sense for individuals and we want comparisons of people; do not use them when each unit (country, firm, region) is the object of interest. When unsure, compare both.
+
+### 08.39.Medium: Case study: weighting by population {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S74, Bk 8.B3
+
+**Setting (shown in every version).** Life expectancy regressed on ln GDP per capita across 182 countries:
+
+- unweighted: slope 5.3, R-squared 0.68;
+- weighted by population: slope 5.8, R-squared 0.66.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- The unweighted regression compares countries; the weighted one compares people living in different countries.
+- The slopes are similar because the largest countries, such as India and China, are in the middle of the income distribution.
+- People in countries with 10% higher GDP per capita live about 0.6 years longer, on average.
+
+**Distractors**
+
+- The weighted slope is correct and the unweighted one is wrong.
+- Weighting by population turns life expectancy into total life-years.
+- In the weighted regression, every country counts equally.
+- The similar slopes show that weights never matter.
+- In the weighted regression, countries with 10% higher GDP per capita have 5.8 years higher life expectancy.
+
+**Feedback.** Weights change what is compared, not the variables. Large countries do not tilt the line much here, so the conclusions are robust to weighting.

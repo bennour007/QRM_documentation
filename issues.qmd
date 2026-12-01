@@ -101,3 +101,309 @@ Items to check, decide or fix before the questions go into Moodle. Tick them off
 - DE1–DE5 are hands-on. Their principles appear in 03.13 and 03.16 (DE1–2), 03.36 and 03.41 (DE3–4), and 03.48 (DE5).
 - No numeric question on normal tail shares, because the book's figure is imprecise.
 - No question on the slides' violin-plot labels ("95% confidence interval"), which the book does not explain.
+
+## Chapter 4: Comparison and Correlation
+
+*Rebuilt when the chapter was added to the repository; the original list was not saved. Check it against the chapter.*
+
+**Pools smaller than 20 versions**
+
+- [ ] 04.02 (10), 04.03 (12), 04.10 (12), 04.25 (9), 04.33 (12), 04.34 (9).
+
+**Changes from the proposal**
+
+- [ ] 04.29 uses two contexts (hotels, used cars), each with its own correct statements (40 versions).
+
+**Slides and book disagree (the questions follow the book)**
+
+- [ ] Management scores: the slides give a median of 3 and a standard deviation of 0.7; the book gives 2.9 and 0.6.
+- [ ] Mean management score: 3.18 in the slides, 3.19 in the book.
+- [ ] The table of correlations by industry differs between the slides and the book.
+- [ ] Bin scatter: the slides place the first size bin at 120 employees, the book at 150.
+
+**Possible source errors (check against the printed book)**
+
+- [ ] Bk 4.6: "qualitative" should be "quantitative" in the sentence on where covariance and correlation make most sense (04.31 follows the corrected reading).
+- [ ] Bk 4.U1: check the century given for Bayes.
+
+**Open decision**
+
+- [ ] 04.41 (log differences) overlaps with Chapter 8 (08.04, 08.05). Keep it in Chapter 4 or drop it.
+
+**Calculator needed**
+
+- [ ] 04.06, 04.12, 04.26, 04.27.
+
+## Chapter 5: Generalizing from Data
+
+**Pools smaller than 20 versions**
+
+- [ ] Add scenarios or lower the version count for: 05.02 (10), 05.04 (5), 05.22 (12), 05.23 (12).
+
+**Changes from the proposal**
+
+- [ ] 05.22 was redesigned from "high or low external validity?" into "which of two situations has higher external validity?". Absolute high/low judgements were not clear-cut; comparisons are.
+- [ ] 05.07 grew to 120 versions (3 variants) and 05.27 to 40 (2 variants).
+
+**Slides and book disagree (the questions follow the book)**
+
+- [ ] Simulation sample size: the book uses samples of 1000 (and 500) days; slides 19–21 use 900 days.
+- [ ] Slide 22 shows kernel densities for N = 500 and 1000; the book shows histograms.
+
+**Judgement-based items (check that they match your teaching)**
+
+- [ ] 05.04: what Chile's unemployment, Vietnam's GDP or all Indian firms "represent".
+- [ ] 05.05: a CI with all countries is meaningful for the general pattern.
+- [ ] 05.22, 05.23: example situations for external validity.
+
+**Content beyond the source (check)**
+
+- [ ] 05.18 uses perfect-square sample sizes so students can compute without a calculator; not from the book.
+- [ ] 05.27: the LLN/CLT appear only in Under the Hood 5.U1. Keep it Hard, or drop it if you don't teach that section.
+
+**Calculator needed**
+
+- [ ] 05.09, 05.12, 05.20 (05.18 is designed to be done without one).
+
+**Excluded on purpose**
+
+- DE1–DE5 are hands-on. Their principles appear in 05.10 (simulation), 05.19 (comparing SEs across groups), 05.20 (CI of a proportion) and 05.26 (case study).
+
+## Chapter 6: Testing Hypotheses
+
+**Pools smaller than 20 versions**
+
+- [ ] 06.12 (6), 06.26 (14), 06.09 (16), 06.31 (16).
+
+**Changes from the proposal**
+
+- [ ] Pools enlarged: 06.02 (100), 06.03 (20 scenarios), 06.08 (6 contexts, 24), 06.09 (8 contexts, 16), 06.26 (14 practices), 06.30 (4 correct / 4 wrong, 48).
+- [ ] 06.10: "size" and "level of significance" merged into one concept (they are too close to separate cleanly); "critical value" added as the third concept (120 versions).
+- [ ] 06.15: negative stem ("does not mean") turned into a positive one; p drawn from 5 values (150 versions).
+- [ ] 06.19: SE generated with the correct formula (see source errors below).
+- [ ] 06.23: answer in percent, fixed list of m, so no calculator is needed (24 versions).
+- [ ] New questions beyond the proposal: 06.31 (Type-I/II), 06.32 (not rejecting), 06.33 (16 retailers), 06.34 (why 2 means 5%).
+
+**Source errors (book)**
+
+- [ ] PQ14: the SE of the difference, 0.000021, equals the sum of the two SEs (0.0000100 + 0.0000114). The correct SE is about 0.0000152, giving t of about 1.98 (two-sided p about 0.048) instead of 1.43.
+- [ ] PQ15: a two-sided p of 0.07 matches neither t = 1.43 (p about 0.15) nor t = 1.98 (p about 0.048).
+- [ ] Bk 6.B1: the two-sided p-value is reported as 0.0000. With 13/2519 days and SE 0.0014, t is about -3.4 and p about 0.0007. The decision (reject) does not change.
+
+**Slides and book disagree (the questions follow the book)**
+
+- [ ] S41 calls the p-value the "probability of avoiding FP"; the book defines it as the smallest level at which we can reject.
+- [ ] S40 lists the critical value among what the p-value depends on; the book says the test statistic and its sampling distribution.
+- [ ] S43–44 allow 10–15% levels for a "proof of concept"; the book insists on the 5% or 1% convention. No question asks students to choose a level.
+- [ ] S58: Bonferroni appears only in the slides (06.23). Its "strict criteria 0.1–0.5%" differs from the book's "1% or lower". Typo: "two strict" should be "too strict".
+- [ ] S59 says not to worry about testing with millions of observations; the book adds the rare-events caveat (06.19, 06.28 follow the book).
+
+**Judgement-based items (check that they match your teaching)**
+
+- [ ] 06.03: wording of the scenarios ("differ" = two-sided; "more", "below" = one-sided).
+- [ ] 06.26: classification of the practices.
+- [ ] 06.08, 06.09: the campaign context is one-sided (PQ11).
+
+**Content beyond the source (check)**
+
+- [ ] 06.11: "a lower critical value increases power" is inferred from Bk 6.4 (lenient critical value makes rejecting easier); "smaller spread" comes from S37.
+- [ ] 06.19: the SE formula for the difference of two proportions is not taught (Bk 6.3 says software has it); students get the SE as given.
+- [ ] 06.34: the standard-normal tail argument is in the book, but at a technical level.
+
+**Calculator needed**
+
+- [ ] 06.06, 06.19, 06.22.
+
+**Excluded on purpose**
+
+- DE1–DE5 are hands-on; their principles appear in 06.21, 06.29 and 06.33.
+- PQ11's "which error has more severe business consequences?" is a judgement question.
+
+## Chapter 7: Simple Regression
+
+**Pools smaller than 20 versions**
+
+- [ ] 07.04 (12), 07.38 (12).
+
+**Changes from the proposal**
+
+- [ ] The questions-only pilot proposal (15 questions) was expanded to 39 with the book and slides, and renumbered in topic order. Proposal to final IDs: 01 to 05, 02 to 07, 03 to 17, 04 to 18, 05 to 15, 06 to 11, 07 to 28, 08 to 26, 09 to 31, 10 to 32, 11 to 33, 12 to 36, 13 to 37, 14 to 12, 15 to 13.
+- [ ] Source numbers use the printed slide numbers (n / 57); the PDF repeats some slides, so its page numbers differ.
+
+**Slides and book disagree (the questions follow the book)**
+
+- [ ] The title slide says "Chapter 06: Hypotheses testing".
+- [ ] S31 gives hotel prices in EUR; the book uses US dollars.
+- [ ] S24: broken LaTeX in the slide text.
+
+**Possible source errors (check against the printed book)**
+
+- [ ] Table 7.1 predicted prices (116.17 at 1.1 miles, 117.61 at 1.0 mile) imply an intercept of about 132.0 and a slope of about $-14.4$; the text says 133 and $-14$. 07.23 states its own coefficients, so it is not affected.
+- [ ] Bk 7.10: "$Var[\hat\alpha + \hat\beta x] = \hat\beta\, Var[x]$" is missing a square (should be $\hat\beta^2$); may be an extraction artefact.
+- [ ] Bk 7.U1: the determinant line shows $\bar{x}$ where $\bar{x}^2$ is needed; may be an extraction artefact. Not tested.
+
+**Judgement-based items (check that they match your teaching)**
+
+- [ ] 07.04: classification of $a + b\ln x$ and $a + b/x$ as parametric (linear in coefficients).
+- [ ] 07.26: "systematically positive in some ranges and negative in others" generalizes the book's hotel example.
+- [ ] 07.38: classification of the scenarios.
+
+**Content beyond the source (check)**
+
+- [ ] 07.18: hand computation with small integer data (the book leaves the computation to software).
+- [ ] 07.25: the option "Neither: $x_0$ is a value in the data".
+- [ ] 07.34: "$\hat\delta = 1/\hat\beta$" as a distractor follows from the book's formula, but is not stated there.
+
+**Calculator needed**
+
+- [ ] 07.09, 07.18, 07.20, 07.23, 07.29, 07.32, 07.33.
+
+**Excluded on purpose**
+
+- DE1–DE5 are hands-on; their principles appear in 07.08, 07.24 and 07.38.
+- The derivations in Under the Hood 7.U1–7.U2 (only their results are tested, in 07.19).
+- The data-visualization discussion of Figure 7.7 (graph layers) and the predictive vs causal uses of regression (S6).
+
+## Chapter 8: Complicated Patterns and Messy Data
+
+**Pools smaller than 20 versions**
+
+- [ ] 08.02 (12), 08.29 (12), 08.31 (14), 08.32 (12), 08.38 (10).
+
+**Changes from the proposal**
+
+- [ ] The questions-only pilot proposal (13 questions) was expanded to 39 and renumbered in topic order. Proposal to final IDs: 01 to 03, 02 to 08, 03 to 09, 04 to 10, 05 to 11, 06 to 17, 07 to 19, 08 to 23, 09 to 24, 10 to 28, 11 to 31, 12 to 32, 13 to 37.
+- [ ] 08.32 grew from 4 to 12 versions (12 scenarios with a fixed role of the noisy variable).
+- [ ] Source numbers use the printed slide numbers (n / 75).
+
+**Slides and book disagree (the questions follow the book)**
+
+- [ ] The title slide says "Chapter 06: Hypotheses testing".
+- [ ] S20–21 give the level–log regression as $116.29 - 28.30 \ln(distance)$ and the log–log as $4.70 - 0.25 \ln(distance)$; S22 and the book (Table 8.1) give 112.42 / $-24.77$ and 4.66 / $-0.22$.
+- [ ] S42: the countries with the shortest lives are "about 11–17 years" below; the book says 18, 15 and 12 years.
+- [ ] S60: "on average $\beta^*$ is closer to zero" should be $\beta$ (the slope with error). S61: "$\alpha^*$ is also biased" should be $\alpha$.
+- [ ] S17 suggests $\ln(x+1)$ may be fine when x is zero or large; the book does not discuss it. 08.07 uses "a good solution in principle for any variable" as a distractor, in line with the slide's "not a good solution in principle".
+
+**Possible source errors (check against the printed book)**
+
+- [ ] Bk 8.6: "$\alpha_2 = \alpha_1 + \beta_1 k$". For connected segments it should be $\alpha_2 = \alpha_1 + (\beta_1 - \beta_2)k$. 08.20 uses the connected-segment logic, not this formula.
+- [ ] Bk 8.B2: the quadratic turning point at ln GDP per capita of 14.3 is about 1.6 million thousand dollars, which is 1.6 billion dollars per capita, not "USD 1.6 trillion".
+- [ ] Bk 8.3: the transformation "$y/(y - \bar{y})$" looks wrong (perhaps $(y - \bar{y})/\bar{y}$ is meant); may be an extraction artefact. Not tested.
+- [ ] Figure references: Bk 8.A1 "Figures 8.1a and 8.2b" should be 8.1b; Bk 8.B2 "Figure 8.4b" should be Figure 8.5.
+
+**Judgement-based items (check that they match your teaching)**
+
+- [ ] 08.02, 08.29, 08.31, 08.32, 08.38: classification of the scenarios.
+- [ ] 08.19: assumes slopes reported per segment, as in the book; some software reports differences from a reference segment.
+- [ ] 08.37: the reading "the association is stronger in larger firms" in the feedback.
+
+**Content beyond the source (check)**
+
+- [ ] 08.04: exact computations ($e^d - 1$, $\ln(1 + D/100)$), based on Under the Hood 8.U1.
+- [ ] 08.20, 08.22, 08.23: numeric versions of the spline and quadratic formulae.
+- [ ] 08.33: numeric version of the attenuation formula (Bk 8.U2).
+
+**Calculator needed**
+
+- [ ] 08.04, 08.13, 08.22, 08.23, 08.33 (08.20 can be done by hand).
+
+**Excluded on purpose**
+
+- DE1–DE5 are hands-on; their principles appear in 08.14, 08.16, 08.25 and 08.26.
+- The derivations in Under the Hood 8.U2 (only their results are tested, in 08.32–08.34).
+
+## Chapter 9: Generalizing Results of a Regression
+
+**Pools smaller than 20 versions**
+
+- [ ] 09.02 (12), 09.07 (10), 09.08 (6), 09.15 (10), 09.18 (16), 09.23 (10), 09.33 (7).
+
+**Changes from the proposal**
+
+- [ ] The questions-only pilot proposal (11 questions) was expanded to 34 and renumbered in topic order. Proposal to final IDs: 01 to 04, 02 to 08, 03 to 09, 04 to 12, 05 to 13, 06 to 18, 07 to 22, 08 to 11, 09 to 21, 10 to 19, 11 to 25.
+- [ ] 09.18 grew from 6 to 16 versions (8 contexts).
+- [ ] Source numbers use the printed slide numbers (n / 47).
+
+**Slides and book disagree (the questions follow the book)**
+
+- [ ] S31: "we cannot say for sure that the price–distance patterns are different" for the November weekday vs weekend. The book reports a test with p = 0.035, so equality is rejected at 5% (09.31 follows the book).
+- [ ] S29: the intercept 5.02 is read as "151.41 euro (exp(5.02)) at the city center". The book says log–level intercepts have no good interpretation, prices are in dollars, and exp(mean ln price) is not the mean price (Bk 8.2).
+- [ ] S36: top code $2,884.6 and 2.5% of earnings, and 316,408 observations; the book has $2,285, 5% of market analysts, and 317,056 observations.
+- [ ] S40: the market analyst slide says "female CS employee" (copy error).
+- [ ] S45: the coefficient and t-statistic are shown without the minus sign (0.11, 1.8).
+- [ ] S46–47 stars: *** p<0.01, ** p<0.05, * p<0.1; the book uses ** p<0.01, * p<0.05. 09.28 follows the book.
+
+**Possible source errors (check against the printed book)**
+
+- [ ] Bk 9.B1 (and S29, S31): "$-0.31$ log units or 36% (exp(0.31) $-$ 1) cheaper". Exactly, $e^{-0.31} - 1 = -27$%, so hotels 1 mile farther away are about 27% cheaper (36% is how much more expensive the closer hotel is). The same applies to "0.44 log units or 55%" (should be 36% cheaper) and to Table 9.5's "35 percent". 09.33 avoids exact conversion and uses the log approximation.
+- [ ] Bk 9.A4: "with SE of 0.6" should be 0.06.
+- [ ] Bk 9.B1: "we re-estimated the same three regressions" should be four.
+- [ ] Bk 9.6: "testing $H_0: \hat\beta = 0$" should be about the true value, $\beta_{true}$.
+- [ ] Bk 9.U3, eq. 9.25: "$\sqrt{Var[\bar{x}]/n}$" should be $\sqrt{Var[x]/n}$; may be an extraction artefact.
+
+**Judgement-based items (check that they match your teaching)**
+
+- [ ] 09.07, 09.15, 09.23: classification of the scenarios.
+- [ ] 09.12: the explanation via the line pivoting around $(\bar{x}, \bar{y})$ is ours, consistent with the formula.
+
+**Content beyond the source (check)**
+
+- [ ] 09.25: SE of the difference of two coefficients from independent samples, $\sqrt{s_1^2 + s_2^2}$. The book says software does this; the formula is not in the book.
+- [ ] 09.24: applying the one-sided test to the case study ($p = 0.07$ two-sided, so 0.035 one-sided) is ours; the book does not do it.
+- [ ] 09.14: numeric use of the simple SE and SPE formulae.
+
+**Calculator needed**
+
+- [ ] 09.05, 09.09, 09.14, 09.19, 09.25.
+
+**Excluded on purpose**
+
+- DE1–DE5 are hands-on; their principles appear in 09.16, 09.26 and 09.31–09.33.
+- The derivations in Under the Hood 9.U2–9.U4 (only their results are tested, in 09.34).
+
+## Chapter 10: Multiple Linear Regression
+
+**Pools smaller than 20 versions**
+
+- [ ] 10.07 (18), 10.27 (10).
+
+**Changes from the proposal**
+
+- [ ] The questions-only pilot proposal (15 questions) was expanded to 35 and renumbered in topic order. Proposal to final IDs: 01 to 11, 02 to 05, 03 to 06, 04 to 07, 05 to 21, 06 to 30, 07 to 31, 08 to 29, 09 to 26, 10 to 08, 11 to 09, 12 to 03, 13 to 14, 14 to 04, 15 to 25.
+- [ ] 10.07 grew from 4 to 18 versions (6 sign combinations $\times$ 3 contexts, including zero cases).
+- [ ] 10.21 asks for group averages instead of a verbal interpretation of the coefficients (PQ4–PQ5); the feedback interprets $\beta_3$.
+- [ ] Source numbers use the printed slide numbers (n / 75).
+
+**Slides and book disagree (the questions follow the book)**
+
+- [ ] S21: "No fear of multicollinearity" with polynomials. The book says polynomial terms are often highly correlated, with large SEs (10.16 follows the book).
+- [ ] S24: sample "age between 15 to 65"; the book uses age 24–65.
+- [ ] S68: R-squared 0.56; the book says 0.55.
+- [ ] S73–74: rules of thumb for the number of variables by sample size, BIC, and "do not use adjusted R-squared" appear only in the slides; not tested.
+
+**Possible source errors (check against the printed book)**
+
+- [ ] Eq. 10.14: "$\beta_3 x_3 x_2$" should be $\beta_3 x_1 x_2$.
+- [ ] Table 10.3 note: "Column (3): the reference category is Professional or PhD". Column (3) includes ed_Profess and ed_MA, so the reference is PhD, as the text says.
+- [ ] Bk 10.A5: the description "a little less than 10% between ages 25 and 30 ... 22% by age 50" refers to Figure 10.2b (polynomial), not 10.2a.
+- [ ] Bk 10.B1: Table 10.6 note says N = 217; the figure note says N = 207. Also, the comparison list is in Chapter 7, Section 7.A3, not "Section 4.U1".
+
+**Judgement-based items (check that they match your teaching)**
+
+- [ ] 10.27: classification of good and bad controls (items 9 and 10 go beyond the book's examples).
+- [ ] 10.29: the reading of the two estimates as robust (PQ8 asks for pros and cons; we added a judgement).
+
+**Content beyond the source (check)**
+
+- [ ] 10.09: uses the omitted variable formula backwards to infer $\delta$ (PQ11 asks for it; the book does not show the step).
+- [ ] 10.12: numeric use of the simple SE formula with $R_k^2$.
+- [ ] 10.34 feedback: exact conversion of the residual ($e^{-0.565} - 1 \approx -43$%).
+
+**Calculator needed**
+
+- [ ] 10.06, 10.09, 10.12, 10.14, 10.22.
+
+**Excluded on purpose**
+
+- DE1–DE5 are hands-on; their principles appear in 10.19, 10.23, 10.28 and 10.34.
+- Interactions of two continuous variables beyond 10.25 (S48), and the full fourth-order polynomial interaction (Eq. 10.20), which is only shown graphically.

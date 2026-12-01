@@ -1,0 +1,991 @@
+# Comparison and Correlation
+
+## Summary
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source |
+|:---|:---|:---|:---|:---|:---|:---|
+| 04.01 | Easy | SC | A | 40 | Roles of y and x; prediction vs causal analysis | S3–4, Bk 4.1 |
+| 04.02 | Medium | SC | B | 10 | Identify y and x in a question | PQ14, Bk 4.1 |
+| 04.03 | Medium | SC | B | 12 | Prediction or causal question? | S4, Bk 4.1 |
+| 04.04 | Easy | SC | A | 40 | Conditioning and further conditioning | S6, Bk 4.2 |
+| 04.05 | Easy | SC | A | 40 | Conditional probability | PQ3, Bk 4.3 |
+| 04.06 | Medium | NUM | C | many | Conditional probability from a count table | PQ3, S15–16, Bk 4.A2 |
+| 04.07 | Medium | NUM | C | many | Conditional probability from a joint probability | Bk 4.3 |
+| 04.08 | Medium | NUM | C | many | Probability of A or B | Bk 4.3 |
+| 04.09 | Medium | SC | C | many | Are these events independent? | PQ1, Bk 4.3 |
+| 04.10 | Medium | SC | B | 12 | Independent, mutually exclusive, or neither? | PQ1, PQ2, Bk 4.3 |
+| 04.11 | Hard | SC | A | 20 | Can mutually exclusive events be independent? | PQ1, PQ2 |
+| 04.12 | Hard | NUM | C | many | Inverse conditional probability and the base rate | Bk 4.U1 |
+| 04.13 | Easy | SC | A | 40 | The conditional mean | PQ4, S8, Bk 4.4 |
+| 04.14 | Easy | NUM | C | many | Conditional mean from a small table | PQ4 |
+| 04.15 | Medium | SC | A | 40 | Stacked bar charts | S15, Bk 4.3, Bk 4.A2 |
+| 04.16 | Medium | SC | A | 30 | Comparable conditional histograms | Bk 4.4 |
+| 04.17 | Easy | SC | A | 40 | Joint distribution and scatterplot | PQ9, S18 |
+| 04.18 | Medium | SC | A | 20 | Scatterplot of two positive, positively correlated variables | PQ10 |
+| 04.19 | Medium | SC | A | 40 | What a bin scatter is | PQ11, S18, S21, Bk 4.5 |
+| 04.20 | Hard | SC | A | 20 | What a bin scatter can and cannot show | PQ15 |
+| 04.21 | Medium | SC | C | many | Reading a bin scatter | S21–23 |
+| 04.22 | Medium | SC | A | 30 | Why plot against log x | S25–26, Bk 4.A3 |
+| 04.23 | Easy | SC | A | 60 | Dependence, independence, mean-dependence | S30–31, Bk 4.6 |
+| 04.24 | Medium | MC | A | 200 | Covariance and correlation | PQ5, S32–34 |
+| 04.25 | Medium | SC | B | 9 | Signs of covariance and correlation | PQ5, Bk 4.6 |
+| 04.26 | Hard | NUM | C | many | Computing a covariance | S32, Bk 4.6 |
+| 04.27 | Medium | NUM | C | many | Correlation from covariance and SDs | S38, Bk 4.A4 |
+| 04.28 | Easy | SC | C | many | Weak, moderate or strong correlation? | Bk 4.6 |
+| 04.29 | Medium | SC | A | 40 | Interpreting a negative correlation | PQ6 |
+| 04.30 | Hard | MC | A | 200 | Independence vs zero correlation | S35–36, Bk 4.6 |
+| 04.31 | Medium | SC | A | 30 | Correlation with qualitative variables | S37, Bk 4.6 |
+| 04.32 | Easy | SC | A | 40 | Latent and proxy variables | PQ12, S40, Bk 4.7 |
+| 04.33 | Medium | SC | B | 12 | Latent concept or observed proxy? | PQ12, Bk 4.7 |
+| 04.34 | Medium | SC | B | 9 | Which way of combining proxies? | PQ13, S41–45 |
+| 04.35 | Medium | SC | A | 30 | Recommended way to combine proxies | S46, Bk 4.7 |
+| 04.36 | Easy | NUM | C | many | Management score as an average | S10–11, Bk 4.A1 |
+| 04.37 | Easy | SC | A | 30 | Why we need variation in x | PQ7, S48 |
+| 04.38 | Medium | SC | B | 12 | Experimental or observational data? | PQ8, S50–51 |
+| 04.39 | Hard | SC | A | 20 | Why observational price variation misleads | S52, Bk 4.8 |
+| 04.40 | Medium | SC | A | 40 | Case study: management quality and firm size | S9–28, S38, Bk 4.A1–A4 |
+| 04.41 | Medium | SC | A | 40 | Log differences and relative differences | S55–60 |
+| 04.42 | Easy | MC | A | 48 | Generative AI and patterns | S53 |
+
+: Chapter 4 questions. 12 Easy, 24 Medium, 6 Hard; 31 SC, 3 MC, 8 NUM. Vers. = number of distinct versions the pool can generate ("many" = generated numbers). {tbl-colwidths="[7,8,6,5,6,48,20]"}
+
+\newpage
+
+## A. The y and the x
+
+### 04.01.Easy: Roles of y and x {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S3–4, Bk 4.1
+
+**Question:** Which statement about the y and the x variables is correct?
+
+**Correct statements**
+
+- y is the variable whose values we are interested in; we compare them across observations with different values of x.
+- In prediction, we want to know what value of y to expect for given values of several x variables.
+- In causal analysis, we want to know what value of y to expect if we changed the value of x.
+- Deciding what is y and what is x is the first step of any meaningful analysis.
+
+**Distractors**
+
+- The roles of y and x are interchangeable, so the choice does not matter.
+- In prediction, we know y and want to find the values of x.
+- In causal analysis, z denotes the outcome variable.
+- x is the variable with the larger number of observations.
+- Prediction requires that x causes y.
+
+**Feedback.** Data analysis compares values of y by values of x. The roles are asymmetric and follow from the goal: prediction (expected y for given x variables) or causal analysis (expected y if x were changed, often holding other variables z similar).
+
+### 04.02.Medium: Identify y and x {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ14, Bk 4.1
+
+**Template.** You want to answer the question: *[question]*. What are the y and the x variables?
+
+**Options (built from each scenario)**
+
+- y = *[y]*, x = *[x]* (correct)
+- y = *[x]*, x = *[y]* (swapped)
+- y = *[y]*, x = *[z]* (a variable that should be held similar, not compared)
+- y = *[other]*, x = *[x]* (a variable unrelated to the question)
+
+**Scenario pool**
+
+| Question | y | x | z (distractor) | other (distractor) |
+|:---|:---|:---|:---|:---|
+| Does working on case studies in groups help students learn coding in R better than working alone? | score on an R coding test | group vs individual work | prior programming experience | number of case studies in the course |
+| Are larger firms better managed? | management score | number of employees | industry | firm's founding year |
+| Do hotels closer to the city centre charge more? | price | distance to the centre | stars | number of rooms |
+| Does a training program help unemployed people find jobs? | employment after the program | participation in the program | skills and motivation | age of the trainer |
+| How would sales change if the retailer raised its price? | sales | price | competitors' prices | store opening hours |
+| Does measles vaccination reduce child mortality? | child mortality rate | vaccination rate | income per capita | country area |
+| Do online and offline prices of the same product differ? | price | online vs offline channel | retailer | product weight |
+| Does working from home make employees more productive? | number of tasks completed | working from home or not | job type | commute distance of managers |
+| Does advertising spending increase sales? | sales | advertising spending | season | firm age |
+| Do home teams score more than away teams? | goal difference | home vs away game | team quality | stadium capacity |
+
+**Feedback.** y is what the question is about (the outcome); x is what we compare by. Variables we want to keep similar are z variables, not x.
+
+### 04.03.Medium: Prediction or causal question? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S4, Bk 4.1
+
+**Template.** *[Question]*. Is this a prediction question or a causal question?
+
+**Options (fixed):** Prediction · Causal analysis
+
+**Scenario pool (correct answer in brackets)**
+
+1. What price can I expect to get for my used car? [Prediction]
+2. Will this loan applicant repay the loan? [Prediction]
+3. What will our sales be next month? [Prediction]
+4. What nightly price can a new Airbnb listing expect? [Prediction]
+5. Which customers are likely to cancel their subscription? [Prediction]
+6. What price would a new 4-star hotel near the centre charge? [Prediction]
+7. Would sales rise if we cut the price? [Causal]
+8. Does vaccination reduce the share of people getting sick? [Causal]
+9. Does a training program raise employment chances? [Causal]
+10. Would a merger improve the management of the merged firms? [Causal]
+11. Does working from home make employees more productive? [Causal]
+12. Would raising the minimum wage reduce employment? [Causal]
+
+**Feedback.** Prediction asks what y to expect when we know x but not y. Causal analysis asks what would happen to y if we changed x.
+
+### 04.04.Easy: Conditioning {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S6, Bk 4.2
+
+**Question:** Which statement about conditioning is correct?
+
+**Correct statements**
+
+- Conditioning means comparing values of y by values of x.
+- In conditioning, y is the outcome variable and x is the conditioning variable.
+- Further conditioning compares y by x among observations with similar values of z.
+- A conditional comparison uncovers y for observations that differ in x but are the same in z.
+
+**Distractors**
+
+- Conditioning means removing observations with missing values.
+- In conditioning, x is the outcome variable and y the conditioning variable.
+- Conditioning is only possible when x is binary.
+- Conditioning changes the values of y so that they match x.
+- Further conditioning means using a second y variable.
+
+**Feedback.** Conditioning is the statistical word for comparison. Further conditioning adds a third variable: compare y by x among observations that are similar in z.
+
+\newpage
+
+## B. Conditional probabilities
+
+### 04.05.Easy: Conditional probability {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ3, Bk 4.3
+
+**Question:** Which statement about conditional probabilities is correct?
+
+**Correct statements**
+
+- $P(A \mid B)$ is the probability of A if B happens.
+- In general, $P(A \mid B)$ is not equal to $P(B \mid A)$.
+- $P(A \mid B)$ equals the joint probability $P(A \,\&\, B)$ divided by $P(B)$.
+- In $P(A \mid B)$, A is the conditional event and B is the conditioning event.
+
+**Distractors**
+
+- $P(A \mid B)$ always equals $P(B \mid A)$.
+- $P(A \mid B)$ is the probability that A or B happens.
+- $P(A \mid B)$ equals $P(A) \times P(B)$ for any two events.
+- $P(A \mid B)$ equals $P(A \,\&\, B)$ divided by $P(A)$.
+- In $P(A \mid B)$, B is the conditional event and A is the conditioning event.
+
+**Feedback.** A conditional probability is the probability of one event given another. It is not symmetric: inverse conditional probabilities, $P(A \mid B)$ and $P(B \mid A)$, differ in general.
+
+### 04.06.Medium: Conditional probability from counts {-}
+
+**Type:** NUM (tolerance 0.1) · **Pattern:** C · **Source:** PQ3, S15–16, Bk 4.A2
+
+**Template.** The table shows firms by size and by whether their *[lean management | performance tracking]* score is high (4 or 5). Variant (a): What is $P(\text{high score} \mid \text{large firm})$? Variant (b): What is $P(\text{high score} \mid \text{small firm})$? Answer in percent, rounded to one decimal.
+
+| | High score | Not high | Total |
+|:---|---:|---:|---:|
+| Small firms | $a$ | $b$ | $a+b$ |
+| Large firms | $c$ | $d$ | $c+d$ |
+
+**Parameters.** $a, b, c, d \in [5, 150]$; the high-score share between 5% and 80% in each row.
+
+**Answer.** (a) $100\,c/(c+d)$. (b) $100\,a/(a+b)$.
+
+**Worked example.** Large firms: 26 high, 46 not, so (a) $100 \times 26/72 =$ **36.1**%.
+
+**Feedback.** The conditional probability uses only the observations with the conditioning value (here one row of the table). The trap is dividing by all firms or by the column total.
+
+### 04.07.Medium: Conditional from joint probability {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** Bk 4.3
+
+**Template.** $P(B) = p_B$ and $P(A \,\&\, B) = p_{AB}$. What is $P(A \mid B)$? Round to two decimals.
+
+**Parameters.** $p_B \in \{0.2, 0.25, \dots, 0.8\}$; $p_{AB} \in [0.05, p_B - 0.05]$ in steps of 0.05.
+
+**Answer.** $p_{AB}/p_B$.
+
+**Worked example.** $0.10/0.40 =$ **0.25**.
+
+**Feedback.** The conditional probability is the joint probability divided by the probability of the conditioning event.
+
+### 04.08.Medium: Probability of A or B {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** Bk 4.3
+
+**Template.** $P(A) = p_A$, $P(B) = p_B$ and $P(A \,\&\, B) = p_{AB}$. What is the probability that A or B happens? Round to two decimals.
+
+**Parameters.** $p_A, p_B \in [0.1, 0.7]$; $p_{AB} \le \min(p_A, p_B)$; $p_A + p_B - p_{AB} \le 1$.
+
+**Answer.** $p_A + p_B - p_{AB}$.
+
+**Worked example.** $0.5 + 0.3 - 0.1 =$ **0.70**.
+
+**Feedback.** Adding the two probabilities counts the cases where both happen twice, so the joint probability is subtracted once. For mutually exclusive events it is zero.
+
+### 04.09.Medium: Are these events independent? {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ1, Bk 4.3
+
+**Template.** $P(A) = p_A$, $P(B) = p_B$ and $P(A \,\&\, B) = p_{AB}$. Are A and B independent?
+
+**Parameters.** $p_A, p_B \in \{0.2, 0.3, \dots, 0.8\}$. With probability 1/2, $p_{AB} = p_A p_B$; otherwise it differs from $p_A p_B$ by at least 0.05 (and stays $\le \min(p_A, p_B)$).
+
+**Options**
+
+- Yes, because $P(A \,\&\, B) = P(A) \times P(B)$. (correct if equal)
+- No, because $P(A \,\&\, B) \ne P(A) \times P(B)$. (correct if not equal)
+- Yes, because both probabilities are below 1.
+- No, because independent events cannot happen together.
+
+**Worked example.** $p_A = 0.4$, $p_B = 0.5$, $p_{AB} = 0.2$: **Yes**, since $0.4 \times 0.5 = 0.2$.
+
+**Feedback.** Two events are independent if the probability of one does not depend on whether the other occurs. Equivalently, their joint probability equals the product of their probabilities. Independent events can happen at the same time.
+
+### 04.10.Medium: Independent, mutually exclusive, or neither? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ1, PQ2, Bk 4.3
+
+**Template.** Consider the two events: *[pair]*. Which describes them?
+
+**Options (fixed):** Independent · Mutually exclusive · Neither
+
+**Scenario pool (correct answer in brackets)**
+
+1. The first flip of a fair coin is heads; the second flip is heads. [Independent]
+2. A die shows 6; a separate coin flip shows heads. [Independent]
+3. A randomly drawn card is red; a separate die shows an even number. [Independent]
+4. Two customers chosen at random from a long list each make a purchase. [Independent]
+5. A single die roll shows 1; the same roll shows 6. [Mutually exclusive]
+6. A football game ends in a home win; the same game ends in a draw. [Mutually exclusive]
+7. A firm is in the 100–199 employee bin; the same firm is in the 1000+ bin. [Mutually exclusive]
+8. A student passes an exam; the same student fails the same exam. [Mutually exclusive]
+9. It rains today; you carry an umbrella today. [Neither]
+10. A firm is large; the same firm has a management score above 3. [Neither]
+11. A customer buys bread; the same customer buys butter on the same trip. [Neither]
+12. A hotel is close to the centre; the same hotel is expensive. [Neither]
+
+**Feedback.**
+
+- **Independent:** one event does not change the probability of the other. Independent events can happen together.
+- **Mutually exclusive:** the events can never happen together; their joint probability is zero.
+- **Neither:** the events can happen together, but they are related.
+
+### 04.11.Hard: Mutually exclusive and independent? {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ1, PQ2
+
+**Question:** Two events A and B both have positive probability and are mutually exclusive. Can they be independent?
+
+**Correct statements**
+
+- No: $P(A \,\&\, B) = 0$, but $P(A) \times P(B) > 0$, so the condition for independence fails.
+- No: if A happens, B cannot happen, so knowing A changes the probability of B to zero.
+
+**Distractors**
+
+- Yes: mutually exclusive events never influence each other.
+- Yes: "mutually exclusive" and "independent" mean the same thing.
+- Yes, if both probabilities are below 0.5.
+- No, because independent events can never happen at the same time.
+- It depends on the number of observations.
+
+**Feedback.** Mutually exclusive is the opposite of independent: learning that one event happened tells us the other did not. Independent events can, and often do, happen together.
+
+### 04.12.Hard: Base rates and inverse conditional probabilities {-}
+
+**Type:** NUM (tolerance 0.1) · **Pattern:** C · **Source:** Bk 4.U1
+
+**Template.** A doping test is always positive for athletes who dope, and positive for $f$% of athletes who do not dope. Suppose $b$% of athletes dope. What is the probability that an athlete with a positive test dopes? Answer in percent, rounded to one decimal.
+
+**Parameters.** $b \in \{5, 10, 20, 30, 50\}$; $f \in \{5, 10, 20\}$.
+
+**Answer.** $100 \times b/(b + f(100 - b)/100)$, with $b$ and $f$ in percent.
+
+**Worked example.** $b = 20$, $f = 10$: of 1000 athletes, 200 dope (all positive) and 80 of the 800 non-dopers test positive, so $200/280 =$ **71.4**%.
+
+**Feedback.** $P(\text{doped} \mid \text{positive})$ is the inverse of $P(\text{positive} \mid \text{doped})$, and the two differ. The answer depends heavily on the base rate: thinking in frequencies (out of 1000) is the easiest way to compute it.
+
+\newpage
+
+## C. Conditional distributions and conditional means
+
+### 04.13.Easy: The conditional mean {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ4, S8, Bk 4.4
+
+**Question:** Which statement about the conditional mean $E[y \mid x]$ is correct?
+
+**Correct statements**
+
+- $E[y \mid x]$ is the mean of y among observations with a given value of x.
+- The conditional mean is a function: for each value of x, it gives a mean of y.
+- While $E[y]$ is a single number, $E[y \mid x]$ can differ across values of x.
+- The conditional mean is also called the conditional expectation.
+
+**Distractors**
+
+- $E[y \mid x]$ is the mean of x for each value of y.
+- $E[y \mid x]$ is a single number for the whole data table.
+- $E[y \mid x]$ is the mean of y multiplied by x.
+- $E[y \mid x]$ is the most frequent value of y for each value of x.
+- $E[y \mid x]$ equals $E[y]$ in every dataset.
+
+**Feedback.** The conditional mean, $E[y \mid x]$, is the most important conditional statistic: the average of y for each value of x. Example: mean management score by firm-size bin.
+
+### 04.14.Easy: Conditional mean from a table {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ4
+
+**Template.** The table lists *[y]* and *[group]* for 8–12 observations. What is the mean of *[y]* for group *[g]*? Round to two decimals.
+
+**Parameters.** 2–3 groups, 3–5 observations each; integer y values from 1 to 20. Contexts: management score by size bin, hotel price by stars, test score by study group.
+
+**Answer.** The mean of y over the rows with group $g$.
+
+**Worked example.** Group A: 3, 5, 4; group B: 6, 8, 7, 9. Mean for A: **4.00**.
+
+**Feedback.** The conditional mean uses only the observations with the given value of the conditioning variable.
+
+### 04.15.Medium: Stacked bar charts {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S15, Bk 4.3, Bk 4.A2
+
+**Question:** Which statement about stacked bar charts of conditional probabilities is correct?
+
+**Correct statements**
+
+- They show the relative frequencies of the values of y, stacked on top of each other, separately for each value of x.
+- They are a good choice when both y and x have few values.
+- Comparing the bars shows how the distribution of y differs across values of x.
+- Each bar adds up to 100%.
+
+**Distractors**
+
+- They show the joint distribution of two quantitative variables with many values.
+- They show the mean of y for bins of x.
+- They are best when x has very many values.
+- Bars for different values of x should have different total heights.
+- Each segment shows the absolute number of observations, not a share.
+
+**Feedback.** A stacked bar chart shows the conditional distribution of a few-valued y for each value of x. Example: the shares of management scores 1–5 among small, medium and large firms. Each bar sums to 100%.
+
+### 04.16.Medium: Comparable conditional histograms {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 4.4
+
+**Question:** You compare histograms of a quantitative y for different values of x. What should you make sure of?
+
+**Correct statements**
+
+- The histograms use the same bins of y.
+- The histograms use the same scale on the vertical axis.
+- The histograms are fully comparable across the values of x.
+
+**Distractors**
+
+- The bins are chosen separately to fit each group best.
+- Each histogram sets its own vertical axis.
+- One group is shown as a density plot and the other as a histogram.
+- Colours within each histogram encode the frequencies.
+- Only the histogram of the largest group is shown.
+
+**Feedback.** Conditional histograms are useful only if they can be compared: same bins of y and same vertical scale. Quantitative comparisons then need conditional statistics such as conditional means.
+
+### 04.17.Easy: Joint distribution and scatterplot {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ9, S18, Bk 4.5
+
+**Question:** Which statement about the joint distribution and the scatterplot is correct?
+
+**Correct statements**
+
+- The joint distribution shows the frequency of each value combination of two variables.
+- A scatterplot visualizes the joint distribution of two variables.
+- In a scatterplot, each dot is one observation, placed at its x and y values.
+- With very many observations, a scatterplot can look like one big cloud.
+
+**Distractors**
+
+- The joint distribution is the distribution of one variable only.
+- A scatterplot shows the mean of y for each bin of x.
+- In a scatterplot, each dot is the average of a group of observations.
+- A scatterplot works best with very many observations.
+- The joint distribution only exists for qualitative variables.
+
+**Feedback.** The joint distribution covers all value combinations of two variables. The scatterplot shows it directly for quantitative variables, and it works best with small or moderately large data.
+
+### 04.18.Medium: Scatterplot of positively correlated, positive variables {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ10
+
+**Question:** Two quantitative variables can only take positive values and are positively correlated. What does their scatterplot look like?
+
+**Correct statements**
+
+- All dots lie in the area where both x and y are positive, and they tend to go upward from left to right.
+- Dots lie in the positive quadrant, with higher y values tending to come with higher x values.
+
+**Distractors**
+
+- Dots tend to go downward from left to right.
+- Dots are spread over all four quadrants around the origin.
+- All dots lie exactly on an upward-sloping straight line.
+- Dots form a flat horizontal band.
+- Dots lie only where x is negative.
+
+**Feedback.** Positive values put all dots in the upper-right quadrant. Positive correlation means y tends to be higher where x is higher. Not perfectly: the dots are spread around an upward pattern.
+
+### 04.19.Medium: What a bin scatter is {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ11, S18, S21, Bk 4.5
+
+**Question:** Which statement about a bin scatter is correct?
+
+**Correct statements**
+
+- A bin scatter shows the mean of y for each bin of x.
+- A bin scatter shows conditional means for bins created from a quantitative x.
+- Each bin is placed at a meaningful value of x, such as its midpoint or median.
+- A bin scatter helps see the pattern of association when x has many values.
+
+**Distractors**
+
+- A bin scatter shows every observation as a separate dot.
+- A bin scatter shows the distribution of x only.
+- A bin scatter shows the full joint distribution of y and x.
+- Each bin of a bin scatter contains exactly one observation.
+- A bin scatter puts y on the horizontal axis and x on the vertical axis.
+
+**Feedback.** When x has many values, we create bins of x (e.g. three size groups, or ten equal-sized groups) and plot the mean of y in each bin: a bin scatter.
+
+### 04.20.Hard: What a bin scatter can and cannot show {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ15
+
+**Question:** Can you tell from the shape of a bin scatter whether y and x are positively correlated? Can you tell how strong their correlation is?
+
+**Correct statements**
+
+- It shows the direction of the association (whether mean y tends to rise with x), but not its strength, because it hides the spread of y around the bin means.
+- We can tell whether mean y tends to rise or fall with x, but not how strongly y and x are correlated, since the spread within bins is not shown.
+
+**Distractors**
+
+- Yes to both: the steeper the bin scatter, the stronger the correlation.
+- No to both: a bin scatter shows nothing about correlation.
+- It shows the strength of the correlation, but not its sign.
+- Yes to both, as long as there are at least ten bins.
+- It shows the correlation exactly, because it uses all observations.
+
+**Feedback.** A rising bin scatter means a positive association in means. Correlation also depends on how much y varies around those means. A steep bin scatter can come with a weak correlation if y is very spread out within bins.
+
+### 04.21.Medium: Reading a bin scatter {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S21–23
+
+**Template.** A bin scatter shows the mean of *[y]* for *[k]* bins of *[x]*, from the smallest to the largest: *[bin means]*. What does it suggest?
+
+**Parameters.** $k \in [3, 10]$. Draw one pattern: increasing, decreasing, flat (all means within 2% of their average) or U-shaped (minimum in a middle bin, both ends at least 10% above it). Noise of at most 5% of the range, keeping the pattern.
+
+**Options (fixed)**
+
+- Positive association: mean y tends to be higher for larger x.
+- Negative association: mean y tends to be lower for larger x.
+- No clear association: mean y is about the same for all values of x.
+- Non-monotonic association: mean y first falls, then rises.
+
+**Worked example.** Management score by three size bins: 2.68, 2.94, 3.19. Answer: **positive association**.
+
+**Feedback.** A bin scatter shows how the conditional mean of y changes across bins of x. Its shape reveals the direction and form of mean-dependence.
+
+### 04.22.Medium: Why plot against log x {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S25–26, Bk 4.A3
+
+**Question:** Firm size (employment) is very skewed, with a long right tail. Why does a scatterplot of the management score against log employment help?
+
+**Correct statements**
+
+- With raw employment, most observations crowd at the left of the graph; log employment spreads them out.
+- Taking the log stretches differences at low values of x and compresses them at high values.
+- With log employment, the pattern of association is easier to see.
+
+**Distractors**
+
+- Taking logs removes the association between y and x.
+- Taking logs changes the sign of the association.
+- Logs are needed because employment has negative values.
+- Taking logs makes extreme values more extreme.
+- Taking logs turns a quantitative variable into a qualitative one.
+
+**Feedback.** A skewed x squeezes most observations into a small part of the graph. Log x is closer to symmetric, so the same association becomes visible, without changing its direction.
+
+\newpage
+
+## D. Dependence and correlation
+
+### 04.23.Easy: Dependence, independence, mean-dependence {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S30–31, Bk 4.6
+
+**Question variants:** What does it mean that y and x are (a) **dependent**, (b) **independent**, (c) **mean-dependent**?
+
+**Dependence** (correct in a)
+
+- The conditional distributions of y differ across values of x.
+- Knowing x changes what we expect the distribution of y to look like.
+
+**Independence** (correct in b)
+
+- The distribution of y is the same whatever the value of x.
+- Conditioning on x does not change the distribution of y.
+
+**Mean-dependence** (correct in c)
+
+- The mean of y differs for different values of x.
+- $E[y \mid x]$ varies with the value of x.
+
+**Always wrong**
+
+- y and x have the same mean.
+- y and x are measured in the same units.
+
+**Rule.** Draw 1 statement of the asked concept, then 3 from the other two concepts and the always-wrong list.
+
+**Feedback.** Dependence means the conditional distributions of y differ by x (in mean, spread, shape...). Mean-dependence, the most important form, means $E[y \mid x]$ varies with x.
+
+### 04.24.Medium: Covariance and correlation {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ5, S32–34
+
+**Question:** Which statements about the covariance and the correlation coefficient are correct?
+
+**Correct statements**
+
+- The correlation coefficient is the covariance divided by the product of the two standard deviations.
+- The correlation coefficient is always between $-1$ and $1$.
+- The covariance and the correlation coefficient always have the same sign.
+- Both are zero if the two variables are independent.
+- The covariance can take any positive or negative value.
+
+**Distractors**
+
+- The covariance is always between $-1$ and $1$.
+- The correlation coefficient is the covariance multiplied by the two standard deviations.
+- The covariance and the correlation coefficient can have opposite signs.
+- A negative correlation means that the variables are independent.
+- The correlation coefficient changes when x is measured in different units.
+
+**Feedback.** The correlation coefficient is the standardized covariance: $Corr[x, y] = Cov[x, y]/(Std[x]\,Std[y])$. It is bounded by $-1$ and $1$ and does not depend on units. Both measure mean-dependence and share the same sign.
+
+### 04.25.Medium: Signs of covariance and correlation {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ5, Bk 4.6
+
+**Template.** Consider *[pair of variables]*. What are the signs of their covariance and correlation coefficient?
+
+**Options (fixed):** Both positive · Both negative · Both zero · Opposite signs
+
+**Scenario pool (correct answer in brackets)**
+
+1. Management score and number of employees of Mexican firms (larger firms tend to be better managed). [Both positive]
+2. Hours spent studying and exam score, where students who study more tend to score higher. [Both positive]
+3. Height and weight of adults. [Both positive]
+4. Hotel price and distance to the city centre, where farther hotels tend to be cheaper. [Both negative]
+5. Age and price of used cars of the same model. [Both negative]
+6. Number of absences and course grade, where students who miss more classes tend to get lower grades. [Both negative]
+7. Two independent fair coin flips, each coded 1 for heads and 0 for tails. [Both zero]
+8. A randomly assigned lottery number and the student's grade. [Both zero]
+9. Results of two independent die rolls. [Both zero]
+
+**Feedback.** The covariance and the correlation always share the same sign: positive for positive association, negative for negative association, zero for independent variables.
+
+### 04.26.Hard: Computing a covariance {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S32, Bk 4.6
+
+**Template.** Compute the covariance of x and y, dividing by $n$ as in the textbook. Round to two decimals.
+
+| x | *[values]* |
+|:---|:---|
+| y | *[values]* |
+
+**Parameters.** $n \in [4, 6]$; integers from 0 to 10 for both variables, chosen so both means are integers.
+
+**Answer.** $\sum_i (x_i - \bar{x})(y_i - \bar{y})/n$.
+
+**Worked example.** x: 1, 2, 3, 4, 5 (mean 3); y: 2, 4, 5, 4, 5 (mean 4).
+
+- Products of deviations: 4, 0, 0, 0, 2.
+- Their sum is 6, so the covariance is $6/5 =$ **1.20**.
+
+**Feedback.** Each product is positive when x and y are on the same side of their means, and negative otherwise. The covariance is the average of these products.
+
+### 04.27.Medium: Correlation from covariance and SDs {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S38, Bk 4.A4
+
+**Template.** The covariance between *[x]* and *[y]* is $c$. The standard deviation of *[x]* is $s_x$ and that of *[y]* is $s_y$. What is the correlation coefficient? Round to two decimals.
+
+**Parameters.** Draw $s_x$, $s_y$ and $r \in [-0.9, 0.9]$ (step 0.05); show $c = r\, s_x\, s_y$, rounded to a whole number or one decimal.
+
+**Answer.** $c/(s_x s_y)$.
+
+**Worked example.** Firm size and management score: $177/(977 \times 0.6) =$ **0.30**.
+
+**Feedback.** The correlation coefficient standardizes the covariance by the two standard deviations, so it is unit-free and between $-1$ and $1$.
+
+### 04.28.Easy: Weak, moderate or strong? {-}
+
+**Type:** SC · **Pattern:** C · **Source:** Bk 4.6
+
+**Template.** The correlation coefficient between two variables is $r$. Following the usual convention, how strong is the association?
+
+**Parameters.** $r$ drawn with $\lvert r \rvert \in [0, 0.15] \cup [0.30, 0.60] \cup [0.75, 1]$ (avoiding the cut-offs), either sign.
+
+**Options (fixed):** Weak · Moderate · Strong · Cannot be judged without knowing the units
+
+**Answer.** Weak if $\lvert r \rvert \le 0.2$; strong if $\lvert r \rvert > 0.7$; moderate otherwise.
+
+**Feedback.** The magnitude of the correlation, not its sign, shows strength. Analysts usually call $\lvert r \rvert \le 0.2$ weak and $\lvert r \rvert > 0.7$ strong. Correlation is unit-free.
+
+### 04.29.Medium: Interpreting a negative correlation {-}
+
+**Type:** SC · **Pattern:** A (2 contexts, each with its own correct statements) · **Source:** PQ6
+
+**Template.** *[y]* and *[x]* are negatively correlated. What does this mean?
+
+**Contexts and correct statements**
+
+- *Hotel price and distance to the city centre:*
+  - Hotels farther from the centre tend to be cheaper, on average.
+  - On average, hotels closer to the centre tend to charge higher prices.
+- *Price and age of used cars:*
+  - Older cars tend to be cheaper, on average.
+  - Newer cars tend to have higher prices, on average.
+
+**Distractors (both contexts)**
+
+- Every observation with a larger *[x]* has a lower *[y]* than every observation with a smaller *[x]*.
+- Increasing *[x]* would cause *[y]* to fall.
+- *[y]* and *[x]* are unrelated.
+- Higher *[x]* tends to go with higher *[y]*.
+- *[y]* falls by exactly one unit for each unit of *[x]*.
+
+**Feedback.** A negative correlation means that, on average, higher values of one variable go with lower values of the other. It is not a rule for every observation, it does not show causation, and it is not a slope in units.
+
+### 04.30.Hard: Independence vs zero correlation {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S35–36, Bk 4.6
+
+**Question:** Which statements are correct?
+
+**Correct statements**
+
+- If y and x are independent, their correlation is zero.
+- Independence implies mean-independence.
+- Zero correlation does not imply independence.
+- A symmetric U-shaped $E[y \mid x]$ can come with zero correlation.
+- The spread of y may differ across values of x even when $E[y \mid x]$ is constant.
+
+**Distractors**
+
+- Zero correlation implies that y and x are independent.
+- If $E[y \mid x]$ is U-shaped, the correlation must be strongly positive.
+- Mean-independence implies full independence.
+- Independent variables can have a correlation of 0.5.
+- A difference in the spread of y across values of x always shows up in the correlation.
+
+**Feedback.** Independence is the strongest condition: it implies mean-independence and zero correlation. The reverse does not hold. A symmetric U-shape averages out to zero correlation; differences in spread are not captured by the correlation at all.
+
+### 04.31.Medium: Correlation with qualitative variables {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S37, Bk 4.6
+
+**Question:** Which statement about covariance and correlation with binary or ordered qualitative variables is correct?
+
+**Correct statements**
+
+- The formulas can be computed for binary and ordered qualitative variables, too.
+- For such variables they give a quick, not meaningless picture of mean-dependence.
+- They are more appropriate for quantitative variables, because differences from the mean make more sense there.
+
+**Distractors**
+
+- The correlation cannot be computed if one of the variables is binary.
+- The correlation is the best measure of association for nominal variables with many categories.
+- For ordered qualitative variables, the correlation is always zero.
+- The correlation is more appropriate for qualitative than for quantitative variables.
+- Binary variables must be converted to text before computing a correlation.
+
+**Feedback.** The covariance and correlation work with any numeric coding, and their sign still reflects mean-dependence. But deviations from the mean are most meaningful for quantitative variables; other measures exist for qualitative ones.
+
+\newpage
+
+## E. Latent variables and proxies
+
+### 04.32.Easy: Latent and proxy variables {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ12, S40, Bk 4.7
+
+**Question:** Which statement about latent and proxy variables is correct?
+
+**Correct statements**
+
+- A latent variable is an abstract concept that is not an actual variable in the data.
+- A proxy variable is an observed variable that substitutes for a latent variable.
+- Data analysis can examine latent variables only through proxies.
+- Management quality is a latent variable; survey scores on management practices are its proxies.
+
+**Distractors**
+
+- A latent variable is a variable with many missing values.
+- A proxy variable is the true, error-free version of a latent variable.
+- Latent variables can be observed directly if the dataset is large enough.
+- A proxy variable is a variable created by imputing missing values.
+- An employee's skills are usually measured directly in data.
+
+**Feedback.** Abstract concepts (management quality, skills, health) are latent; the data contains only proxies for them. The content of a variable is determined by how it is measured, not by its name.
+
+### 04.33.Medium: Latent concept or observed proxy? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** PQ12, Bk 4.7
+
+**Template.** Is *[item]* a latent concept or an observed proxy variable?
+
+**Options (fixed):** Latent concept · Observed proxy
+
+**Scenario pool (correct answer in brackets)**
+
+1. The quality of management of a firm. [Latent]
+2. The skills of an employee. [Latent]
+3. The risk tolerance of an investor. [Latent]
+4. The health of a person. [Latent]
+5. The wealth of a country. [Latent]
+6. A person's intelligence. [Latent]
+7. The average of 18 interviewer scores on management practices. [Proxy]
+8. An employee's highest qualification. [Proxy]
+9. The share of an investor's savings held in stocks. [Proxy]
+10. The result of a doctor's diagnosis. [Proxy]
+11. GDP per capita. [Proxy]
+12. A score on an IQ test. [Proxy]
+
+**Feedback.** Latent variables are abstract concepts; proxies are what we actually measure in their place.
+
+### 04.34.Medium: Which way of combining proxies? {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ13, S41–45
+
+**Template.** We have several proxies for the same latent variable. Which way of combining them does this statement describe? *[Statement]*
+
+**Options (fixed):** Use a single variable · Take the (standardized) average · Principal component analysis (PCA)
+
+**Scenario pool (correct answer in brackets)**
+
+1. Easy to interpret. [Single variable]
+2. Discards potentially useful information in the other variables. [Single variable]
+3. Can be a sensible start. [Single variable]
+4. Uses all variables in a simple way. [Average]
+5. Requires the variables to be on the same scale, e.g. after standardizing them. [Average]
+6. Gives every variable equal weight. [Average]
+7. Gives higher weights to variables that are better measures. [PCA]
+8. Harder to explain to non-expert audiences. [PCA]
+9. Recommended as a robustness check, if at all. [PCA]
+
+**Feedback.**
+
+- **A single variable** is easy to interpret but wastes information.
+- **An average** uses everything with equal weights, after bringing the variables to the same scale.
+- **PCA** weights better measures more, but is harder to explain.
+
+### 04.35.Medium: The recommended approach {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S46, Bk 4.7
+
+**Question:** Which way of combining several proxies does the textbook recommend?
+
+**Correct statements**
+
+- Take the simple average of the observed variables, after making sure they are on the same scale.
+- Standardize variables measured on different scales (z-scores) before averaging them.
+- Use PCA, if at all, as a robustness check.
+
+**Distractors**
+
+- Always use PCA, because simple averages are misleading.
+- Average variables measured on different scales directly, without standardizing.
+- Keep only the single variable with the highest values.
+- Sum the variables only if they are uncorrelated with each other.
+- If the average and PCA differ, keep the one that confirms the hypothesis.
+
+**Feedback.** The simple average of variables on a common scale is simple and transparent, and usually close to PCA. If the two differ a lot, go back and examine the content of the variables.
+
+### 04.36.Easy: Management score as an average {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S10–11, Bk 4.A1
+
+**Template.** A firm's scores on $k$ management practices (each from 1 to 5) are: *[scores]*. Its management score is the simple average of these scores. What is it? Round to two decimals.
+
+**Parameters.** $k \in [4, 8]$; integer scores from 1 to 5.
+
+**Answer.** The mean of the scores.
+
+**Worked example.** 3, 2, 4, 3, 3: **3.00**.
+
+**Feedback.** The management score is the simple average of the practice scores, so it stays within the 1–5 range of its items.
+
+\newpage
+
+## F. Variation in x
+
+### 04.37.Easy: Why we need variation in x {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ7, S48
+
+**Question:** Why do we need variation in the conditioning variable x?
+
+**Correct statements**
+
+- Without variation in x, all observations have the same x value, so there is nothing to compare.
+- To learn how sales respond to price, we need observations with different prices.
+- The more variation in x, the better the chances for comparison.
+
+**Distractors**
+
+- We need variation in y, but x can be the same for all observations.
+- Variation in x makes comparisons less reliable.
+- If prices never change, the data still shows how sales respond to price.
+- Variation in x is needed only for prediction, not for causal analysis.
+- Variation in x is needed only when x is binary.
+
+**Feedback.** Comparing y across values of x requires different values of x. If x never changes (or barely changes), the data cannot show how y differs with x.
+
+### 04.38.Medium: Experimental or observational data? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** PQ8, S50–51
+
+**Template.** *[Scenario]*. Is the variation in x experimental or observational?
+
+**Options (fixed):** Experimental (controlled) · Observational
+
+**Scenario pool (correct answer in brackets)**
+
+1. Patients receive a drug or a placebo, decided by a coin flip. [Experimental]
+2. Website visitors see ad version A or B, assigned at random by a computer. [Experimental]
+3. A random half of employees is selected for a training program. [Experimental]
+4. A computer randomly assigns which customers get a discount. [Experimental]
+5. School places are allocated by lottery. [Experimental]
+6. A random half of employees is assigned to work from home. [Experimental]
+7. A retailer's prices changed over time as managers saw fit. [Observational]
+8. Firms of different sizes in a management survey. [Observational]
+9. People who chose to take aspirin regularly, compared with people who did not. [Observational]
+10. Immunization rates that differ across countries. [Observational]
+11. Customers who chose to shop online, compared with those who shop in stores. [Observational]
+12. Employees who volunteered for training, compared with those who did not. [Observational]
+
+**Feedback.** In experimental data, someone sets the values of x by a rule (controlled variation). In observational data, x results from many people's decisions, so its variation has many sources.
+
+### 04.39.Hard: Why observational price variation misleads {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S52, Bk 4.8
+
+**Question:** A retailer's price varied over time, and weeks with higher prices had lower sales. Why does this comparison not tell what would happen if the retailer raised its price?
+
+**Correct statements**
+
+- In the data, price changed together with other things (costs, expected demand, competitors' prices) that may also affect sales.
+- The price variation is observational: it was decided in response to circumstances that may themselves affect sales.
+
+**Distractors**
+
+- Because the number of weeks is too small to compute a mean.
+- Because sales are measured with error.
+- Because price is a qualitative variable.
+- Because the comparison would only work if prices never changed.
+- Because a negative association can never be causal.
+
+**Feedback.** The question is about changing price as an autonomous decision. In observational data, price moves together with other factors that also affect sales. With experimental variation, nothing else would need to be measured.
+
+\newpage
+
+## G. Case study, logs and AI
+
+### 04.40.Medium: Management quality and firm size {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S9–28, S38, Bk 4.A1–A4
+
+**Setting (shown in every version).**
+
+- Data: 300 Mexican manufacturing firms with 100–5000 employees.
+- Mean management score: 2.68 for small firms (100–199 employees), 2.94 for medium (200–999), 3.19 for large (1000+).
+- The correlation between employment and the management score is 0.30.
+
+**Question:** Which statement is supported by the case study?
+
+**Correct statements**
+
+- Larger firms tend to be better managed, on average.
+- The correlation of 0.30 shows a positive association of moderate strength.
+- The spread of the management score is somewhat larger among larger firms.
+- The strength of the correlation between size and management varies across industries.
+
+**Distractors**
+
+- Every large firm is better managed than every small firm.
+- With a correlation of 0.30, firm size almost fully determines the management score.
+- The association is negative: larger firms have lower scores.
+- The correlation is the same in every industry.
+- Small firms differ more from each other in their management score than large firms.
+
+**Feedback.** Mean management scores rise with firm size and the correlation is moderate. There is a lot of spread at every size, and somewhat more among larger firms. The strength of the association differs across industries.
+
+### 04.41.Medium: Log differences {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S55–60
+
+**Question:** Which statement about log differences is correct?
+
+**Correct statements**
+
+- For small differences, the difference in natural logs approximates the relative (percentage) difference.
+- A log difference of 0.1 corresponds to about a 10% difference.
+- The log of zero or of a negative number does not exist.
+- For larger differences (above about 0.3), the approximation becomes poor.
+
+**Distractors**
+
+- A log difference of 1.0 corresponds to about a 100% difference.
+- The log approximation is most accurate for large differences.
+- Logs can be taken of any number, including zero.
+- A log difference measures the absolute difference in units of the variable.
+- $\ln(1.1)$ is exactly 0.1.
+
+**Feedback.** $\ln(x + \Delta x) - \ln(x) \approx \Delta x/x$ for small differences (e.g. $\ln(1.1) = 0.095$). For large ones the approximation fails: a log difference of 1.0 is about a 170% difference.
+
+### 04.42.Easy: Generative AI and patterns {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S53
+
+**Question:** Which statements about using generative AI to explore patterns in data are correct?
+
+**Correct statements**
+
+- It can give a quick first review of patterns in the data.
+- Its judgement of whether a correlation is weak or strong is often wrong.
+- You need to know which pattern you want to pursue.
+- It can explain different measures of dependence.
+
+**Distractors**
+
+- Its judgement of correlation strength can be accepted without checking.
+- It decides which question your analysis should answer.
+- It makes scatterplots and bin scatters unnecessary.
+- It can measure latent variables directly.
+
+**Feedback.** Generative AI gives a fast first look and explanations, but its judgements need checking. The analyst decides which pattern matters and how to measure it.

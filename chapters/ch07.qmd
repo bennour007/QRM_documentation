@@ -1,0 +1,907 @@
+# Simple Regression
+
+## Summary
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source |
+|:---|:---|:---|:---|:---|:---|:---|
+| 07.01 | Easy | SC | A | 40 | What regression is | S3, S5, S7, Bk 7.1–7.2 |
+| 07.02 | Easy | SC | B | 20 | Names of the y and x variables | S7, Bk 7.2 |
+| 07.03 | Easy | SC | A | 40 | Parametric vs non-parametric regression | S9, Bk 7.3 |
+| 07.04 | Medium | SC | B | 12 | Parametric or non-parametric? | S9–14, Bk 7.3 |
+| 07.05 | Easy | SC | A | 30 | $E[y \mid x]$ with few x values or a binary x | PQ1, S10, Bk 7.3 |
+| 07.06 | Medium | SC | A | 40 | Bins and bin scatters | S12, Bk 7.3, Bk 7.A1 |
+| 07.07 | Easy | SC | A | 40 | What lowess is and what it is good for | PQ2, S13–14, Bk 7.3 |
+| 07.08 | Medium | SC | A | 40 | Case study: non-parametric regressions of hotel prices | S15–18, Bk 7.A1 |
+| 07.09 | Medium | NUM | C | many | Slope between two bins of a bin scatter | Bk 7.A2 |
+| 07.10 | Easy | SC | A | 30 | Linear regression: linear in coefficients, best-fitting line | S20–21, Bk 7.4 |
+| 07.11 | Medium | SC | A | 20 | Linear regression on a nonlinear pattern | PQ5, S21, S32, Bk 7.4 |
+| 07.12 | Medium | SC | C | many | Interpret a slope | PQ12, PQ14, PQ15, S22–23 |
+| 07.13 | Medium | SC | C | many | Interpret an intercept | PQ13, S22, S31 |
+| 07.14 | Hard | SC | A | 20 | Comparison vs "increase" vs "effect" interpretations | Bk 7.5 |
+| 07.15 | Medium | SC | C | many | Interpret $\alpha$ and $\beta$ with a binary x | PQ4, S25, Bk 7.6 |
+| 07.16 | Medium | NUM | C | many | Binary x: coefficients and group means | S25, Bk 7.6 |
+| 07.17 | Medium | SC | A | 30 | OLS formulae for slope and intercept | PQ3, S26–27, Bk 7.7 |
+| 07.18 | Hard | NUM | C | many | Compute the OLS slope or intercept by hand | PQ3, Bk 7.7 |
+| 07.19 | Medium | MC | A | 200 | Properties of OLS | S27–29, S36, Bk 7.7–7.8 |
+| 07.20 | Medium | NUM | C | many | Intercept from the slope and the means | S27, Bk 7.7 |
+| 07.21 | Easy | SC | A | 120 | Estimate, estimator, OLS | S26, Bk 7.7 |
+| 07.22 | Easy | SC | A | 40 | Predicted value and residual | S33–34, Bk 7.8 |
+| 07.23 | Medium | NUM | C | many | Compute a predicted value or a residual | S33–34, Bk 7.A3 |
+| 07.24 | Medium | SC | C | many | Underpriced or overpriced? | S35, S39–40, Bk 7.A3 |
+| 07.25 | Medium | SC | C | many | Interpolation or extrapolation? | Bk 7.8 |
+| 07.26 | Medium | SC | A | 20 | Residuals when the pattern is nonlinear | PQ7, Bk 7.A3 |
+| 07.27 | Medium | SC | A | 30 | Case study: finding good deals with residuals | S39–40, Bk 7.A3 |
+| 07.28 | Easy | SC | A | 40 | How R-squared is computed and what it shows | PQ6, S42–44, Bk 7.9 |
+| 07.29 | Medium | NUM | C | many | R-squared from variances | S42, Bk 7.9 |
+| 07.30 | Medium | SC | A | 40 | What determines fit, and how to use R-squared | S45–46, S55, Bk 7.9, Bk 7.A4 |
+| 07.31 | Medium | MC | A | 200 | Covariance, correlation and slope | PQ8, S47, Bk 7.10 |
+| 07.32 | Medium | NUM | C | many | Slope from correlation and standard deviations | PQ8, S47, Bk 7.10 |
+| 07.33 | Medium | NUM | C | many | Correlation from R-squared | PQ9, S48, Bk 7.10 |
+| 07.34 | Hard | SC | A | 30 | Reverse regression | S49–51, Bk 7.10 |
+| 07.35 | Hard | SC | A | 20 | Regression toward the mean and mean reversion | Bk 7.11 |
+| 07.36 | Medium | SC | A | 40 | Three causal stories behind a nonzero slope | PQ10, S53, Bk 7.12 |
+| 07.37 | Hard | SC | A | 20 | "Correlation is not causation" is about the data | PQ11, S52, S54, Bk 7.12 |
+| 07.38 | Medium | SC | B | 12 | Is variation in x controlled? | Bk 7.12 |
+| 07.39 | Medium | SC | A | 30 | Case study: does distance cause lower prices? | S56, Bk 7.A4 |
+
+: Chapter 7 questions. 9 Easy, 25 Medium, 5 Hard; 29 SC, 2 MC, 8 NUM. Vers. = number of distinct versions the pool can generate ("many" = generated numbers). {tbl-colwidths="[7,8,6,5,6,48,20]"}
+
+\newpage
+
+## A. Regression basics
+
+### 07.01.Easy: What regression is {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S3, S5, S7, Bk 7.1–7.2
+
+**Question:** Which statement about regression is correct?
+
+**Correct statements**
+
+- Regression is a model for the conditional mean: it shows the average value of y for different values of x.
+- Simple regression compares average y across observations that differ in x.
+- Regression uncovers patterns of association between y and x.
+- Regression needs variation in x in the data.
+
+**Distractors**
+
+- Regression shows the average value of x for different values of y.
+- Regression always shows the effect of x on y.
+- In regression, y and x are interchangeable.
+- Regression can be carried out without any variation in x.
+- Regression compares the spread of y, not its average, across values of x.
+
+**Feedback.** $y^E = f(x)$ is shorthand for $E[y \mid x]$: average y for given values of x. It finds patterns of association by comparing observations with different x, so the data needs variation in x. Which variable is y and which is x matters.
+
+### 07.02.Easy: Names of the y and x variables {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S7, Bk 7.2
+
+**Options (fixed):** The y variable · The x variable
+
+**Template 1 (12 versions).** In regression analysis, the *[term]* is...
+
+- y: dependent variable, left-hand-side variable, explained variable, regressand, outcome variable, predicted variable.
+- x: explanatory variable, right-hand-side variable, independent variable, regressor, feature variable, predictor variable.
+
+**Template 2 (8 versions).** We regress *[A]* on *[B]*. In this regression, *[A | B]* is...
+
+- Pairs: hotel price on distance; sales on advertising; wage on years of education; car price on age.
+- Answer: A is the y variable, B is the x variable.
+
+**Feedback.** "Regress y on x" puts y on the left-hand side (dependent, outcome) and x on the right-hand side (explanatory, regressor, predictor).
+
+\newpage
+
+## B. Non-parametric regression
+
+### 07.03.Easy: Parametric vs non-parametric regression {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S9, Bk 7.3
+
+**Question:** Which statement about parametric and non-parametric regressions is correct?
+
+**Correct statements**
+
+- Non-parametric regressions do not impose a functional form on $f$; they let the data shape it.
+- Parametric regressions impose a functional form, such as a line, with parameters to estimate.
+- Parametric regressions are restrictive but produce readily interpretable numbers.
+- Non-parametric regressions can spot patterns that parametric ones miss, but they do not produce readily interpretable numbers.
+
+**Distractors**
+
+- Non-parametric regressions impose a straight line on the pattern.
+- Parametric regressions always fit the data better than non-parametric ones.
+- Non-parametric regressions summarize the pattern in a single slope.
+- A quadratic function, $a + bx + cx^2$, is a non-parametric regression.
+- Parametric regressions cannot be visualized.
+
+**Feedback.** The trade-off is flexibility versus interpretability: non-parametric regressions can show any shape, while parametric ones give numbers such as a slope.
+
+### 07.04.Medium: Parametric or non-parametric? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S9–14, Bk 7.3
+
+**Template.** *[Regression]*. Is this a parametric or a non-parametric regression?
+
+**Options (fixed):** Parametric · Non-parametric
+
+**Scenario pool (correct answer in brackets)**
+
+1. $y^E = a + bx$ [Parametric]
+2. $y^E = a + bx + cx^2$ [Parametric]
+3. $y^E = a x^b$ [Parametric]
+4. $y^E = a + b \ln x$ [Parametric]
+5. $y^E = a + b/x$ [Parametric]
+6. A line fitted by OLS through the scatterplot of price and distance [Parametric]
+7. Average price compared across hotels with 3, 3.5 and 4 stars [Non-parametric]
+8. A bin scatter with four distance bins [Non-parametric]
+9. A lowess curve with a bandwidth of 0.8 miles [Non-parametric]
+10. A step function of average price over seven distance bins [Non-parametric]
+11. Average wage computed for each year of education from 0 to 20 [Non-parametric]
+12. Average sales computed for each month of the year [Non-parametric]
+
+**Feedback.** A parametric regression has a formula with parameters to estimate. A non-parametric one computes averages for values, bins or smoothed neighbourhoods of x, with no formula imposed.
+
+### 07.05.Easy: $E[y \mid x]$ with few x values {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ1, S10, Bk 7.3
+
+**Question:** How can you compute $y^E = f(x)$ in the data if x is a binary variable?
+
+**Correct statements**
+
+- Compute the average of y among observations with $x = 0$ and among observations with $x = 1$.
+- The regression consists of two numbers: average y for each of the two values of x.
+- When x has few values and there are many observations, the best non-parametric regression shows average y for each value of x.
+
+**Distractors**
+
+- Compute the average of x among observations with $y = 0$ and with $y = 1$.
+- Fit a lowess curve with a wide bandwidth.
+- With a binary x, a regression cannot be computed.
+- Compute the correlation coefficient between x and y.
+- Create bins from the values of y and compute average x in each.
+
+**Feedback.** With a binary x, the conditional mean of y has just two values: its average in each group. No functional form is needed.
+
+### 07.06.Medium: Bins and bin scatters {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S12, Bk 7.3, Bk 7.A1
+
+**Question:** Which statement about non-parametric regression with bins is correct?
+
+**Correct statements**
+
+- Bins are disjoint intervals of x that together span its entire range.
+- The number and size of bins may affect the pattern the regression suggests.
+- Bins can have equal width, equal numbers of observations, or be defined by the analyst.
+- In a bin scatter, it is usually good practice to show average y at the midpoint of each bin.
+
+**Distractors**
+
+- Bins may overlap, as long as they cover the range of x.
+- The pattern is the same whatever the number of bins.
+- Bins are created from the values of y.
+- More bins always give a more reliable pattern.
+- Bins should leave out the extreme values of x.
+
+**Feedback.** Bins have no overlap and no gaps. How many bins, and how wide, is the analyst's choice, as with a histogram, and that choice can change the shape we see. Bins with very few observations give unreliable averages.
+
+### 07.07.Easy: What lowess is and what it is good for {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ2, S13–14, Bk 7.3
+
+**Question:** Which statement about lowess is correct?
+
+**Correct statements**
+
+- Lowess (locally weighted scatterplot smoothing) is a non-parametric regression that produces a smooth curve.
+- Lowess can be thought of as a smooth curve fit around a bin scatter.
+- A wider bandwidth gives a smoother curve but may miss details; a narrower one gives a more rugged curve that may show more details.
+- Lowess is good for visualizing the shape of a pattern, such as steeper and flatter parts or non-monotonic parts.
+
+**Distractors**
+
+- Lowess produces an intercept and a slope that summarize the pattern.
+- A wider bandwidth produces a more rugged-looking curve.
+- Lowess imposes a quadratic functional form.
+- Lowess results are interpreted through their coefficients.
+- Lowess can be used only with a binary x.
+
+**Feedback.** Lowess gives a value of $y^E$ for every x but no summary number, so we interpret it qualitatively, from the graph, ideally drawn together with the scatterplot. As with density plots, the bandwidth matters.
+
+### 07.08.Medium: Case study: non-parametric regressions of hotel prices {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S15–18, Bk 7.A1
+
+**Setting (shown in every version).**
+
+- Prices of 207 Vienna hotels and their distance to the city center.
+- Two bins (below or above 2 miles): average price 116 and 90 dollars.
+- Four bins ([0,1], [1,2], [2,3], [3,7] miles): 133, 99, 98 and 84 dollars.
+- With seven 1-mile bins, the average rises in the last two bins, which hold one hotel each.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- The two-bin regression shows that closer hotels are more expensive on average, but it cannot show the shape of the pattern.
+- The four-bin regression is negative and steeper close to the center than further away.
+- The rising part at the far end of the seven-bin regression rests on very few hotels.
+- The number and size of the bins affect the pattern the regression suggests.
+
+**Distractors**
+
+- The two-bin regression shows that the pattern is linear.
+- The four-bin regression shows that price is lower by the same amount for each additional mile.
+- The seven-bin regression shows that hotels beyond five miles are more expensive in general.
+- The difference of $-26$ dollars between far and close hotels is not a regression result.
+- The non-parametric regressions show no association between price and distance.
+
+**Feedback.** Comparing two group averages is already a regression. More bins reveal more shape (monotonic, convex), but bins with very few observations are unreliable. The robust finding is a negative slope.
+
+### 07.09.Medium: Slope between two bins {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** Bk 7.A2
+
+**Template.** A bin scatter shows average *[price | sales | wage]* of $\bar{y}_1$ in the bin $[a, b]$ and $\bar{y}_2$ in the adjacent bin $[b, c]$, each plotted at its bin's midpoint. What is the difference in average y per one-unit difference in x between the two bins? Round to two decimals.
+
+**Parameters.** $a < b < c$, integers; bin widths in $\{1, 2, 3, 4\}$, unequal in half of the versions; $\bar{y}_1, \bar{y}_2 \in [50, 200]$, integers.
+
+**Answer.** $(\bar{y}_2 - \bar{y}_1) / \big( (b + c)/2 - (a + b)/2 \big)$.
+
+**Worked example.** [2,3] with 98 and [3,7] with 84: midpoints 2.5 and 5, so $-14/2.5 =$ **$-5.60$**.
+
+**Feedback.** Divide the difference in averages by the distance between the midpoints. The trap is dividing by 1, or by the bin width, when the bins are unequal.
+
+\newpage
+
+## C. Linear regression and its interpretation
+
+### 07.10.Easy: Linear regression {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S20–21, Bk 7.4
+
+**Question:** Which statement about linear regression is correct?
+
+**Correct statements**
+
+- Linear regression is linear in its coefficients: an intercept plus a slope times x, or times a function of x.
+- With coefficients estimated by OLS, the linear regression is the best-fitting line through the scatterplot.
+- Whatever the shape of the true pattern, linear regression approximates its average slope.
+
+**Distractors**
+
+- Linear regression cannot be used with transformed variables, such as logs.
+- Linear regression captures any nonlinear pattern exactly.
+- The linear regression line passes through every point of the scatterplot.
+- A simple linear regression has three coefficients: intercept, slope and curvature.
+- Linear regression is a non-parametric method.
+
+**Feedback.** $y^E = \alpha + \beta x$ is the simplest parametric regression. Linearity can be viewed as an assumption, but more usefully as an approximation of the average slope of $f(x)$.
+
+### 07.11.Medium: Linear regression on a nonlinear pattern {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ5, S21, S32, Bk 7.4
+
+**Question:** Does it make sense to estimate a simple linear regression when the pattern of association between y and x is nonlinear?
+
+**Correct statements**
+
+- Yes: the line approximates the average slope of the pattern across the range of x in the data.
+- Yes, but it misses the shape: for example, it cannot show that the pattern is steeper at some values of x than at others.
+
+**Distractors**
+
+- No: linear regression gives meaningless results unless the pattern is exactly linear.
+- Yes: linear regression captures the nonlinear shape exactly.
+- No: with a nonlinear pattern, the slope is always zero.
+- Yes, and its residuals will show no systematic pattern.
+- No: with a nonlinear pattern, the line does not go through average x and average y.
+
+**Feedback.** The slope is the difference in average y per unit of x, averaged across the range of x. In the hotel case, the line misses the steep decline close to the center but is a decent approximation overall.
+
+### 07.12.Medium: Interpret a slope {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ12, PQ14, PQ15, S22–23
+
+**Template.** In a linear regression of *[y]* on *[x]*, using data on *[units]*, the slope is $\beta$. Which interpretation is correct?
+
+**Contexts and parameters**
+
+| Units | y (unit) | x (unit) | $\beta$ |
+|:---|:---|:---|:---|
+| used cars of one type | price (dollars) | age (years) | $[-1500, -400]$ |
+| apartments in a city | price (dollars) | size (square meters) | $[300, 900]$ |
+| hotels in a city | price (dollars) | distance to the center (miles) | $[-20, -8]$ |
+| employees | hourly wage (dollars) | years of education | $[1, 3]$ |
+| stores | monthly sales (thousand dollars) | advertising (thousand dollars) | $[2, 5]$ |
+
+**Options (4 forms, filled in)**
+
+- Correct: Comparing two *[units]* that differ by one *[x unit]* in *[x]*, *[y]* is $\lvert\beta\rvert$ *[y units]* *[higher | lower]*, on average, for the one with the higher *[x]*.
+- Reversed: Comparing two *[units]* whose *[y]* differs by $\lvert\beta\rvert$ *[y units]*, the one with the *[higher | lower]* *[y]* has one *[x unit]* more *[x]*, on average.
+- Causal: Increasing the *[x]* of a *[unit]* by one *[x unit]* would make its *[y]* $\lvert\beta\rvert$ *[y units]* *[higher | lower]*.
+- Wrong unit: Comparing two *[units]* that differ by one *[x unit]* in *[x]*, *[y]* is $\lvert\beta\rvert$% *[higher | lower]*, on average, for the one with the higher *[x]*.
+
+**Worked example.** Cars, $\beta = -700$: "Comparing two cars that differ by one year in age, the price is 700 dollars lower, on average, for the older one."
+
+**Feedback.** The slope compares average y across observations that differ in x by one unit, in the units of y. The causal reading needs more assumptions; the reversed reading belongs to a different regression.
+
+### 07.13.Medium: Interpret an intercept {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ13, S22, S31
+
+**Template.** In a linear regression of *[y]* on *[x]*, the intercept is $\alpha$. Which interpretation is correct?
+
+**Contexts.** Hotel price (dollars) on distance (miles), $\alpha \in [110, 160]$; used-car price (dollars) on age (years), $\alpha \in [8000, 20000]$; a generic $y$ on $x$, $\alpha \in [-5, 5]$, non-zero integer.
+
+**Options (4 forms, filled in)**
+
+- Correct: Average *[y]* is $\alpha$ for observations with *[x]* equal to zero.
+- Slope confusion: *[y]* is $\alpha$ higher, on average, for observations with one unit higher *[x]*.
+- Mean confusion: The average of *[y]* in the data is $\alpha$.
+- Minimum confusion: Every observation has *[y]* of at least $\alpha$.
+
+**Worked example.** Hotels, $\alpha = 133$: "Average price is 133 dollars for hotels at zero distance from the center."
+
+**Feedback.** $\alpha = E[y \mid x = 0]$. It may be outside the data (no hotel is exactly at the center) or even meaningless; it equals average y only if average x is zero.
+
+### 07.14.Hard: Comparison, "increase" or "effect"? {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 7.5
+
+**Question:** Using cross-sectional data, the slope of a regression of y on x is $\beta$. Which statement is correct?
+
+**Correct statements**
+
+- "y is $\beta$ higher, on average, for observations with one unit higher x" is a correct interpretation, whatever else is true.
+- Saying that y increases by $\beta$ when x is increased is not correct in general, since cross-sectional data compares different observations.
+
+**Distractors**
+
+- The slope shows the effect of x on y whenever the regression fits the data well.
+- Saying "y increases by $\beta$ when x is increased by one" is always correct.
+- The comparison interpretation is valid only in experimental data.
+- In cross-sectional data, the slope shows how y changes over time for each observation.
+- A causal interpretation needs no extra assumptions if the R-squared is high.
+
+**Feedback.** The comparison of conditional means is always true. "Increase" may be right for a regression of changes on changes in time series; "effect" needs additional assumptions and evidence. State the comparison first, then any ambitious interpretation with its assumptions.
+
+### 07.15.Medium: Interpret $\alpha$ and $\beta$ with a binary x {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ4, S25, Bk 7.6
+
+**Template.** In a regression of *[y]* on a binary variable that is 1 for *[group 1]* and 0 for *[group 0]*, the intercept is $\alpha$ and the slope is $\beta$. Which statement is correct?
+
+**Contexts.**
+
+- Hourly wage (dollars), women = 1 vs men = 0.
+- Hotel price (dollars), weekend = 1 vs weekday = 0.
+- Weekly sales (thousand dollars), promotion week = 1 vs other week = 0.
+- Satisfaction score, trained = 1 vs untrained = 0.
+
+$\alpha$ and $\beta$ are drawn per context; $\beta$ is negative in half of the versions.
+
+**Options (4 forms, filled in)**
+
+- Correct: Average *[y]* is $\alpha$ for *[group 0]* and $\alpha + \beta$ for *[group 1]*.
+- Reversed groups: Average *[y]* is $\alpha$ for *[group 1]* and $\alpha + \beta$ for *[group 0]*.
+- Slope as level: Average *[y]* is $\alpha$ for *[group 0]* and $\beta$ for *[group 1]*.
+- Causal: Being in *[group 1]* causes *[y]* to be $\lvert\beta\rvert$ *[higher | lower]*.
+
+**Worked example.** Wage, $\alpha = 25$, $\beta = -3$: "Average wage is 25 dollars for men and 22 dollars for women."
+
+**Feedback.** With a binary x, $\alpha = E[y \mid x = 0]$, $\beta = E[y \mid x = 1] - E[y \mid x = 0]$ and $E[y \mid x = 1] = \alpha + \beta$. Here linear regression is also the non-parametric regression.
+
+### 07.16.Medium: Binary x: coefficients and group means {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S25, Bk 7.6
+
+**Template (three variants).** In a regression of *[y]* on a binary x...
+
+- (a) Average *[y]* is $\bar{y}_0$ when $x = 0$ and $\bar{y}_1$ when $x = 1$. What is the slope?
+- (b) The intercept is $\alpha$ and the slope is $\beta$. What is average *[y]* when $x = 1$?
+- (c) Average *[y]* is $\bar{y}_1$ when $x = 1$, and the slope is $\beta$. What is the intercept?
+
+Round to two decimals.
+
+**Parameters.** Group means and coefficients in realistic ranges for the contexts of 07.15; $\beta$ negative in half of the versions.
+
+**Answers.** (a) $\bar{y}_1 - \bar{y}_0$; (b) $\alpha + \beta$; (c) $\bar{y}_1 - \beta$.
+
+**Worked example.** (c) $\bar{y}_1 = 22$, $\beta = -3$: $\alpha =$ **25.00**.
+
+**Feedback.** The regression line goes through the two group averages: $\alpha$ at $x = 0$ and $\alpha + \beta$ at $x = 1$.
+
+\newpage
+
+## D. OLS
+
+### 07.17.Medium: OLS formulae {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ3, S26–27, Bk 7.7
+
+**Question:** Which formula is correct for the OLS estimates of $y^E = \alpha + \beta x$?
+
+**Correct statements**
+
+- $\hat\beta = Cov[x, y] / Var[x]$.
+- $\hat\alpha = \bar{y} - \hat\beta \bar{x}$.
+- $\hat\beta = \frac{\frac{1}{n}\sum (x_i - \bar{x})(y_i - \bar{y})}{\frac{1}{n}\sum (x_i - \bar{x})^2}$.
+
+**Distractors**
+
+- $\hat\beta = Cov[x, y] / Var[y]$.
+- $\hat\beta = Cov[x, y] / (Std[x]\,Std[y])$.
+- $\hat\beta = Var[x] / Cov[x, y]$.
+- $\hat\alpha = \bar{x} - \hat\beta \bar{y}$.
+- $\hat\alpha = \bar{y} + \hat\beta \bar{x}$.
+
+**Feedback.** The slope is the covariance normalized by the variance of x; the intercept follows from the means. Dividing by $Var[y]$ gives the reverse regression, and dividing by both standard deviations gives the correlation. In practice, software plugs in the data.
+
+### 07.18.Hard: Compute OLS coefficients by hand {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ3, Bk 7.7
+
+**Template.** The data has $n$ observations of $(x, y)$: *[list]*. Compute the OLS *[slope | intercept]* of the regression of y on x. Round to two decimals.
+
+**Parameters.** $n \in \{4, 5, 6\}$; x and y small integers (0–10) with integer means; $Var[x] > 0$; slope non-zero.
+
+**Answer.** $\hat\beta = Cov[x, y]/Var[x]$; $\hat\alpha = \bar{y} - \hat\beta\bar{x}$.
+
+**Worked example.**
+
+- x = 1, 2, 3, 4, 5 and y = 2, 4, 5, 4, 5, so $\bar{x} = 3$ and $\bar{y} = 4$.
+- $Cov = (4 + 0 + 0 + 0 + 2)/5 = 1.2$ and $Var[x] = 10/5 = 2$.
+- Slope: $\hat\beta =$ **0.60**. Intercept: $\hat\alpha = 4 - 0.6 \times 3 =$ **2.20**.
+
+**Feedback.** Compute the deviations from the means, then the covariance and the variance of x. The intercept needs the slope first. The traps are dividing by $Var[y]$, and forgetting that the intercept uses the slope.
+
+### 07.19.Medium: Properties of OLS {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S27–29, S36, Bk 7.7–7.8
+
+**Question:** Which statements about a linear regression estimated by OLS are correct?
+
+**Correct statements**
+
+- OLS chooses the intercept and slope that minimize the sum of squared residuals.
+- The regression line goes through the point of average x and average y.
+- The residuals sum to zero.
+- The average of the predicted values equals the average of y.
+- It gives the best-fitting line through the scatterplot.
+
+**Distractors**
+
+- OLS minimizes the sum of the horizontal distances between the points and the line.
+- The regression line goes through the point of median x and median y.
+- All residuals are positive.
+- Most residuals are exactly zero.
+- The predicted value at average x is zero.
+
+**Feedback.** OLS minimizes $\sum (y_i - \alpha - \beta x_i)^2$: squared vertical distances. From $\hat\alpha = \bar{y} - \hat\beta\bar{x}$, the line passes through $(\bar{x}, \bar{y})$, the residuals average zero and the predicted values average $\bar{y}$.
+
+### 07.20.Medium: Intercept from the slope and the means {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S27, Bk 7.7
+
+**Template.** In the data, average *[y]* is $\bar{y}$ and average *[x]* is $\bar{x}$. The OLS slope is $\hat\beta$. What is the OLS intercept? Round to two decimals.
+
+**Parameters.** Hotel prices: $\bar{y} \in [90, 130]$, $\bar{x} \in [1, 3]$ (one decimal), $\hat\beta \in [-20, -8]$. Wages: $\bar{y} \in [15, 30]$, $\bar{x} \in [10, 16]$, $\hat\beta \in [0.5, 2.5]$.
+
+**Answer.** $\hat\alpha = \bar{y} - \hat\beta \bar{x}$.
+
+**Worked example.** $\bar{y} = 110$, $\bar{x} = 1.6$, $\hat\beta = -14$: $110 + 22.4 =$ **132.40**.
+
+**Feedback.** The line passes through $(\bar{x}, \bar{y})$, so $\bar{y} = \hat\alpha + \hat\beta\bar{x}$. Mind the sign: a negative slope makes the intercept larger than $\bar{y}$.
+
+### 07.21.Easy: Estimate, estimator, OLS {-}
+
+**Type:** SC · **Pattern:** A (the question variant decides which statements are correct) · **Source:** S26, Bk 7.7
+
+**Question variants:** What is (a) an **estimate**, (b) an **estimator**, (c) **OLS**?
+
+**Estimate** (correct in a)
+
+- The value of a coefficient calculated from a particular dataset, such as $\hat\beta = -14$.
+- A calculated value, denoted with a hat, such as $\hat\alpha$.
+
+**Estimator** (correct in b)
+
+- The formula that gives the estimate once the data is plugged in.
+- For the slope, the formula $Cov[x, y]/Var[x]$.
+
+**OLS** (correct in c)
+
+- Ordinary least squares: the method that finds the coefficients minimizing the sum of squared residuals.
+- The method behind the formulae for $\hat\alpha$ and $\hat\beta$.
+
+**Always wrong**
+
+- The value of the dependent variable for a given observation.
+- A graph showing the regression line with the scatterplot.
+
+**Rule.** Draw 1 statement of the asked concept, then 3 from the other two concepts and the always-wrong list.
+
+**Feedback.** The formula (estimator) gives a number (estimate) when applied to data. OLS is the method that derives the formulae.
+
+\newpage
+
+## E. Predicted values and residuals
+
+### 07.22.Easy: Predicted value and residual {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S33–34, Bk 7.8
+
+**Question:** Which statement about predicted values and residuals is correct?
+
+**Correct statements**
+
+- The predicted value, $\hat{y}_i = \hat\alpha + \hat\beta x_i$, is our best guess of average y for a given x.
+- The residual is the actual minus the predicted value: $e_i = y_i - \hat{y}_i$.
+- The residual is the vertical distance between a point and the regression line: positive above the line, negative below it.
+- Predicted values can be computed for any x; residuals only for the observations in the data.
+
+**Distractors**
+
+- The residual is the predicted minus the actual value.
+- The residual is the horizontal distance between a point and the regression line.
+- Residuals can be computed for any value of x.
+- Points above the regression line have negative residuals.
+- Predicted values can be computed only for x values that are in the data.
+
+**Feedback.** The regression line is the set of predicted values. A residual needs an actual y, so it exists only for observations in the data.
+
+### 07.23.Medium: Compute a predicted value or a residual {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S33–34, Bk 7.A3
+
+**Template.** A regression of hotel price (dollars) on distance to the center (miles) gives $\hat\alpha$ and $\hat\beta$. A hotel is $d$ miles from the center and costs $p$ dollars. What is its *[predicted price | residual]*? Round to two decimals.
+
+**Parameters.** $\hat\alpha \in [110, 160]$; $\hat\beta \in [-20, -8]$ (one decimal); $d \in [0.1, 4.0]$ (one decimal); $p \in [50, 250]$, integer, with residual at least 5 dollars in absolute value.
+
+**Answer.** Predicted $= \hat\alpha + \hat\beta d$; residual $= p - (\hat\alpha + \hat\beta d)$.
+
+**Worked example.** $\hat\alpha = 133$, $\hat\beta = -14$, $d = 1.1$, $p = 54$: predicted $133 - 15.4 =$ **117.60**; residual $54 - 117.6 =$ **$-63.60$**.
+
+**Feedback.** Plug x into the line for the predicted value; subtract it from the actual value for the residual. A negative residual means the price is below what the regression predicts.
+
+### 07.24.Medium: Underpriced or overpriced? {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S35, S39–40, Bk 7.A3
+
+**Template.** A regression of hotel price on distance gives $\hat\alpha$ and $\hat\beta$. A hotel $d$ miles from the center costs $p$ dollars. Relative to the regression, this hotel is...
+
+**Options (fixed):** Underpriced: negative residual · Overpriced: positive residual · Priced exactly as predicted · It cannot be told without the R-squared
+
+**Parameters.** As in 07.23, with the absolute residual at least 10 dollars; half of the versions are underpriced.
+
+**Worked example.** $\hat\alpha = 133$, $\hat\beta = -14$, $d = 2$, $p = 120$: predicted 105, residual $+15$, so **Overpriced**.
+
+**Feedback.** Hotels below the regression line (negative residual) are cheaper than expected for their distance; they are the candidates for a good deal. The R-squared describes the overall fit, not individual residuals.
+
+### 07.25.Medium: Interpolation or extrapolation? {-}
+
+**Type:** SC · **Pattern:** C · **Source:** Bk 7.8
+
+**Template.** The data has hotels at these distances from the center (miles): *[sorted list of 6–8 values]*. You compute the predicted price at $x_0$ miles. This is...
+
+**Options (fixed):** Interpolation · Extrapolation · Neither: $x_0$ is a value in the data
+
+**Parameters.** Draw $x_0$ equally often as a listed value, as a value between the smallest and largest that is not listed, or as a value outside the range (below or above).
+
+**Worked example.** Distances 0.2, 0.5, 1.1, 1.8, 2.4, 3.9; $x_0 = 5$: **Extrapolation**.
+
+**Feedback.** Interpolation predicts for x values not in the data but between existing ones; it is usually benign. Extrapolation predicts outside the range of x; it assumes the pattern continues, which the data cannot check.
+
+### 07.26.Medium: Residuals when the pattern is nonlinear {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ7, Bk 7.A3
+
+**Question:** A simple linear regression is fitted by OLS, but the true pattern is nonlinear. What are the features of its residuals?
+
+**Correct statements**
+
+- They still average zero, but they tend to be systematically positive in some ranges of x and negative in others.
+- In the hotel case, large negative residuals bunch around 1 mile, a consequence of fitting a line to a convex pattern.
+
+**Distractors**
+
+- They no longer sum to zero.
+- They are all positive.
+- They show no pattern across values of x.
+- They are all zero, since the line is the best fit.
+- They are smaller than the residuals of a regression that captures the nonlinear pattern.
+
+**Feedback.** OLS residuals always average zero. When a line is fitted to a curve, the misfit shows up as groups of residuals with the same sign in certain ranges of x.
+
+### 07.27.Medium: Case study: finding good deals with residuals {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S39–40, Bk 7.A3
+
+**Setting (shown in every version).** A regression of hotel price on distance is used to find good deals. The five hotels with the most negative residuals ($-51$ to $-62$ dollars) are all 0.9 to 1.4 miles from the center.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- The most underpriced hotels for their distance are the ones with the most negative residuals.
+- That all five are around 1 mile is suspicious: it may come from fitting a line to a nonlinear pattern.
+- A better list may come from regressions that capture the nonlinear pattern and other hotel features.
+
+**Distractors**
+
+- The best deals are the hotels with the largest positive residuals.
+- The residuals show that these five hotels are the cheapest in the city.
+- Since OLS gives the best-fitting line, this list cannot be improved.
+- The best deals are the hotels closest to the regression line.
+- A negative residual means the hotel is farther from the center than predicted.
+
+**Feedback.** Residuals compare a hotel's price with what is expected for its distance, not with all prices. Their quality depends on how well the regression captures the pattern.
+
+\newpage
+
+## F. Goodness of fit
+
+### 07.28.Easy: R-squared {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ6, S42–44, Bk 7.9
+
+**Question:** Which statement about R-squared is correct?
+
+**Correct statements**
+
+- $R^2 = Var[\hat{y}]/Var[y] = 1 - Var[e]/Var[y]$.
+- It shows the share of the variation in y captured by the regression.
+- It is between zero and one; it is one when all points lie on the regression line.
+- It is zero when all predicted values equal average y, so the regression line is flat.
+
+**Distractors**
+
+- $R^2 = Var[e]/Var[y]$.
+- It is negative when the slope is negative.
+- It shows the slope of the regression.
+- An R-squared of one means the slope is one.
+- It can be computed only for linear regressions.
+
+**Feedback.** $Var[y] = Var[\hat{y}] + Var[e]$: R-squared is the part explained by the regression. Any regression with predicted values, parametric or not, has an R-squared.
+
+### 07.29.Medium: R-squared from variances {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** S42, Bk 7.9
+
+**Template (two variants).** In a regression of y on x, $Var[y] = V_y$ and *[$Var[e] = V_e$ | $Var[\hat{y}] = V_p$]*. What is the R-squared? Round to two decimals.
+
+**Parameters.** $V_y \in [100, 5000]$; $V_e$ or $V_p$ between 5% and 95% of $V_y$.
+
+**Answer.** $1 - V_e/V_y$, or $V_p/V_y$.
+
+**Worked example.** $V_y = 2500$, $V_e = 2100$: $1 - 0.84 =$ **0.16**.
+
+**Feedback.** R-squared is the share of $Var[y]$ in the predicted values, or one minus the share left in the residuals. The trap is reporting $V_e/V_y$.
+
+### 07.30.Medium: What determines fit, and how to use R-squared {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S45–46, S55, Bk 7.9, Bk 7.A4
+
+**Question:** Which statement about the fit of a regression is correct?
+
+**Correct statements**
+
+- Fit depends on how well the regression captures the true pattern and on how widely y is spread around it.
+- A low R-squared can be the best possible fit when y is widely spread around the true pattern.
+- R-squared helps choose between regressions that predict the same y in the same data.
+- An R-squared of 0.16 can be a rather good fit for a cross-sectional regression with a single x.
+
+**Distractors**
+
+- A low R-squared means that the slope is wrong.
+- R-squared is fully determined by the analyst's choices.
+- A high R-squared means that the slope shows a causal effect.
+- R-squared can be compared across regressions with different y variables to pick the better one.
+- Non-parametric regressions have no R-squared.
+
+**Feedback.** The analyst can improve how well the regression captures $f$ (for example, with a non-parametric regression), but not how much y varies around $f$. In the hotel case, 16% of the variation in prices is explained by distance; 84% is left unexplained.
+
+\newpage
+
+## G. Correlation and regression
+
+### 07.31.Medium: Covariance, correlation and slope {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ8, S47, Bk 7.10
+
+**Question:** Which statements about the covariance, the correlation coefficient and the slope of a simple linear regression are correct?
+
+**Correct statements**
+
+- They always have the same sign.
+- All three capture the degree of association between x and y.
+- The correlation is between $-1$ and $+1$, while the slope can take any value.
+- x and y are interchangeable in the correlation but not in the slope.
+- The slope equals the correlation times $Std[y]/Std[x]$.
+
+**Distractors**
+
+- The slope is always between $-1$ and $+1$.
+- The slope stays the same if we swap y and x.
+- The correlation depends on the units of measurement of x and y.
+- The correlation can be positive when the slope is negative.
+- The slope equals the covariance divided by the variance of y.
+
+**Feedback.** All three are versions of the covariance, normalized differently: the correlation by both standard deviations, the slope by $Var[x]$. They measure the same association on different scales.
+
+### 07.32.Medium: Slope from correlation {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ8, S47, Bk 7.10
+
+**Template (two variants).**
+
+- (a) The correlation between x and y is $r$, $Std[x] = s_x$, $Std[y] = s_y$. What is the OLS slope of y on x?
+- (b) The OLS slope of y on x is $\hat\beta$, $Std[x] = s_x$, $Std[y] = s_y$. What is the correlation?
+
+Round to two decimals.
+
+**Parameters.** $r \in [-0.9, 0.9]$ with $\lvert r \rvert \ge 0.1$; $s_x, s_y$ chosen so that the answer is a terminating decimal; in (b), $\hat\beta$ is built from a valid $r$.
+
+**Answers.** (a) $r\, s_y/s_x$; (b) $\hat\beta\, s_x/s_y$.
+
+**Worked example.** (a) $r = 0.4$, $s_y = 30$, $s_x = 1.5$: **8.00**.
+
+**Feedback.** $\hat\beta = Corr[x, y]\, Std[y]/Std[x]$. The trap is inverting the ratio of standard deviations.
+
+### 07.33.Medium: Correlation from R-squared {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ9, S48, Bk 7.10
+
+**Template.** The R-squared of a simple linear regression of y on x is $R^2$, and the slope is *[positive | negative]*. What is the correlation between x and y? Round to two decimals.
+
+**Parameters.** $R^2 \in \{0.01, 0.04, 0.09, 0.16, 0.25, 0.36, 0.49, 0.50, 0.64, 0.80, 0.81\}$; the sign is drawn at random.
+
+**Answer.** $\pm\sqrt{R^2}$, with the sign of the slope.
+
+**Worked examples.** $R^2 = 0.5$, positive slope: **0.71**. $R^2 = 0.01$, negative slope: **$-0.10$**.
+
+**Feedback.** In simple linear regression, $R^2 = (Corr[x, y])^2$. The correlation takes the sign of the slope. A small R-squared can still mean a non-negligible correlation: $R^2 = 0.01$ gives $\lvert r \rvert = 0.1$.
+
+### 07.34.Hard: Reverse regression {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S49–51, Bk 7.10
+
+**Question:** Consider $y^E = \alpha + \beta x$ and the reverse regression $x^E = \gamma + \delta y$, both estimated by OLS on the same data. Which statement is correct?
+
+**Correct statements**
+
+- $\hat\beta$ and $\hat\delta$ always have the same sign.
+- $\hat\beta$ and $\hat\delta$ differ unless $Var[x] = Var[y]$.
+- The two regressions have the same R-squared.
+
+**Distractors**
+
+- $\hat\delta = 1/\hat\beta$.
+- The two regressions have different R-squared values.
+- $\hat\delta = \hat\beta$ in every dataset.
+- $\hat\beta$ and $\hat\delta$ can have opposite signs.
+- $\hat\delta = Cov[x, y]/Var[x]$.
+
+**Feedback.** $\hat\delta = Cov[x, y]/Var[y]$ and $\hat\beta = \hat\delta\, Var[y]/Var[x]$. Both share the sign of the covariance. The R-squared of both is the squared correlation, which is symmetric. The interpretation changes with the roles of the variables.
+
+### 07.35.Hard: Regression toward the mean {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 7.11
+
+**Question:** Which statement about the origin of the name "regression" is correct?
+
+**Correct statements**
+
+- Galton found a slope below one when regressing children's height on parents' height, because the two had the same standard deviation, so the slope equalled the correlation.
+- Mean reversion means that events further from the mean tend to be followed by events closer to the mean.
+
+**Distractors**
+
+- The method is called regression because its slope is always below one.
+- Regression toward the mean means that all observations eventually equal the mean.
+- Galton found that children of tall parents tend to be even taller than their parents.
+- Mean reversion and regression analysis are the same thing.
+- With equal standard deviations, the slope of a simple regression equals one.
+
+**Feedback.** With $Std[x] = Std[y]$, $\hat\beta = Corr[x, y]$, which lies between $-1$ and $1$. Galton's substantive finding gave the method its name; the book calls the phenomenon mean reversion and keeps "regression" for the method.
+
+\newpage
+
+## H. Regression and causation
+
+### 07.36.Medium: Three causal stories {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ10, S53, Bk 7.12
+
+**Question:** The estimated slope of a simple linear regression of y on x is positive. Which statement is correct?
+
+**Correct statements**
+
+- x may cause y.
+- y may cause x.
+- A third variable may cause both x and y.
+- Several of these may be true at the same time.
+
+**Distractors**
+
+- x must cause y, because the slope is positive.
+- y cannot cause x, because y is on the left-hand side.
+- A third variable can only make the slope smaller.
+- Only one of the three explanations can be true.
+- If the R-squared is high, a third variable cannot be behind the slope.
+
+**Feedback.** A non-zero slope may reflect x causing y, y causing x, or a third variable causing both, or any combination. In observational data there is usually a mix.
+
+### 07.37.Hard: "Correlation is not causation" is about the data {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ11, S52, S54, Bk 7.12
+
+**Question:** Why should "correlation does not imply causation" be a statement about the data rather than about the method?
+
+**Correct statements**
+
+- Whether a slope shows a causal effect depends on the source of variation in x, which is a feature of the data, not of the method.
+- The same regression can uncover the effect of x on y in a well-designed experiment, where variation in x is controlled.
+
+**Distractors**
+
+- Regression can never show a causal effect, whatever the data.
+- Regression shows causation, but correlation does not.
+- In observational data, the slope shows the effect of x as long as it is estimated by OLS.
+- With enough observations, the slope shows the effect of x.
+- Causation can be inferred from observational data when the R-squared is high.
+
+**Feedback.** Regression compares observations that differ in x. In observational data, they may differ for many reasons; in an experiment, x is manipulated so that other influences are ruled out. The book's preferred phrasing: we should not infer cause and effect from comparisons, especially in observational data.
+
+### 07.38.Medium: Is variation in x controlled? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** Bk 7.12
+
+**Template.** *[Scenario]*. Is the variation in x controlled, so that the slope can show the effect of x on y?
+
+**Options (fixed):** Yes: x is varied in a controlled way · No: the data is observational
+
+**Scenario pool (correct answer in brackets)**
+
+1. A firm randomly assigns different advertising budgets to regions and regresses sales on advertising. [Yes]
+2. A web shop randomly shows half of its visitors a new page design and regresses purchases on a new-design dummy. [Yes]
+3. Employees are randomly chosen to attend a training; customer satisfaction is regressed on a training dummy. [Yes]
+4. A shop randomly varies the discount offered to customers and regresses spending on the discount. [Yes]
+5. Farm plots randomly receive different amounts of fertilizer; yield is regressed on fertilizer. [Yes]
+6. A platform randomly decides which users get a reminder email and regresses log-ins on a reminder dummy. [Yes]
+7. A firm regresses monthly sales on advertising using its own history, with advertising peaking in the holiday season. [No]
+8. Hotel prices are regressed on distance to the city center across hotels. [No]
+9. Wages are regressed on years of education using a survey. [No]
+10. GDP per capita is regressed on the time needed to start a business, across countries. [No]
+11. Used-car prices are regressed on age using online listings. [No]
+12. A health outcome is regressed on vitamin use, using survey data. [No]
+
+**Feedback.** In an experiment, the experimenter manipulates x in a way that rules out other influences. In observational data, observations differ in x for many reasons, so the slope may not show what would happen if we changed x.
+
+### 07.39.Medium: Does distance cause lower hotel prices? {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S56, Bk 7.A4
+
+**Setting (shown in every version).** Across 207 Vienna hotels, the slope of price on distance is $-14$ dollars per mile, and the R-squared is 0.16.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- The data compares different hotels, not the same hotel moved further away, so the slope does not by itself show an effect of distance.
+- Hotels further from the center may differ in other features, such as quality, which may explain part or all of the negative slope.
+- The slope is consistent with a causal effect of distance, but does not establish it.
+
+**Distractors**
+
+- Since the regression fits decently, distance causes prices to be 14 dollars lower per mile.
+- Building a similar hotel one mile further away would surely lower its price by 14 dollars.
+- If quality explained the pattern, the slope could not be negative.
+- The R-squared shows that 16% of the price difference is caused by distance.
+- Since hotels cannot be moved, the slope has no meaning.
+
+**Feedback.** The slope is a valid comparison: hotels 1 mile further away are 14 dollars cheaper on average. A causal reading would require comparing similar hotels; a third variable such as quality may drive both location and price.

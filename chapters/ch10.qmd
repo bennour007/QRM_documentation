@@ -1,0 +1,831 @@
+# Multiple Linear Regression
+
+## Summary
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source |
+|:---|:---|:---|:---|:---|:---|:---|
+| 10.01 | Easy | SC | A | 30 | Why multiple regression? | S2, S6, Bk 10.1 |
+| 10.02 | Easy | SC | A | 40 | Interpreting coefficients; conditioning, covariates, confounders | S7, S13–14, Bk 10.2, Bk 10.4 |
+| 10.03 | Medium | SC | C | many | Interpret a coefficient in a log hotel price regression | PQ12, S19, Bk 10.7 |
+| 10.04 | Medium | SC | C | many | Interpret slopes with units: airline prices | PQ14, S19, Bk 10.7 |
+| 10.05 | Medium | SC | A | 30 | What omitted variable bias is | PQ3, S8–10, Bk 10.3 |
+| 10.06 | Hard | NUM | C | many | Simple vs multiple slope: $\beta = \beta_1 + \delta\beta_2$ | PQ3, S8, S11, Bk 10.3 |
+| 10.07 | Hard | SC | C | 18 | Direction of the omitted variable bias | PQ3, S10, S12, Bk 10.3 |
+| 10.08 | Medium | SC | C | many | Interpret a dummy before and after adding a control | PQ10, Bk 10.3 |
+| 10.09 | Hard | NUM | C | many | Infer the x–x slope from the coefficient change | PQ11, Bk 10.3 |
+| 10.10 | Medium | SC | A | 40 | Case study: gender gap, conditioning on age | S25–30, Bk 10.A1–10.A2 |
+| 10.11 | Medium | MC | A | 200 | What makes the CI of a coefficient wider or narrower | PQ1, PQ2, S15, S19, Bk 10.5, Bk 10.7 |
+| 10.12 | Medium | NUM | C | many | SE of a coefficient with correlated regressors | S15, S19, Bk 10.5 |
+| 10.13 | Medium | SC | A | 40 | Perfect collinearity and multicollinearity | S16–17, S20, Bk 10.5 |
+| 10.14 | Medium | NUM | C | many | 95% CI of a coefficient | PQ13, Bk 10.5 |
+| 10.15 | Medium | SC | A | 30 | Joint hypotheses and the F-test | S18, Bk 10.6 |
+| 10.16 | Medium | SC | A | 40 | Nonlinear patterns in multiple regression | S21, S31–32, Bk 10.8, Bk 10.A3 |
+| 10.17 | Easy | SC | A | 40 | Qualitative right-hand-side variables | S34–38, Bk 10.9 |
+| 10.18 | Medium | NUM | C | many | Comparisons between categories; changing the reference | S41, Bk 10.9, Bk 10.A4 |
+| 10.19 | Medium | SC | A | 40 | Case study: graduate degree categories | S40–41, Bk 10.A4 |
+| 10.20 | Easy | SC | A | 30 | What interactions do | S42–45, Bk 10.10 |
+| 10.21 | Medium | SC | C | many | Binary $\times$ binary interaction: group averages | PQ4, PQ5, S47, Bk 10.10 |
+| 10.22 | Medium | NUM | C | many | Binary $\times$ continuous interaction: slopes and gaps | S45, S50, Bk 10.10, Bk 10.A5 |
+| 10.23 | Medium | SC | A | 30 | Pooled regression with interaction vs separate regressions | S46, S50, Bk 10.10, Bk 10.A5 |
+| 10.24 | Hard | SC | A | 20 | Case study: a non-significant female coefficient | S50, Bk 10.A5 |
+| 10.25 | Hard | SC | C | many | Interpret an interaction and its significance | PQ15, S48, Bk 10.10 |
+| 10.26 | Easy | SC | A | 30 | Ceteris paribus? | PQ9, S55–57, Bk 10.11 |
+| 10.27 | Medium | SC | B | 10 | Good or bad control variable? | S58, Bk 10.11 |
+| 10.28 | Medium | SC | A | 40 | Case study: what may cause the gender gap? | S60–64, Bk 10.A6 |
+| 10.29 | Hard | SC | A | 20 | More controls and interactions in a causal regression | PQ8, S72, Bk 10.11 |
+| 10.30 | Easy | SC | A | 30 | The $\hat{y}$–y plot | PQ6, S66, Bk 10.12 |
+| 10.31 | Medium | MC | A | 200 | 10 or 100 variables for prediction? | PQ7, S67, S74, Bk 10.12 |
+| 10.32 | Easy | SC | A | 30 | R-squared and overfitting | S67, Bk 10.12 |
+| 10.33 | Medium | SC | C | many | Reading a point on the $\hat{y}$–y plot | S66, S69, Bk 10.12, Bk 10.B1 |
+| 10.34 | Medium | SC | A | 40 | Case study: good deals with multiple regression | S68–70, Bk 10.B1 |
+| 10.35 | Medium | SC | A | 30 | Under the hood: the two-step procedure | Bk 10.U1 |
+
+: Chapter 10 questions. 7 Easy, 22 Medium, 6 Hard; 27 SC, 2 MC, 6 NUM. Vers. = number of distinct versions the pool can generate ("many" = generated numbers). {tbl-colwidths="[7,8,6,5,6,48,20]"}
+
+\newpage
+
+## A. Multiple regression and its interpretation
+
+### 10.01.Easy: Why multiple regression? {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S2, S6, Bk 10.1
+
+**Question:** Which is a reason to estimate a multiple regression instead of a simple regression?
+
+**Correct statements**
+
+- To uncover more patterns of association, often to generate questions for further analysis.
+- To make better predictions, by using more x variables to explain more of the variation in y.
+- To get closer to a causal interpretation, by comparing observations that are similar in other variables.
+
+**Distractors**
+
+- To guarantee that the slope on x shows a causal effect.
+- Because simple regression cannot be estimated with cross-sectional data.
+- To reduce the number of observations needed.
+- To make the R-squared smaller.
+- Because a multiple regression needs no variation in x.
+
+**Feedback.** The three reasons are exploration, prediction and getting closer to causality. Getting closer is not the same as getting there.
+
+### 10.02.Easy: Interpreting coefficients {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S7, S13–14, Bk 10.2, Bk 10.4
+
+**Question:** Consider $y^E = \beta_0 + \beta_1 x_1 + \beta_2 x_2$. Which statement is correct?
+
+**Correct statements**
+
+- $\beta_1$ shows how much larger y is, on average, for observations with one unit larger $x_1$ but the same $x_2$.
+- Including $x_2$ means that we condition on, or control for, $x_2$ when comparing observations by $x_1$.
+- When the focus is on $x_1$, $x_2$ is a covariate; if omitting it changes the slope on $x_1$, it is a confounder.
+- $\beta_0$ is average y for observations with both $x_1$ and $x_2$ equal to zero.
+
+**Distractors**
+
+- $\beta_1$ shows how much larger y is for one unit larger $x_1$, whatever the value of $x_2$.
+- $\beta_1$ equals the slope of a simple regression of y on $x_1$.
+- Controlling for $x_2$ means dropping the observations with different $x_2$.
+- A covariate is the dependent variable of the regression.
+- $\beta_0$ is average y in the data.
+
+**Feedback.** Multiple regression compares observations that differ in one x but are the same in the other x variables: a conditional, or controlled, difference.
+
+### 10.03.Medium: Interpret a coefficient in a log hotel price regression {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ12, S19, Bk 10.7
+
+**Template.** Log hotel price is regressed on distance to the center (miles), average customer rating and the number of stars, using a cross-section of hotels in a city. The coefficient on *[stars | rating | distance]* is $b$. Which interpretation is correct?
+
+**Parameters.** Stars: $b \in [0.10, 0.30]$; rating: $b \in [0.10, 0.50]$; distance: $b \in [-0.20, -0.05]$.
+
+**Options (4 forms, filled in)**
+
+- Correct: Comparing hotels with the same *[other two variables]*, those with one *[unit]* more *[variable]* are about $\lvert 100b \rvert$% *[more | less]* expensive, on average.
+- Unconditional: Comparing all hotels, without regard to their *[other two variables]*, those with one *[unit]* more *[variable]* are about $\lvert 100b \rvert$% *[more | less]* expensive, on average.
+- Wrong unit: Comparing hotels with the same *[other two variables]*, those with one *[unit]* more *[variable]* are $\lvert b \rvert$ dollars *[more | less]* expensive, on average.
+- Causal: Changing a hotel's *[variable]* by one *[unit]* would make its price $\lvert 100b \rvert$% *[higher | lower]*.
+
+**Worked example.** Stars, $b = 0.2$: "Comparing hotels with the same distance and rating, those with one more star are about 20% more expensive, on average."
+
+**Feedback.** In a multiple regression the comparison holds the other right-hand-side variables fixed. With log price, the coefficient is (approximately) a percent difference.
+
+### 10.04.Medium: Interpret slopes with units: airline prices {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ14, S19, Bk 10.7
+
+**Template.** For the most popular US airline routes in 2018: $(\ln price)^E = 4.4 + b_d \, distance + b_p \, passengers$, where distance is in thousand miles and passengers is thousand passengers per day. Interpret the coefficient on *[distance | passengers]*.
+
+**Parameters.** $b_d \in [0.1, 0.5]$; $b_p \in [-0.10, -0.02]$.
+
+**Options (4 forms, filled in)**
+
+- Correct: Comparing routes with the same *[other variable]*, those with 1000 more *[miles | daily passengers]* are about $\lvert 100b \rvert$% *[more | less]* expensive, on average.
+- Wrong scale: Comparing routes with the same *[other variable]*, those with one more *[mile | daily passenger]* are about $\lvert 100b \rvert$% *[more | less]* expensive, on average.
+- Wrong unit: Comparing routes with the same *[other variable]*, those with 1000 more *[miles | daily passengers]* are $\lvert b \rvert$ dollars *[more | less]* expensive, on average.
+- Causal: Adding 1000 *[miles | daily passengers]* to a route would make its price $\lvert 100b \rvert$% *[higher | lower]*.
+
+**Worked example.** Passengers, $-0.06$: "Comparing routes of the same distance, those with 1000 more daily passengers are about 6% cheaper, on average."
+
+**Feedback.** Read the units of each variable before interpreting: here one unit is a thousand miles, or a thousand passengers per day.
+
+\newpage
+
+## B. Omitted variable bias
+
+### 10.05.Medium: What omitted variable bias is {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ3, S8–10, Bk 10.3
+
+**Question:** What is the difference between $\beta$ in $y^E = \alpha + \beta x_1$ and $\beta_1$ in $y^E = \beta_0 + \beta_1 x_1 + \beta_2 x_2$?
+
+**Correct statements**
+
+- $\beta$ compares observations that differ in $x_1$, whatever their $x_2$; $\beta_1$ compares observations that differ in $x_1$ but have the same $x_2$.
+- The difference is $\beta - \beta_1 = \delta\beta_2$, where $\delta$ is the slope in the regression of $x_2$ on $x_1$.
+- It is called omitted variable bias because, if we want the slope with $x_2$ held fixed, the simple regression is off because it omits $x_2$.
+
+**Distractors**
+
+- The two slopes are always equal.
+- The difference is due to sampling error only.
+- The difference equals $\beta_2$, whatever the correlation between $x_1$ and $x_2$.
+- Omitted variable bias arises only when $x_2$ is uncorrelated with $x_1$.
+- Omitted variable bias means that the multiple regression is biased.
+
+**Feedback.** The two slopes differ unless $x_1$ and $x_2$ are uncorrelated ($\delta = 0$) or $x_2$ is unrelated to y given $x_1$ ($\beta_2 = 0$).
+
+### 10.06.Hard: Simple vs multiple slope {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ3, S8, S11, Bk 10.3
+
+**Template (two variants)**
+
+- (a) In the multiple regression, $\beta_1$ and $\beta_2$ are given; the slope of $x_2$ on $x_1$ is $\delta$. What is the slope of $x_1$ in the simple regression?
+- (b) The simple slope $\beta$, $\beta_2$ and $\delta$ are given. What is $\beta_1$?
+
+Round to two decimals.
+
+**Parameters.** $\beta_1, \beta_2 \in [-3, 3]$; $\delta \in [-1.5, 1.5]$, one or two decimals. Contexts: sales on own price and competitor price; wage on female and age; hotel price on distance and quality.
+
+**Answers.** (a) $\beta_1 + \delta\beta_2$; (b) $\beta - \delta\beta_2$.
+
+**Worked example.** (a) Own price $\beta_1 = -3$, competitor price $\beta_2 = 3$, $\delta = 0.83$: $-3 + 2.49 =$ **$-0.51$**.
+
+**Feedback.** The simple slope mixes the direct comparison ($\beta_1$) with what typically comes along with $x_1$: $\delta$ units of $x_2$, each worth $\beta_2$.
+
+### 10.07.Hard: Direction of the omitted variable bias {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ3, S10, S12, Bk 10.3
+
+**Template.** *[Context]*. In the multiple regression of y on $x_1$ and $x_2$, the slope on $x_2$ is *[positive | negative | zero]*. $x_2$ is *[positively | negatively | not]* correlated with $x_1$. Compared with $\beta_1$ in the multiple regression, the slope of $x_1$ in the simple regression of y on $x_1$ is...
+
+**Options (fixed):** Larger (more positive or less negative) · Smaller (more negative or less positive) · The same · It cannot be told without the data
+
+**Parameters.** Sign combinations (correlation, $\beta_2$): $(+,+)$, $(-,-)$: larger; $(+,-)$, $(-,+)$: smaller; $(0,+)$, $(+,0)$: the same. Each with 3 contexts (sales and prices; wages, gender and age; hotel price, distance and quality): 18 versions.
+
+**Worked example.** Own price and competitor price are positively correlated, and competitor price has a positive slope: **Larger** (in the book, $-0.5$ vs $-3$).
+
+**Feedback.** $\beta - \beta_1 = \delta\beta_2$: the bias is positive when $\delta$ and $\beta_2$ have the same sign, negative when opposite, and zero if either is zero.
+
+### 10.08.Medium: Interpret a dummy before and after adding a control {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ10, Bk 10.3
+
+**Template.** Using a cross-section of cars advertised online, log price is regressed on a dummy that is 1 if the ad is from a dealer. The coefficient is $b_s$. After adding the age of the car, it is $b_l$. Which interpretation is correct?
+
+**Parameters.** $b_s \in [0.05, 0.25]$; $b_l$ positive and different from $b_s$ by at least 0.03.
+
+**Options (4 forms, filled in)**
+
+- Correct: Dealer-advertised cars are about $100b_s$% more expensive on average; comparing cars of the same age, they are about $100b_l$% more expensive.
+- Swapped: Dealer-advertised cars are about $100b_l$% more expensive on average; comparing cars of the same age, they are about $100b_s$% more expensive.
+- Causal: Selling through a dealer raises a car's price by $100b_l$%, so the $100b_s$% is wrong.
+- Wrong unit: Dealer-advertised cars are $b_s$ dollars more expensive on average; comparing cars of the same age, they are $b_l$ dollars more expensive.
+
+**Worked example.** $b_s = 0.1$, $b_l = 0.05$: "Dealer cars are about 10% more expensive on average, and about 5% more expensive than cars of the same age."
+
+**Feedback.** Both numbers are correct comparisons; they answer different questions. The change reflects how dealer and owner cars differ in age.
+
+### 10.09.Hard: Infer the x–x slope from the coefficient change {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ11, Bk 10.3
+
+**Template.** Continuing 10.08: the dealer coefficient is $b_s$ without and $b_l$ with car age in the regression, and the coefficient on age (years) is $b_a$. By how many years are dealer-advertised cars older, on average, than cars advertised by owners? (A negative answer means younger.) Round to two decimals.
+
+**Parameters.** $b_s, b_l \in [0.03, 0.25]$, different; $b_a \in [-0.20, -0.05]$.
+
+**Answer.** $\delta = (b_s - b_l)/b_a$.
+
+**Worked example.** $b_s = 0.10$, $b_l = 0.05$, $b_a = -0.10$: $0.05/(-0.10) =$ **$-0.50$**: dealer cars are half a year younger on average.
+
+**Feedback.** From $b_s - b_l = \delta \, b_a$: dealer cars look more expensive partly because they are younger, and younger cars are more expensive. The sign of $\delta$ follows from the signs of the change and of $b_a$.
+
+### 10.10.Medium: Case study: gender gap, conditioning on age {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S25–30, Bk 10.A1–10.A2
+
+**Setting (shown in every version).** Employees with a graduate degree, USA 2014 (N = 18,241); robust SE in parentheses.
+
+- (1) ln wage on female: $-0.195$ (0.008).
+- (2) ln wage on female and age: female $-0.185$ (0.008), age 0.007 (0.000).
+- (3) age on female: $-1.484$ (0.159).
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- Comparing employees of the same age, women earn about 18.5% less than men, on average.
+- The difference between $-0.195$ and $-0.185$ equals $-1.48 \times 0.007 \approx -0.01$: women are younger on average, and younger employees earn less.
+- Age accounts for only about 5% of the gender gap here.
+- The 95% CI of the conditional gap, about $[-0.20, -0.17]$, contains $-0.195$, so the two gaps may not differ in the population.
+
+**Distractors**
+
+- Women in the sample are older than men, on average.
+- Controlling for age makes the gender gap disappear.
+- The $-0.195$ estimate is wrong, and $-0.185$ is the true gender gap.
+- The coefficient on age shows that age causes higher wages, for women only.
+- Since the two coefficients differ in the data, they must differ in the population.
+
+**Feedback.** The omitted variable formula holds exactly in the data. Women with graduate degrees are younger because fewer women born before 1970 earned graduate degrees.
+
+\newpage
+
+## C. Inference in multiple regression
+
+### 10.11.Medium: What makes the CI of a coefficient wider or narrower {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ1, PQ2, S15, S19, Bk 10.5, Bk 10.7
+
+**Question:** Which statements about the 95% CI of a slope coefficient $\hat\beta_k$ in a multiple regression are correct?
+
+**Correct statements**
+
+- A larger R-squared means smaller residuals, which makes the SE smaller and the CI narrower.
+- The more $x_k$ is correlated with the other right-hand-side variables, the wider its CI.
+- Strong correlation among right-hand-side variables means that few observations differ in $x_k$ but not in the others.
+- More observations make the CI narrower.
+- A larger standard deviation of $x_k$ makes the CI narrower.
+
+**Distractors**
+
+- A larger R-squared makes the CI wider.
+- Correlation among the right-hand-side variables makes the CI narrower.
+- The width of the CI does not depend on the other right-hand-side variables.
+- Strong correlation among the right-hand-side variables biases the coefficient estimates.
+- The width of the CI depends only on the number of observations.
+
+**Feedback.** $SE(\hat\beta_k) = Std[e]/(\sqrt{n}\,Std[x_k]\sqrt{1 - R_k^2})$, where $R_k^2$ is the R-squared of $x_k$ on the other x variables. High $R_k^2$ plays the same role as few observations.
+
+### 10.12.Medium: SE of a coefficient with correlated regressors {-}
+
+**Type:** NUM (tolerance 0.001) · **Pattern:** C · **Source:** S15, S19, Bk 10.5
+
+**Template.** In a multiple regression with $n$ observations, $Std[e] = s_e$ and $Std[x_1] = s_x$. The R-squared of $x_1$ regressed on the other x variables is $R_1^2$. Using the simple formula, what is $SE(\hat\beta_1)$? Round to three decimals.
+
+**Parameters.** $n \in \{100, 400, 900, 2500\}$; $s_e \in [0.2, 2]$; $s_x \in [0.5, 10]$; $R_1^2 \in \{0, 0.36, 0.64, 0.75, 0.84, 0.91, 0.96, 0.99\}$, so that $\sqrt{1 - R_1^2}$ is a round number; answer at least 0.005.
+
+**Answer.** $s_e/(\sqrt{n}\, s_x \sqrt{1 - R_1^2})$.
+
+**Worked example.** $s_e = 0.5$, $n = 100$, $s_x = 2$, $R_1^2 = 0.75$: $0.5/(10 \times 2 \times 0.5) =$ **0.050**.
+
+**Feedback.** Compared with simple regression, the new factor is $\sqrt{1 - R_1^2}$. With $R_1^2 = 0.75$, the SE doubles; with $R_1^2 = 0.99$, it is ten times as large.
+
+### 10.13.Medium: Perfect collinearity and multicollinearity {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S16–17, S20, Bk 10.5
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- With perfect collinearity (one x is an exact linear function of others), the coefficients cannot be computed.
+- With strong but imperfect correlation (multicollinearity), the coefficients can be computed, but their SEs are large.
+- Multicollinearity has a similar effect to having too few observations.
+- If our own price and competitors' prices move together, we need both in the regression to avoid omitted variable bias, but that makes the own-price coefficient imprecise.
+
+**Distractors**
+
+- Multicollinearity makes the coefficient estimates biased.
+- With perfect collinearity, the SEs are large but can still be computed.
+- Including both $x$ and $x^2$ is a case of perfect collinearity.
+- Multicollinearity can always be fixed, without changing the question, by dropping one of the variables.
+- Multicollinearity makes the R-squared negative.
+
+**Feedback.** Dropping one of the correlated variables gives a different regression, which may or may not answer our question. $x^2$ is not a linear function of $x$, so the two can both be included.
+
+### 10.14.Medium: 95% CI of a coefficient {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ13, Bk 10.5
+
+**Template.** In a multiple regression, the coefficient on *[variable]* is $\hat\beta$ with SE $s$. What is the *[lower | upper]* bound of its 95% CI? Round to two decimals.
+
+**Parameters.** Contexts: stars in a log hotel price regression ($\hat\beta \in [0.1, 0.3]$, $s \in [0.02, 0.08]$); female in a log wage regression ($\hat\beta \in [-0.25, -0.10]$, $s \in [0.008, 0.03]$); others in similar ranges.
+
+**Answer.** $\hat\beta \mp 2s$.
+
+**Worked example.** Stars, 0.2, SE 0.05: CI $[0.10, 0.30]$, so the lower bound is **0.10**. With 95% confidence, comparing hotels with the same distance and rating, one more star goes with 10% to 30% higher prices in the general pattern the data represents.
+
+**Feedback.** The CI is built as in simple regression; its interpretation keeps the conditioning on the other variables.
+
+### 10.15.Medium: Joint hypotheses and the F-test {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S18, Bk 10.6
+
+**Question:** Which statement about testing joint hypotheses is correct?
+
+**Correct statements**
+
+- Joint hypotheses, such as all coefficients on regional dummies being zero, are tested with an F-test.
+- Coefficients may be individually not significant but jointly significant.
+- In practice, we use the p-value reported by the software, computed with robust SEs in cross-sectional data.
+
+**Distractors**
+
+- The global F-test asks whether the intercept is zero.
+- If no coefficient is individually significant, they cannot be jointly significant.
+- An F-test is a series of t-tests at 5%, one for each coefficient.
+- The F-test needs no standard errors.
+- A joint null is rejected only if every coefficient differs from zero.
+
+**Feedback.** The global F-test asks whether all slope coefficients are zero. The logic is as usual: reject if the p-value is below the level of significance.
+
+\newpage
+
+## D. Nonlinear patterns and qualitative variables
+
+### 10.16.Medium: Nonlinear patterns in multiple regression {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S21, S31–32, Bk 10.8, Bk 10.A3
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- Splines and polynomials are multiple regressions technically: their coefficients, SEs and tests are computed the same way.
+- With a spline, testing whether adjacent slopes are equal helps decide whether to merge two segments.
+- Polynomial terms are often strongly correlated, which leads to large SEs.
+- If a variable is only a covariate, its functional form matters only if it changes the coefficient of interest; the gender gap is $-0.185$ to $-0.183$ whatever the form of age.
+
+**Distractors**
+
+- The coefficients of a spline or polynomial are interpreted like multiple regression coefficients, holding the other terms fixed.
+- $x$ and $x^2$ are perfectly collinear, so they cannot both be included.
+- The functional form of every covariate must always be captured precisely.
+- The higher R-squared of a fourth-order age polynomial shows that its gender gap estimate is better.
+- Polynomial terms are never correlated with each other.
+
+**Feedback.** Substantively, a spline or polynomial in one x is not a multiple regression: we cannot compare observations with the same x but a different $x^2$. Nonlinearity matters for prediction; for a single coefficient of interest, often it does not.
+
+### 10.17.Easy: Qualitative right-hand-side variables {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S34–38, Bk 10.9
+
+**Question:** Which statement about qualitative right-hand-side variables is correct?
+
+**Correct statements**
+
+- A qualitative variable with $k$ categories enters as $k - 1$ binary (dummy) variables.
+- The left-out category is the reference; each dummy's coefficient compares its category with the reference.
+- The intercept is average y in the reference category (with the other x variables at zero).
+- A reference category with many observations gives smaller SEs.
+
+**Distractors**
+
+- A qualitative variable with $k$ categories enters as $k$ dummies plus the intercept.
+- A qualitative variable is entered as one variable coded 1, 2, 3, and so on.
+- Each dummy's coefficient compares its category with the average of all categories.
+- Changing the reference category changes which comparisons the data allows.
+- The reference category should have as few observations as possible.
+
+**Feedback.** Any other comparison can be computed from the coefficients, e.g., high vs medium is $\beta_{high} - \beta_{medium}$. Choose the reference substantively (home country, lowest group) and, statistically, with many observations.
+
+### 10.18.Medium: Comparisons between categories; changing the reference {-}
+
+**Type:** NUM (tolerance 0.001) · **Pattern:** C · **Source:** S41, Bk 10.9, Bk 10.A4
+
+**Template.** A regression includes dummies for categories B and C of a qualitative variable (A is the reference), with coefficients $b_B$ and $b_C$. Round to three decimals.
+
+- (a) What is the difference in average y between C and B?
+- (b) If C were the reference category, what would the coefficient on A be?
+- (c) If C were the reference category, what would the coefficient on B be?
+
+**Parameters.** $b_B, b_C \in [-0.3, 0.3]$, three decimals. Contexts: graduate degrees (MA, professional, PhD); regions; firm size groups.
+
+**Answers.** (a) $b_C - b_B$; (b) $-b_C$; (c) $b_B - b_C$.
+
+**Worked example.** MA is the reference, professional 0.134 and PhD 0.136. With PhD as the reference: MA **$-0.136$**, professional **$-0.002$** (as in Table 10.3).
+
+**Feedback.** All coefficients compare with the same reference, which drops out of their difference.
+
+### 10.19.Medium: Case study: graduate degree categories {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S40–41, Bk 10.A4
+
+**Setting (shown in every version).** ln wage, employees with a graduate degree, USA 2014.
+
+| | (1) | (2) | (3) |
+|:---|:---|:---|:---|
+| female | $-0.195$ | $-0.182$ | $-0.182$ |
+| ed_Profess | | 0.134 | $-0.002$ |
+| ed_PhD | | 0.136 | |
+| ed_MA | | | $-0.136$ |
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- Comparing employees of the same gender, those with a PhD earn about 13.6% more than those with an MA, on average.
+- Professional degree holders and PhDs earn about the same, on average, as column (3) shows.
+- Columns (2) and (3) are the same regression with different reference categories, so the female coefficient is the same.
+- The female coefficient shrinks a little, partly because women are more likely to hold MA degrees, which pay less.
+
+**Distractors**
+
+- In column (3), the reference category is the MA degree.
+- Changing the reference category changed the gender gap.
+- MA holders earn 13.6% more than PhDs, on average.
+- Professional degree holders earn 13.4% more than PhDs, on average.
+- Education fully explains the gender gap.
+
+**Feedback.** Column (2) compares with MAs, column (3) with PhDs; the information is the same. Education explains only a small part of the gap here, partly because the measure is coarse.
+
+\newpage
+
+## E. Interactions
+
+### 10.20.Easy: What interactions do {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S42–45, Bk 10.10
+
+**Question:** Which statement about interactions is correct?
+
+**Correct statements**
+
+- Without an interaction, a regression on $x_1$ and a binary $x_2$ gives two parallel lines: the same slope, different intercepts.
+- Adding the interaction term $x_1 x_2$ allows the slope of $x_1$ to differ between the two groups.
+- A variable that changes how x relates to y, such as smoking changing a drug's effect, is called a moderator.
+
+**Distractors**
+
+- Without an interaction, the two groups have different slopes.
+- An interaction term is the sum of two variables.
+- Interactions can be formed only from two binary variables.
+- With an interaction, the intercepts of the two groups must be equal.
+- An interaction shows how $x_1$ and $x_2$ are correlated.
+
+**Feedback.** The interaction term is the product of two variables. Binary, qualitative, quantitative, spline and polynomial variables can all be interacted.
+
+### 10.21.Medium: Binary $\times$ binary interaction: group averages {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ4, PQ5, S47, Bk 10.10
+
+**Template.** $y^E = \beta_0 + \beta_1 D_1 + \beta_2 D_2 + \beta_3 D_1 D_2$, where $D_1$ and $D_2$ are binary. With $\beta_0, \beta_1, \beta_2, \beta_3$ given, what is average y for observations with $D_1 = d_1$ and $D_2 = d_2$?
+
+**Contexts.**
+
+- Monthly spending on cigarettes; $D_1$ = high income, $D_2$ = high education.
+- ln wage; $D_1$ = female, $D_2$ = PhD.
+- Weekly sales; $D_1$ = promotion, $D_2$ = weekend.
+
+**Parameters.** $\beta_0$ positive; $\beta_1, \beta_2, \beta_3$ of either sign; the cell drawn from the four $(d_1, d_2)$ combinations, mostly $(1,1)$.
+
+**Options.** The correct sum, plus three wrong sums from $\{\beta_0 + \beta_3,\ \beta_0 + \beta_1 + \beta_2,\ \beta_1 + \beta_2 + \beta_3,\ \beta_0 + \beta_1,\ \beta_0 + \beta_2\}$, all numerically different.
+
+**Answer.** $(0,0)$: $\beta_0$; $(1,0)$: $\beta_0 + \beta_1$; $(0,1)$: $\beta_0 + \beta_2$; $(1,1)$: $\beta_0 + \beta_1 + \beta_2 + \beta_3$.
+
+**Worked example.** $\beta_0 = 40$, $\beta_1 = 10$, $\beta_2 = -15$, $\beta_3 = -5$, cell $(1,1)$: **30**.
+
+**Feedback.** $\beta_1$ is the $D_1$ difference when $D_2 = 0$; $\beta_1 + \beta_3$ is the $D_1$ difference when $D_2 = 1$. So $\beta_3$ shows how much the $D_1$ difference itself differs between the two $D_2$ groups.
+
+### 10.22.Medium: Binary $\times$ continuous interaction: slopes and gaps {-}
+
+**Type:** NUM (tolerance 0.001) · **Pattern:** C · **Source:** S45, S50, Bk 10.10, Bk 10.A5
+
+**Template.** $(\ln w)^E = \beta_0 + \beta_1 \, age + \beta_2 \, female + \beta_3 \, female \times age$. Round to three decimals.
+
+- (a) What is the slope of ln wage on age for women?
+- (b) What is the average gender difference in ln wage at age $a$?
+
+**Parameters.** $\beta_1 \in [0.004, 0.015]$; $\beta_3 \in [-0.006, 0.002]$; $\beta_2 \in [-0.10, 0.05]$; $a \in \{25, 30, 35, 40, 45, 50, 55\}$.
+
+**Answers.** (a) $\beta_1 + \beta_3$; (b) $\beta_2 + \beta_3 a$.
+
+**Worked examples.** $\beta_1 = 0.009$, $\beta_2 = -0.036$, $\beta_3 = -0.003$: (a) **0.006**; (b) at 45: $-0.036 - 0.135 =$ **$-0.171$**.
+
+**Feedback.** With an interaction, the female coefficient is the gap at age zero; the gap at other ages adds $\beta_3$ times age.
+
+### 10.23.Medium: Pooled regression with interaction vs separate regressions {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S46, S50, Bk 10.10, Bk 10.A5
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- A pooled regression with an interaction gives exactly the same lines as separate regressions for the two groups.
+- The pooled regression allows a direct t-test of whether the slopes differ ($H_0: \beta_3 = 0$).
+- In the case study, the age slope is 0.003 lower for women, with 95% CI $[-0.005, -0.001]$, so the difference is significant at 5%.
+
+**Distractors**
+
+- Separate regressions give different slopes from the pooled regression with interaction.
+- The pooled regression with interaction assumes the same slope in both groups.
+- Separate regressions allow a direct test of whether the slopes are equal.
+- In the case study, the age slope is higher for women than for men.
+- The interaction coefficient shows the average gender gap.
+
+**Feedback.** Separate regressions are easier to interpret (women 0.006, men 0.009); the pooled version gives the difference ($-0.003$) and its SE directly.
+
+### 10.24.Hard: Case study: a non-significant female coefficient {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S50, Bk 10.A5
+
+**Setting (shown in every version).** $(\ln w)^E = 3.117 + 0.009\,age - 0.036\,female - 0.003\,female \times age$; the SE of the female coefficient is 0.035.
+
+**Question:** The female coefficient is small and not significant. Does this mean there is no gender gap?
+
+**Correct statements**
+
+- No: $-0.036$ is the gender gap at age zero, which is meaningless; the gap at a given age is $-0.036 - 0.003 \times age$.
+- No: the implied gap is about $-0.11$ at age 25 and about $-0.17$ at age 45.
+
+**Distractors**
+
+- Yes: the female coefficient is the average gender gap.
+- Yes: once age is interacted with gender, gender does not matter.
+- Yes, at all ages, because the interaction coefficient is small.
+- No: the gap is $-0.036$ at every age.
+- No, because the female coefficient should always be ignored.
+
+**Feedback.** With an interaction, main-effect coefficients refer to the other variable at zero. Here the gender gap widens with age, which only the interaction reveals.
+
+### 10.25.Hard: Interpret an interaction and its significance {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ15, S48, Bk 10.10
+
+**Template.** The airline regression of 10.04 adds the interaction distance $\times$ passengers, with coefficient $c$ and SE $s$. Which statement is correct?
+
+**Parameters.** $c \in [-0.010, 0.010]$, non-zero; $s$ such that $\lvert c/s \rvert \notin [1.6, 2.4]$.
+
+**Options (4 forms, filled in)**
+
+- Correct: Among routes with 1000 more daily passengers, the price difference that goes with 1000 more miles is $\lvert 100c \rvert$ percentage points *[smaller | larger]*; this is *[not]* statistically significant at 5%.
+- Wrong significance: The same interpretation, with the opposite significance statement.
+- Main-effect reading: Routes with 1000 more passengers are $\lvert 100c \rvert$% *[cheaper | more expensive]*, on average.
+- Overreach: Since the interaction is *[not]* significant, distance has *[no | a strong]* association with price.
+
+**Worked example.** $c = -0.002$, $s = 0.002$ ($t = -1$): "The price–distance difference is 0.2 percentage points smaller on routes with 1000 more passengers; this is not statistically significant at 5%."
+
+**Feedback.** An interaction between two quantitative variables shows how the slope of one differs with the other. Here we cannot reject that the price–distance pattern is the same on busier and less busy routes; distance itself is still strongly related to price.
+
+\newpage
+
+## F. Multiple regression and causality
+
+### 10.26.Easy: Ceteris paribus? {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ9, S55–57, Bk 10.11
+
+**Question:** True or false: "Multiple regression analysis of observational data shows expected differences in y corresponding to differences in an x variable, ceteris paribus."
+
+**Correct statements**
+
+- False: it conditions only on the variables included, as they are measured in the data.
+- False: ceteris paribus would need conditioning on every relevant confounder, which is impossible in general.
+- It can bring us closer to comparing like with like, but getting closer is not getting there.
+
+**Distractors**
+
+- True: including covariates always gives ceteris paribus comparisons.
+- True, as long as the R-squared is high.
+- True, if robust SEs are used.
+- False: multiple regression never gets closer to causal comparisons than simple regression.
+- True, because all omitted variables average out in large samples.
+
+**Feedback.** Ceteris paribus says what we want to condition on; a multiple regression conditions on what the data has. In observational data, use comparison language, not "effect".
+
+### 10.27.Medium: Good or bad control variable? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S58, Bk 10.11
+
+**Template.** We want the effect of *[x]* on *[y]*. Should we condition on *[z]*?
+
+**Options (fixed):** Yes: it is a confounder · No: it is part of the causal mechanism (bad control)
+
+**Scenario pool (correct answer in brackets)**
+
+1. Training program on employee performance; z = employees' skills before the program. [Yes]
+2. Training program on employee performance; z = how much participants learned in the program. [No]
+3. TV advertising on sales; z = holiday season. [Yes]
+4. TV advertising on sales; z = number of people who saw the ad. [No]
+5. A drug on recovery; z = the patient's age. [Yes]
+6. A drug on recovery; z = the drug level in the blood after treatment. [No]
+7. Hotel distance to the center on price; z = hotel quality (stars). [Yes]
+8. A price cut on revenue; z = the number of units sold. [No]
+9. Education on earnings; z = parents' education. [Yes]
+10. A new website design on purchases; z = the number of clicks on the new "buy" button. [No]
+
+**Feedback.** Condition on variables that affect both x and y (confounders). Variables through which x affects y are part of the effect; conditioning on them hides part of what we want to measure.
+
+### 10.28.Medium: Case study: what may cause the gender gap? {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S60–64, Bk 10.A6
+
+**Setting (shown in every version).** Employees aged 40–60 with a graduate degree (N = 9816); female coefficient in ln wage regressions:
+
+- (1) no covariates: $-0.224$;
+- (2) age and education: $-0.212$;
+- (3) plus family, demographics, job characteristics (occupation, industry, hours, union, employer type): $-0.151$;
+- (4) plus age and hours polynomials: $-0.141$.
+
+SEs are 0.012; the R-squared rises from 0.036 to 0.195.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- Comparing employees with the same measured characteristics (column 4), women earn about 14% less than men, on average.
+- For a narrow notion of labor market discrimination we want to condition on occupation; for a broader notion of gender inequality we would not.
+- The 14.1% cannot be attributed to discrimination: productivity is poorly measured, and some covariates may themselves reflect discrimination or preferences.
+- The gap is largest among middle-aged employees, which fits several explanations, such as glass ceilings or preferences for flexible jobs.
+
+**Distractors**
+
+- The 14.1% is the effect of discrimination.
+- Adding covariates reduced the gap, which proves that there is no discrimination.
+- Since the R-squared rose to 0.195, the regression captures all relevant differences.
+- Occupation should always be controlled for, whatever notion of discrimination we study.
+- Women earn 14.1% less than men at every age.
+
+**Feedback.** Which covariates to include depends on the question (narrow vs broad discrimination). Multiple regression narrowed the comparison but could not pin down the causes.
+
+### 10.29.Hard: More controls and interactions in a causal regression {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ8, S72, Bk 10.11
+
+**Setting (shown in every version).** To estimate the effect of x on y, we condition on 10 z variables: the coefficient on x is 0.40 (SE 0.05). Adding many of their interactions: 0.35 (SE 0.10).
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- The richer regression may compare more similar observations, getting closer to the effect, but its estimate is much less precise.
+- The two estimates are close relative to their SEs, so the conclusion is robust; we can present one and report the other as a robustness check.
+
+**Distractors**
+
+- The richer regression must be better, since it includes more variables.
+- The simpler regression must be better, since its SE is smaller.
+- The difference of 0.05 shows that the interactions reduce the effect of x.
+- The doubled SE shows that the richer regression is biased.
+- Adding interactions makes the comparison ceteris paribus.
+
+**Feedback.** More controls can reduce omitted variable bias, but many correlated controls inflate SEs. When the main coefficient barely changes, the choice matters little; report it.
+
+\newpage
+
+## G. Prediction
+
+### 10.30.Easy: The $\hat{y}$–y plot {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ6, S66, Bk 10.12
+
+**Question:** Which statement about the $\hat{y}$–y plot is correct?
+
+**Correct statements**
+
+- It plots actual y (vertical axis) against predicted $\hat{y}$ (horizontal axis), together with the 45 degree line.
+- It shows the fit of a multiple regression, which a single x–y scatterplot cannot show.
+- Observations far below the 45 degree line have large negative residuals, such as hotels much cheaper than predicted.
+
+**Distractors**
+
+- It plots y against each x variable separately.
+- The 45 degree line is drawn for reference only; it is not a regression line.
+- Points above the 45 degree line are overpredictions.
+- It can be used only with a single x variable.
+- A good fit shows up as points far from the 45 degree line.
+
+**Feedback.** The 45 degree line is the regression of y on $\hat{y}$. Points below it are overpredictions ($\hat{y} > y$); points above it are underpredictions.
+
+### 10.31.Medium: 10 or 100 variables for prediction? {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ7, S67, S74, Bk 10.12
+
+**Question:** To predict y, a regression with 10 x variables gives an R-squared of 0.40. Adding many interactions, a regression with 100 variables gives 0.43. Which statements are correct?
+
+**Correct statements**
+
+- The 100-variable regression fits the data somewhat better.
+- Adding variables never lowers the R-squared, so 0.43 vs 0.40 is not enough to prefer it.
+- The 100-variable regression has a higher risk of overfitting: capturing patterns that are not in the general pattern.
+- The 10-variable regression is simpler, easier to explain and likely more robust.
+- A systematic choice needs measures beyond R-squared that take the number of variables into account.
+
+**Distractors**
+
+- The 100-variable regression will predict better outside the data, since its R-squared is higher.
+- The 10-variable regression cannot overfit.
+- Adding variables usually lowers the R-squared, so the rise to 0.43 shows that the interactions matter a lot.
+- With 100 variables, the R-squared measures fit outside the data.
+- More variables always mean better predictions.
+
+**Feedback.** What matters is the fit in the general pattern of the target observations, not in the data. A small gain in R-squared from 90 extra variables is a warning sign of overfitting.
+
+### 10.32.Easy: R-squared and overfitting {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S67, Bk 10.12
+
+**Question:** Which statement about R-squared in multiple regression is correct?
+
+**Correct statements**
+
+- Adding right-hand-side variables never lowers the R-squared.
+- A regression with a dummy for each observation has an R-squared of one but is useless for prediction.
+- Overfitting means finding patterns in the data that are not true in the general pattern.
+
+**Distractors**
+
+- A higher R-squared always means better predictions outside the data.
+- Adding variables can lower the R-squared.
+- An R-squared of one shows the best possible prediction model.
+- Overfitting means that the regression fits the data badly.
+- In multiple regression, the R-squared is the squared correlation of y with $x_1$.
+
+**Feedback.** R-squared, $Var[\hat{y}]/Var[y]$, is a useful description of fit, but an imperfect guide to choosing a prediction model.
+
+### 10.33.Medium: Reading a point on the $\hat{y}$–y plot {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S66, S69, Bk 10.12, Bk 10.B1
+
+**Template.** In the $\hat{y}$–y plot of a log hotel price regression, a hotel has predicted ln price $\hat{y}$ and actual ln price $y$. Where is it, and what does it mean?
+
+**Options (fixed)**
+
+- Below the 45 degree line: cheaper than predicted, a candidate good deal.
+- Above the 45 degree line: more expensive than predicted.
+- On the 45 degree line: priced as predicted.
+- It cannot be told without the R-squared.
+
+**Parameters.** $\hat{y} \in [4.0, 5.5]$; $y = \hat{y} + d$ with $\lvert d \rvert \in [0.1, 0.6]$; half negative.
+
+**Worked example.** $\hat{y} = 4.66$, $y = 4.09$: **Below the line**, a candidate good deal (residual $-0.57$).
+
+**Feedback.** The vertical distance from the 45 degree line is the residual. Large negative residuals mark the good deals.
+
+### 10.34.Medium: Case study: good deals with multiple regression {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S68–70, Bk 10.B1
+
+**Setting (shown in every version).**
+
+- Log price of Vienna hotels on: a distance spline (knots at 1 and 4 miles), a rating spline (knot at 3.5), and dummies for 3.5 and 4 stars.
+- R-squared 0.55, vs 0.37 with the distance spline alone.
+- The best deal: a 4-star hotel 1.1 miles from the center, rated 4.1, costing 60 dollars, with residual $-0.565$.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- The best deals are the hotels with the most negative residuals: lowest price for their distance, stars and rating.
+- Adding stars and rating raised the R-squared from 0.37 to 0.55.
+- Only two hotels from the distance-only list remain: the others were cheap partly because of low quality.
+- The list is a shortlist: the quality measures are imperfect, so details and photos should be checked.
+
+**Distractors**
+
+- The best deals are the cheapest hotels in the data.
+- The regression captures everything about quality, so the top hotel is certainly the best deal.
+- The 3-star category is included as a dummy, next to 3.5 and 4 stars.
+- A residual of $-0.565$ means the hotel is 0.565 dollars cheaper than predicted.
+- Adding stars and rating cannot change which hotels are good deals.
+
+**Feedback.** With log price, a residual of $-0.565$ means the price is about 43% below the predicted price (exactly, $e^{-0.565} - 1$), or 57 log points. Better prediction gives a better shortlist; it does not replace a closer look.
+
+\newpage
+
+## H. Under the hood
+
+### 10.35.Medium: Under the hood: the two-step procedure {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 10.U1
+
+**Question:** Which statement about the two-step procedure for $\hat\beta_1$ in $y^E = \beta_0 + \beta_1 x_1 + \beta_2 x_2$ is correct?
+
+**Correct statements**
+
+- $\hat\beta_1$ equals the slope from regressing y on the residual of a regression of $x_1$ on $x_2$.
+- That residual is the part of $x_1$ not related to $x_2$, so $\beta_1$ uses only this variation in $x_1$.
+- The procedure gives the right coefficient but wrong SEs, so in practice we run the multiple regression.
+
+**Distractors**
+
+- $\hat\beta_1$ equals the sum of the simple slopes of y on $x_1$ and of y on $x_2$.
+- The procedure gives the right SEs but the wrong coefficient.
+- The residual of $x_1$ on $x_2$ is the part of $x_1$ explained by $x_2$.
+- The procedure works only with exactly two right-hand-side variables.
+- $\hat\beta_1$ equals the average of the simple slopes of y on $x_1$ and on $x_2$.
+
+**Feedback.** With more variables, regress $x_1$ on all the other x variables in the first step. This shows what "holding the others fixed" means: comparing observations by the part of $x_1$ the others do not predict.

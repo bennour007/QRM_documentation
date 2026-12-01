@@ -1,0 +1,820 @@
+# Generalizing Results of a Regression
+
+## Summary
+
+| ID | Diff. | Type | Pat. | Vers. | Topic | Source |
+|:---|:---|:---|:---|:---|:---|:---|
+| 09.01 | Easy | SC | A | 40 | Two steps of generalizing regression results | S3–4, Bk 9.1 |
+| 09.02 | Medium | SC | B | 12 | Statistical inference or external validity? | S3, S25, Bk 9.1, Bk 9.A1 |
+| 09.03 | Easy | SC | A | 40 | SE and CI of the slope | S5, S8, Bk 9.2 |
+| 09.04 | Medium | MC | A | 200 | What makes $SE(\hat\beta)$ larger or smaller | PQ1–PQ3, S6–7, Bk 9.2 |
+| 09.05 | Medium | NUM | C | many | SE of the slope from the simple formula | S6, Bk 9.2 |
+| 09.06 | Medium | SC | A | 40 | Heteroskedasticity and robust SE | S7–8, Bk 9.2 |
+| 09.07 | Medium | SC | B | 10 | Homoskedastic or heteroskedastic? | S7, Bk 9.2 |
+| 09.08 | Easy | SC | C | 6 | Which CI is narrower? | PQ4, S9, S11 |
+| 09.09 | Medium | NUM | C | many | CI bounds for $\hat\beta$ | PQ4, S5, S8 |
+| 09.10 | Medium | SC | A | 40 | Case study: CI of the gender gap | S38–41, Bk 9.A1 |
+| 09.11 | Medium | SC | C | many | Interpret a gender coefficient and its CI | PQ11, S38–40, Bk 9.A1 |
+| 09.12 | Medium | SC | A | 30 | The CI of $\hat{y}$ is narrowest near $\bar{x}$ | PQ5, S19, Bk 9.3 |
+| 09.13 | Medium | SC | A | 30 | Prediction interval vs CI of $\hat{y}$ | PQ6, S21–23, Bk 9.3 |
+| 09.14 | Hard | NUM | C | many | SE of $\hat{y}$ and standard prediction error | S19, S23, Bk 9.3 |
+| 09.15 | Medium | SC | B | 10 | CI of the predicted value or prediction interval? | S17–23, Bk 9.3 |
+| 09.16 | Medium | SC | A | 40 | Case study: comparing functional forms with CI bands | S43–44, Bk 9.A2 |
+| 09.17 | Hard | SC | A | 30 | Case study: from age differences to careers | Bk 9.A2 |
+| 09.18 | Easy | SC | B | 16 | False positive or false negative for $H_0: \beta = 0$ | PQ7, PQ8, S10 |
+| 09.19 | Medium | NUM | C | many | t-statistic of a slope | PQ12, S9, Bk 9.4 |
+| 09.20 | Medium | SC | C | many | Is the coefficient statistically significant? | S11, Bk 9.4, Bk 9.6 |
+| 09.21 | Easy | SC | A | 30 | What "p = 0.000" means | PQ12, Bk 9.4 |
+| 09.22 | Medium | SC | A | 30 | 1% vs 5%; exploring vs proving | PQ9, PQ10, S14, Bk 9.4 |
+| 09.23 | Medium | SC | B | 10 | A more lenient or a more conservative level? | S14, Bk 9.4 |
+| 09.24 | Hard | SC | C | many | One-sided test of a regression coefficient | Bk 9.5, Bk 9.A3 |
+| 09.25 | Hard | NUM | C | many | t-statistic for the difference of two coefficients | PQ14, PQ15, Bk 9.5 |
+| 09.26 | Hard | SC | C | many | Comparing two coefficients with their CIs | PQ14, PQ15, Bk 9.A3 |
+| 09.27 | Medium | SC | A | 30 | Hypotheses with more than one coefficient | Bk 9.5 |
+| 09.28 | Easy | MC | A | 200 | Presenting regression tables | S46–47, Bk 9.6, Bk 9.A4 |
+| 09.29 | Medium | SC | A | 40 | Case study: reading a table of three specifications | S47, Bk 9.A4 |
+| 09.30 | Easy | SC | A | 30 | Data analysis to help assess external validity | S25–26, Bk 9.7 |
+| 09.31 | Medium | SC | A | 40 | Case study: hotel price–distance across dates | S27–32, Bk 9.B1 |
+| 09.32 | Medium | SC | A | 30 | Case study: across cities and accommodation types | PQ14, PQ15, Bk 9.B1 |
+| 09.33 | Medium | SC | C | 7 | Interpret a spline coefficient and its CI | PQ13, Bk 9.B1 |
+| 09.34 | Medium | SC | A | 40 | Under the hood: LLN, CLT, degrees of freedom | S6, Bk 9.U1–9.U4 |
+
+: Chapter 9 questions. 7 Easy, 22 Medium, 5 Hard; 27 SC, 2 MC, 5 NUM. Vers. = number of distinct versions the pool can generate ("many" = generated numbers). {tbl-colwidths="[7,8,6,5,6,48,20]"}
+
+\newpage
+
+## A. Generalizing regression results
+
+### 09.01.Easy: Two steps of generalizing regression results {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S3–4, Bk 9.1
+
+**Question:** Which statement about generalizing the results of a regression is correct?
+
+**Correct statements**
+
+- It has two steps: statistical inference to the general pattern the data represents, and external validity to the situation we care about.
+- The CI of a coefficient captures only the uncertainty of statistical inference.
+- With lower external validity, the true uncertainty is larger than the CI suggests.
+- If external validity is very low, it is best to find out early, before doing the whole analysis.
+
+**Distractors**
+
+- The CI of a coefficient also captures the uncertainty from external validity.
+- With high external validity, there is no need for a CI.
+- Statistical inference tells us whether the results hold in another country.
+- Only predicted values need generalizing, not coefficients.
+- External validity is assessed with the robust SE.
+
+**Feedback.** We generalize both coefficients and predicted values. The CI is the main tool of statistical inference; external validity needs thinking about how the general pattern we care about compares to the one the data represents.
+
+### 09.02.Medium: Statistical inference or external validity? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S3, S25, Bk 9.1, Bk 9.A1
+
+**Template.** *[Concern]*. Is this a question of statistical inference or of external validity?
+
+**Options (fixed):** Statistical inference · External validity
+
+**Scenario pool (correct answer in brackets)**
+
+1. With only 281 market analysts, the estimated gender gap could differ by chance from the gap among all US market analysts in 2014. [Statistical inference]
+2. Another random sample of CPS respondents would give a somewhat different slope. [Statistical inference]
+3. The CI of the slope on age is wide because there are few observations. [Statistical inference]
+4. The spline slopes for ages 20–30 and 30–40 differ in the data but may be equal among all market analysts in 2014. [Statistical inference]
+5. The bootstrap estimates of the slope range from about $-0.3$ to 0.1. [Statistical inference]
+6. The quadratic and the spline may be indistinguishable in the population the data represents. [Statistical inference]
+7. The data is from 2014, but students care about gender gaps in the coming decades. [External validity]
+8. The data is from the USA, but the student will work in another country. [External validity]
+9. The hotel regression is for a November weekday, but we want to predict June weekend prices. [External validity]
+10. The price–distance slope is estimated for Vienna, but we care about Barcelona. [External validity]
+11. The gender gap among market analysts is used for data scientists. [External validity]
+12. Results for hotels are applied to apartments. [External validity]
+
+**Feedback.** Statistical inference deals with sampling uncertainty about the general pattern behind the data. External validity deals with differences between that pattern and the one we care about: in time, space or groups.
+
+\newpage
+
+## B. Standard errors and confidence intervals of coefficients
+
+### 09.03.Easy: SE and CI of the slope {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S5, S8, Bk 9.2
+
+**Question:** Which statement about the standard error of the slope is correct?
+
+**Correct statements**
+
+- It measures how much the slope estimate would vary across repeated samples from the same population, or general pattern.
+- It can be estimated by bootstrap or by a formula.
+- The 95% CI of the slope is $\hat\beta \pm 2SE(\hat\beta)$.
+- A smaller SE means a more precise estimate and a narrower CI.
+
+**Distractors**
+
+- It is the standard deviation of the regression residuals.
+- It can be estimated only by formula.
+- The 95% CI of the slope is $\hat\beta \pm SE(\hat\beta)$.
+- A smaller SE means a wider CI.
+- It shows how much y varies around the regression line.
+
+**Feedback.** The SE of $\hat\beta$ is the standard deviation of its sampling distribution, conceptually the same as for any statistic. The 95% CI uses 2 (precisely 1.96) SE on each side.
+
+### 09.04.Medium: What makes $SE(\hat\beta)$ larger or smaller {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** PQ1–PQ3, S6–7, Bk 9.2
+
+**Question:** Which statements about the SE of the slope in a simple linear regression are correct?
+
+**Correct statements**
+
+- It is smaller when x is more spread out, since there is more variation in x to compare.
+- It is larger when the R-squared is smaller, since the residuals are more spread out.
+- It is smaller when there are more observations.
+- It depends on the standard deviation of the residuals.
+- The robust SE depends on the same three things as the simple formula.
+
+**Distractors**
+
+- It is larger when x is more spread out.
+- It does not depend on the fit of the regression.
+- It is larger when there are more observations.
+- It depends only on the number of observations.
+- It is smaller when the residuals are more spread out.
+
+**Feedback.** $SE(\hat\beta) = Std[e]/(\sqrt{n}\,Std[x])$. A better fit (smaller $Std[e]$), more variation in x and more observations all make the slope more precise.
+
+### 09.05.Medium: SE of the slope from the simple formula {-}
+
+**Type:** NUM (tolerance 0.001) · **Pattern:** C · **Source:** S6, Bk 9.2
+
+**Template.** In a simple linear regression with $n$ observations, the standard deviation of the residuals is $s_e$ and the standard deviation of x is $s_x$. Using the simple formula, what is the SE of the slope? Round to three decimals.
+
+**Parameters.** $n \in \{100, 400, 900, 2500\}$; $s_e$ and $s_x$ chosen so that the answer is between 0.010 and 5.
+
+**Answer.** $s_e/(\sqrt{n}\, s_x)$.
+
+**Worked example.** $s_e = 30$, $n = 100$, $s_x = 1.5$: $30/(10 \times 1.5) =$ **2.000**.
+
+**Feedback.** Plug in the three ingredients. In practice, use the robust SE, which has the same ingredients.
+
+### 09.06.Medium: Heteroskedasticity and robust SE {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S7–8, Bk 9.2
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- Homoskedasticity means that the spread of y around the regression line is the same across the range of x.
+- Heteroskedasticity means that this spread differs at different values of x.
+- The simple SE formula is correct only under homoskedasticity; the robust SE is correct under both.
+- In reasonably large samples, the robust SE should be the default.
+
+**Distractors**
+
+- The robust SE changes the coefficient estimates.
+- Heteroskedasticity makes the OLS slope estimate wrong.
+- The simple SE is correct under both homoskedasticity and heteroskedasticity.
+- The robust SE is always much larger than the simple SE.
+- Homoskedasticity means that y has the same distribution as x.
+
+**Feedback.** The robust (White or Huber) SE changes only the SE; the coefficients and R-squared stay the same. Often the two SEs are similar; when they differ, the robust one is usually the better choice.
+
+### 09.07.Medium: Homoskedastic or heteroskedastic? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S7, Bk 9.2
+
+**Template.** *[Description of the scatterplot around the regression line]*. Is this homoskedasticity or heteroskedasticity?
+
+**Options (fixed):** Homoskedasticity · Heteroskedasticity
+
+**Scenario pool (correct answer in brackets)**
+
+1. Restaurant spending varies little among low-income households but a lot among high-income ones. [Heteroskedasticity]
+2. Hotel prices vary much more around the line close to the center than far from it. [Heteroskedasticity]
+3. Wages of young employees are tightly clustered, while wages of older employees vary widely. [Heteroskedasticity]
+4. Sales of large stores vary much more around the line than sales of small stores. [Heteroskedasticity]
+5. Growth rates scatter more widely among small firms than among large firms. [Heteroskedasticity]
+6. Test scores scatter around the line equally widely at all levels of study hours. [Homoskedasticity]
+7. Residuals of a price–size regression have the same spread for small and large apartments. [Homoskedasticity]
+8. Life expectancy scatters around the line equally widely at all income levels. [Homoskedasticity]
+9. Daily temperatures scatter around the trend line equally widely in every month. [Homoskedasticity]
+10. The residuals have the same spread at every value of x. [Homoskedasticity]
+
+**Feedback.** The question is whether the fit is the same across the range of x. Since we rarely know, the robust SE is the safe default.
+
+### 09.08.Easy: Which CI is narrower? {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ4, S9, S11
+
+**Template.** For the same estimate and SE of the slope, which is narrower: the $L_1$% CI or the $L_2$% CI?
+
+**Parameters.** Pairs from $\{90, 95, 99\}$, both orders (6 versions).
+
+**Options:** The $L_1$% CI · The $L_2$% CI · They have the same width · It depends on the SE
+
+**Answer.** The lower confidence level.
+
+**Feedback.** Lower confidence needs a smaller multiplier (1.6 for 90%, 2 for 95%, 2.6 for 99%), so the interval is narrower. The trade-off: we are less confident that it contains the true value.
+
+### 09.09.Medium: CI bounds for $\hat\beta$ {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ4, S5, S8
+
+**Template.** The slope estimate is $\hat\beta$ with SE $s$. What is the *[lower | upper]* bound of its *[90 | 95 | 99]*% CI? Use the multipliers 1.6, 2 and 2.6. Round to two decimals.
+
+**Parameters.**
+
+- Log wage on female: $\hat\beta \in [-0.25, -0.05]$, $s \in [0.01, 0.08]$.
+- Hotel price on distance: $\hat\beta \in [-20, -8]$, $s \in [1, 4]$.
+- Log wage on age: $\hat\beta \in [0.01, 0.07]$, $s \in [0.003, 0.02]$.
+
+**Answer.** $\hat\beta \mp m\, s$.
+
+**Worked example.** $-0.11$, SE 0.06, 95%: lower bound **$-0.23$**.
+
+**Feedback.** The CI is symmetric around the estimate: estimate $\pm$ multiplier $\times$ SE.
+
+### 09.10.Medium: Case study: CI of the gender gap {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S38–41, Bk 9.A1
+
+**Setting (shown in every version).**
+
+- 281 US market analysts in 2014: log hourly earnings regressed on female gives $-0.11$.
+- Bootstrap (1000 samples), simple and robust SE are all 0.06, so the 95% CI is $[-0.23, 0.01]$.
+- For computer science occupations (4740 employees): $-0.15$, SE 0.018.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- Among all US market analysts in 2014, we can be 95% confident that women earned between 23% less and 1% more than men, on average.
+- We cannot rule out with 95% confidence that average earnings were equal, but most of the CI is negative.
+- The CI is much narrower for computer science occupations, mainly because there are many more observations.
+- The bootstrap and robust SE should both be fine here; the simple SE may be off in principle, but here it is close.
+
+**Distractors**
+
+- 95% of female market analysts earn between 23% less and 1% more than male ones.
+- Since the CI includes zero, the gender gap is zero in the population.
+- The CI shows the gender gap in the coming years, in any country.
+- The narrower CI in computer science shows that the gender gap is more real there.
+- The bootstrap SE should be ignored; only formulas are valid.
+
+**Feedback.** The CI speaks about the average difference in the population the data represents, not about individuals or the future. Its width depends on the SE, which shrinks with sample size.
+
+### 09.11.Medium: Interpret a gender coefficient and its CI {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ11, S38–40, Bk 9.A1
+
+**Template.** Log hourly wage is regressed on a female dummy, using a random sample of *[occupation]* employees in the USA in 2014. The slope is $b$ and its 95% CI is $[L, U]$. Which interpretation is correct?
+
+**Parameters.**
+
+- Occupations: computer science, market analysts, accountants, sales managers.
+- $b \in [-0.25, -0.05]$; SE $\in [0.01, 0.06]$; $[L, U] = b \pm 2$SE, which includes zero in some versions.
+
+**Options (4 forms, filled in)**
+
+- Correct: In the data, women earn about $\lvert 100b \rvert$% less than men on average; among all *[occupation]* employees in the USA in 2014, the difference is between $100L$% and $100U$%, with 95% confidence.
+- Individuals: 95% of women in *[occupation]* earn between $\lvert 100U \rvert$% and $\lvert 100L \rvert$% less than men.
+- Wrong unit: In the data, women earn $\lvert b \rvert$ dollars per hour less than men on average.
+- Causal and general: Being a woman causes *[occupation]* employees to earn $\lvert 100b \rvert$% less, in any year and any country.
+
+**Worked example.** Computer science, $b = -0.15$, CI $[-0.18, -0.12]$: "Women earn about 15% less; among all US computer science employees in 2014, the difference is between $-18$% and $-12$% with 95% confidence."
+
+**Feedback.** With log wage on the left, the slope is a percent difference. The CI is about the average difference in the population represented by the data.
+
+\newpage
+
+## C. Intervals for predicted values
+
+### 09.12.Medium: The CI of $\hat{y}$ is narrowest near $\bar{x}$ {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ5, S19, Bk 9.3
+
+**Question:** Why is the 95% CI of the predicted value narrower the closer x is to its average?
+
+**Correct statements**
+
+- The SE of $\hat{y}_j$ includes the term $(x_j - \bar{x})^2$, which is zero at $\bar{x}$ and grows farther away.
+- The regression line always goes through $(\bar{x}, \bar{y})$, so uncertainty about the slope matters little near the average and more farther away.
+- Predictions for extreme values of x have wider CIs.
+
+**Distractors**
+
+- The CI of $\hat{y}$ has the same width at every value of x.
+- The CI of $\hat{y}$ is narrowest at the smallest value of x.
+- Near $\bar{x}$ there are no residuals, so there is no uncertainty.
+- The CI of $\hat{y}$ is widest near $\bar{x}$, where most observations are.
+- The CI of $\hat{y}$ is narrowest where the residuals happen to be smallest.
+
+**Feedback.** $SE(\hat{y}_j) = Std[e]\sqrt{1/n + (x_j - \bar{x})^2/(n\,Var[x])}$. A different slope would tilt the line around $(\bar{x}, \bar{y})$, moving its ends more than its middle.
+
+### 09.13.Medium: Prediction interval vs CI of $\hat{y}$ {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ6, S21–23, Bk 9.3
+
+**Question:** What additional uncertainty is there when we predict $y_j$ instead of $\hat{y}_j$?
+
+**Correct statements**
+
+- Actual y values are spread around their average; the prediction interval adds this spread, measured by $Std[e]$.
+- The CI of $\hat{y}$ is about where average y is for a given x; the prediction interval is about where an individual y is.
+- With a very large sample, the CI of $\hat{y}$ becomes very narrow, but the prediction interval does not.
+
+**Distractors**
+
+- The prediction interval is narrower than the CI of $\hat{y}$.
+- With a very large sample, the prediction interval also becomes very narrow.
+- The prediction interval ignores the uncertainty in $\hat\alpha$ and $\hat\beta$.
+- The prediction interval is about average y; the CI is about individual y.
+- The two intervals are the same once the robust SE is used.
+
+**Feedback.** $SPE(\hat{y}_j)$ has an extra 1 under the square root compared with $SE(\hat{y}_j)$, which does not vanish as n grows. Its simple formula assumes homoskedasticity.
+
+### 09.14.Hard: SE of $\hat{y}$ and standard prediction error {-}
+
+**Type:** NUM (tolerance 0.001) · **Pattern:** C · **Source:** S19, S23, Bk 9.3
+
+**Template.** A simple linear regression has $n$ observations, residual standard deviation $s_e$, $\bar{x}$, and $Var[x] = V$. For an observation with $x_j$, compute the *[SE of the predicted value | standard prediction error]* with the simple formula. Round to three decimals.
+
+**Parameters.** $n \in \{100, 200, 400\}$; $s_e \in [0.2, 2]$; $V \in [25, 400]$; $\lvert x_j - \bar{x} \rvert$ between 0 and $2\sqrt{V}$.
+
+**Answers.**
+
+- $SE = s_e\sqrt{1/n + (x_j - \bar{x})^2/(nV)}$
+- $SPE = s_e\sqrt{1 + 1/n + (x_j - \bar{x})^2/(nV)}$
+
+**Worked example.** $s_e = 0.5$, $n = 100$, $V = 100$, $\bar{x} = 40$, $x_j = 50$: $SE = 0.5\sqrt{0.01 + 0.01} =$ **0.071**; $SPE = 0.5\sqrt{1.02} =$ **0.505**.
+
+**Feedback.** The SPE is dominated by $s_e$: the spread of individual y values around the line. The traps are forgetting $1/n$, or the extra 1 in the SPE.
+
+### 09.15.Medium: CI of the predicted value or prediction interval? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S17–23, Bk 9.3
+
+**Template.** *[Question]*. Which interval answers it?
+
+**Options (fixed):** CI of the predicted value · Prediction interval
+
+**Scenario pool (correct answer in brackets)**
+
+1. Where is the average log wage of all 30-year-old market analysts? [CI of the predicted value]
+2. Where will the wage of a particular 30-year-old job applicant be? [Prediction interval]
+3. Where could the regression line be in the population? [CI of the predicted value]
+4. What price range to expect for a specific new hotel 1 mile from the center? [Prediction interval]
+5. Where is the average price of hotels 1 mile from the center in the general pattern? [CI of the predicted value]
+6. Are a spline and a quadratic statistically indistinguishable? [CI of the predicted value]
+7. What sales to expect next month for one particular store, given its advertising? [Prediction interval]
+8. Where is average life expectancy for countries with a given GDP per capita? [CI of the predicted value]
+9. What life expectancy to expect for one particular country with a known GDP per capita? [Prediction interval]
+10. What price to expect for a specific used car of a given age? [Prediction interval]
+
+**Feedback.** Averages call for the CI of the predicted value; individual observations call for the prediction interval, which is always wider.
+
+### 09.16.Medium: Case study: comparing functional forms with CI bands {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S43–44, Bk 9.A2
+
+**Setting (shown in every version).** Log hourly earnings of 281 market analysts on age: a lowess curve, a piecewise linear spline (knots at 30 and 40), and a quadratic. The 95% CI bands of the spline and the quadratic overlap over the whole age range.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- The lowess curve lies within the CI bands of both the spline and the quadratic.
+- The spline and the quadratic are statistically indistinguishable: each lies (almost) within the other's band.
+- With only 281 observations the bands are wide, but every pattern within them is steep at young ages and flat after 40.
+- Overlapping bands over the whole range mean the two forms are similar approximations of the general pattern.
+
+**Distractors**
+
+- The quadratic must be rejected because it is too steep above age 50 in the data.
+- The spline is better because it has a slightly higher R-squared in the data.
+- The CI bands show where the earnings of individual analysts will be.
+- Overlapping CI bands show that the pattern is linear.
+- With wide bands, nothing can be learned about the shape of the pattern.
+
+**Feedback.** The CI of the regression line tells us where else the line could be in the population. Differences that stay inside each other's bands are not distinguishable with this much data.
+
+### 09.17.Hard: Case study: from age differences to careers {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 9.A2
+
+**Question:** What can students learn about their own future earnings from the 2014 cross-sectional age–earnings pattern among market analysts?
+
+**Correct statements**
+
+- Cross-sectional age differences mix the effect of ageing with differences between birth cohorts, such as education content or initial labor market conditions.
+- It makes more sense to take away the qualitative pattern (a fast rise until 30, slower until 40–45, flat after) than the exact numbers.
+- Panel data that follows people as they age can help assess whether the cross-sectional pattern reflects ageing.
+
+**Distractors**
+
+- A narrow CI would guarantee that the pattern holds for future careers.
+- Cross-sectional data shows exactly how each person's earnings change with age.
+- If the spline fits well, external validity is high.
+- External validity can be assessed with the bootstrap.
+- Because the data is a random sample, the pattern holds in any future year.
+
+**Feedback.** Two big ifs are needed: the general pattern must stay stable for decades, and cross-sectional age differences must reflect ageing only. External validity is therefore unlikely to be very high.
+
+\newpage
+
+## D. Testing hypotheses about coefficients
+
+### 09.18.Easy: False positive or false negative for $H_0: \beta = 0$ {-}
+
+**Type:** SC · **Pattern:** B · **Source:** PQ7, PQ8, S10
+
+**Template.** In a regression of *[y]* on *[x]*, we test $H_0: \beta_{true} = 0$. What would a *[false positive | false negative]* be?
+
+**Options.** Four descriptions built from the context:
+
+- FP: We conclude that *[y]* is related to *[x]*, but in fact it is not.
+- FN: We conclude that *[y]* is not related to *[x]*, but in fact it is.
+- TP: We conclude that *[y]* is related to *[x]*, and in fact it is.
+- TN: We conclude that *[y]* is not related to *[x]*, and in fact it is not.
+
+**Contexts (8 contexts $\times$ 2 variants = 16 versions).** Log wage and a female dummy; hotel price and distance; sales and advertising; life expectancy and ln GDP per capita; customer satisfaction and a training dummy; apartment price and size; test score and class size; firm growth and manager age.
+
+**Feedback.** A false positive rejects a true null: we find a slope that is zero in the population. A false negative misses a slope that is not zero.
+
+### 09.19.Medium: t-statistic of a slope {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ12, S9, Bk 9.4
+
+**Template (two variants).** The slope estimate is $\hat\beta$ with SE $s$. Compute the t-statistic for (a) $H_0: \beta_{true} = 0$; (b) $H_0: \beta_{true} = c$. Round to two decimals.
+
+**Parameters.** $\hat\beta$, $s$ from realistic ranges; in (b), $c \in \{1, 0.5, -1\}$ (e.g., an elasticity of one); $\lvert t \rvert \le 6$.
+
+**Answer.** (a) $\hat\beta/s$; (b) $(\hat\beta - c)/s$.
+
+**Worked examples.** (a) $-0.11/0.06 =$ **$-1.83$**; $0.062/0.014 =$ **4.43**. (b) $\hat\beta = 0.8$, $s = 0.08$, $c = 1$: **$-2.50$**.
+
+**Feedback.** The t-statistic measures the distance of the estimate from the hypothesized value in SE units.
+
+### 09.20.Medium: Is the coefficient statistically significant? {-}
+
+**Type:** SC · **Pattern:** C · **Source:** S11, Bk 9.4, Bk 9.6
+
+**Template.** A regression table reports a coefficient of $\hat\beta$ with *[robust]* SE $s$ in parentheses. Is the coefficient statistically significant at the *[5 | 1]*% level?
+
+**Options (fixed):** Yes · No · Only if the SE is not robust · It cannot be told without the p-value
+
+**Parameters.** $\hat\beta$, $s$ such that $\lvert t \rvert \notin [1.8, 2.2]$ at 5% and $\lvert t \rvert \notin [2.4, 2.8]$ at 1%; half Yes.
+
+**Worked examples.**
+
+- Spline 30–40: 0.017 (0.010), at 5%: $t = 1.7$, **No**.
+- Spline below 30: 0.062 (0.014), at 1%: $t = 4.4$, **Yes**.
+
+**Feedback.** "Significant at 5%" means we can reject $H_0: \beta_{true} = 0$ at 5%, i.e., zero is outside the 95% CI. Compare $\lvert \hat\beta / s \rvert$ with 2 (5%) or 2.6 (1%).
+
+### 09.21.Easy: What "p = 0.000" means {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ12, Bk 9.4
+
+**Question:** In a regression of log hourly wage on a female dummy (computer science employees, USA 2014), the software reports a p-value of 0.000 for the slope. What does this mean?
+
+**Correct statements**
+
+- The p-value is smaller than 0.0005, so we can reject $\beta_{true} = 0$ at any conventional level of significance.
+- We can reject that women and men earn the same on average in the population represented by the data.
+- It does not mean that the chance of a false positive is exactly zero; the p-value is never exactly zero.
+
+**Distractors**
+
+- The gender gap is zero.
+- The probability that the null is true is zero.
+- The estimated gap is large and economically important.
+- The result holds in every country and year.
+- There is no uncertainty about the size of the gap.
+
+**Feedback.** A tiny p-value says that the slope is far from zero in SE units. It says nothing about the size of the gap or about external validity.
+
+### 09.22.Medium: 1% vs 5%; exploring vs proving {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ9, PQ10, S14, Bk 9.4
+
+**Question:** Which statement about choosing the level of significance for $H_0: \beta = 0$ is correct?
+
+**Correct statements**
+
+- A 1% level is more conservative than 5%: it needs stronger evidence to reject, making false positives rarer.
+- When exploring or seeking a proof of concept, a more lenient level such as 10% may be used, stated openly, to avoid missing something important.
+- When proof beyond reasonable doubt is needed, as in a court case on gender pay, a 1% level or lower is appropriate.
+
+**Distractors**
+
+- A 5% level is more conservative than 1%.
+- A more conservative level makes false negatives less likely.
+- The level of significance should be chosen after seeing the p-value.
+- A lenient level makes false positives impossible.
+- A proof of concept requires a 1% level.
+
+**Feedback.** Stricter levels trade fewer false positives for more false negatives. The convention is 5%, but the purpose can justify deviating either way, as long as it is stated in advance and openly.
+
+### 09.23.Medium: A more lenient or a more conservative level? {-}
+
+**Type:** SC (2 options) · **Pattern:** B · **Source:** S14, Bk 9.4
+
+**Template.** *[Situation]*. Compared with the conventional 5%, which level of significance fits better?
+
+**Options (fixed):** More lenient (e.g., 10%) · More conservative (e.g., 1% or lower)
+
+**Scenario pool (correct answer in brackets)**
+
+1. Exploring with cross-country data how policies may relate to CO2 emissions. [More lenient]
+2. Using a short company time series to see whether changes in the marketing mix may affect sales. [More lenient]
+3. A small pilot to decide whether an idea deserves a larger experiment. [More lenient]
+4. An early look at small, noisy data, where missing a potential association would be costly. [More lenient]
+5. An exploratory analysis of whether store layout relates to sales. [More lenient]
+6. Showing a judge that a firm sued for gender pay discrimination pays women less. [More conservative]
+7. Testing one hypothesis for each of 50 product groups. [More conservative]
+8. Testing thousands of genes for association with a disease. [More conservative]
+9. Presenting a result as established beyond reasonable doubt. [More conservative]
+10. Evidence to be used in court. [More conservative]
+
+**Feedback.** Proof of concept favours avoiding false negatives; proof beyond reasonable doubt and multiple testing favour avoiding false positives.
+
+### 09.24.Hard: One-sided test of a regression coefficient {-}
+
+**Type:** SC · **Pattern:** C · **Source:** Bk 9.5, Bk 9.A3
+
+**Template.** You want to test whether *[directional question]*, with the hypothesis of interest in the alternative. The slope is $\hat\beta$, and the two-sided p-value for $\beta_{true} = 0$ is $p$. What is your decision at 5%?
+
+**Questions.** Women earn less than men ($H_A: \beta < 0$); hotel prices are lower farther from the center ($H_A: \beta < 0$); sales are higher with more advertising ($H_A: \beta > 0$).
+
+**Options (fixed):** Reject $H_0$ · Do not reject $H_0$ · Accept $H_0$ as true · It cannot be decided without the t-statistic
+
+**Parameters (three version types)**
+
+1. $\hat\beta$ in the direction of the alternative, $p \in [0.055, 0.09]$: **Reject**.
+2. $\hat\beta$ in the direction of the alternative, $p \in [0.12, 0.40]$: **Do not reject**.
+3. $\hat\beta$ in the region of the null, $p \in [0.001, 0.04]$: **Do not reject**.
+
+**Worked example.** Women earn less: $\hat\beta = -0.11$, $p = 0.07$; the one-sided p is 0.035, so **Reject $H_0: \beta_{true} \ge 0$**.
+
+**Feedback.** Don't reject if the estimate is in the region of the null. Otherwise, halve the two-sided p-value. Note that the two-sided test in the case study does not reject, while this one-sided test does.
+
+### 09.25.Hard: t-statistic for the difference of two coefficients {-}
+
+**Type:** NUM (tolerance 0.01) · **Pattern:** C · **Source:** PQ14, PQ15, Bk 9.5
+
+**Template.** The same regression is estimated in two independent samples (two cities). The slopes are $\hat\beta_1$ (SE $s_1$) and $\hat\beta_2$ (SE $s_2$). Compute the t-statistic for $H_0: \beta_{1,true} - \beta_{2,true} = 0$. Round to two decimals.
+
+**Parameters.** $\hat\beta_1, \hat\beta_2 \in [-0.5, 0]$; $s_1, s_2 \in [0.02, 0.07]$; $\lvert t \rvert \notin [1.8, 2.2]$.
+
+**Answer.** $(\hat\beta_1 - \hat\beta_2)/\sqrt{s_1^2 + s_2^2}$.
+
+**Worked examples.**
+
+- Vienna $-0.31$ (0.038) vs Barcelona $-0.06$ (0.034): $-0.25/0.051 =$ **$-4.90$**; reject.
+- Vienna vs Amsterdam $-0.27$ (0.040): $-0.04/0.055 =$ **$-0.72$**; do not reject.
+
+**Feedback.** With independent samples, the variance of the difference is the sum of the variances. The trap is using $s_1 + s_2$ or $s_1 - s_2$ as the SE.
+
+### 09.26.Hard: Comparing two coefficients with their CIs {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ14, PQ15, Bk 9.A3
+
+**Template.** Two slope estimates are $\hat\beta_1$ with 95% CI $[L_1, U_1]$ and $\hat\beta_2$ with 95% CI $[L_2, U_2]$. What can you conclude about whether they are equal in the general pattern?
+
+**Options (fixed)**
+
+- They are different: the CIs do not overlap.
+- We cannot reject that they are equal: each estimate lies inside the other's CI.
+- The CIs cannot tell: a formal test is needed.
+- They are equal: the CIs overlap.
+
+**Parameters (three version types)**
+
+1. CIs do not overlap.
+2. Each estimate lies inside the other's CI.
+3. Each estimate lies outside the other's CI, but the CIs overlap.
+
+**Worked examples.**
+
+- Spline slopes 0.06 $[0.035, 0.089]$ and 0.02 $[-0.003, 0.036]$: **a formal test is needed** (it gives $p = 0.03$).
+- Vienna $[-0.39, -0.23]$ and Barcelona $[-0.13, 0.01]$: **They are different**.
+
+**Feedback.** Non-overlapping CIs always mean different coefficients; estimates inside each other's CIs always mean we cannot reject equality. In between, checking estimates against the other CI is too harsh, and checking overlap is too lenient: test formally.
+
+### 09.27.Medium: Hypotheses with more than one coefficient {-}
+
+**Type:** SC · **Pattern:** A · **Source:** Bk 9.5
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- To test whether two slopes are equal, the null is $\beta_{1,true} - \beta_{2,true} = 0$.
+- A joint null, such as both spline slopes being zero, is rejected if at least one of them is not zero.
+- For joint hypotheses, we rely on the p-value computed by statistical software.
+
+**Distractors**
+
+- To test whether two slopes are equal, test each one against zero separately.
+- A joint null is rejected only if all the coefficients differ from zero.
+- Joint hypotheses cannot be tested.
+- The SE of the difference of two coefficients is the difference of their SEs.
+- Two slopes are equal if their t-statistics are equal.
+
+**Feedback.** Write the null as "something equals zero", get the SE of that something, and test as usual. Joint nulls ($\beta_1 = 0$ and $\beta_2 = 0$) have the alternative "at least one is not zero".
+
+\newpage
+
+## E. Presenting regression results
+
+### 09.28.Easy: Presenting regression tables {-}
+
+**Type:** MC (5 shown, 2–3 correct) · **Pattern:** A · **Source:** S46–47, Bk 9.6, Bk 9.A4
+
+**Question:** Which statements about standard regression tables are correct?
+
+**Correct statements**
+
+- Standard errors are usually shown in parentheses below the coefficients.
+- The number of observations and the R-squared are usually shown at the bottom.
+- Notes should say whether the SEs are robust and what the stars mean.
+- In the book's tables, one star means significant at 5% and two stars at 1%.
+- Showing too many digits of a coefficient gives a false impression of precision.
+
+**Distractors**
+
+- Stars show that a coefficient is economically important.
+- The constant is never shown in a regression table.
+- SEs and CIs carry different information, so both must always be shown.
+- A coefficient with two stars is twice as large as one with one star.
+- The column heading shows the name of the explanatory variable.
+
+**Feedback.** The column heading is the dependent variable; rows are the right-hand-side variables and the constant. SEs make it easy to build CIs at any level and t-statistics for any null.
+
+### 09.29.Medium: Case study: reading a table of three specifications {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S47, Bk 9.A4
+
+**Setting (shown in every version).** Log hourly wage on age, 281 market analysts; robust SE in parentheses.
+
+| | (1) linear | (2) quadratic | (3) spline |
+|:---|:---|:---|:---|
+| age | 0.014** (0.003) | 0.096** (0.018) | |
+| age squared | | $-0.001$** (0.000) | |
+| age spline <30 | | | 0.062** (0.014) |
+| age spline 30–40 | | | 0.017 (0.010) |
+| age spline 40< | | | $-0.003$ (0.006) |
+| Constant | 2.732** (0.101) | 1.193** (0.341) | 1.383** (0.369) |
+| R-squared | 0.098 | 0.168 | 0.173 |
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- In column (1), market analysts one year older earn about 1.4% more, on average.
+- In column (2), the negative coefficient on age squared shows a concave pattern.
+- In column (3), among analysts below 30, one year older goes with about 6% higher earnings, significant at 1%.
+- In column (3), the slopes for ages 30–40 and above 40 are not statistically different from zero.
+
+**Distractors**
+
+- In column (2), analysts one year older earn 9.6% more at every age.
+- In column (3), the slope above 40 shows that earnings fall significantly with age.
+- Column (3) has the highest R-squared, so its slopes are causal effects.
+- The constant in column (1) shows that newborns earn 2.732 dollars per hour.
+- The SE of age squared is shown as 0.000, so the coefficient cannot be significant.
+
+**Feedback.** The linear slope is an average across a nonlinear pattern. The quadratic's linear term has no interpretation on its own; the spline gives interpretable slopes by segment, with their own CIs.
+
+\newpage
+
+## F. External validity
+
+### 09.30.Easy: Data analysis to help assess external validity {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S25–26, Bk 9.7
+
+**Question:** Which statement about assessing external validity is correct?
+
+**Correct statements**
+
+- External validity cannot be assessed with our own data, but other data can help.
+- We can estimate the slope in other years, places or groups and see whether it is stable.
+- The three common dimensions of generalization are time, space and other groups.
+
+**Distractors**
+
+- External validity can be measured exactly with robust SEs.
+- More observations from the same city and date show whether results hold in other cities.
+- If the slope is statistically significant, external validity is high.
+- External validity concerns only the intercept.
+- Comparing slopes across groups says nothing about external validity.
+
+**Feedback.** Re-estimating the same regression on other data shows whether the slope is stable, or whether its changes follow a pattern, such as across more or less open economies.
+
+### 09.31.Medium: Case study: hotel price–distance across dates {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S27–32, Bk 9.B1
+
+**Setting (shown in every version).** Vienna, log price on a distance spline (knot at 2 miles).
+
+| | Nov weekday | Nov weekend | Dec holiday | June weekend |
+|:---|:---|:---|:---|:---|
+| Slope below 2 miles | $-0.31$ (0.038) | $-0.44$ (0.052) | $-0.36$ (0.041) | $-0.31$ (0.037) |
+| Constant | 5.02 | 5.51 | 5.13 | 5.16 |
+| Hotels | 207 | 125 | 189 | 181 |
+
+- Test of equal slopes, weekday vs weekend: $p = 0.035$.
+- With the same 98 hotels on all dates, the slopes are $-0.28$, $-0.44$, $-0.40$ and $-0.28$.
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- The weekday and weekend CIs overlap, but a formal test rejects equal slopes at 5%.
+- Different hotels have rooms available on different dates, so comparing the same 98 hotels avoids selection bias.
+- Prices are higher overall on the weekend (higher intercept), so predicting weekend prices with weekday coefficients may be far off.
+- Beyond 2 miles, the slope is close to zero on all dates.
+
+**Distractors**
+
+- Since the CIs overlap, the weekday and weekend slopes must be equal.
+- The number of hotels does not matter, since each regression covers all hotels in Vienna.
+- The intercepts differ, but this does not matter for predicting prices.
+- On the weekend, hotels farther from the center are more expensive.
+- The slopes are identical on all dates, so external validity across time is perfect.
+
+**Feedback.** The pattern is fairly, but not fully, stable over time. Comparisons across dates should use the same observations, and both slopes and intercepts matter for prediction.
+
+### 09.32.Medium: Case study: across cities and accommodation types {-}
+
+**Type:** SC · **Pattern:** A · **Source:** PQ14, PQ15, Bk 9.B1
+
+**Setting (shown in every version).** November 2017 weekday, slope of log price on distance below 2 miles:
+
+| Vienna hotels | Amsterdam hotels | Barcelona hotels | Vienna apartments |
+|:---|:---|:---|:---|
+| $-0.31$ (0.038) | $-0.27$ (0.040) | $-0.06$ (0.034) | $-0.26$ (0.069) |
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- Vienna and Amsterdam have similar slopes, but Barcelona's is close to zero, and its CI does not overlap with Vienna's.
+- External validity of the Vienna results seems weaker across cities than across dates or accommodation types.
+- Hotels and apartments in Vienna show similar slopes within 2 miles of the center.
+
+**Distractors**
+
+- Since all three cities are in Europe, the Vienna slope applies to all of them.
+- Barcelona's slope shows that its hotel data is mismeasured.
+- The apartment slope has a larger SE because apartments are more expensive.
+- The Vienna–Amsterdam difference is statistically significant because the estimates differ.
+- External validity across space is perfect.
+
+**Feedback.** The Vienna–Amsterdam difference is small relative to its SE ($t \approx -0.7$). Barcelona is clearly different, perhaps because of a different city structure. The apartment SE is larger mainly because there are fewer apartments (92).
+
+### 09.33.Medium: Interpret a spline coefficient and its CI {-}
+
+**Type:** SC · **Pattern:** C · **Source:** PQ13, Bk 9.B1
+
+**Template.** In a regression of log price on a distance spline (knot at 2 miles), using data on *[accommodation, city, date]*, the slope below 2 miles is $b$ with robust SE $s$. Which interpretation is correct?
+
+**Parameters.** One column from Tables 9.3, 9.5 or 9.6 (7 versions: Vienna on four dates, Amsterdam, Barcelona, Vienna apartments).
+
+**Options (4 forms, filled in; CI bounds $L = b - 2s$, $U = b + 2s$)**
+
+- Correct: Among those within 2 miles of the center, those 1 mile farther away are about $\lvert 100b \rvert$% cheaper on average; with 95% confidence, the difference is between $100L$% and $100U$% in the general pattern the data represents.
+- Individuals: 95% of those 1 mile farther away are between $\lvert 100U \rvert$% and $\lvert 100L \rvert$% cheaper.
+- Wrong unit: Those 1 mile farther away are $\lvert b \rvert$ dollars cheaper on average.
+- General: In any city and on any date, prices are $\lvert 100b \rvert$% lower for each additional mile.
+
+**Worked example.** Vienna, $-0.31$ (0.038): "about 31% cheaper; between $-39$% and $-23$% with 95% confidence."
+
+**Feedback.** With log price on the left, the slope is read as a percent difference (approximately, here 31 log points). The CI concerns the general pattern behind the data, not individual hotels or other cities.
+
+### 09.34.Medium: Under the hood: LLN, CLT, degrees of freedom {-}
+
+**Type:** SC · **Pattern:** A · **Source:** S6, Bk 9.U1–9.U4
+
+**Question:** Which statement is correct?
+
+**Correct statements**
+
+- By the law of large numbers, $\hat\beta$ is very close to the true $\beta$ in large samples.
+- By the central limit theorem, $\hat\beta$ is approximately normal across repeated large samples, which gives its SE.
+- Software uses $n - 2$ degrees of freedom in the SE of the slope; this matters little in simple regressions.
+- The SE of the intercept is larger the farther $\bar{x}$ is from zero.
+
+**Distractors**
+
+- The central limit theorem requires y to be normally distributed.
+- Degrees-of-freedom adjustments change the coefficient estimates.
+- The SE of the intercept does not depend on $\bar{x}$.
+- The law of large numbers says that $\hat\beta$ equals $\beta$ in every sample with more than 30 observations.
+- The simple SE formula follows from the general formula without any extra assumption.
+
+**Feedback.** $\hat\beta$ is a ratio of two averages, so the LLN and CLT apply. The general (robust) formula reduces to the simple one only under homoskedasticity.
