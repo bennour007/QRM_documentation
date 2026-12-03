@@ -1,0 +1,38 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "Trying different solutions to a cleaning issue and checking whether and how the results of the analysis change.",
+  "Re-running the analysis under alternative cleaning decisions to see whether the conclusions hold."
+)
+
+distractors <- c(
+  "Checking that the cleaning code runs without errors.",
+  "Removing all extreme values to make the results stable.",
+  "Checking that the data file is not corrupted.",
+  "Asking a colleague to approve the final results.",
+  "Using the most widely used software for cleaning."
+)
+
+# One correct statement and three distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+What is a robustness check in the context of data cleaning?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+When a cleaning issue affects many observations and has no single best solution (e.g. conflicting duplicates or missing values), analysts try several solutions and check whether the results depend on the choice.
+
+Meta-information
+================
+exname: 02.39.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

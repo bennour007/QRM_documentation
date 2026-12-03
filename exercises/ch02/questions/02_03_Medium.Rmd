@@ -1,0 +1,63 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Fixed options, in the spec's order
+quantitative <- "Quantitative"
+nominal      <- "Qualitative, nominal (more than two values)"
+ordinal      <- "Qualitative, ordinal (more than two values)"
+binary       <- "Binary"
+options      <- c(quantitative, nominal, ordinal, binary)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "The price of a hotel room in dollars.", quantitative,
+  "The number of years a person spent in higher education.", quantitative,
+  "A person's IQ score.", quantitative,
+  "The distance of a hotel to the city centre in miles.", quantitative,
+  "A person's age in years.", quantitative,
+  "A person's country of origin.", nominal,
+  "A person's eye colour.", nominal,
+  "The brand of chocolate a customer bought.", nominal,
+  "The industry of a firm (manufacturing, retail, services, ...).", nominal,
+  'Agreement with a statement on a five-point scale, from "fully disagree" to "fully agree".', ordinal,
+  "Self-rated health: poor, fair, good, very good, excellent.", ordinal,
+  "Highest level of education: high school, undergraduate, graduate, doctoral.", ordinal,
+  "The star rating of a hotel.", ordinal,
+  "A variable that is 1 if the person bought a car in the given month and 0 otherwise.", binary,
+  "Whether a firm is in the manufacturing sector (yes/no).", binary,
+  "Whether a survey respondent is female (yes/no).", binary
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# Turn the scenario into a phrase for the stem: drop the final period and
+# lower-case the first letter (unless the first word is an acronym)
+variable <- row$text |> str_remove("\\.$")
+if (str_detect(variable, "^[A-Z][a-z]")) {
+  str_sub(variable, 1, 1) <- str_to_lower(str_sub(variable, 1, 1))
+}
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+What type of variable is `r variable`?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- **Quantitative** variables are born as numbers.
+- **Nominal** variables are qualitative with no unambiguous order.
+- **Ordinal** variables are qualitative with an unambiguous order, even when stored as numbers (e.g. 1–5).
+- **Binary** variables have exactly two values.
+
+Meta-information
+================
+exname: 02.03.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

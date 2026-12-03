@@ -1,0 +1,55 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Fixed options, in the spec's order
+interval <- "Interval, but not ratio"
+ratio    <- "Ratio"
+options  <- c(interval, ratio)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Temperature in degrees Celsius.", interval,
+  "Temperature in degrees Fahrenheit.", interval,
+  "Calendar year (e.g. 1990, 2020).", interval,
+  "IQ score.", interval,
+  "Time of day on a 24-hour clock.", interval,
+  "Distance in kilometres.", ratio,
+  "Age in years.", ratio,
+  "The price of a used car in dollars.", ratio,
+  "Elapsed time of a run in minutes.", ratio,
+  "The number of customer ratings of a hotel.", ratio,
+  "A firm's annual revenue.", ratio,
+  "A person's weight in kilograms.", ratio,
+  "The number of employees of a firm.", ratio
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# Turn the scenario into a phrase for the stem: drop the final period and
+# lower-case the first letter (unless the first word is an acronym, e.g. IQ)
+variable <- row$text |> str_remove("\\.$")
+if (str_detect(variable, "^[A-Z][a-z]")) {
+  str_sub(variable, 1, 1) <- str_to_lower(str_sub(variable, 1, 1))
+}
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+On which scale is `r variable` measured?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+On an interval scale, a difference means the same at any magnitude. A ratio scale also has a meaningful zero, so ratios make sense: a 10 km run is twice as long as a 5 km run, but 20 degrees is not twice as warm as 10 degrees.
+
+Meta-information
+================
+exname: 02.04.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

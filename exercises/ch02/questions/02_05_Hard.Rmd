@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "Ratio variables have a meaningful zero in their scale.",
+  "All quantitative variables are interval variables.",
+  "Some qualitative variables can be ordered unambiguously.",
+  "A 10 km run is twice as long as a 5 km run, because distance is a ratio variable.",
+  "20 degrees Celsius is not twice as warm as 10 degrees Celsius.",
+  "For qualitative variables, a difference between values does not mean the same at all magnitudes."
+)
+
+distractors <- c(
+  "All quantitative variables are ratio variables.",
+  "Nominal variables can be ordered unambiguously.",
+  "Ordinal variables have equally meaningful differences between all adjacent values.",
+  "Temperature in degrees Celsius is a ratio variable.",
+  "Interval variables are a special case of ratio variables."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about measurement scales are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Nominal, ordinal, interval and ratio are increasingly demanding scales. All quantitative variables are interval variables; many, but not all, are also ratio variables. Ratio variables are the interval variables with a meaningful zero, not the other way round.
+
+Meta-information
+================
+exname: 02.05.Hard
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

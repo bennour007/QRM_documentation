@@ -1,0 +1,50 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# frequencies ordered from the highest to the lowest
+freqs <- c("hourly", "daily", "weekly", "monthly", "quarterly", "yearly")
+variables <- c("a stock price", "a firm's sales", "the unemployment rate")
+
+variable <- pick(variables)
+
+# two different frequencies: f1 for dataset A, f2 for dataset B
+f <- sample(freqs, 2)
+f1 <- f[1]
+f2 <- f[2]
+
+# article for the stem ("an hourly", "a daily", ...)
+with_article <- function(x) if_else(x == "hourly", str_c("an ", x), str_c("a ", x))
+
+# the dataset with the more frequent observations (earlier in the list) has the higher frequency
+answer <- if_else(match(f1, freqs) < match(f2, freqs), "Dataset A", "Dataset B")
+
+options <- c(
+  "Dataset A",
+  "Dataset B",
+  "They have the same frequency",
+  "Frequency cannot be compared across datasets"
+)
+
+q <- list(options = options, solution = mark_correct(options, answer))
+```
+
+Question
+========
+Dataset A records `r variable` at `r with_article(f1)` frequency; dataset B records it at `r with_article(f2)` frequency. Which dataset has the higher time series frequency?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Time series frequency is the time difference between observations. It is higher when observations are more frequent: weekly data has a higher frequency than monthly data.
+
+Here: dataset A is `r f1` and dataset B is `r f2`, so `r answer` has the higher frequency.
+
+Meta-information
+================
+exname: 02.10.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

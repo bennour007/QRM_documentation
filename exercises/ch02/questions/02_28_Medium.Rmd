@@ -1,0 +1,51 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Contexts from the spec: the table and the variable whose values differ
+contexts <- tribble(
+  ~table, ~variable,
+  "hotel table", "price",
+  "table of daily stock quotes", "closing price",
+  "customer table", "income",
+  "firm table", "number of employees"
+)
+
+# Draw one context
+ctx <- slice_sample(contexts, n = 1)
+
+# Statement pools from the spec
+correct <- c(
+  "Decide whether to keep one row, and which value to keep, or create a new value such as the average; document the choice.",
+  "Make a conscious, documented decision: keep one of the values or create a new one, such as their average."
+)
+
+distractors <- c(
+  "Keep both rows, since their values differ.",
+  "Delete both rows, without documenting it.",
+  "Treat them as two different entities by giving the second row a new ID.",
+  "Leave the rows as they are; duplicates do not affect the analysis.",
+  "Automatically set the variable to missing in both rows, without investigating."
+)
+
+# One correct statement and three distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Two rows in a `r ctx$table` have the same ID, but different values of `r ctx$variable`. What should the analyst do?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+When apparent duplicates disagree, there is often no single best solution. The analyst investigates, makes a conscious choice and documents it. If the issue is small, the choice rarely matters for the results.
+
+Meta-information
+================
+exname: 02.28.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

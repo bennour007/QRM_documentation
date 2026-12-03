@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+options <- c("Tidy", "Not tidy")
+
+# scenario pool: description of a data table and whether it is tidy
+scenarios <- tribble(
+  ~text,                                                                                                    ~answer,
+  "One row per hotel, with columns hotel ID, price and distance.",                                          "Tidy",
+  "One row per country per year, with columns country, year, immunization rate and GDP per capita.",        "Tidy",
+  "One row per football game, with date, home team, away team, home goals and away goals.",                 "Tidy",
+  "One row per team per game, with each game appearing once for each team.",                                "Tidy",
+  "One row per job spell of a manager at a team, with name, club, start date and end date.",                "Tidy",
+  "One row per purchase event, with purchase ID, customer ID, product ID and date.",                        "Tidy",
+  "One row per country, with columns gdppc2015, gdppc2016 and gdppc2017.",                                  "Not tidy",
+  "One row per country, plus a final row \"World\" with totals over all countries.",                        "Not tidy",
+  "One table that mixes rows on customers (age, income) with rows on products (brand, price).",             "Not tidy",
+  "A column \"height/weight\" with values such as \"180/75\".",                                             "Not tidy",
+  "The first two rows contain notes on the data source; the observations start in row three.",              "Not tidy",
+  "One row per store, with columns sales\\_jan, sales\\_feb, ..., sales\\_dec.",                            "Not tidy"
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r row$text` Is this data table tidy?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A table is tidy if each observation is one row, each variable is one column, and it holds one kind of observation. Wide formats, summary or note rows, mixed kinds of observations, and two variables squeezed into one column all break these rules. The same data may be stored tidily in more than one way.
+
+Meta-information
+================
+exname: 02.13.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

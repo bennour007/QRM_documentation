@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "When, how, by whom and for what purpose the data was collected.",
+  "What an observation is, how it is identified, and the number of observations.",
+  "The list of variables, with their type, content and range of values.",
+  "The number or percentage of missing values.",
+  "How generated variables were created.",
+  "The steps of the data cleaning process."
+)
+
+distractors <- c(
+  "The conclusions of the final analysis.",
+  "The regression results of the analysis.",
+  "The names and contact details of survey respondents.",
+  "The analyst's opinion on which result is most interesting.",
+  "Only the file name of the raw data."
+)
+
+# Five options, two or three of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which topics should the description of a dataset (e.g. a README) cover?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Documentation covers the birth of the data, the observations, the variables and the cleaning steps. It lets others, and our future selves, check, replicate and build on the work.
+
+Meta-information
+================
+exname: 02.41.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

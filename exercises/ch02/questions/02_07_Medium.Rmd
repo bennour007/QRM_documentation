@@ -1,0 +1,58 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Fixed options, in the spec's order
+stock   <- "Stock"
+flow    <- "Flow"
+neither <- "Neither"
+options <- c(stock, flow, neither)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Sales of chocolate last month.", flow,
+  "The government deficit last year.", flow,
+  "The amount of water that flowed through a reservoir gate yesterday.", flow,
+  "A firm's revenue in 2023.", flow,
+  "The number of cars a factory produced last week.", flow,
+  "A household's income last year.", flow,
+  "The inventory of chocolate in a shop at the end of last month.", stock,
+  "Government debt at the end of last year.", stock,
+  "The amount of water in a reservoir at 8 a.m. this morning.", stock,
+  "The number of employees of a firm on 31 December.", stock,
+  "The balance of a bank account on 1 June.", stock,
+  "The population of a country on 1 January.", stock,
+  "The price of a hotel room for a given night.", neither,
+  "The distance of a hotel from the city centre.", neither,
+  "The euro–dollar exchange rate on a given day.", neither
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# Turn the scenario into a phrase for the stem: drop the final period and
+# lower-case the first letter (unless the first word is an acronym)
+variable <- row$text |> str_remove("\\.$")
+if (str_detect(variable, "^[A-Z][a-z]")) {
+  str_sub(variable, 1, 1) <- str_to_lower(str_sub(variable, 1, 1))
+}
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+Is `r variable` a stock variable, a flow variable, or neither?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Flow variables are the result of processes during a period of time; stock variables are quantities at a point in time. Not every quantitative variable is either: prices and distances are counterexamples.
+
+Meta-information
+================
+exname: 02.07.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

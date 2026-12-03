@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "`ch02_tidy-data_hotels_2019-03-15.csv`",
+  "`ch11_wage-regression_2020-01-05.R`",
+  "`fig03_price-histogram_vienna.png`",
+  "`ch05_survey-cleaner_draft.R`"
+)
+
+distractors <- c(
+  "`Chapter 2 Tidy Data.csv`",
+  "`ch2_tidy-data_15.03.2019.csv`",
+  "`Gabor's-final_work.R`",
+  "`data.csv`",
+  "`CH02_TidyData.csv`",
+  "`ch02.tidy.data.csv`"
+)
+
+# One correct file name and three distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which file name follows the textbook's naming guidelines?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Good file names are:
+
+- **machine readable:** no spaces, no punctuation, no accents, no capital letters;
+- **human readable:** they say what is in the file;
+- **sorted sensibly by default:** numbers early, left-padded (02, not 2), with ISO dates (YYYY-MM-DD).
+
+Meta-information
+================
+exname: 02.43.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "The hotel ID is a qualitative, nominal variable that is stored as a number.",
+  "Hotel stars is a qualitative, ordinal variable.",
+  "Price and distance are quantitative variables measured on a ratio scale.",
+  "The number of customer ratings is a quantitative variable with a meaningful zero."
+)
+
+distractors <- c(
+  "Hotel stars is a ratio variable, so a 4-star hotel is twice as good as a 2-star hotel.",
+  "The hotel ID is quantitative, because it is stored as a number.",
+  "Accommodation type is an ordinal variable.",
+  "The average customer rating was originally collected as a quantitative variable.",
+  "A rating difference of 4.2 vs 4.0 means exactly the same as 3.2 vs 3.0."
+)
+
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the variables in the hotels-vienna data is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Storage format does not decide the type: the ID is a number, but it only identifies hotels. Stars are ordered categories. The average rating is treated as quantitative, but it is built from an ordered qualitative 1–5 rating, so equal differences may mean different things at different levels.
+
+Meta-information
+================
+exname: 02.06.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

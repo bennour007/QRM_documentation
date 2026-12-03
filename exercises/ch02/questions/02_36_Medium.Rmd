@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "Working only with observations that have no missing values is the most common approach.",
+  "Imputation does not add information to the data.",
+  "When missing values are replaced, a binary flag should mark the originally missing values.",
+  "When the best variable has many missing values, a more fully filled variable may serve better.",
+  "Whatever we do with missing values, the choice should be conscious and documented."
+)
+
+distractors <- c(
+  "Imputation adds new information to the data.",
+  "Imputation is advised especially for the most important variables of the analysis.",
+  "Qualitative variables should be imputed with their average value.",
+  "Once missing values are imputed, there is no need to document it.",
+  "Restricting the analysis to a well-defined subsample makes results less transparent."
+)
+
+# Five statements shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about managing missing values are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The two main options are dropping observations with missing values and imputation. Imputation adds no information and is not advised for the key variables. Flags, more fully filled variables, and documented choices are the practical rules.
+
+Meta-information
+================
+exname: 02.36.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

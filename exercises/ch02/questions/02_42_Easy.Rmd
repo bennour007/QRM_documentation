@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "At three levels: raw data, clean and tidy data tables, and workfile(s) for analysis.",
+  "Raw data should always be stored in its original format, before anything is done to it.",
+  "Data with different kinds of observations should be stored in different tidy data tables."
+)
+
+distractors <- c(
+  "Only the workfile needs to be kept; raw data can be deleted after cleaning.",
+  "Raw data should be edited in place, so only one version exists.",
+  "All tidy tables should be merged into one table and the originals deleted.",
+  "The workfile must always be in tidy format.",
+  "Raw data should be saved only after the first cleaning steps."
+)
+
+# One correct statement and three distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+How should the data files of a project be organized?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Keeping raw data unchanged lets us redo or modify the cleaning and replicate the analysis. Tidy tables are transparent. The workfile is built from them for a specific analysis and may or may not be tidy.
+
+Meta-information
+================
+exname: 02.42.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

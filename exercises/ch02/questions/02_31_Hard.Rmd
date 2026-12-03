@@ -1,0 +1,29 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Missing rate per variable (percent) and number of variables
+p <- pick(c(1, 2, 3, 5))
+K <- pick(c(10, 20, 30, 40, 50))
+
+# Share of complete observations, in percent
+base <- 1 - p / 100
+answer <- 100 * base^K
+answer_shown <- fmt(answer, 1)
+```
+
+Question
+========
+A survey of 1000 people has `r K` variables. Each variable has `r p`% missing values, and missing values occur independently across variables. What percentage of people have valid values for all `r K` variables? Round to one decimal.
+
+Solution
+========
+Each variable alone loses only a few percent, but the losses compound across variables. The share of complete observations can drop dramatically, even though each missing rate is tiny.
+
+Here: $100 \times `r fmt(base, 2)`^{`r K`} = `r answer_shown`$%.
+
+Meta-information
+================
+exname: 02.31.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.1

@@ -1,0 +1,38 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "Organizing, managing and cleaning data to prepare it for analysis; also called data munging.",
+  "An iterative process: we clean, start the analysis, and go back to cleaning as problems emerge."
+)
+
+distractors <- c(
+  "The final step of an analysis, done once all results are in.",
+  "Collecting new data through surveys.",
+  "Running regressions to test hypotheses.",
+  "A one-off task: once the data is cleaned, it never needs revisiting.",
+  "Choosing colours and fonts for graphs."
+)
+
+# One correct statement and three distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+What is data wrangling?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Data wrangling turns raw data into tidy tables ready for analysis. It is iterative: issues found during the analysis send us back to cleaning.
+
+Meta-information
+================
+exname: 02.37.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

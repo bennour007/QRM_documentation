@@ -1,0 +1,84 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Contexts: the variable and the two groups compared
+contexts <- tribble(
+  ~variable,        ~group_a,      ~group_b,
+  "Hotel rating",   "hotels",      "apartments",
+  "Income",         "employed",    "self-employed",
+  "Export revenue", "small firms", "large firms"
+)
+context <- slice_sample(contexts, n = 1)
+
+# Pattern: concentrated or similar, each with probability 1/2
+pattern <- pick(c("concentrated", "similar"))
+
+repeat {
+  n_a <- pick(100:500)
+  n_b <- pick(100:500)
+
+  if (pattern == "concentrated") {
+    # One group gets a high missing rate (12-30%), the other a low one (0-2%)
+    a_is_high <- pick(c(TRUE, FALSE))
+    if (a_is_high) {
+      m_a <- pick(ceiling(0.12 * n_a):floor(0.30 * n_a))
+      m_b <- pick(0:floor(0.02 * n_b))
+    } else {
+      m_a <- pick(0:floor(0.02 * n_a))
+      m_b <- pick(ceiling(0.12 * n_b):floor(0.30 * n_b))
+    }
+  } else {
+    # Similar: both groups get (almost) the same missing rate, 3-20%
+    m_a <- pick(ceiling(0.03 * n_a):floor(0.20 * n_a))
+    m_b <- round(m_a / n_a * n_b)
+  }
+
+  # Check the constraints on the shown counts
+  rate_a <- m_a / n_a
+  rate_b <- m_b / n_b
+  high <- max(rate_a, rate_b)
+  low  <- min(rate_a, rate_b)
+
+  ok <- if (pattern == "concentrated") {
+    high >= 5 * low && high - low >= 0.10
+  } else {
+    abs(rate_a - rate_b) < 0.01
+  }
+  if (ok) break
+}
+
+# Fixed options, in the spec's order
+options <- c(
+  "Missing values are concentrated in one group, so they are probably not missing at random.",
+  "Missing rates are similar across the groups, which is consistent with values missing at random.",
+  "Nothing can be said before the missing values are imputed.",
+  "Missing values only matter if they exceed half of the observations."
+)
+answer <- if (pattern == "concentrated") options[1] else options[2]
+
+q <- list(
+  options  = options,
+  solution = mark_correct(options, answer)
+)
+```
+
+Question
+========
+`r context$variable` is missing for some observations. Group A (`r context$group_a`) has `r n_a` observations, `r m_a` of them with missing values; group B (`r context$group_b`) has `r n_b` observations, `r m_b` of them with missing values. What do these numbers suggest?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Benchmarking compares observations with and without missing values. Very different missing rates across groups signal possible selection bias. Similar rates are consistent with missing at random, though they do not prove it.
+
+Here: the missing rate is `r m_a` / `r n_a` = `r fmt(100 * rate_a, 1)`% in group A and `r m_b` / `r n_b` = `r fmt(100 * rate_b, 1)`% in group B.
+
+Meta-information
+================
+exname: 02.35.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

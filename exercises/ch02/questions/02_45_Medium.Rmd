@@ -1,0 +1,38 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Total number of games managed (10 to 200), split by two distinct cut points
+# into wins, draws and losses, each at least 1. Redraw if the average ends
+# exactly in a half at the third decimal (e.g. 2.125), which would put the
+# rounded key on the tolerance edge.
+repeat {
+  n_games <- pick(10:200)
+  cuts    <- sort(sample(1:(n_games - 1), 2))
+  wins    <- cuts[1]
+  draws   <- cuts[2] - cuts[1]
+  losses  <- n_games - cuts[2]
+  points  <- 3 * wins + draws
+  if ((200 * points) %% n_games != 0 || ((200 * points) %/% n_games) %% 2 == 0) break
+}
+
+# Answer from the shown (integer) numbers
+answer       <- points / n_games
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+During a spell at a team, a manager's team won `r wins` games, drew `r draws` and lost `r losses`. A win gives 3 points, a draw 1 point, a loss 0. What is the manager's average number of points per game? Round to two decimals.
+
+Solution
+========
+Success is measured as total points divided by games managed. Short spells, such as caretakers', can produce extreme values from just a few games.
+
+Here: $(3 \times `r wins` + `r draws`)/(`r wins` + `r draws` + `r losses`) = `r points`/`r n_games` = `r answer_shown`$.
+
+Meta-information
+================
+exname: 02.45.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

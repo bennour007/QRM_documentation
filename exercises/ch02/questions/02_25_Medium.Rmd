@@ -1,0 +1,52 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Scenario pool from the spec, with the correct issue
+scenarios <- tribble(
+  ~text, ~answer,
+  "The same hotel appears twice in the data, with identical values for all variables.", "Duplicates",
+  "A used-car ad was posted twice and appears twice in the scraped data.", "Duplicates",
+  "A customer was entered twice by hand in a sign-up sheet, with the same details.", "Duplicates",
+  "A stock appears twice for the same day in a table of daily quotes.", "Duplicates",
+  'One table calls a team "Man City", another "Manchester City F.C.".', "Ambiguous identification",
+  'One table lists "Ronald Fisher", another "Sir Ronald Aylmer Fisher", for the same person.', "Ambiguous identification",
+  'A manager\'s name appears as "Arsene Wenger" in one table and "Arsène Wenger" in another.', "Ambiguous identification",
+  'A firm is "ACME Ltd." in one source and "Acme Limited" in another.', "Ambiguous identification",
+  'A country table downloaded from the World Bank includes a row for "Sub-Saharan Africa".', "Non-entity row",
+  'A country table includes a row for the "World".', "Non-entity row",
+  'A store table ends with a "Total" row that sums sales over all stores.', "Non-entity row",
+  'A country table includes a row for the "European Union".', "Non-entity row",
+  "The average customer rating is empty for some hotels.", "Missing value",
+  "Export revenue is blank for some firms.", "Missing value",
+  "Income is recorded as 9999999 for respondents who refused to answer.", "Missing value"
+)
+
+# Draw one scenario
+row <- slice_sample(scenarios, n = 1)
+
+# Fixed options, in the spec's order
+options <- c("Duplicates", "Ambiguous identification", "Non-entity row", "Missing value")
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r row$text` Which issue is this?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- **Duplicates:** the same entity appears more than once.
+- **Ambiguous identification:** the same entity has different IDs or names across tables.
+- **Non-entity rows:** rows such as regions or totals that are not the kind of entity the table is about.
+- **Missing values:** a problem with a variable's values, not with the entities.
+
+Meta-information
+================
+exname: 02.25.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

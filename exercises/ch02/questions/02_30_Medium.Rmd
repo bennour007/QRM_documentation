@@ -1,0 +1,38 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+contexts <- c(
+  "Average customer rating of hotels",
+  "Export revenue of firms",
+  "Reported income in a survey"
+)
+variable <- pick(contexts)
+
+# Draw N, then m so that the missing rate is between 2% and 30%
+repeat {
+  N <- pick(200:2000)
+  m <- pick(ceiling(0.02 * N):floor(0.30 * N))
+  if (m / N >= 0.02 && m / N <= 0.30) break
+}
+
+# Missing rate in percent, from the shown m and N
+answer <- 100 * m / N
+answer_shown <- fmt(answer, 1)
+```
+
+Question
+========
+`r variable` is missing for `r m` of the `r N` observations. What is the missing rate, in percent? Round to one decimal.
+
+Solution
+========
+The missing rate shows how many observations have no valid information on the variable.
+
+Here: $100 \times `r m` / `r N` = `r answer_shown`$%.
+
+Meta-information
+================
+exname: 02.30.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.1

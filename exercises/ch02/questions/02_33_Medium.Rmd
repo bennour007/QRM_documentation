@@ -1,0 +1,71 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Scenario pool: the variable, the correct handling, and three wrong ones
+scenarios <- tribble(
+  ~variable, ~correct, ~wrong,
+  "Export revenue of firms, left empty for firms that do not export,",
+  "Replace the missing values with zero.",
+  c(
+    "Replace them with the mean export revenue and add a flag.",
+    "Add a new category \"missing\".",
+    "Drop these firms from the analysis."
+  ),
+  "The district of a hotel within the city (nominal)",
+  "Add \"missing\" as a new district category.",
+  c(
+    "Replace it with the average district.",
+    "Replace it with zero.",
+    "Replace it with the most common district, without a flag."
+  ),
+  "Household income, missing for respondents who refused to answer (quantitative),",
+  "Impute the mean or median and add a flag variable marking the imputed values.",
+  c(
+    "Replace it with zero.",
+    "Add a new category \"missing\".",
+    "Impute the mean without recording which values were imputed."
+  ),
+  "Self-rated health: poor, fair, good, very good, excellent (ordinal)",
+  "Impute the median category and add a flag variable.",
+  c(
+    "Replace it with zero.",
+    "Impute the mean of the category codes, without a flag.",
+    "Replace it with \"excellent\"."
+  ),
+  "A person's Twitter handle, missing for people without an account,",
+  "Create a binary flag that is 1 if the person has an account and 0 otherwise.",
+  c(
+    "Impute the most common handle.",
+    "Replace missing handles with zero.",
+    "Drop people without an account."
+  )
+)
+
+# Draw one scenario; options are its correct handling and its three wrong ones
+row <- slice_sample(scenarios, n = 1)
+options <- c(row$correct, row$wrong[[1]])
+
+q <- list(
+  options  = options,
+  solution = mark_correct(options, row$correct)
+)
+```
+
+Question
+========
+`r row$variable` has missing values. What is the appropriate way to handle them?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+First ask what a missing value means. If it means zero, recode it. If you impute, follow the variable type: a new category for nominal variables, the median category for ordinal ones, the mean or median for quantitative ones. Always add a flag when values are replaced.
+
+Meta-information
+================
+exname: 02.33.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
