@@ -1,0 +1,47 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Two different confidence levels from {90, 95, 99}, in either order (6 versions)
+pair   <- sample(c(90, 95, 99), 2)
+l_1    <- pair[1]
+l_2    <- pair[2]
+
+# Multipliers from the feedback
+multipliers <- c("90" = "1.6", "95" = "2", "99" = "2.6")
+
+# Fixed options, in the spec's order
+first   <- str_c("The ", l_1, "% CI")
+second  <- str_c("The ", l_2, "% CI")
+same    <- "They have the same width"
+depends <- "It depends on the SE"
+options <- c(first, second, same, depends)
+
+# The lower confidence level gives the narrower CI
+answer   <- if (l_1 < l_2) first else second
+narrower <- min(l_1, l_2)
+wider    <- max(l_1, l_2)
+
+q <- list(options = options, solution = mark_correct(options, answer))
+```
+
+Question
+========
+For the same estimate and SE of the slope, which is narrower: the `r l_1`% CI or the `r l_2`% CI?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Lower confidence needs a smaller multiplier (1.6 for 90%, 2 for 95%, 2.6 for 99%), so the interval is narrower. The trade-off: we are less confident that it contains the true value.
+
+Here: the `r narrower`% CI uses the multiplier `r multipliers[[as.character(narrower)]]` and the `r wider`% CI uses `r multipliers[[as.character(wider)]]`, so the `r narrower`% CI is narrower.
+
+Meta-information
+================
+exname: 09.08.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

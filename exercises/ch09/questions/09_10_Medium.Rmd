@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "Among all US market analysts in 2014, we can be 95% confident that women earned between 23% less and 1% more than men, on average.",
+  "We cannot rule out with 95% confidence that average earnings were equal, but most of the CI is negative.",
+  "The CI is much narrower for computer science occupations, mainly because there are many more observations.",
+  "The bootstrap and robust SE should both be fine here; the simple SE may be off in principle, but here it is close."
+)
+
+distractors <- c(
+  "95% of female market analysts earn between 23% less and 1% more than male ones.",
+  "Since the CI includes zero, the gender gap is zero in the population.",
+  "The CI shows the gender gap in the coming years, in any country.",
+  "The narrower CI in computer science shows that the gender gap is more real there.",
+  "The bootstrap SE should be ignored; only formulas are valid."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+- 281 US market analysts in 2014: log hourly earnings regressed on female gives $-0.11$.
+- Bootstrap (1000 samples), simple and robust SE are all 0.06, so the 95% CI is $[-0.23, 0.01]$.
+- For computer science occupations (4740 employees): $-0.15$, SE 0.018.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The CI speaks about the average difference in the population the data represents, not about individuals or the future. Its width depends on the SE, which shrinks with sample size.
+
+Meta-information
+================
+exname: 09.10.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

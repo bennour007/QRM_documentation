@@ -1,0 +1,43 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Slopes in [-0.5, 0] with two decimals, SEs in [0.02, 0.07] with three decimals;
+# |t| outside [1.8, 2.2], and redraw if t sits exactly half-way at two decimals
+repeat {
+  # Integer grids, so that 0 is shown as 0.00 (never -0.00)
+  b1 <- pick(-50:0) / 100
+  b2 <- pick(-50:0) / 100
+  s1 <- pick(20:70) / 1000
+  s2 <- pick(20:70) / 1000
+  se_diff <- sqrt(s1^2 + s2^2)
+  answer  <- (b1 - b2) / se_diff
+  if ((abs(answer) < 1.8 || abs(answer) > 2.2) && !on_half(answer, 2)) break
+}
+
+b1_shown     <- fmt(b1, 2)
+b2_shown     <- fmt(b2, 2)
+s1_shown     <- fmt(s1, 3)
+s2_shown     <- fmt(s2, 3)
+answer_shown <- fmt(answer, 2)
+
+# Worked computation for the solution
+b2_term <- if (b2 < 0) str_glue("({b2_shown})") else b2_shown
+```
+
+Question
+========
+The same regression is estimated in two independent samples (two cities). The slopes are $\hat\beta_1 = `r b1_shown`$ (SE $s_1 = `r s1_shown`$) and $\hat\beta_2 = `r b2_shown`$ (SE $s_2 = `r s2_shown`$). Compute the t-statistic for $H_0: \beta_{1,true} - \beta_{2,true} = 0$. Round to two decimals.
+
+Solution
+========
+With independent samples, the variance of the difference is the sum of the variances. The trap is using $s_1 + s_2$ or $s_1 - s_2$ as the SE.
+
+Here: $(`r b1_shown` - `r b2_term`) / \sqrt{`r s1_shown`^2 + `r s2_shown`^2} = `r fmt(b1 - b2, 2)` / `r fmt(se_diff, 4)` = `r answer_shown`$.
+
+Meta-information
+================
+exname: 09.25.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "The p-value is smaller than 0.0005, so we can reject $\\beta_{true} = 0$ at any conventional level of significance.",
+  "We can reject that women and men earn the same on average in the population represented by the data.",
+  "It does not mean that the chance of a false positive is exactly zero; the p-value is never exactly zero."
+)
+
+distractors <- c(
+  "The gender gap is zero.",
+  "The probability that the null is true is zero.",
+  "The estimated gap is large and economically important.",
+  "The result holds in every country and year.",
+  "There is no uncertainty about the size of the gap."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+In a regression of log hourly wage on a female dummy (computer science employees, USA 2014), the software reports a p-value of 0.000 for the slope. What does this mean?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A tiny p-value says that the slope is far from zero in SE units. It says nothing about the size of the gap or about external validity.
+
+Meta-information
+================
+exname: 09.21.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

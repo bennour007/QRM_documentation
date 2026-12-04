@@ -1,0 +1,49 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# 8 contexts x 2 variants = 16 versions
+contexts <- tribble(
+  ~y, ~x,
+  "log wage", "a female dummy",
+  "hotel price", "distance",
+  "sales", "advertising",
+  "life expectancy", "ln GDP per capita",
+  "customer satisfaction", "a training dummy",
+  "apartment price", "size",
+  "test score", "class size",
+  "firm growth", "manager age"
+)
+
+row <- contexts |> slice_sample(n = 1)
+error_type <- pick(c("false positive", "false negative"))
+
+# Fixed options, in the spec's order: FP, FN, TP, TN
+fp <- str_glue("We conclude that {row$y} is related to {row$x}, but in fact it is not.")
+fn <- str_glue("We conclude that {row$y} is not related to {row$x}, but in fact it is.")
+tp <- str_glue("We conclude that {row$y} is related to {row$x}, and in fact it is.")
+tn <- str_glue("We conclude that {row$y} is not related to {row$x}, and in fact it is not.")
+options <- as.character(c(fp, fn, tp, tn))
+
+answer <- if (error_type == "false positive") fp else fn
+q <- list(options = options, solution = mark_correct(options, as.character(answer)))
+```
+
+Question
+========
+In a regression of `r row$y` on `r row$x`, we test $H_0: \beta_{true} = 0$. What would a `r error_type` be?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A false positive rejects a true null: we find a slope that is zero in the population. A false negative misses a slope that is not zero.
+
+Meta-information
+================
+exname: 09.18.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

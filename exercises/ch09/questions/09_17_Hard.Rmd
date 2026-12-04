@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Cross-sectional age differences mix the effect of ageing with differences between birth cohorts, such as education content or initial labor market conditions.",
+  "It makes more sense to take away the qualitative pattern (a fast rise until 30, slower until 40–45, flat after) than the exact numbers.",
+  "Panel data that follows people as they age can help assess whether the cross-sectional pattern reflects ageing."
+)
+
+distractors <- c(
+  "A narrow CI would guarantee that the pattern holds for future careers.",
+  "Cross-sectional data shows exactly how each person's earnings change with age.",
+  "If the spline fits well, external validity is high.",
+  "External validity can be assessed with the bootstrap.",
+  "Because the data is a random sample, the pattern holds in any future year."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+What can students learn about their own future earnings from the 2014 cross-sectional age–earnings pattern among market analysts?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Two big ifs are needed: the general pattern must stay stable for decades, and cross-sectional age differences must reflect ageing only. External validity is therefore unlikely to be very high.
+
+Meta-information
+================
+exname: 09.17.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

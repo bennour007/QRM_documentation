@@ -1,0 +1,59 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+# Setting (shown in every version); stars are escaped so markdown shows them as text
+setting <- tribble(
+  ~` `, ~`(1) linear`, ~`(2) quadratic`, ~`(3) spline`,
+  "age", "0.014\\*\\* (0.003)", "0.096\\*\\* (0.018)", "",
+  "age squared", "", "$-0.001$\\*\\* (0.000)", "",
+  "age spline <30", "", "", "0.062\\*\\* (0.014)",
+  "age spline 30-40", "", "", "0.017 (0.010)",
+  "age spline 40<", "", "", "$-0.003$ (0.006)",
+  "Constant", "2.732\\*\\* (0.101)", "1.193\\*\\* (0.341)", "1.383\\*\\* (0.369)",
+  "R-squared", "0.098", "0.168", "0.173"
+)
+
+correct <- c(
+  "In column (1), market analysts one year older earn about 1.4% more, on average.",
+  "In column (2), the negative coefficient on age squared shows a concave pattern.",
+  "In column (3), among analysts below 30, one year older goes with about 6% higher earnings, significant at 1%.",
+  "In column (3), the slopes for ages 30-40 and above 40 are not statistically different from zero."
+)
+
+distractors <- c(
+  "In column (2), analysts one year older earn 9.6% more at every age.",
+  "In column (3), the slope above 40 shows that earnings fall significantly with age.",
+  "Column (3) has the highest R-squared, so its slopes are causal effects.",
+  "The constant in column (1) shows that newborns earn 2.732 dollars per hour.",
+  "The SE of age squared is shown as 0.000, so the coefficient cannot be significant."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Log hourly wage on age, 281 market analysts; robust SE in parentheses.
+
+```{r, echo = FALSE, results = "asis"}
+md_table(setting)
+```
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The linear slope is an average across a nonlinear pattern. The quadratic's linear term has no interpretation on its own; the spline gives interpretable slopes by segment, with their own CIs.
+
+Meta-information
+================
+exname: 09.29.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

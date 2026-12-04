@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "Standard errors are usually shown in parentheses below the coefficients.",
+  "The number of observations and the R-squared are usually shown at the bottom.",
+  "Notes should say whether the SEs are robust and what the stars mean.",
+  "In the book's tables, one star means significant at 5% and two stars at 1%.",
+  "Showing too many digits of a coefficient gives a false impression of precision."
+)
+
+distractors <- c(
+  "Stars show that a coefficient is economically important.",
+  "The constant is never shown in a regression table.",
+  "SEs and CIs carry different information, so both must always be shown.",
+  "A coefficient with two stars is twice as large as one with one star.",
+  "The column heading shows the name of the explanatory variable."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about standard regression tables are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The column heading is the dependent variable; rows are the right-hand-side variables and the constant. SEs make it easy to build CIs at any level and t-statistics for any null.
+
+Meta-information
+================
+exname: 09.28.Easy
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

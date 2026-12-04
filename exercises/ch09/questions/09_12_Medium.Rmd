@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "The SE of $\\hat{y}_j$ includes the term $(x_j - \\bar{x})^2$, which is zero at $\\bar{x}$ and grows farther away.",
+  "The regression line always goes through $(\\bar{x}, \\bar{y})$, so uncertainty about the slope matters little near the average and more farther away.",
+  "Predictions for extreme values of x have wider CIs."
+)
+
+distractors <- c(
+  "The CI of $\\hat{y}$ has the same width at every value of x.",
+  "The CI of $\\hat{y}$ is narrowest at the smallest value of x.",
+  "Near $\\bar{x}$ there are no residuals, so there is no uncertainty.",
+  "The CI of $\\hat{y}$ is widest near $\\bar{x}$, where most observations are.",
+  "The CI of $\\hat{y}$ is narrowest where the residuals happen to be smallest."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Why is the 95% CI of the predicted value narrower the closer x is to its average?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$SE(\hat{y}_j) = Std[e]\sqrt{1/n + (x_j - \bar{x})^2/(n\,Var[x])}$. A different slope would tilt the line around $(\bar{x}, \bar{y})$, moving its ends more than its middle.
+
+Meta-information
+================
+exname: 09.12.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

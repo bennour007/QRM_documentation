@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "It measures how much the slope estimate would vary across repeated samples from the same population, or general pattern.",
+  "It can be estimated by bootstrap or by a formula.",
+  "The 95% CI of the slope is $\\hat\\beta \\pm 2SE(\\hat\\beta)$.",
+  "A smaller SE means a more precise estimate and a narrower CI."
+)
+
+distractors <- c(
+  "It is the standard deviation of the regression residuals.",
+  "It can be estimated only by formula.",
+  "The 95% CI of the slope is $\\hat\\beta \\pm SE(\\hat\\beta)$.",
+  "A smaller SE means a wider CI.",
+  "It shows how much y varies around the regression line."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the standard error of the slope is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The SE of $\hat\beta$ is the standard deviation of its sampling distribution, conceptually the same as for any statistic. The 95% CI uses 2 (precisely 1.96) SE on each side.
+
+Meta-information
+================
+exname: 09.03.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

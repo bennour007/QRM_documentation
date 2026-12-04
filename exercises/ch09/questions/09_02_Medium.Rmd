@@ -1,0 +1,51 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+inference <- "Statistical inference"
+external  <- "External validity"
+options   <- c(inference, external)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "With only 281 market analysts, the estimated gender gap could differ by chance from the gap among all US market analysts in 2014.", inference,
+  "Another random sample of CPS respondents would give a somewhat different slope.", inference,
+  "The CI of the slope on age is wide because there are few observations.", inference,
+  "The spline slopes for ages 20–30 and 30–40 differ in the data but may be equal among all market analysts in 2014.", inference,
+  "The bootstrap estimates of the slope range from about $-0.3$ to 0.1.", inference,
+  "The quadratic and the spline may be indistinguishable in the population the data represents.", inference,
+  "The data is from 2014, but students care about gender gaps in the coming decades.", external,
+  "The data is from the USA, but the student will work in another country.", external,
+  "The hotel regression is for a November weekday, but we want to predict June weekend prices.", external,
+  "The price–distance slope is estimated for Vienna, but we care about Barcelona.", external,
+  "The gender gap among market analysts is used for data scientists.", external,
+  "Results for hotels are applied to apartments.", external
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The scenario opens the stem, so it stays a full sentence (capital letter and full stop)
+concern <- row$text
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r concern` Is this a question of statistical inference or of external validity?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Statistical inference deals with sampling uncertainty about the general pattern behind the data. External validity deals with differences between that pattern and the one we care about: in time, space or groups.
+
+Meta-information
+================
+exname: 09.02.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

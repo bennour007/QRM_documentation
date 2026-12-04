@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "It has two steps: statistical inference to the general pattern the data represents, and external validity to the situation we care about.",
+  "The CI of a coefficient captures only the uncertainty of statistical inference.",
+  "With lower external validity, the true uncertainty is larger than the CI suggests.",
+  "If external validity is very low, it is best to find out early, before doing the whole analysis."
+)
+
+distractors <- c(
+  "The CI of a coefficient also captures the uncertainty from external validity.",
+  "With high external validity, there is no need for a CI.",
+  "Statistical inference tells us whether the results hold in another country.",
+  "Only predicted values need generalizing, not coefficients.",
+  "External validity is assessed with the robust SE."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about generalizing the results of a regression is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+We generalize both coefficients and predicted values. The CI is the main tool of statistical inference; external validity needs thinking about how the general pattern we care about compares to the one the data represents.
+
+Meta-information
+================
+exname: 09.01.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

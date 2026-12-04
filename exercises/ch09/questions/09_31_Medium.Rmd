@@ -1,0 +1,57 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+# Setting (shown in every version)
+setting <- tribble(
+  ~` `, ~`Nov weekday`, ~`Nov weekend`, ~`Dec holiday`, ~`June weekend`,
+  "Slope below 2 miles", "$-0.31$ (0.038)", "$-0.44$ (0.052)", "$-0.36$ (0.041)", "$-0.31$ (0.037)",
+  "Constant", "5.02", "5.51", "5.13", "5.16",
+  "Hotels", "207", "125", "189", "181"
+)
+
+correct <- c(
+  "The weekday and weekend CIs overlap, but a formal test rejects equal slopes at 5%.",
+  "Different hotels have rooms available on different dates, so comparing the same 98 hotels avoids selection bias.",
+  "Prices are higher overall on the weekend (higher intercept), so predicting weekend prices with weekday coefficients may be far off."
+)
+
+distractors <- c(
+  "Since the CIs overlap, the weekday and weekend slopes must be equal.",
+  "The number of hotels does not matter, since each regression covers all hotels in Vienna.",
+  "The intercepts differ, but this does not matter for predicting prices.",
+  "On the weekend, hotels farther from the center are more expensive.",
+  "The slopes are identical on all dates, so external validity across time is perfect."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Vienna, log price on a distance spline (knot at 2 miles).
+
+```{r, echo = FALSE, results = "asis"}
+md_table(setting)
+```
+
+- Test of equal slopes, weekday vs weekend: $p = 0.035$.
+- With the same 98 hotels on all dates, the slopes are $-0.28$, $-0.44$, $-0.40$ and $-0.28$.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The pattern is fairly, but not fully, stable over time. Comparisons across dates should use the same observations, and both slopes and intercepts matter for prediction.
+
+Meta-information
+================
+exname: 09.31.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

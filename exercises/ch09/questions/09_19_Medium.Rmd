@@ -1,0 +1,62 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Two variants: (a) H0: beta_true = 0; (b) H0: beta_true = c, with c in {1, 0.5, -1}
+variant <- pick(c("a", "b"))
+
+if (variant == "a") {
+  null_value <- 0
+  digits     <- 3
+} else {
+  null_value <- pick(c(1, 0.5, -1))
+  digits     <- 2
+}
+
+# (a) slope in +/-[0.010, 0.500] and SE in [0.005, 0.100], three decimals;
+# (b) slope within 0.40 of c and SE in [0.02, 0.20], two decimals;
+# |t| <= 6, and redraw if t sits exactly half-way at two decimals
+repeat {
+  if (variant == "a") {
+    beta <- pick(c(-1, 1)) * pick(seq(0.010, 0.500, by = 0.001))
+    se   <- pick(seq(0.005, 0.100, by = 0.001))
+  } else {
+    beta <- null_value + pick(c(-1, 1)) * pick(seq(0.01, 0.40, by = 0.01))
+    se   <- pick(seq(0.02, 0.20, by = 0.01))
+  }
+  beta   <- round(beta, digits)
+  se     <- round(se, digits)
+  answer <- (beta - null_value) / se
+  if (abs(answer) <= 6 && !on_half(answer, 2)) break
+}
+
+beta_shown   <- fmt(beta, digits)
+se_shown     <- fmt(se, digits)
+null_shown   <- as.character(null_value)
+answer_shown <- fmt(answer, 2)
+
+# Worked computation for the solution
+null_term <- if (null_value < 0) str_glue("({null_shown})") else null_shown
+here <- if (variant == "a") {
+  str_glue("{beta_shown} / {se_shown} = {answer_shown}")
+} else {
+  str_glue("({beta_shown} - {null_term}) / {se_shown} = {fmt(beta - null_value, 2)} / {se_shown} = {answer_shown}")
+}
+```
+
+Question
+========
+The slope estimate is $\hat\beta = `r beta_shown`$ with SE $s = `r se_shown`$. Compute the t-statistic for $H_0: \beta_{true} = `r null_shown`$. Round to two decimals.
+
+Solution
+========
+The t-statistic measures the distance of the estimate from the hypothesized value in SE units.
+
+Here: `r here`.
+
+Meta-information
+================
+exname: 09.19.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01
