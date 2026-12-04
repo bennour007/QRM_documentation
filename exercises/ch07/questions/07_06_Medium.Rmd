@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Bins are disjoint intervals of x that together span its entire range.",
+  "The number and size of bins may affect the pattern the regression suggests.",
+  "Bins can have equal width, equal numbers of observations, or be defined by the analyst.",
+  "In a bin scatter, it is usually good practice to show average y at the midpoint of each bin."
+)
+
+distractors <- c(
+  "Bins may overlap, as long as they cover the range of x.",
+  "The pattern is the same whatever the number of bins.",
+  "Bins are created from the values of y.",
+  "More bins always give a more reliable pattern.",
+  "Bins should leave out the extreme values of x."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about non-parametric regression with bins is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Bins have no overlap and no gaps. How many bins, and how wide, is the analyst's choice, as with a histogram, and that choice can change the shape we see. Bins with very few observations give unreliable averages.
+
+Meta-information
+================
+exname: 07.06.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

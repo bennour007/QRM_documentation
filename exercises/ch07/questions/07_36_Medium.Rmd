@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "x may cause y.",
+  "y may cause x.",
+  "A third variable may cause both x and y.",
+  "Several of these may be true at the same time."
+)
+
+distractors <- c(
+  "x must cause y, because the slope is positive.",
+  "y cannot cause x, because y is on the left-hand side.",
+  "A third variable can only make the slope smaller.",
+  "Only one of the three explanations can be true.",
+  "If the R-squared is high, a third variable cannot be behind the slope."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+The estimated slope of a simple linear regression of y on x is positive. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A non-zero slope may reflect x causing y, y causing x, or a third variable causing both, or any combination. In observational data there is usually a mix.
+
+Meta-information
+================
+exname: 07.36.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

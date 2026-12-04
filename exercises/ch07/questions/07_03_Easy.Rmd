@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Non-parametric regressions do not impose a functional form on $f$; they let the data shape it.",
+  "Parametric regressions impose a functional form, such as a line, with parameters to estimate.",
+  "Parametric regressions are restrictive but produce readily interpretable numbers.",
+  "Non-parametric regressions can spot patterns that parametric ones miss, but they do not produce readily interpretable numbers."
+)
+
+distractors <- c(
+  "Non-parametric regressions impose a straight line on the pattern.",
+  "Parametric regressions always fit the data better than non-parametric ones.",
+  "Non-parametric regressions summarize the pattern in a single slope.",
+  "A quadratic function, $a + bx + cx^2$, is a non-parametric regression.",
+  "Parametric regressions cannot be visualized."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about parametric and non-parametric regressions is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The trade-off is flexibility versus interpretability: non-parametric regressions can show any shape, while parametric ones give numbers such as a slope.
+
+Meta-information
+================
+exname: 07.03.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

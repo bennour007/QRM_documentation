@@ -1,0 +1,50 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Contexts: labels for y and x, and ranges (with decimals) for the means and the slope
+contexts <- tribble(
+  ~y, ~x, ~y_lo, ~y_hi, ~y_digits, ~x_lo, ~x_hi, ~beta_lo, ~beta_hi, ~beta_digits,
+  "hotel price (dollars)", "distance to the center (miles)", 90, 130, 0, 1, 3, -20, -8, 0,
+  "hourly wage (dollars)", "years of education", 15, 30, 1, 10, 16, 0.5, 2.5, 1
+)
+
+# One value on the grid [lo, hi] with the given number of decimals
+draw_value <- function(lo, hi, digits) {
+  pick(seq(lo, hi, by = 10^-digits)) |> round(digits)
+}
+
+ctx <- contexts |> slice_sample(n = 1)
+
+# Average x always has one decimal;
+# redraw if the intercept sits exactly half-way at two decimals
+repeat {
+  y_bar  <- draw_value(ctx$y_lo, ctx$y_hi, ctx$y_digits)
+  x_bar  <- draw_value(ctx$x_lo, ctx$x_hi, 1)
+  beta   <- draw_value(ctx$beta_lo, ctx$beta_hi, ctx$beta_digits)
+  answer <- round(y_bar - beta * x_bar, 2)
+  if (!on_half(answer, 2)) break
+}
+
+y_shown      <- fmt(y_bar, ctx$y_digits)
+x_shown      <- fmt(x_bar, 1)
+beta_shown   <- fmt(beta, ctx$beta_digits)
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+In the data, average `r ctx$y` is `r y_shown` and average `r ctx$x` is `r x_shown`. The OLS slope is `r beta_shown`. What is the OLS intercept? Round to two decimals.
+
+Solution
+========
+The line passes through $(\bar{x}, \bar{y})$, so $\bar{y} = \hat\alpha + \hat\beta\bar{x}$. Mind the sign: a negative slope makes the intercept larger than $\bar{y}$.
+
+Here: $\hat\alpha = `r y_shown` - (`r beta_shown`) \times `r x_shown` = `r answer_shown`$.
+
+Meta-information
+================
+exname: 07.20.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

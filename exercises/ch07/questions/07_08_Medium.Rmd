@@ -1,0 +1,46 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "The two-bin regression shows that closer hotels are more expensive on average, but it cannot show the shape of the pattern.",
+  "The four-bin regression is negative and steeper close to the center than further away.",
+  "The rising part at the far end of the seven-bin regression rests on very few hotels.",
+  "The number and size of the bins affect the pattern the regression suggests."
+)
+
+distractors <- c(
+  "The two-bin regression shows that the pattern is linear.",
+  "The four-bin regression shows that price is lower by the same amount for each additional mile.",
+  "The seven-bin regression shows that hotels beyond five miles are more expensive in general.",
+  "The difference of $-26$ dollars between far and close hotels is not a regression result.",
+  "The non-parametric regressions show no association between price and distance."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+- Prices of 207 Vienna hotels and their distance to the city center.
+- Two bins (below or above 2 miles): average price 116 and 90 dollars.
+- Four bins ([0,1], [1,2], [2,3], [3,7] miles): 133, 99, 98 and 84 dollars.
+- With seven 1-mile bins, the average rises in the last two bins, which hold one hotel each.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Comparing two group averages is already a regression. More bins reveal more shape (monotonic, convex), but bins with very few observations are unreliable. The robust finding is a negative slope.
+
+Meta-information
+================
+exname: 07.08.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

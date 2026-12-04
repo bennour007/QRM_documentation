@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Regression is a model for the conditional mean: it shows the average value of y for different values of x.",
+  "Simple regression compares average y across observations that differ in x.",
+  "Regression uncovers patterns of association between y and x.",
+  "Regression needs variation in x in the data."
+)
+
+distractors <- c(
+  "Regression shows the average value of x for different values of y.",
+  "Regression always shows the effect of x on y.",
+  "In regression, y and x are interchangeable.",
+  "Regression can be carried out without any variation in x.",
+  "Regression compares the spread of y, not its average, across values of x."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about regression is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$y^E = f(x)$ is shorthand for $E[y \mid x]$: average y for given values of x. It finds patterns of association by comparing observations with different x, so the data needs variation in x. Which variable is y and which is x matters.
+
+Meta-information
+================
+exname: 07.01.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

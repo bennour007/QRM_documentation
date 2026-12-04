@@ -1,0 +1,57 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC-variant
+
+statements <- list(
+  estimate = c(
+    "The value of a coefficient calculated from a particular dataset, such as $\\hat\\beta = -14$.",
+    "A calculated value, denoted with a hat, such as $\\hat\\alpha$."
+  ),
+  estimator = c(
+    "The formula that gives the estimate once the data is plugged in.",
+    "For the slope, the formula $Cov[x, y]/Var[x]$."
+  ),
+  ols = c(
+    "Ordinary least squares: the method that finds the coefficients minimizing the sum of squared residuals.",
+    "The method behind the formulae for $\\hat\\alpha$ and $\\hat\\beta$."
+  )
+)
+
+always_wrong <- c(
+  "The value of the dependent variable for a given observation.",
+  "A graph showing the regression line with the scatterplot."
+)
+
+# The asked concept decides which statements are correct
+variant <- pick(names(statements))
+concept <- switch(variant,
+  estimate  = "an **estimate**",
+  estimator = "an **estimator**",
+  ols       = "**OLS**"
+)
+
+correct     <- statements[[variant]]
+distractors <- c(unlist(statements[names(statements) != variant], use.names = FALSE), always_wrong)
+
+# 1 statement of the asked concept + 3 from the other two concepts and the always-wrong list
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+What is `r concept`?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The formula (estimator) gives a number (estimate) when applied to data. OLS is the method that derives the formulae.
+
+Meta-information
+================
+exname: 07.21.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,67 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# Contexts from the spec, with the phrases needed to fill in the four forms;
+# betas holds the range of the slope (a list column), digits its shown decimals
+contexts <- tribble(
+  ~units, ~pair, ~one, ~y, ~y_is, ~y_differs, ~its_y, ~y_unit, ~x, ~x_unit, ~higher_x, ~betas, ~digits,
+  "used cars of one type", "cars", "a car", "price", "the price is", "price differs", "its price",
+  "dollars", "age", "year", "older one", -1500:-400, 0,
+  "apartments in a city", "apartments", "an apartment", "price", "the price is", "price differs", "its price",
+  "dollars", "size", "square meter", "larger one", 300:900, 0,
+  "hotels in a city", "hotels", "a hotel", "price", "the price is", "price differs", "its price",
+  "dollars", "distance to the center", "mile", "one further from the center", -20:-8, 0,
+  "employees", "employees", "an employee", "hourly wage", "the hourly wage is", "hourly wage differs", "their hourly wage",
+  "dollars", "years of education", "year", "one with more years of education", seq(1, 3, by = 0.1), 1,
+  "stores", "stores", "a store", "monthly sales", "monthly sales are", "monthly sales differ", "its monthly sales",
+  "thousand dollars", "advertising", "thousand dollars", "one with more advertising", seq(2, 5, by = 0.1), 1
+)
+
+ctx <- contexts |> slice_sample(n = 1)
+
+# Draw the slope and round it to the shown decimals first
+beta       <- round(as.numeric(pick(ctx$betas[[1]])), ctx$digits)
+beta_shown <- fmt(beta, ctx$digits)
+abs_shown  <- fmt(abs(beta), ctx$digits)
+direction  <- if (beta > 0) "higher" else "lower"
+
+# The four forms, filled in
+correct <- str_glue(
+  "Comparing two {ctx$pair} that differ by one {ctx$x_unit} in {ctx$x}, {ctx$y_is} {abs_shown} {ctx$y_unit} {direction}, on average, for the {ctx$higher_x}."
+)
+reversed <- str_glue(
+  "Comparing two {ctx$pair} whose {ctx$y_differs} by {abs_shown} {ctx$y_unit}, the one with the {direction} {ctx$y} has one {ctx$x_unit} more {ctx$x}, on average."
+)
+causal <- str_glue(
+  "Increasing the {ctx$x} of {ctx$one} by one {ctx$x_unit} would make {ctx$its_y} {abs_shown} {ctx$y_unit} {direction}."
+)
+wrong_unit <- str_glue(
+  "Comparing two {ctx$pair} that differ by one {ctx$x_unit} in {ctx$x}, {ctx$y_is} {abs_shown}% {direction}, on average, for the {ctx$higher_x}."
+)
+
+options <- as.character(c(correct, reversed, causal, wrong_unit))
+stopifnot(!anyDuplicated(options))
+q <- list(options = options, solution = mark_correct(options, as.character(correct)))
+```
+
+Question
+========
+In a linear regression of `r ctx$y` on `r ctx$x`, using data on `r ctx$units`, the slope is `r beta_shown`. Which interpretation is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The slope compares average y across observations that differ in x by one unit, in the units of y. The causal reading needs more assumptions; the reversed reading belongs to a different regression.
+
+Here: the slope is `r beta_shown`, so: `r correct`
+
+Meta-information
+================
+exname: 07.12.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

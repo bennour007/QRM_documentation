@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Yes: the line approximates the average slope of the pattern across the range of x in the data.",
+  "Yes, but it misses the shape: for example, it cannot show that the pattern is steeper at some values of x than at others."
+)
+
+distractors <- c(
+  "No: linear regression gives meaningless results unless the pattern is exactly linear.",
+  "Yes: linear regression captures the nonlinear shape exactly.",
+  "No: with a nonlinear pattern, the slope is always zero.",
+  "Yes, and its residuals will show no systematic pattern.",
+  "No: with a nonlinear pattern, the line does not go through average x and average y."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Does it make sense to estimate a simple linear regression when the pattern of association between y and x is nonlinear?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The slope is the difference in average y per unit of x, averaged across the range of x. In the hotel case, the line misses the steep decline close to the center but is a decent approximation overall.
+
+Meta-information
+================
+exname: 07.11.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

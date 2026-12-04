@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "The most underpriced hotels for their distance are the ones with the most negative residuals.",
+  "That all five are around 1 mile is suspicious: it may come from fitting a line to a nonlinear pattern.",
+  "A better list may come from regressions that capture the nonlinear pattern and other hotel features."
+)
+
+distractors <- c(
+  "The best deals are the hotels with the largest positive residuals.",
+  "The residuals show that these five hotels are the cheapest in the city.",
+  "Since OLS gives the best-fitting line, this list cannot be improved.",
+  "The best deals are the hotels closest to the regression line.",
+  "A negative residual means the hotel is farther from the center than predicted."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+A regression of hotel price on distance is used to find good deals. The five hotels with the most negative residuals ($-51$ to $-62$ dollars) are all 0.9 to 1.4 miles from the center.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Residuals compare a hotel's price with what is expected for its distance, not with all prices. Their quality depends on how well the regression captures the pattern.
+
+Meta-information
+================
+exname: 07.27.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

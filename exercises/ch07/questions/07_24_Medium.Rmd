@@ -1,0 +1,55 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Fixed options, in the spec's order
+under   <- "Underpriced: negative residual"
+over    <- "Overpriced: positive residual"
+exact   <- "Priced exactly as predicted"
+no_r2   <- "It cannot be told without the R-squared"
+options <- c(under, over, exact, no_r2)
+
+# Half of the versions are underpriced
+is_under <- pick(c(TRUE, FALSE))
+
+# alpha in [110, 160] (integer); beta in [-20, -8] (one decimal);
+# d in [0.1, 4.0] (one decimal); p in [50, 250] (integer);
+# |residual| at least 10 dollars, with the drawn sign
+repeat {
+  alpha     <- pick(110:160)
+  beta      <- pick(-200:-80) / 10
+  d         <- pick(1:40) / 10
+  p         <- pick(50:250)
+  predicted <- round(alpha + beta * d, 2)
+  residual  <- round(p - predicted, 2)
+  if (abs(residual) >= 10 && (residual < 0) == is_under) break
+}
+
+answer <- if (is_under) under else over
+q <- list(options = options, solution = mark_correct(options, answer))
+
+beta_shown <- fmt(beta, 1)
+d_shown    <- fmt(d, 1)
+verdict    <- if (is_under) "negative, so the hotel is underpriced" else "positive, so the hotel is overpriced"
+```
+
+Question
+========
+A regression of hotel price on distance gives $\hat\alpha = `r alpha`$ and $\hat\beta = `r beta_shown`$. A hotel `r d_shown` miles from the center costs `r p` dollars. Relative to the regression, this hotel is...
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Hotels below the regression line (negative residual) are cheaper than expected for their distance; they are the candidates for a good deal. The R-squared describes the overall fit, not individual residuals.
+
+Here: the predicted price is `r alpha` + (`r beta_shown`) $\times$ `r d_shown` = `r fmt(predicted, 2)`, and the residual is `r p` - `r fmt(predicted, 2)` = `r fmt(residual, 2)`: `r verdict`.
+
+Meta-information
+================
+exname: 07.24.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

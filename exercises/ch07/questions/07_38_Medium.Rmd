@@ -1,0 +1,51 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+controlled    <- "Yes: x is varied in a controlled way"
+observational <- "No: the data is observational"
+options       <- c(controlled, observational)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "A firm randomly assigns different advertising budgets to regions and regresses sales on advertising.", controlled,
+  "A web shop randomly shows half of its visitors a new page design and regresses purchases on a new-design dummy.", controlled,
+  "Employees are randomly chosen to attend a training; customer satisfaction is regressed on a training dummy.", controlled,
+  "A shop randomly varies the discount offered to customers and regresses spending on the discount.", controlled,
+  "Farm plots randomly receive different amounts of fertilizer; yield is regressed on fertilizer.", controlled,
+  "A platform randomly decides which users get a reminder email and regresses log-ins on a reminder dummy.", controlled,
+  "A firm regresses monthly sales on advertising using its own history, with advertising peaking in the holiday season.", observational,
+  "Hotel prices are regressed on distance to the city center across hotels.", observational,
+  "Wages are regressed on years of education using a survey.", observational,
+  "GDP per capita is regressed on the time needed to start a business, across countries.", observational,
+  "Used-car prices are regressed on age using online listings.", observational,
+  "A health outcome is regressed on vitamin use, using survey data.", observational
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The scenario opens the stem as a full sentence, so it is shown as written
+scenario <- row$text
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r scenario` Is the variation in x controlled, so that the slope can show the effect of x on y?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+In an experiment, the experimenter manipulates x in a way that rules out other influences. In observational data, observations differ in x for many reasons, so the slope may not show what would happen if we changed x.
+
+Meta-information
+================
+exname: 07.38.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

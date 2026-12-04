@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Compute the average of y among observations with $x = 0$ and among observations with $x = 1$.",
+  "The regression consists of two numbers: average y for each of the two values of x.",
+  "When x has few values and there are many observations, the best non-parametric regression shows average y for each value of x."
+)
+
+distractors <- c(
+  "Compute the average of x among observations with $y = 0$ and with $y = 1$.",
+  "Fit a lowess curve with a wide bandwidth.",
+  "With a binary x, a regression cannot be computed.",
+  "Compute the correlation coefficient between x and y.",
+  "Create bins from the values of y and compute average x in each."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+How can you compute $y^E = f(x)$ in the data if x is a binary variable?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+With a binary x, the conditional mean of y has just two values: its average in each group. No functional form is needed.
+
+Meta-information
+================
+exname: 07.05.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

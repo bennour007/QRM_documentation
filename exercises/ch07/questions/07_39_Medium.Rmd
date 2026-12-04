@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "The data compares different hotels, not the same hotel moved further away, so the slope does not by itself show an effect of distance.",
+  "Hotels further from the center may differ in other features, such as quality, which may explain part or all of the negative slope.",
+  "The slope is consistent with a causal effect of distance, but does not establish it."
+)
+
+distractors <- c(
+  "Since the regression fits decently, distance causes prices to be 14 dollars lower per mile.",
+  "Building a similar hotel one mile further away would surely lower its price by 14 dollars.",
+  "If quality explained the pattern, the slope could not be negative.",
+  "The R-squared shows that 16% of the price difference is caused by distance.",
+  "Since hotels cannot be moved, the slope has no meaning."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Across 207 Vienna hotels, the slope of price on distance is $-14$ dollars per mile, and the R-squared is 0.16.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The slope is a valid comparison: hotels 1 mile further away are 14 dollars cheaper on average. A causal reading would require comparing similar hotels; a third variable such as quality may drive both location and price.
+
+Meta-information
+================
+exname: 07.39.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

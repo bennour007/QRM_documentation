@@ -1,0 +1,82 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Contexts: y (with its unit) and ranges for alpha and |beta|
+contexts <- tribble(
+  ~y_stem, ~y, ~alpha_lo, ~alpha_hi, ~beta_lo, ~beta_hi, ~digits,
+  "hourly wage (dollars)", "hourly wage", 18, 35, 1, 6, 0,
+  "hotel price (dollars)", "hotel price", 80, 150, 5, 30, 0,
+  "weekly sales (thousand dollars)", "weekly sales", 20, 60, 2, 15, 1,
+  "satisfaction score", "satisfaction score", 5, 7.5, 0.3, 1.5, 1
+)
+
+# One value on the grid [lo, hi] with the given number of decimals
+draw_value <- function(lo, hi, digits) {
+  pick(seq(lo, hi, by = 10^-digits)) |> round(digits)
+}
+
+ctx     <- contexts |> slice_sample(n = 1)
+variant <- pick(c("a", "b", "c"))
+
+# beta is negative in half of the versions;
+# redraw if the answer sits exactly half-way at two decimals
+repeat {
+  beta_sign <- pick(c(-1, 1))
+  alpha     <- draw_value(ctx$alpha_lo, ctx$alpha_hi, ctx$digits)
+  beta      <- beta_sign * draw_value(ctx$beta_lo, ctx$beta_hi, ctx$digits)
+  mean0     <- alpha
+  mean1     <- round(alpha + beta, ctx$digits)
+
+  # The key is computed from the numbers shown in each variant
+  answer <- switch(variant,
+    a = mean1 - mean0,
+    b = alpha + beta,
+    c = mean1 - beta
+  )
+  answer <- round(answer, ctx$digits)
+
+  if (!on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+d <- ctx$digits
+
+stem <- switch(variant,
+  a = str_c(
+    "average ", ctx$y, " is ", fmt(mean0, d), " when $x = 0$ and ", fmt(mean1, d),
+    " when $x = 1$. What is the slope?"
+  ),
+  b = str_c(
+    "the intercept is ", fmt(alpha, d), " and the slope is ", fmt(beta, d),
+    ". What is average ", ctx$y, " when $x = 1$?"
+  ),
+  c = str_c(
+    "average ", ctx$y, " is ", fmt(mean1, d), " when $x = 1$, and the slope is ", fmt(beta, d),
+    ". What is the intercept?"
+  )
+)
+
+here <- switch(variant,
+  a = str_c("the slope is ", fmt(mean1, d), " - ", fmt(mean0, d), " = ", answer_shown, "."),
+  b = str_c("average ", ctx$y, " when $x = 1$ is ", fmt(alpha, d), " + (", fmt(beta, d), ") = ", answer_shown, "."),
+  c = str_c("the intercept is ", fmt(mean1, d), " - (", fmt(beta, d), ") = ", answer_shown, ".")
+)
+```
+
+Question
+========
+In a regression of `r ctx$y_stem` on a binary x, `r stem` Round to two decimals.
+
+Solution
+========
+The regression line goes through the two group averages: $\alpha$ at $x = 0$ and $\alpha + \beta$ at $x = 1$.
+
+Here: `r here`
+
+Meta-information
+================
+exname: 07.16.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

@@ -1,0 +1,49 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+target <- pick(c("predicted price", "residual"))
+
+# alpha in [110, 160] (integer); beta in [-20, -8] (one decimal);
+# d in [0.1, 4.0] (one decimal); p in [50, 250] (integer);
+# |residual| at least 5 dollars; redraw if the answer sits exactly half-way
+repeat {
+  alpha     <- pick(110:160)
+  beta      <- pick(-200:-80) / 10
+  d         <- pick(1:40) / 10
+  p         <- pick(50:250)
+  predicted <- round(alpha + beta * d, 2)
+  residual  <- round(p - predicted, 2)
+  answer    <- if (target == "residual") residual else predicted
+  if (abs(residual) >= 5 && !on_half(answer, 2)) break
+}
+
+beta_shown      <- fmt(beta, 1)
+d_shown         <- fmt(d, 1)
+predicted_shown <- fmt(predicted, 2)
+answer_shown    <- fmt(answer, 2)
+
+# The residual step of the solution, only for the residual variant
+residual_line <- if (target == "residual") {
+  str_c(" The residual is ", p, " - ", predicted_shown, " = ", answer_shown, ".")
+} else {
+  ""
+}
+```
+
+Question
+========
+A regression of hotel price (dollars) on distance to the center (miles) gives $\hat\alpha = `r alpha`$ and $\hat\beta = `r beta_shown`$. A hotel is `r d_shown` miles from the center and costs `r p` dollars. What is its `r target`? Round to two decimals.
+
+Solution
+========
+Plug x into the line for the predicted value; subtract it from the actual value for the residual. A negative residual means the price is below what the regression predicts.
+
+Here: the predicted price is `r alpha` + (`r beta_shown`) $\times$ `r d_shown` = `r predicted_shown`.`r residual_line`
+
+Meta-information
+================
+exname: 07.23.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Fit depends on how well the regression captures the true pattern and on how widely y is spread around it.",
+  "A low R-squared can be the best possible fit when y is widely spread around the true pattern.",
+  "R-squared helps choose between regressions that predict the same y in the same data.",
+  "An R-squared of 0.16 can be a rather good fit for a cross-sectional regression with a single x."
+)
+
+distractors <- c(
+  "A low R-squared means that the slope is wrong.",
+  "R-squared is fully determined by the analyst's choices.",
+  "A high R-squared means that the slope shows a causal effect.",
+  "R-squared can be compared across regressions with different y variables to pick the better one.",
+  "Non-parametric regressions have no R-squared."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the fit of a regression is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The analyst can improve how well the regression captures $f$ (for example, with a non-parametric regression), but not how much y varies around $f$. In the hotel case, 16% of the variation in prices is explained by distance; 84% is left unexplained.
+
+Meta-information
+================
+exname: 07.30.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

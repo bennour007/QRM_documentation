@@ -1,0 +1,62 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# Contexts from the spec, with the phrases needed to fill in the four forms;
+# the last column holds the range of the coefficient (a list column)
+contexts <- tribble(
+  ~stem_y, ~stem_x, ~obs, ~obs_one, ~y, ~y_cap, ~y_has, ~unit, ~x, ~alphas,
+  "hotel price (dollars)", "distance (miles)", "hotels", "hotel", "price", "Price", "a price",
+  " dollars", "distance", 110:160,
+  "used-car price (dollars)", "age (years)", "cars", "car", "price", "Price", "a price",
+  " dollars", "age", 8000:20000,
+  "a generic $y$", "$x$", "observations", "observation", "$y$", "$y$", "$y$",
+  "", "$x$", setdiff(-5:5, 0)
+)
+
+ctx <- contexts |> slice_sample(n = 1)
+
+alpha       <- as.numeric(pick(ctx$alphas[[1]]))
+alpha_shown <- fmt(alpha, 0)
+abs_shown   <- fmt(abs(alpha), 0)
+direction   <- if (alpha > 0) "higher" else "lower"
+
+# The four forms, filled in
+correct <- str_glue(
+  "Average {ctx$y} is {alpha_shown}{ctx$unit} for {ctx$obs} with {ctx$x} equal to zero."
+)
+slope_confusion <- str_glue(
+  "{ctx$y_cap} is {abs_shown}{ctx$unit} {direction}, on average, for {ctx$obs} with one unit higher {ctx$x}."
+)
+mean_confusion <- str_glue(
+  "The average of {ctx$y} in the data is {alpha_shown}{ctx$unit}."
+)
+minimum_confusion <- str_glue(
+  "Every {ctx$obs_one} has {ctx$y_has} of at least {alpha_shown}{ctx$unit}."
+)
+
+options <- as.character(c(correct, slope_confusion, mean_confusion, minimum_confusion))
+stopifnot(!anyDuplicated(options))
+q <- list(options = options, solution = mark_correct(options, as.character(correct)))
+```
+
+Question
+========
+In a linear regression of `r ctx$stem_y` on `r ctx$stem_x`, the intercept is `r alpha_shown`. Which interpretation is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$\alpha = E[y \mid x = 0]$. It may be outside the data (no hotel is exactly at the center) or even meaningless; it equals average y only if average x is zero.
+
+Here: the intercept is `r alpha_shown`, so: `r correct`
+
+Meta-information
+================
+exname: 07.13.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

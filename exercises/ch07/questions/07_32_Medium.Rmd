@@ -1,0 +1,63 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Variant: (a) slope from the correlation, or (b) correlation from the slope
+variant <- pick(c("slope", "correlation"))
+
+# Correlation on a 0.1 grid in [-0.9, 0.9] with |r| >= 0.1
+r_values <- c(-9:-1, 1:9) / 10
+
+# Standard deviations from fixed lists
+sx_values <- c(0.5, 1, 1.5, 2, 2.5, 4, 5, 8, 10, 20)
+sy_values <- c(2, 5, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100)
+
+# The slope r * s_y / s_x must terminate within two decimals (so it is shown exactly);
+# s_x and s_y differ, so inverting the ratio is a visible mistake;
+# redraw if the answer sits exactly half-way at two decimals
+repeat {
+  r     <- pick(r_values)
+  s_x   <- pick(sx_values)
+  s_y   <- pick(sy_values)
+  slope <- r * s_y / s_x
+  exact <- abs(slope * 100 - round(slope * 100)) < 1e-6
+  slope_shown <- round(slope, 2)
+  answer <- if (variant == "slope") r * s_y / s_x else slope_shown * s_x / s_y
+  if (exact && s_x != s_y && !on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+r_shown      <- fmt(r, 1)
+slope_text   <- fmt(slope_shown, 2)
+sx_shown     <- as.character(s_x)
+sy_shown     <- as.character(s_y)
+
+stem <- as.character(if (variant == "slope") {
+  str_glue("The correlation between x and y is ${r_shown}$, $Std[x] = {sx_shown}$, $Std[y] = {sy_shown}$. What is the OLS slope of y on x?")
+} else {
+  str_glue("The OLS slope of y on x is ${slope_text}$, $Std[x] = {sx_shown}$, $Std[y] = {sy_shown}$. What is the correlation?")
+})
+
+here <- as.character(if (variant == "slope") {
+  str_glue("{r_shown} \\times {sy_shown} / {sx_shown} = {answer_shown}")
+} else {
+  str_glue("{slope_text} \\times {sx_shown} / {sy_shown} = {answer_shown}")
+})
+```
+
+Question
+========
+`r stem` Round to two decimals.
+
+Solution
+========
+$\hat\beta = Corr[x, y]\, Std[y]/Std[x]$. The trap is inverting the ratio of standard deviations.
+
+Here: $`r here`$.
+
+Meta-information
+================
+exname: 07.32.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

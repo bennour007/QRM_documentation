@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "They still average zero, but they tend to be systematically positive in some ranges of x and negative in others.",
+  "In the hotel case, large negative residuals bunch around 1 mile, a consequence of fitting a line to a convex pattern."
+)
+
+distractors <- c(
+  "They no longer sum to zero.",
+  "They are all positive.",
+  "They show no pattern across values of x.",
+  "They are all zero, since the line is the best fit.",
+  "They are smaller than the residuals of a regression that captures the nonlinear pattern."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+A simple linear regression is fitted by OLS, but the true pattern is nonlinear. What are the features of its residuals?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+OLS residuals always average zero. When a line is fitted to a curve, the misfit shows up as groups of residuals with the same sign in certain ranges of x.
+
+Meta-information
+================
+exname: 07.26.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

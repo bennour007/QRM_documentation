@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Lowess (locally weighted scatterplot smoothing) is a non-parametric regression that produces a smooth curve.",
+  "Lowess can be thought of as a smooth curve fit around a bin scatter.",
+  "A wider bandwidth gives a smoother curve but may miss details; a narrower one gives a more rugged curve that may show more details.",
+  "Lowess is good for visualizing the shape of a pattern, such as steeper and flatter parts or non-monotonic parts."
+)
+
+distractors <- c(
+  "Lowess produces an intercept and a slope that summarize the pattern.",
+  "A wider bandwidth produces a more rugged-looking curve.",
+  "Lowess imposes a quadratic functional form.",
+  "Lowess results are interpreted through their coefficients.",
+  "Lowess can be used only with a binary x."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about lowess is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Lowess gives a value of $y^E$ for every x but no summary number, so we interpret it qualitatively, from the graph, ideally drawn together with the scatterplot. As with density plots, the bandwidth matters.
+
+Meta-information
+================
+exname: 07.07.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

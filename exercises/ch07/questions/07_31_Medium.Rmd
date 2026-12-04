@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "They always have the same sign.",
+  "All three capture the degree of association between x and y.",
+  "The correlation is between $-1$ and $+1$, while the slope can take any value.",
+  "x and y are interchangeable in the correlation but not in the slope.",
+  "The slope equals the correlation times $Std[y]/Std[x]$."
+)
+
+distractors <- c(
+  "The slope is always between $-1$ and $+1$.",
+  "The slope stays the same if we swap y and x.",
+  "The correlation depends on the units of measurement of x and y.",
+  "The correlation can be positive when the slope is negative.",
+  "The slope equals the covariance divided by the variance of y."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about the covariance, the correlation coefficient and the slope of a simple linear regression are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+All three are versions of the covariance, normalized differently: the correlation by both standard deviations, the slope by $Var[x]$. They measure the same association on different scales.
+
+Meta-information
+================
+exname: 07.31.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "OLS chooses the intercept and slope that minimize the sum of squared residuals.",
+  "The regression line goes through the point of average x and average y.",
+  "The residuals sum to zero.",
+  "The average of the predicted values equals the average of y.",
+  "It gives the best-fitting line through the scatterplot."
+)
+
+distractors <- c(
+  "OLS minimizes the sum of the horizontal distances between the points and the line.",
+  "The regression line goes through the point of median x and median y.",
+  "All residuals are positive.",
+  "Most residuals are exactly zero.",
+  "The predicted value at average x is zero."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about a linear regression estimated by OLS are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+OLS minimizes $\sum (y_i - \alpha - \beta x_i)^2$: squared vertical distances. From $\hat\alpha = \bar{y} - \hat\beta\bar{x}$, the line passes through $(\bar{x}, \bar{y})$, the residuals average zero and the predicted values average $\bar{y}$.
+
+Meta-information
+================
+exname: 07.19.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
