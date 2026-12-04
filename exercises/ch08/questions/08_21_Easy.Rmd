@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "$\\alpha$ is average y when $x = 0$.",
+  "$\\beta_1$ on its own has no meaningful interpretation.",
+  "$\\beta_2 > 0$ means a U-shaped (convex) curve; $\\beta_2 < 0$ means an inverted U-shaped (concave) curve.",
+  "The slope differs across values of x: it is $\\beta_1 + 2\\beta_2 x$."
+)
+
+distractors <- c(
+  "$\\beta_1$ is the slope of the curve at every value of x.",
+  "$\\beta_2 > 0$ means an inverted U-shaped curve.",
+  "$\\beta_2$ is the difference in average y per unit of $x^2$, which is easy to interpret.",
+  "The slope is $\\beta_1 + \\beta_2 x$.",
+  "A quadratic regression cannot be estimated by OLS."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+In the regression $y^E = \alpha + \beta_1 x + \beta_2 x^2$, which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A quadratic fits a parabola. Only the sign of $\beta_2$ is directly interpretable; the slope at a given x needs the derivative.
+
+Meta-information
+================
+exname: 08.21.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

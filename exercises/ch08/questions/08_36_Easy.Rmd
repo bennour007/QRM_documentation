@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "A latent variable is one we would like to analyze but is not in the data, such as skills or productivity.",
+  "A proxy variable is an observed variable used instead of a latent one, such as test scores for skills.",
+  "Most measurement errors in real data are not classical; survey incomes, for example, vary less than incomes in tax records.",
+  "Better measurement means high validity and high reliability."
+)
+
+distractors <- c(
+  "A proxy variable measures the latent variable without error.",
+  "A latent variable is one with many missing values.",
+  "Measurement errors in real data are almost always classical.",
+  "Reliability means that the measured content is close to the intended content.",
+  "Non-classical errors always leave regression slopes unchanged."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Proxies are erroneous measures of latent concepts. Validity is about content (intended vs actual); reliability is about consistency (repeated measurement gives similar values).
+
+Meta-information
+================
+exname: 08.36.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

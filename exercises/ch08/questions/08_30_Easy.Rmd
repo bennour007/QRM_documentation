@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Classical measurement error is zero on average and independent of all other relevant variables, including the error-free variable.",
+  "With classical error in x, $Var[x] = Var[x^*] + Var[e]$.",
+  "The noise-to-signal ratio is $Var[e]/Var[x^*]$.",
+  "Classical error leaves the average of the variable unchanged."
+)
+
+distractors <- c(
+  "Classical error is larger for larger error-free values.",
+  "Classical error reduces the variance of the measured variable.",
+  "The noise-to-signal ratio is $Var[x^*]/Var[e]$.",
+  "Classical error shifts the average of the variable.",
+  "Classical error arises only when we use latent variables."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about classical measurement error is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Classical error is pure noise added to the true value: same mean, larger variance. Its importance is captured by the noise-to-signal ratio.
+
+Meta-information
+================
+exname: 08.30.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

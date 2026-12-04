@@ -1,0 +1,70 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# Show a slope as an integer, or with one decimal
+show_num <- function(x) if (x == round(x)) fmt(x, 0) else fmt(x, 1)
+
+# "b higher" for a non-negative value, "|b| lower" for a negative one
+change <- function(b) {
+  if (b >= 0) str_c(show_num(b), " higher") else str_c(show_num(abs(b)), " lower")
+}
+
+# One-decimal or integer slopes in [-3, 6], non-zero (about a third negative)
+slopes <- setdiff(round(seq(-3, 6, by = 0.1), 1), 0)
+
+# Slopes different from each other, with a non-zero sum;
+# redraw until the four options are distinct as displayed
+repeat {
+  k     <- pick(c(2, 5, 10, 20, 50))
+  b1    <- pick(slopes)
+  b2    <- pick(slopes)
+  b_sum <- round(b1 + b2, 1)
+
+  # Fill in the four forms from the shown numbers
+  correct_form <- str_c(
+    "Among observations with x below ", k, ", y is ", change(b1),
+    " on average per one unit higher x; among those above ", k,
+    ", it is ", change(b2), " per unit."
+  )
+  cumulative <- str_c(
+    "Among observations with x above ", k, ", y is ", change(b_sum),
+    " on average per one unit higher x."
+  )
+  difference <- if (b2 > 0) {
+    str_c("Above ", k, ", the slope is ", show_num(b2), " steeper than below ", k, ".")
+  } else {
+    str_c("Above ", k, ", the slope is ", show_num(abs(b2)), " lower than below ", k, ".")
+  }
+  levels_form <- str_c(
+    "Average y is ", show_num(b1), " for observations below ", k,
+    " and ", show_num(b2), " for those above."
+  )
+  options <- c(correct_form, cumulative, difference, levels_form)
+
+  if (b1 != b2 && b_sum != 0 && n_distinct(options) == 4) break
+}
+
+q <- list(options = options, solution = mark_correct(options, correct_form))
+```
+
+Question
+========
+A regression of y on x uses a piecewise linear spline with a knot at `r k`. Each segment's slope is reported, as in the book: $\beta_1 = `r show_num(b1)`$ below the knot and $\beta_2 = `r show_num(b2)`$ above it. Which interpretation is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Each segment has its own slope, interpreted like a simple regression slope within its range. Some software instead reports slope differences from a reference segment: check which presentation the output uses.
+
+Here: below `r k`, y is `r change(b1)` on average per one unit higher x; above `r k`, it is `r change(b2)` per unit.
+
+Meta-information
+================
+exname: 08.19.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

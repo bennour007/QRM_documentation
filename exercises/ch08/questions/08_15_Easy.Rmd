@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Totals mix size into the association: large countries have both more GDP and more emissions.",
+  "Per capita measures divide totals by population; other ratios divide by area, GDP or labor force.",
+  "The log of a ratio equals the difference of the two logs, but it is usually treated as a single variable."
+)
+
+distractors <- c(
+  "Totals are better than per capita measures, because they vary more.",
+  "$\\ln(GDP/Pop) = \\ln GDP / \\ln Pop$.",
+  "Per capita measures cannot be logged.",
+  "Per capita measures are needed only for skewed variables.",
+  "With totals, a strong association shows a substantive link between the two variables."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about per capita measures is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Even with no substantive link, totals of two sum-like variables are positively associated through size (China is large, Singapore is small). Dividing by population removes that.
+
+Meta-information
+================
+exname: 08.15.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

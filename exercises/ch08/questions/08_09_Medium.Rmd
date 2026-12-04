@@ -1,0 +1,61 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# Contexts as in the spec; the x unit is in the singular, for "one [x unit] higher"
+contexts <- tribble(
+  ~units, ~y, ~y_unit, ~x, ~x_unit,
+  "hotels", "price", "dollars", "distance to the center", "mile",
+  "countries", "life expectancy", "years", "GDP per capita", "thousand dollars",
+  "stores", "sales", "thousand dollars", "advertising", "thousand dollars",
+  "employees", "hourly wage", "dollars", "firm size", "employee",
+  "apartments", "price", "dollars", "size", "square meter"
+)
+
+# Slope in [-0.2, 0.2], two decimals, non-zero;
+# redraw until the four options are distinct as displayed
+repeat {
+  ctx  <- contexts |> slice_sample(n = 1)
+  beta <- pick(c(-20:-1, 1:20)) / 100
+  beta_shown <- fmt(beta, 2)
+
+  # Fill in the four forms from the shown slope
+  b         <- abs(as.numeric(beta_shown))
+  direction <- if (beta > 0) "higher" else "lower"
+  y_cap     <- str_c(str_to_upper(str_sub(ctx$y, 1, 1)), str_sub(ctx$y, 2))
+  per_pct   <- str_c(direction, ", on average, for ", ctx$units, " with 1% higher ", ctx$x, ".")
+  per_unit  <- str_c(direction, ", on average, for ", ctx$units, " with one ", ctx$x_unit, " higher ", ctx$x, ".")
+
+  pct_pct   <- str_c(y_cap, " is ", fmt(b, 2), "% ", per_pct)
+  pct_unit  <- str_c(y_cap, " is ", fmt(100 * b, 0), "% ", per_unit)
+  unit_pct  <- str_c(y_cap, " is ", fmt(b / 100, 4), " ", ctx$y_unit, " ", per_pct)
+  unit_unit <- str_c(y_cap, " is ", fmt(b, 2), " ", ctx$y_unit, " ", per_unit)
+  options   <- c(pct_pct, pct_unit, unit_pct, unit_unit)
+
+  if (n_distinct(options) == 4) break
+}
+
+answer <- pct_unit
+q <- list(options = options, solution = mark_correct(options, answer))
+```
+
+Question
+========
+In a regression of $\ln$ `r ctx$y` on `r ctx$x`, using data on `r ctx$units`, the slope is `r beta_shown`. Which interpretation is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+In a log–level regression, $\ln y$ is $\beta$ higher per unit of x, so y is about $100\beta$% higher. The approximation is good for $\lvert\beta\rvert$ up to about 0.3.
+
+Here: in the log-level regression, a slope of `r beta_shown` means: `r answer`
+
+Meta-information
+================
+exname: 08.09.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

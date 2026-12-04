@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Classical error in y makes the fit worse but leaves the expected slope unchanged.",
+  "With classical error in x, the slope is biased toward zero and the intercept is biased in the other direction.",
+  "With and without classical error in x, the regression line goes through the same point of average x and average y.",
+  "Measurement error almost always makes the fit of the regression worse."
+)
+
+distractors <- c(
+  "Classical error in y makes the slope closer to zero.",
+  "Classical error in x makes the slope steeper.",
+  "Classical error in x leaves the intercept unchanged.",
+  "Measurement error improves the fit, because it adds variation.",
+  "Classical error in y changes the sign of the slope."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the consequences of classical measurement error is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Regressions do not fit noise, so the R-squared falls. With error in x, the line pivots around $(\bar{x}, \bar{y})$: a flatter slope means the intercept moves the other way.
+
+Meta-information
+================
+exname: 08.34.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

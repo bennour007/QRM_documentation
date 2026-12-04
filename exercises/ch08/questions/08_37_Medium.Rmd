@@ -1,0 +1,51 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC-variant
+
+unweighted <- c(
+  "Comparing firms, the share of employees leaving is 0.1 percentage points lower, on average, in firms with one more paid holiday.",
+  "Each firm counts equally, whatever its size."
+)
+
+weighted <- c(
+  "Comparing employees, the share leaving their firm is 0.2 percentage points lower, on average, for those in firms with one more paid holiday.",
+  "Larger firms count more, in proportion to their number of employees."
+)
+
+always_wrong <- c(
+  "The weighted slope is wrong, since the unweighted slope is the true one.",
+  "The difference shows that paid holidays cause lower turnover.",
+  "Size weights are used only when firms were sampled with unequal probabilities."
+)
+
+# The variant decides which statements are correct:
+# 1 statement of the asked variant, 3 from the other variant and the always-wrong list
+variant <- pick(c("unweighted", "weighted"))
+
+if (variant == "unweighted") {
+  q <- draw_sc(unweighted, c(weighted, always_wrong))
+} else {
+  q <- draw_sc(weighted, c(unweighted, always_wrong))
+}
+```
+
+Question
+========
+In data on firms, the percent of employees leaving within a year is regressed on the average number of paid holidays. The slope is $-0.1$ without weights and $-0.2$ when weighted by the number of employees.
+
+Interpret the **`r variant`** slope.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Without weights, the regression compares the aggregate units; with size weights, it approximates comparisons of the individuals within them. Here the difference suggests that the association is stronger in larger firms.
+
+Meta-information
+================
+exname: 08.37.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

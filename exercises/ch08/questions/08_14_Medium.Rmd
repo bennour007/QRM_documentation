@@ -1,0 +1,56 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+# Setting shown in every version
+setting <- tribble(
+  ~` `,           ~`(1) price`, ~`(2) ln(price)`, ~`(3) price`, ~`(4) ln(price)`,
+  "Distance",     "$-14.41$",   "$-0.13$",        "",           "",
+  "ln(distance)", "",           "",               "$-24.77$",   "$-0.22$",
+  "Constant",     "132.02",     "4.84",           "112.42",     "4.66",
+  "R-squared",    "0.157",      "0.205",          "0.280",      "0.334"
+)
+
+correct <- c(
+  "In regression (2), hotels 1 mile farther from the center are about 13% cheaper, on average.",
+  "Comparing the R-squared of (1) and (2) is unfair, because their dependent variables differ.",
+  "The book prefers (2): log price because price is skewed, and distance in level because travel time and cost grow with distance in miles.",
+  "In regression (4), hotels 10% farther from the center are about 2.2% cheaper, on average."
+)
+
+distractors <- c(
+  "Regression (4) is the best because it has the highest R-squared.",
+  "In regression (2), hotels 1 mile farther away are 0.13 dollars cheaper, on average.",
+  "In regression (3), hotels right at the center cost 112 dollars, on average.",
+  "In regression (1), hotels 10% farther away are 14 dollars cheaper, on average.",
+  "Taking the log of price removed the cluster of large negative residuals around 1 mile."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+207 Vienna hotels; prices in dollars, distance in miles.
+
+```{r, echo = FALSE, results = "asis"}
+md_table(setting)
+```
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+R-squared compares fit only for the same y. The choice combines the distribution of the variables with the interpretation that serves the question. The log–level line still misses the steeper decline near the center.
+
+Meta-information
+================
+exname: 08.14.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

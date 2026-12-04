@@ -1,0 +1,38 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# beta1 in [0.5, 10] with one decimal; beta2 in [-0.5, 0.5] with two decimals, non-zero;
+# x0 an integer in [1, 20]; redraw if the key sits exactly half-way at two decimals
+repeat {
+  b1     <- pick(round(seq(0.5, 10, by = 0.1), 1))
+  b2     <- pick(setdiff(round(seq(-0.5, 0.5, by = 0.01), 2), 0))
+  x0     <- pick(1:20)
+  answer <- round(b1 + 2 * b2 * x0, 2)
+  if (!on_half(answer, 2)) break
+}
+
+b1_shown     <- fmt(b1, 1)
+b2_shown     <- fmt(b2, 2)
+answer_shown <- fmt(answer, 2)
+
+# beta2 in parentheses if negative (for the worked sum)
+b2_term <- if (b2 < 0) str_c("(", b2_shown, ")") else b2_shown
+```
+
+Question
+========
+A quadratic regression has coefficients `r b1_shown` on x and `r b2_shown` on $x^2$. Comparing two observations at $x = `r x0`$ and $x = `r x0 + 1`$, by how much is y expected to differ, using the slope at $x = `r x0`$? Round to two decimals.
+
+Solution
+========
+The slope of a quadratic is $\beta_1 + 2\beta_2 x$, so it changes with x. The traps are forgetting the 2, or reporting $\beta_1$ as the slope.
+
+Here: $`r b1_shown` + 2 \times `r b2_term` \times `r x0` = `r answer_shown`$.
+
+Meta-information
+================
+exname: 08.22.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "The unweighted regression compares countries; the weighted one compares people living in different countries.",
+  "The slopes are similar because the largest countries, such as India and China, are in the middle of the income distribution.",
+  "People in countries with 10% higher GDP per capita live about 0.6 years longer, on average."
+)
+
+distractors <- c(
+  "The weighted slope is correct and the unweighted one is wrong.",
+  "Weighting by population turns life expectancy into total life-years.",
+  "In the weighted regression, every country counts equally.",
+  "The similar slopes show that weights never matter.",
+  "In the weighted regression, countries with 10% higher GDP per capita have 5.8 years higher life expectancy."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Life expectancy regressed on ln GDP per capita across 182 countries:
+
+- unweighted: slope 5.3, R-squared 0.68;
+- weighted by population: slope 5.8, R-squared 0.66.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Weights change what is compared, not the variables. Large countries do not tilt the line much here, so the conclusions are robust to weighting.
+
+Meta-information
+================
+exname: 08.39.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

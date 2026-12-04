@@ -1,0 +1,69 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Variant (a): log difference d given, exact percent difference asked (one decimal);
+# variant (b): percent difference D given, exact log difference asked (three decimals);
+# redraw if the key sits exactly half-way at the asked decimals
+variant <- pick(c("a", "b"))
+
+repeat {
+  d <- pick(c(-1, -0.7, -0.5, -0.3, -0.1, 0.1, 0.3, 0.5, 0.7, 1))
+  D <- pick(c(-50, -30, -10, 10, 30, 50, 100))
+  if (variant == "a") {
+    decimals <- 1
+    answer   <- 100 * (exp(d) - 1)
+  } else {
+    decimals <- 3
+    answer   <- log(1 + D / 100)
+  }
+  if (!on_half(answer, decimals)) break
+}
+
+answer_shown <- fmt(answer, decimals)
+tolerance    <- if (variant == "a") "0.1" else "0.001"
+
+# Variant (b): a negative D is written as "smaller"
+D_text <- if (D > 0) str_c(D, "% larger") else str_c(abs(D), "% smaller")
+```
+
+Question
+========
+```{r, echo = FALSE, results = "asis"}
+if (variant == "a") {
+  cat(str_c(
+    "$\\ln x_2 - \\ln x_1 = ", as.character(d), "$. ",
+    "By exactly what percent is $x_2$ larger than $x_1$? ",
+    "A negative answer means smaller. Round to one decimal."
+  ))
+} else {
+  cat(str_c(
+    "$x_2$ is ", D_text, " than $x_1$. ",
+    "What is $\\ln x_2 - \\ln x_1$ exactly? Round to three decimals."
+  ))
+}
+```
+
+Solution
+========
+The exact relation is $x_2/x_1 = e^{d}$. For small differences $d$ is close to the relative difference; for large ones it is not, which is why the book speaks of "log points" there.
+
+```{r, echo = FALSE, results = "asis"}
+if (variant == "a") {
+  cat(str_c(
+    "Here: $100(e^{", as.character(d), "} - 1) = ", answer_shown, "$."
+  ))
+} else {
+  cat(str_c(
+    "Here: $x_2/x_1 = ", fmt(1 + D / 100, 2), "$, so ",
+    "$\\ln x_2 - \\ln x_1 = \\ln(", fmt(1 + D / 100, 2), ") = ", answer_shown, "$."
+  ))
+}
+```
+
+Meta-information
+================
+exname: 08.04.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: `r tolerance`

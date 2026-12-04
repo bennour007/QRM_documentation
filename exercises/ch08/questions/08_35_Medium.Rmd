@@ -1,0 +1,54 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+# Fixed setting, shown in every version
+setting <- tribble(
+  ~Hotels, ~N, ~`Std of average rating`, ~Slope, ~Intercept,
+  "fewer than 100 ratings", "77", "0.42", "0.35", "3.14",
+  "more than 200 ratings", "72", "0.26", "0.55", "2.39"
+)
+
+correct <- c(
+  "The flatter slope among hotels with few ratings is what classical measurement error in ratings would produce.",
+  "The larger spread of ratings among hotels with few ratings is consistent with more noise.",
+  "If customers rate cheaper hotels higher for the same quality, that error is not classical.",
+  "To study the effect of ratings, one could drop hotels with fewer than a minimum number of ratings, trying several thresholds."
+)
+
+distractors <- c(
+  "The steeper slope among hotels with many ratings shows that their ratings are noisier.",
+  "Averages from few customers have less noise, since fewer people can make mistakes.",
+  "Measurement error in ratings leaves the slope unchanged, since ratings are the x variable.",
+  "The higher intercept among hotels with few ratings shows that these hotels are more expensive.",
+  "Since average ratings are similar across the groups, there can be no measurement error."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Log hotel price is regressed on average customer rating, separately by the number of ratings behind the average.
+
+```{r, echo = FALSE, results = "asis"}
+md_table(setting)
+```
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Averages of few ratings are noisier (Chapter 5), so the noise-to-signal ratio is larger there: flatter slope, higher intercept. Ratings may also contain non-classical error, which is harder to assess.
+
+Meta-information
+================
+exname: 08.35.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
