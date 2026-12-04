@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "The choice should be guided by the goal of the analysis.",
+  "Start by examining the scatterplot or a non-parametric regression such as lowess.",
+  "Simpler models are easier to interpret and tend to be more robust.",
+  "Robustness checks compare results across several reasonable specifications.",
+  "Statistics can help, but they never substitute for thinking about the question."
+)
+
+distractors <- c(
+  "Always choose the specification with the highest R-squared.",
+  "Always choose the most flexible specification.",
+  "A robustness check means re-running the same regression on the same data.",
+  "Once a nonlinear specification is chosen, linear approximations are never useful.",
+  "R-squared can be compared across regressions with different dependent variables."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about choosing a functional form are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+There is rarely a single best choice. Decide whether the shape matters for the goal, look at the data, try a few sensible specifications, and check whether the main conclusion changes.
+
+Meta-information
+================
+exname: 08.26.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

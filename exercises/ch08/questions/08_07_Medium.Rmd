@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "If the zeros come from rounding, replace them with a plausible small value, as the book does for a hotel with a rounded distance of 0 (replaced by 0.05).",
+  "If x is zero for a non-negligible minority, add a binary variable for $x = 0$, set $\\ln x$ to zero for those observations, and include both in the regression.",
+  "If only a tiny share of observations has zeros, we may simply drop them.",
+  "If most observations are zero, whether the value is positive may be the key information, so a binary variable may be better."
+)
+
+distractors <- c(
+  "The same fixes work for the y variable as for the x variable.",
+  "Negative values can be logged after taking their absolute value.",
+  "Setting $\\ln x$ to zero for zero values, without a binary indicator, is good practice.",
+  "$\\ln(x + 1)$ is a good solution in principle for any variable.",
+  "Observations with zeros should always be dropped, whatever their share."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+A variable we would like to take the log of has some zero or negative values. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The right fix depends on why values are non-positive, how common they are, and whether the variable is y or x. There is no one-size-fits-all tool.
+
+Meta-information
+================
+exname: 08.07.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

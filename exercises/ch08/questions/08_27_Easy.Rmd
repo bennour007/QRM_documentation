@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Influential observations are those whose inclusion or exclusion changes the regression line.",
+  "Not all extreme values are influential observations.",
+  'The book avoids the term "outliers", as it suggests the observations do not belong in the analysis.'
+)
+
+distractors <- c(
+  "All extreme values are influential observations.",
+  "Influential observations are always errors.",
+  "Influential observations do not affect the slope.",
+  "An extreme value is any value above the mean.",
+  "Influential observations should always be dropped."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about extreme values and influential observations is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Extreme values are very small or very large values, separated from the rest. Only those that tilt the regression line matter for regression analysis.
+
+Meta-information
+================
+exname: 08.27.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

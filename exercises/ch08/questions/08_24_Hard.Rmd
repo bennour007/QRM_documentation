@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "A quadratic on the same data would likely be concave: steeper at low x and flatter at high x.",
+  "The spline needs the analyst to choose the knot but lets the slopes differ freely; the quadratic needs no knot but forces the shape of a parabola."
+)
+
+distractors <- c(
+  "A quadratic on the same data would be convex (U-shaped).",
+  "The quadratic would show a kink at the same place as the spline's knot.",
+  "The spline's coefficients are hard to interpret, while the quadratic's are easy.",
+  "The quadratic gives a single slope that applies at every value of x.",
+  "Both specifications are non-parametric regressions."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+A piecewise linear spline shows a steeper positive slope in the lower 90% of the range of x and a flatter, still positive slope in the top 10%. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Splines have interpretable slopes but need knots. Polynomials let the data decide where the curve bends, but have a rigid shape and coefficients that are hard to interpret.
+
+Meta-information
+================
+exname: 08.24.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

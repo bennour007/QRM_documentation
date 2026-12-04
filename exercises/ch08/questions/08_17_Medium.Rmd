@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "A pattern whose slope differs between two ranges of x, such as steeper at low x and flatter at high x.",
+  "A non-monotonic pattern, such as a positive slope below the knot and a negative slope above it.",
+  "For example, life expectancy rising with ln GDP per capita up to 50 thousand dollars, and flat above it."
+)
+
+distractors <- c(
+  "Only patterns that are exactly linear.",
+  "A jump in average y at the knot, with the same slope on both sides.",
+  "Patterns in which the two line segments are not connected.",
+  "Only U-shaped patterns that are symmetric around the knot.",
+  "Any pattern, without the analyst choosing where the knot is."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+What kind of pattern can a regression with a piecewise linear spline with one knot capture?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A spline is a set of connected line segments with possibly different slopes. The analyst chooses the knot; the data decides the slopes.
+
+Meta-information
+================
+exname: 08.17.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

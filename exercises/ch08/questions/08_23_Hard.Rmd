@@ -1,0 +1,36 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# beta1 with one decimal, |beta1| in [0.5, 10]; beta2 with two decimals,
+# |beta2| in [0.01, 0.5], of the opposite sign; turning point in [1, 50];
+# redraw if the key sits exactly half-way at one decimal
+repeat {
+  sign_b1 <- pick(c(1, -1))
+  b1      <- sign_b1 * pick(round(seq(0.5, 10, by = 0.1), 1))
+  b2      <- -sign_b1 * pick(round(seq(0.01, 0.5, by = 0.01), 2))
+  answer  <- -b1 / (2 * b2)
+  if (answer >= 1 && answer <= 50 && !on_half(answer, 1)) break
+}
+
+b1_shown     <- fmt(b1, 1)
+b2_shown     <- fmt(b2, 2)
+answer_shown <- fmt(answer, 1)
+```
+
+Question
+========
+A quadratic regression of y on x has coefficients `r b1_shown` on x and `r b2_shown` on $x^2$. At what value of x does the slope become zero? Round to one decimal.
+
+Solution
+========
+Set the slope $\beta_1 + 2\beta_2 x$ to zero. Whether the turning point matters depends on whether it falls within the range of x in the data.
+
+Here: $x^* = -(`r b1_shown`) / (2 \times (`r b2_shown`)) = `r answer_shown`$.
+
+Meta-information
+================
+exname: 08.23.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.1

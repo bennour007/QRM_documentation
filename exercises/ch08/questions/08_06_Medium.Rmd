@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "Log differences do not depend on the unit of measurement, as long as the units are multiples of each other (dollars, euros, thousand dollars).",
+  "Taking logs keeps the ordering of the observations.",
+  "The average of the log values is not equal to the log of the average value.",
+  "Logs can be taken of positive values only.",
+  "Logs make most sense for ratio variables."
+)
+
+distractors <- c(
+  "A 10% difference is the same whether temperature is measured in Fahrenheit or in Celsius.",
+  "Taking logs changes the ordering of the observations.",
+  "The average of $\\ln x$ equals $\\ln \\bar{x}$.",
+  "Taking logs makes right-skewed distributions even more skewed.",
+  "Logs can be taken of zero values."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about taking the natural log of a variable are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The log is monotonic, so quantiles are preserved but averages are not: $\overline{\ln x} \neq \ln \bar{x}$. Units that differ by an additive constant (Celsius, Fahrenheit) do not give the same relative differences.
+
+Meta-information
+================
+exname: 08.06.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

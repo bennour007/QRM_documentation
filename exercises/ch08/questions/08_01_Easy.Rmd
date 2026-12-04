@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "When the goal is prediction or the analysis of residuals.",
+  "When we want to learn how the association differs across values of x, beyond its average.",
+  "When we care only about the average association, but the linear regression approximates it badly, for example because of strong skewness or extreme values."
+)
+
+distractors <- c(
+  "Whenever the scatterplot is not perfectly linear, even if we care only about the average association and the line approximates it well.",
+  "Never: a linear regression always captures what matters.",
+  "Only when the data has fewer than 30 observations.",
+  "Only when the explanatory variable is binary.",
+  "Mainly when the goal is causal analysis."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+When should a regression capture the nonlinear shape of the association between y and x?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+How closely to approximate a nonlinear pattern is a choice guided by the goal. Nonlinear shapes matter for prediction, residuals and how associations vary. They can be ignored if we want the average association and the line approximates it well.
+
+Meta-information
+================
+exname: 08.01.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

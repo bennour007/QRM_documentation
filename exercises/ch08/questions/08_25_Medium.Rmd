@@ -1,0 +1,47 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "Above 50 thousand dollars, the spline suggests practically no association: a 10% difference in GDP per capita goes with 0.03 years.",
+  "The R-squared barely improves, since the spline fits better for only a few countries.",
+  "The quadratic is concave, but its turning point is far beyond the observed GDP levels, so the pattern is positive throughout the data.",
+  "The lists of countries with unusually long or short lives are similar across specifications."
+)
+
+distractors <- c(
+  "The spline must fit worse than the single line, since it has a negative segment.",
+  "The quadratic shows that life expectancy falls with income for most countries.",
+  "The spline slope of $-0.3$ means life expectancy is 0.3 years lower per additional thousand dollars.",
+  "Since the R-squared improves only a little, the spline is wrong.",
+  "The R-squared values cannot be compared, because the dependent variables differ."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Life expectancy on ln GDP per capita, 182 countries.
+
+- Linear: R-squared 0.68.
+- Spline with a knot at 50 thousand dollars: slopes 5.5 and $-0.3$; R-squared 0.69.
+- Quadratic: coefficients 6.3 and $-0.22$; R-squared 0.69.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A spline nests the single line, so its fit cannot be worse. Here both nonlinear versions change little, so the residual-based conclusions are robust. The slope of $-0.3$ is per unit of ln GDP, not per thousand dollars.
+
+Meta-information
+================
+exname: 08.25.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

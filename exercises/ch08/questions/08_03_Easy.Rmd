@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "When comparisons make more sense in relative terms, as for prices, incomes, sales or size.",
+  "When the variable is skewed with a long right tail: its log is closer to normal, which helps linear regression approximate the average slope.",
+  "When the variable is likely affected in multiplicative rather than additive ways."
+)
+
+distractors <- c(
+  "When the variable has many zero or negative values.",
+  "When the variable is likely affected in additive ways.",
+  "Only in time series data, where there is a natural base for comparison.",
+  "To make a symmetric distribution skewed.",
+  "To make the regression nonlinear in its coefficients."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+When and why may it make sense to take the natural log of a variable in a regression?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+There are two reasons, usually aligned. The substantive one: relative differences are unit-free, more stable and closer to how decision makers think. The statistical one: logs of right-skewed variables are closer to normal.
+
+Meta-information
+================
+exname: 08.03.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

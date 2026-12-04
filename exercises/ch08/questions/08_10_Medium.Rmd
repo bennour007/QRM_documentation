@@ -1,0 +1,61 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# Contexts as in the spec; the x unit is in the singular, for "one [x unit] higher"
+contexts <- tribble(
+  ~units, ~y, ~y_unit, ~x, ~x_unit,
+  "hotels", "price", "dollars", "distance to the center", "mile",
+  "countries", "life expectancy", "years", "GDP per capita", "thousand dollars",
+  "stores", "sales", "thousand dollars", "advertising", "thousand dollars",
+  "employees", "hourly wage", "dollars", "firm size", "employee",
+  "apartments", "price", "dollars", "size", "square meter"
+)
+
+# Slope in [-30, 30], integer, not 0 or +-1 (avoids "1 dollars");
+# redraw until the four options are distinct as displayed
+repeat {
+  ctx  <- contexts |> slice_sample(n = 1)
+  beta <- pick(c(-30:-2, 2:30))
+  beta_shown <- fmt(beta, 0)
+
+  # Fill in the four forms from the shown slope
+  b         <- abs(as.numeric(beta_shown))
+  direction <- if (beta > 0) "higher" else "lower"
+  y_cap     <- str_c(str_to_upper(str_sub(ctx$y, 1, 1)), str_sub(ctx$y, 2))
+  per_pct   <- str_c(direction, ", on average, for ", ctx$units, " with 1% higher ", ctx$x, ".")
+  per_unit  <- str_c(direction, ", on average, for ", ctx$units, " with one ", ctx$x_unit, " higher ", ctx$x, ".")
+
+  pct_pct   <- str_c(y_cap, " is ", fmt(b, 0), "% ", per_pct)
+  pct_unit  <- str_c(y_cap, " is ", fmt(100 * b, 0), "% ", per_unit)
+  unit_pct  <- str_c(y_cap, " is ", fmt(b / 100, 2), " ", ctx$y_unit, " ", per_pct)
+  unit_unit <- str_c(y_cap, " is ", fmt(b, 0), " ", ctx$y_unit, " ", per_unit)
+  options   <- c(pct_pct, pct_unit, unit_pct, unit_unit)
+
+  if (n_distinct(options) == 4) break
+}
+
+answer <- unit_pct
+q <- list(options = options, solution = mark_correct(options, answer))
+```
+
+Question
+========
+In a regression of `r ctx$y` on $\ln$ `r ctx$x`, using data on `r ctx$units`, the slope is `r beta_shown`. Which interpretation is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A 1% higher x is a 0.01 higher $\ln x$, so y is $\beta/100$ units higher. Comparisons of 10% differences ($\beta/10$) are often easier to communicate.
+
+Here: in the level-log regression, a slope of `r beta_shown` means: `r answer`
+
+Meta-information
+================
+exname: 08.10.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

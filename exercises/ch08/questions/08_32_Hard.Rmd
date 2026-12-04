@@ -1,0 +1,51 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+same     <- "The same"
+closer   <- "Closer to zero"
+further  <- "Further from zero"
+opposite <- "Of the opposite sign"
+options  <- c(same, closer, further, opposite)
+
+# Each spec scenario split into the regression and the variable with the error
+scenarios <- tribble(
+  ~regression, ~noisy, ~answer,
+  "Commuting time regressed on education", "Commuting time is", same,
+  "Log earnings regressed on commuting time", "Commuting time is", closer,
+  "Credit card debt regressed on log household income", "Income is", closer,
+  "County party support regressed on the unemployment rate", "Party support is", same,
+  "County party support regressed on the unemployment rate", "The unemployment rate is", closer,
+  "Log hotel price regressed on average rating", "Average rating is", closer,
+  "Average rating regressed on hotel price", "Average rating is", same,
+  "Sales regressed on advertising", "Sales are", same,
+  "Sales regressed on advertising", "Advertising is", closer,
+  "Wages regressed on a test score as a proxy for skills", "The test score is", closer,
+  "Test scores regressed on hours studied", "Test scores are", same,
+  "Life expectancy regressed on ln GDP per capita", "GDP is", closer
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r row$regression`. `r row$noisy` measured with classical error. Compared with an error-free measure, the slope is expected to be...
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Noise in y is not related to x, so it averages out: worse fit, same expected slope. Noise in x inflates $Var[x]$ in the denominator of the slope: attenuation bias, with the same sign but a smaller magnitude.
+
+Meta-information
+================
+exname: 08.32.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

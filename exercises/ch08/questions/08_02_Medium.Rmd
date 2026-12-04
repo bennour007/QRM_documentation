@@ -1,0 +1,50 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+yes     <- "Yes"
+no      <- "No"
+options <- c(yes, no)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Predicting the price of hotels not in the data from their distance.", yes,
+  "Finding hotels that are underpriced for their distance, using residuals.", yes,
+  "Identifying countries with unusually long lives for their income.", yes,
+  "Learning whether the price-distance association is stronger close to the center than further away.", yes,
+  "Learning the average association, when y is very skewed and the line is pulled by a few extreme values.", yes,
+  "Learning how the wage-age pattern differs between young and old workers.", yes,
+  "Forecasting next month's sales from advertising spending.", yes,
+  "Learning the average association, when the line approximates it well.", no,
+  "Summarizing in one number how sales differ with advertising, when the line captures the average pattern well.", no,
+  "Reporting the sign of the average association, when the line approximates it well.", no,
+  "Describing the average association between hours studied and test scores, when the lowess curve is close to a line.", no,
+  "Reporting the average price difference per mile, when the scatterplot is roughly linear.", no
+)
+
+# The goal opens the stem as a full sentence, so it keeps its capital and full stop
+row <- scenarios |> slice_sample(n = 1)
+goal <- row$text
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r goal` Does it matter to capture the nonlinear shape of the pattern?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Prediction, residuals and differences across values of x need the shape. An average association that the line approximates well does not.
+
+Meta-information
+================
+exname: 08.02.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

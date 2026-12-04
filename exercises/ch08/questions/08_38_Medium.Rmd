@@ -1,0 +1,53 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+yes     <- "Yes: the question is about the individuals in the units"
+no      <- "No: the question is about the units themselves"
+options <- c(yes, no)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "How vaccination rates relate to the chance that people get a disease, using country data.", yes,
+  "How long people live in relation to the average income where they live, using country data.", yes,
+  "How employees' turnover relates to their paid holidays, using firm averages.", yes,
+  "How students' test scores relate to class size, using school averages.", yes,
+  "How voters' turnout relates to local unemployment, using county data.", yes,
+  "How tax policy affects income inequality across countries.", no,
+  "Whether countries more open to trade grow faster.", no,
+  "How firms' management practices relate to firm productivity, comparing firms.", no,
+  "Whether regions with more subsidies attract more new firms, comparing regions.", no,
+  "Whether city governments with larger budgets build more parks, comparing cities.", no
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# Turn the scenario into a phrase for the stem: drop the final period and
+# lower-case the first letter (unless the first word is an acronym)
+question_text <- row$text |> str_remove("\\.$")
+if (!str_detect(question_text, "^[A-Z]{2,}\\b")) {
+  str_sub(question_text, 1, 1) <- str_to_lower(str_sub(question_text, 1, 1))
+}
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+Using aggregate data, the question is: `r question_text`. Should the regression be weighted by the size of the units?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Use size weights when the outcome makes sense for individuals and we want comparisons of people; do not use them when each unit (country, firm, region) is the object of interest. When unsure, compare both.
+
+Meta-information
+================
+exname: 08.38.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

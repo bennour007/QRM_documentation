@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "For differences of about 30% or less, the log difference is close to the relative difference.",
+  "For large positive differences, the log difference is smaller than the relative difference: a log difference of 1 corresponds to about +170%.",
+  "For large negative differences, the log difference is larger in absolute value: a log difference of $-1$ corresponds to about $-63$%.",
+  "A log difference of 0.1 is 10 log points, which corresponds to about a 10% difference."
+)
+
+distractors <- c(
+  "The approximation is exact for differences of any size.",
+  "A log difference of 1 corresponds to a 100% difference.",
+  "The approximation works well only for differences above 50%.",
+  "For large negative differences, the log difference is smaller in absolute value than the relative difference.",
+  "Log points and percent are the same for differences of any size."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about log differences as approximations of percent differences is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$\ln(1 + d) \approx d$ only for small $d$. With large differences, compute the exact percent difference, or speak of log points.
+
+Meta-information
+================
+exname: 08.05.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

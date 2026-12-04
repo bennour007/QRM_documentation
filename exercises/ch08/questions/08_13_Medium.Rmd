@@ -1,0 +1,76 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Wrap a negative number in parentheses, for products in the solution
+paren <- function(s) if (str_starts(s, "-")) str_c("(", s, ")") else s
+
+# Three variants: (a) log-level, Delta units; (b) level-log, 10%; (c) log-log, 10%.
+# Slopes are non-zero: (a) [-0.15, 0.15], three decimals, Delta in {1, 2},
+# |100 beta Delta| <= 30; (b) [-30, 30], one decimal; (c) [-0.8, 0.8], three decimals.
+# The key is computed from the shown slope; redraw if it sits half-way at two decimals
+variant <- pick(c("a", "b", "c"))
+
+repeat {
+  delta <- pick(c(1, 2))
+  if (variant == "a") {
+    beta_shown <- fmt(pick(c(-150:-1, 1:150)) / 1000, 3)
+    beta       <- as.numeric(beta_shown)
+    answer     <- 100 * beta * delta
+  } else if (variant == "b") {
+    beta_shown <- fmt(pick(c(-300:-1, 1:300)) / 10, 1)
+    beta       <- as.numeric(beta_shown)
+    answer     <- beta / 10
+  } else {
+    beta_shown <- fmt(pick(c(-800:-1, 1:800)) / 1000, 3)
+    beta       <- as.numeric(beta_shown)
+    answer     <- 10 * beta
+  }
+  if (abs(answer) <= 30 && !on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+unit_word    <- if (delta == 1) "unit" else "units"
+
+stem <- switch(
+  variant,
+  "a" = str_c(
+    "Log-level slope $\\beta = ", beta_shown, "$. By how many percent is y higher, ",
+    "on average, for observations with ", delta, " ", unit_word, " higher x?"
+  ),
+  "b" = str_c(
+    "Level-log slope $\\beta = ", beta_shown, "$. By how many units is y higher, ",
+    "on average, for observations with 10% higher x?"
+  ),
+  "c" = str_c(
+    "Log-log slope $\\beta = ", beta_shown, "$. By how many percent is y higher, ",
+    "on average, for observations with 10% higher x?"
+  )
+)
+
+here <- switch(
+  variant,
+  "a" = str_c("Here: $100 \\times ", paren(beta_shown), " \\times ", delta, " = ", answer_shown, "$ percent."),
+  "b" = str_c("Here: $", paren(beta_shown), " / 10 = ", answer_shown, "$ units of y."),
+  "c" = str_c("Here: $10 \\times ", paren(beta_shown), " = ", answer_shown, "$ percent.")
+)
+```
+
+Question
+========
+Using the usual log approximation, round to two decimals. A negative answer means lower.
+
+`r stem`
+
+Solution
+========
+Translate the difference in x into log units (10% is about 0.1), multiply by the slope, and express the result in the units of y (percent if y is in logs).
+
+`r here`
+
+Meta-information
+================
+exname: 08.13.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

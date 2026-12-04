@@ -1,0 +1,46 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "With ln GDP per capita the pattern is close to linear and the fit is better; comparing 0.44 and 0.68 is fair because y is the same.",
+  "Countries with 10% higher GDP per capita have about half a year higher life expectancy, on average.",
+  "The regression on ln total GDP is misleading: it mixes the association with average income and the association with country size.",
+  "Countries far below the regression line have shorter lives than expected for their income."
+)
+
+distractors <- c(
+  "Countries with 1% higher GDP per capita have 5.3 years higher life expectancy, on average.",
+  "The R-squared values of the level and the log GDP per capita regressions cannot be compared.",
+  "The regression on ln total GDP fits the scatterplot reasonably, so it answers the question as well.",
+  "Logs cannot be used here, because some countries have ln GDP per capita below zero.",
+  "With ln GDP per capita on the right-hand side, the slope shows life expectancy in percent."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+- 182 countries in 2017; GDP per capita has a mean of 19 and a median of 12 thousand dollars.
+- Life expectancy regressed on GDP per capita: R-squared 0.44.
+- On ln GDP per capita: slope 5.3, R-squared 0.68.
+- On ln total GDP: R-squared 0.14.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+GDP was transformed twice: per capita to remove size, and logs to deal with skewness. Since the regression is level–log, a 10% difference in GDP per capita goes with $5.3/10 = 0.53$ years.
+
+Meta-information
+================
+exname: 08.16.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

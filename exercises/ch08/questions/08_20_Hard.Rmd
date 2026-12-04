@@ -1,0 +1,81 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Slope as shown, in parentheses if negative (for the worked sum)
+term <- function(b) if (b < 0) str_c("(", fmt(b, 1), ")") else fmt(b, 1)
+
+# One-decimal slopes in [-2, 2]
+slopes <- round(seq(-2, 2, by = 0.1), 1)
+
+# Integer knots 0 < k1 < k2, integer intercept in [0, 50];
+# neighbouring slopes differ; x0 is an integer, in the second or third segment
+# with probability 0.4 each; redraw if the key sits exactly half-way at two decimals
+repeat {
+  k1      <- pick(5:30)
+  k2      <- pick((k1 + 5):(k1 + 30))
+  a1      <- pick(0:50)
+  b1      <- pick(slopes)
+  b2      <- pick(slopes)
+  b3      <- pick(slopes)
+  segment <- pick(c(1, 2, 2, 3, 3))
+  x0 <- if (segment == 1) {
+    pick(1:k1)
+  } else if (segment == 2) {
+    pick((k1 + 1):k2)
+  } else {
+    pick((k2 + 1):(k2 + 20))
+  }
+
+  # Follow the connected segments from x = 0
+  answer <- if (x0 <= k1) {
+    a1 + b1 * x0
+  } else if (x0 <= k2) {
+    a1 + b1 * k1 + b2 * (x0 - k1)
+  } else {
+    a1 + b1 * k1 + b2 * (k2 - k1) + b3 * (x0 - k2)
+  }
+  answer <- round(answer, 2)
+
+  if (b1 != b2 && b2 != b3 && !on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+
+# The worked sum for this version
+here <- if (x0 <= k1) {
+  str_c(
+    "$x_0 = ", x0, "$ is in the first segment, so the prediction is $",
+    a1, " + ", term(b1), " \\times ", x0, " = ", answer_shown, "$."
+  )
+} else if (x0 <= k2) {
+  str_c(
+    "$x_0 = ", x0, "$ is in the second segment, so the prediction is $",
+    a1, " + ", term(b1), " \\times ", k1, " + ", term(b2), " \\times (", x0, " - ", k1, ") = ",
+    answer_shown, "$."
+  )
+} else {
+  str_c(
+    "$x_0 = ", x0, "$ is in the third segment, so the prediction is $",
+    a1, " + ", term(b1), " \\times ", k1, " + ", term(b2), " \\times (", k2, " - ", k1, ") + ",
+    term(b3), " \\times (", x0, " - ", k2, ") = ", answer_shown, "$."
+  )
+}
+```
+
+Question
+========
+A piecewise linear spline regression has knots at `r k1` and `r k2`, intercept `r a1`, and segment slopes `r fmt(b1, 1)`, `r fmt(b2, 1)`, `r fmt(b3, 1)`. What is the predicted value of y at $x_0 = `r x0`$? Round to two decimals.
+
+Solution
+========
+Segments are connected, so each segment starts where the previous one ends. The trap is applying the last slope to the whole distance from zero.
+
+Here: `r here`
+
+Meta-information
+================
+exname: 08.20.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

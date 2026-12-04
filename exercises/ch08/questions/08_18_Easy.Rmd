@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "A piecewise linear spline consists of connected line segments, each for an interval of x.",
+  "With $m$ line segments, there are $m - 1$ knots.",
+  "The analyst chooses the number and place of the knots; the regression estimates the slopes.",
+  "A spline regression is estimated as a linear regression, since it is linear in its coefficients."
+)
+
+distractors <- c(
+  "A spline is the same as separate linear regressions for each range of x.",
+  "With $m$ line segments, there are $m$ knots.",
+  "The data determines where the knots are.",
+  "A spline regression cannot be estimated by OLS.",
+  "A spline forces the slope to be the same in each segment."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about piecewise linear splines is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Separate regressions give unconnected segments; a spline connects them at the knots. Choose knots where a non-parametric regression suggests the shape changes, with enough observations in each segment.
+
+Meta-information
+================
+exname: 08.18.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

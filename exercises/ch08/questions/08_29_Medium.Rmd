@@ -1,0 +1,52 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+drop    <- "Fine to drop"
+keep    <- "Should be kept"
+options <- c(drop, keep)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "A hotel price of 10,000 dollars that turns out to be a typing error.", drop,
+  "A survey respondent recorded as 250 years old.", drop,
+  "A firm recorded with a negative number of employees.", drop,
+  "Hotels more than 8 miles from the center, because the question is about central hotels.", drop,
+  "Hotels with fewer than 3 stars, because the question is about 3- and 4-star hotels.", drop,
+  "A genuine luxury hotel price of 380 dollars.", keep,
+  "Hotels with prices above 250 dollars, because they are far above the regression line.", keep,
+  "Countries with very low life expectancy, because they pull the line down.", keep,
+  "Luxembourg and Qatar in a regression on ln GDP per capita, because their GDP per capita is very high.", keep,
+  "The few markets with large price differences in an analysis of prices and sales.", keep,
+  "China and the USA, because their total GDP is extreme, before computing GDP per capita.", keep,
+  "The countries with the largest residuals, to improve the fit.", keep
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The situation opens the stem: drop the final period (the stem adds it back);
+# the first letter stays capitalized because it starts the sentence
+situation <- row$text |> str_remove("\\.$")
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r situation`. Is it fine to drop these observations?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Errors go; genuine extreme values stay, especially if they carry informative variation. Restricting the range of x for the question is fine; dropping based on y or residuals is not.
+
+Meta-information
+================
+exname: 08.29.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

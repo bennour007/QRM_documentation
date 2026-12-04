@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "In a log-level or log-log regression, the intercept is average $\\ln y$ when x (or $\\ln x$) is zero, which is rarely meaningful.",
+  "In a level-log regression, the intercept is average y for observations with $x = 1$, since $\\ln 1 = 0$.",
+  "In the hotel level-log regression, an intercept of 112 means that hotels 1 mile from the center cost 112 dollars on average."
+)
+
+distractors <- c(
+  "In a level-log regression, the intercept is average y when x is zero.",
+  "In a log-level regression, the intercept is the average percent value of y.",
+  "In a log-log regression, the intercept is an elasticity.",
+  "In the hotel level-log regression, 112 dollars is the average price of hotels right in the center.",
+  "The intercept of any regression with logs is average y in the data."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about intercepts in regressions with log variables is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The intercept is the value of the left-hand-side variable where the right-hand-side variable is zero. With $\ln x$, that happens at $x = 1$; with $\ln y$ on the left, the intercept is in log units.
+
+Meta-information
+================
+exname: 08.12.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

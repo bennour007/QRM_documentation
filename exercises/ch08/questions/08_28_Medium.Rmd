@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "This is not good practice: drop extreme values if they are errors; otherwise they belong to the distribution.",
+  "A better approach is to think about why they are extreme and what the question is, and to check whether results change when they are dropped.",
+  "Taking logs or ratios often makes extreme values no longer extreme, so they should not be dropped before transforming."
+)
+
+distractors <- c(
+  "It is good practice: extreme values always distort results.",
+  "It is good practice, as long as observations are dropped based on the value of y.",
+  "It makes no difference, so it is harmless.",
+  "It is bad practice only because it reduces the sample size.",
+  "It is good practice, because it increases the R-squared."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Observations with extreme values are often called outliers and discarded before the analysis. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Drop if error; keep if genuine. Restricting by x can be fine (the analysis then says nothing about such x values), but dropping by y "explains" variation in y without analysis. Be transparent and run robustness checks.
+
+Meta-information
+================
+exname: 08.28.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

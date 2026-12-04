@@ -1,0 +1,54 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+classical     <- "Classical"
+not_classical <- "Not classical"
+options       <- c(classical, not_classical)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "People give rough answers on commuting time; those with long commutes are no more likely to over- or understate than those with short ones.", classical,
+  "Random typing mistakes when entering survey answers.", classical,
+  "County unemployment rates estimated from small random survey samples.", classical,
+  "Hotel average ratings computed from few, randomly arriving customers.", classical,
+  "Party support estimated from small random polls in each county.", classical,
+  "A scale that randomly adds or subtracts a few grams.", classical,
+  "A sensor with random noise around the true temperature.", classical,
+  "Heavy drinkers understate how much and how often they drink.", not_classical,
+  "Survey incomes that vary less than incomes in tax records.", not_classical,
+  "Customers give higher ratings to cheaper hotels of the same quality.", not_classical,
+  "Firms underreport sales to reduce taxes, more so the larger they are.", not_classical,
+  "People round their weight down, more so the heavier they are.", not_classical,
+  "Students overstate their study hours, more so the less they study.", not_classical,
+  "Respondents leave out some sources of income when reporting income.", not_classical
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The situation opens the stem: drop the final period (the stem adds it back);
+# the first letter stays capitalized because it starts the sentence
+situation <- row$text |> str_remove("\\.$")
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r situation`. Is this classical measurement error?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Classical error averages zero and is unrelated to the true value and other variables. Systematic under- or over-reporting, or error related to the true value, is not classical.
+
+Meta-information
+================
+exname: 08.31.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

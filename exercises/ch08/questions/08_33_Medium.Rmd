@@ -1,0 +1,72 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Variant (a): Var[x*] = V and Var[e] = W, integers with W/V in [0.1, 1];
+# variant (b): noise-to-signal ratio r in {0.1, 0.25, 0.5, 1}
+variant <- pick(c("a", "b"))
+
+# beta* in [-2, 2], non-zero, on a grid of 0.05
+beta_grid <- round(seq(-2, 2, by = 0.05), 2)
+beta_grid <- beta_grid[beta_grid != 0]
+
+# Redraw if W/V is out of range (variant a) or if the expected slope
+# sits exactly half-way at two decimals
+repeat {
+  beta_star <- pick(beta_grid)
+  var_true  <- pick(5:50)
+  var_error <- pick(1:50)
+  ratio     <- pick(c(0.1, 0.25, 0.5, 1))
+
+  if (variant == "a") {
+    answer   <- beta_star * var_true / (var_true + var_error)
+    range_ok <- between(var_error / var_true, 0.1, 1)
+  } else {
+    answer   <- beta_star / (1 + ratio)
+    range_ok <- TRUE
+  }
+
+  if (range_ok && !on_half(answer, 2)) break
+}
+
+beta_shown   <- fmt(beta_star, 2)
+ratio_shown  <- as.character(ratio)
+answer_shown <- fmt(answer, 2)
+
+if (variant == "a") {
+  stem_text <- str_glue(
+    "The slope with an error-free x would be $\\beta^* = {beta_shown}$; ",
+    "$Var[x^*] = {var_true}$ and $Var[e] = {var_error}$. ",
+    "What slope do we expect with the error-ridden x?"
+  )
+  here_text <- str_glue(
+    "$\\beta = {beta_shown} \\times {var_true} / ({var_true} + {var_error}) = {answer_shown}$."
+  )
+} else {
+  stem_text <- str_glue(
+    "The slope with an error-free x would be $\\beta^* = {beta_shown}$, ",
+    "and the noise-to-signal ratio is $r = {ratio_shown}$. ",
+    "What slope do we expect?"
+  )
+  here_text <- str_glue(
+    "$\\beta = {beta_shown} / (1 + {ratio_shown}) = {answer_shown}$."
+  )
+}
+```
+
+Question
+========
+x is measured with classical error. `r stem_text` Round to two decimals.
+
+Solution
+========
+$\beta = \beta^* \, Var[x^*]/(Var[x^*] + Var[e])$: the factor is between 0 and 1, so the slope keeps its sign but shrinks. The larger the noise-to-signal ratio, the stronger the attenuation.
+
+Here: `r here_text`
+
+Meta-information
+================
+exname: 08.33.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01
