@@ -1,0 +1,56 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+# Setting shown in every version
+setting <- tribble(
+  ~` `,         ~`(1)`,     ~`(2)`,     ~`(3)`,
+  "female",     "$-0.195$", "$-0.182$", "$-0.182$",
+  "ed_Profess", "",         "0.134",    "$-0.002$",
+  "ed_PhD",     "",         "0.136",    "",
+  "ed_MA",      "",         "",         "$-0.136$"
+)
+
+correct <- c(
+  "Comparing employees of the same gender, those with a PhD earn about 13.6% more than those with an MA, on average.",
+  "Professional degree holders and PhDs earn about the same, on average, as column (3) shows.",
+  "Columns (2) and (3) are the same regression with different reference categories, so the female coefficient is the same.",
+  "The female coefficient shrinks a little, partly because women are more likely to hold MA degrees, which pay less."
+)
+
+distractors <- c(
+  "In column (3), the reference category is the MA degree.",
+  "Changing the reference category changed the gender gap.",
+  "MA holders earn 13.6% more than PhDs, on average.",
+  "Professional degree holders earn 13.4% more than PhDs, on average.",
+  "Education fully explains the gender gap."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+ln wage, employees with a graduate degree, USA 2014.
+
+```{r, echo = FALSE, results = "asis"}
+md_table(setting)
+```
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Column (2) compares with MAs, column (3) with PhDs; the information is the same. Education explains only a small part of the gap here, partly because the measure is coarse.
+
+Meta-information
+================
+exname: 10.19.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

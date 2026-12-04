@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "The richer regression may compare more similar observations, getting closer to the effect, but its estimate is much less precise.",
+  "The two estimates are close relative to their SEs, so the conclusion is robust; we can present one and report the other as a robustness check."
+)
+
+distractors <- c(
+  "The richer regression must be better, since it includes more variables.",
+  "The simpler regression must be better, since its SE is smaller.",
+  "The difference of 0.05 shows that the interactions reduce the effect of x.",
+  "The doubled SE shows that the richer regression is biased.",
+  "Adding interactions makes the comparison ceteris paribus."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+To estimate the effect of x on y, we condition on 10 z variables: the coefficient on x is 0.40 (SE 0.05). Adding many of their interactions: 0.35 (SE 0.10).
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+More controls can reduce omitted variable bias, but many correlated controls inflate SEs. When the main coefficient barely changes, the choice matters little; report it.
+
+Meta-information
+================
+exname: 10.29.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

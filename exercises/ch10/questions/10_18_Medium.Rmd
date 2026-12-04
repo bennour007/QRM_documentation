@@ -1,0 +1,69 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Wrap a negative number in parentheses, for the worked line in the solution
+paren <- function(x) if (str_starts(x, "-")) str_c("(", x, ")") else x
+
+# Contexts: the qualitative variable and its categories A (reference), B and C
+contexts <- tribble(
+  ~variable,         ~A,            ~B,                ~C,
+  "graduate degree", "MA",          "professional",    "PhD",
+  "region",          "category A",  "category B",      "category C",
+  "firm size group", "category A",  "category B",      "category C"
+)
+
+ctx  <- contexts |> slice_sample(n = 1)
+part <- pick(c("a", "b", "c"))
+
+# b_B and b_C in [-0.3, 0.3] with three decimals, drawn in thousandths;
+# b_B and b_C differ and b_C is not zero, so no answer is zero;
+# redraw if the answer sits exactly half-way at three decimals
+repeat {
+  bB_k <- pick(-300:300)
+  bC_k <- pick(-300:300)
+  answer <- case_when(
+    part == "a" ~ (bC_k - bB_k) / 1000,
+    part == "b" ~ -bC_k / 1000,
+    part == "c" ~ (bB_k - bC_k) / 1000
+  )
+  if (bB_k != bC_k && bC_k != 0 && !on_half(answer, 3)) break
+}
+
+bB_shown     <- fmt(bB_k / 1000, 3)
+bC_shown     <- fmt(bC_k / 1000, 3)
+answer_shown <- fmt(answer, 3)
+
+# Category names without the "category" prefix, for the coefficient subscripts
+sub_B <- str_remove(ctx$B, "^category ")
+sub_C <- str_remove(ctx$C, "^category ")
+
+ask <- case_when(
+  part == "a" ~ str_c("What is the difference in average y between ", ctx$C, " and ", ctx$B, "?"),
+  part == "b" ~ str_c("If ", ctx$C, " were the reference category, what would the coefficient on ", ctx$A, " be?"),
+  part == "c" ~ str_c("If ", ctx$C, " were the reference category, what would the coefficient on ", ctx$B, " be?")
+)
+
+worked <- case_when(
+  part == "a" ~ str_c("the difference is $b_{", sub_C, "} - b_{", sub_B, "}$ = ", bC_shown, " - ", paren(bB_shown), " = ", answer_shown),
+  part == "b" ~ str_c("the coefficient on ", ctx$A, " is $-b_{", sub_C, "}$ = -", paren(bC_shown), " = ", answer_shown),
+  part == "c" ~ str_c("the coefficient on ", ctx$B, " is $b_{", sub_B, "} - b_{", sub_C, "}$ = ", bB_shown, " - ", paren(bC_shown), " = ", answer_shown)
+)
+```
+
+Question
+========
+A regression includes dummies for `r ctx$B` and `r ctx$C` of a qualitative variable, `r ctx$variable` (`r ctx$A` is the reference), with coefficients $b_{`r sub_B`} = `r bB_shown`$ and $b_{`r sub_C`} = `r bC_shown`$. `r ask` Round to three decimals.
+
+Solution
+========
+All coefficients compare with the same reference, which drops out of their difference.
+
+Here: `r worked`.
+
+Meta-information
+================
+exname: 10.18.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.001

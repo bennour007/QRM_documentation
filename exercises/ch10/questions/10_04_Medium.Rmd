@@ -1,0 +1,59 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# Both coefficients in hundredths, within the spec's ranges
+b_d <- pick(10:50) / 100
+b_p <- pick(-10:-2) / 100
+
+variable <- pick(c("distance", "passengers"))
+b <- if (variable == "distance") b_d else b_p
+
+# The other variable, and the unit in thousands and in ones
+other <- if (variable == "distance") "number of daily passengers" else "distance"
+units <- if (variable == "distance") "miles" else "daily passengers"
+unit  <- if (variable == "distance") "mile" else "daily passenger"
+
+more_less    <- if (b > 0) "more" else "less"
+higher_lower <- if (b > 0) "higher" else "lower"
+pct          <- fmt(abs(100 * b), 0)
+dollars      <- fmt(abs(b), 2)
+
+# The four forms, each computed from the shown coefficient
+correct_form <- str_glue(
+  "Comparing routes with the same {other}, those with 1000 more {units} are about {pct}% {more_less} expensive, on average."
+)
+wrong_scale <- str_glue(
+  "Comparing routes with the same {other}, those with one more {unit} are about {pct}% {more_less} expensive, on average."
+)
+wrong_unit <- str_glue(
+  "Comparing routes with the same {other}, those with 1000 more {units} are {dollars} dollars {more_less} expensive, on average."
+)
+causal <- str_glue(
+  "Adding 1000 {units} to a route would make its price {pct}% {higher_lower}."
+)
+
+options <- as.character(c(correct_form, wrong_scale, wrong_unit, causal))
+q <- list(options = options, solution = mark_correct(options, as.character(correct_form)))
+```
+
+Question
+========
+For the most popular US airline routes in 2018: $(\ln price)^E = 4.4 + `r fmt(b_d, 2)` \, distance - `r fmt(abs(b_p), 2)` \, passengers$, where distance is in thousand miles and passengers is thousand passengers per day. Interpret the coefficient on `r variable`.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Read the units of each variable before interpreting: here one unit is a thousand miles, or a thousand passengers per day.
+
+Here: the coefficient on `r variable` is `r fmt(b, 2)`, so comparing routes with the same `r other`, those with 1000 more `r units` are about `r pct`% `r more_less` expensive, on average.
+
+Meta-information
+================
+exname: 10.04.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

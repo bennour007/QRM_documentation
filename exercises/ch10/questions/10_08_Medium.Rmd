@@ -1,0 +1,55 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# Coefficients in hundredths: b_s in [0.05, 0.25]; b_l in [0.01, 0.30],
+# at least 0.03 away from b_s
+repeat {
+  s <- pick(5:25)
+  l <- pick(1:30)
+  if (abs(s - l) >= 3) break
+}
+b_s <- s / 100
+b_l <- l / 100
+
+pct_s <- fmt(100 * b_s, 0)
+pct_l <- fmt(100 * b_l, 0)
+
+# The four forms, each computed from the shown coefficients
+correct_form <- str_glue(
+  "Dealer-advertised cars are about {pct_s}% more expensive on average; comparing cars of the same age, they are about {pct_l}% more expensive."
+)
+swapped <- str_glue(
+  "Dealer-advertised cars are about {pct_l}% more expensive on average; comparing cars of the same age, they are about {pct_s}% more expensive."
+)
+causal <- str_glue(
+  "Selling through a dealer raises a car's price by {pct_l}%, so the {pct_s}% is wrong."
+)
+wrong_unit <- str_glue(
+  "Dealer-advertised cars are {fmt(b_s, 2)} dollars more expensive on average; comparing cars of the same age, they are {fmt(b_l, 2)} dollars more expensive."
+)
+
+options <- as.character(c(correct_form, swapped, causal, wrong_unit))
+q <- list(options = options, solution = mark_correct(options, as.character(correct_form)))
+```
+
+Question
+========
+Using a cross-section of cars advertised online, log price is regressed on a dummy that is 1 if the ad is from a dealer. The coefficient is $`r fmt(b_s, 2)`$. After adding the age of the car, it is $`r fmt(b_l, 2)`$. Which interpretation is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Both numbers are correct comparisons; they answer different questions. The change reflects how dealer and owner cars differ in age.
+
+Here: without age, `r fmt(b_s, 2)` means dealer-advertised cars are about `r pct_s`% more expensive on average; with age, `r fmt(b_l, 2)` means they are about `r pct_l`% more expensive than cars of the same age.
+
+Meta-information
+================
+exname: 10.08.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

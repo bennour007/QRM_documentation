@@ -1,0 +1,49 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Predicted ln price in [4.00, 5.50] and gap |d| in [0.10, 0.60], both at two decimals;
+# the gap is negative in half of the versions. Drawn in hundredths (integers),
+# so y and the residual are exact at two decimals.
+yhat_k <- pick(400:550)
+d_k    <- pick(10:60) * pick(c(-1, 1))
+y_k    <- yhat_k + d_k
+
+yhat     <- yhat_k / 100
+y        <- y_k / 100
+residual <- (y_k - yhat_k) / 100
+
+# Fixed options, in the spec's order
+below   <- "Below the 45 degree line: cheaper than predicted, a candidate good deal."
+above   <- "Above the 45 degree line: more expensive than predicted."
+on_line <- "On the 45 degree line: priced as predicted."
+no_r2   <- "It cannot be told without the R-squared."
+options <- c(below, above, on_line, no_r2)
+
+answer <- if (residual < 0) below else above
+q <- list(options = options, solution = mark_correct(options, answer))
+
+side    <- if (residual < 0) "below" else "above"
+meaning <- if (residual < 0) "cheaper than predicted, a candidate good deal" else "more expensive than predicted"
+```
+
+Question
+========
+In the $\hat{y}$–y plot of a log hotel price regression, a hotel has predicted ln price $\hat{y}$ = `r fmt(yhat, 2)` and actual ln price $y$ = `r fmt(y, 2)`. Where is it, and what does it mean?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The vertical distance from the 45 degree line is the residual. Large negative residuals mark the good deals.
+
+Here: the residual is $y - \hat{y}$ = `r fmt(y, 2)` - `r fmt(yhat, 2)` = `r fmt(residual, 2)`, so the hotel is `r side` the 45 degree line: `r meaning`.
+
+Meta-information
+================
+exname: 10.33.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

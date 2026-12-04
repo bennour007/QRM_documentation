@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Coefficients in hundredths: b_s, b_l in [0.03, 0.25], different;
+# b_a in [-0.20, -0.05]; redraw if the answer sits exactly half-way at two decimals
+repeat {
+  s <- pick(3:25)
+  l <- pick(3:25)
+  a <- pick(-20:-5)
+  # (b_s - b_l) / b_a: the hundredths cancel
+  answer <- (s - l) / a
+  if (s != l && !on_half(answer, 2)) break
+}
+b_s <- s / 100
+b_l <- l / 100
+b_a <- a / 100
+
+answer_shown <- fmt(answer, 2)
+older_younger <- if (answer > 0) "older" else "younger"
+
+# The mechanism sentence follows the direction of this version
+mechanism <- if (answer > 0) {
+  "the dealer premium is larger once age is held fixed, because dealer cars are older, and older cars are cheaper."
+} else {
+  "dealer cars look more expensive partly because they are younger, and younger cars are more expensive."
+}
+```
+
+Question
+========
+Using a cross-section of cars advertised online, log price is regressed on a dummy that is 1 if the ad is from a dealer. The dealer coefficient is $`r fmt(b_s, 2)`$ without and $`r fmt(b_l, 2)`$ with car age in the regression, and the coefficient on age (years) is $`r fmt(b_a, 2)`$. By how many years are dealer-advertised cars older, on average, than cars advertised by owners? (A negative answer means younger.) Round to two decimals.
+
+Solution
+========
+From $b_s - b_l = \delta \, b_a$: `r mechanism` The sign of $\delta$ follows from the signs of the change and of $b_a$.
+
+Here: $\delta = (`r fmt(b_s, 2)` - `r fmt(b_l, 2)`)/(`r fmt(b_a, 2)`) = `r fmt(b_s - b_l, 2)`/(`r fmt(b_a, 2)`) = `r answer_shown`$: dealer-advertised cars are about `r fmt(abs(answer), 2)` years `r older_younger`, on average.
+
+Meta-information
+================
+exname: 10.09.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

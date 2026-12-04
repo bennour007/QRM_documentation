@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "$\\beta$ compares observations that differ in $x_1$, whatever their $x_2$; $\\beta_1$ compares observations that differ in $x_1$ but have the same $x_2$.",
+  "The difference is $\\beta - \\beta_1 = \\delta\\beta_2$, where $\\delta$ is the slope in the regression of $x_2$ on $x_1$.",
+  "It is called omitted variable bias because, if we want the slope with $x_2$ held fixed, the simple regression is off because it omits $x_2$."
+)
+
+distractors <- c(
+  "The two slopes are always equal.",
+  "The difference is due to sampling error only.",
+  "The difference equals $\\beta_2$, whatever the correlation between $x_1$ and $x_2$.",
+  "Omitted variable bias arises only when $x_2$ is uncorrelated with $x_1$.",
+  "Omitted variable bias means that the multiple regression is biased."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+What is the difference between $\beta$ in $y^E = \alpha + \beta x_1$ and $\beta_1$ in $y^E = \beta_0 + \beta_1 x_1 + \beta_2 x_2$?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The two slopes differ unless $x_1$ and $x_2$ are uncorrelated ($\delta = 0$) or $x_2$ is unrelated to y given $x_1$ ($\beta_2 = 0$).
+
+Meta-information
+================
+exname: 10.05.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

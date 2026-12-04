@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Adding right-hand-side variables never lowers the R-squared.",
+  "A regression with a dummy for each observation has an R-squared of one but is useless for prediction.",
+  "Overfitting means finding patterns in the data that are not true in the general pattern."
+)
+
+distractors <- c(
+  "A higher R-squared always means better predictions outside the data.",
+  "Adding variables can lower the R-squared.",
+  "An R-squared of one shows the best possible prediction model.",
+  "Overfitting means that the regression fits the data badly.",
+  "In multiple regression, the R-squared is the squared correlation of y with $x_1$."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about R-squared in multiple regression is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+R-squared, $Var[\hat{y}]/Var[y]$, is a useful description of fit, but an imperfect guide to choosing a prediction model.
+
+Meta-information
+================
+exname: 10.32.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

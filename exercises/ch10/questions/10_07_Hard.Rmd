@@ -1,0 +1,60 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+contexts <- c(
+  "Let y be sales, $x_1$ own price and $x_2$ competitor price",
+  "Let y be ln wage, $x_1$ a female dummy and $x_2$ age",
+  "Let y be hotel price, $x_1$ distance to the center and $x_2$ hotel quality"
+)
+
+# Fixed options, in the spec's order
+larger  <- "Larger (more positive or less negative)"
+smaller <- "Smaller (more negative or less positive)"
+same    <- "The same"
+cannot  <- "It cannot be told without the data"
+options <- c(larger, smaller, same, cannot)
+
+# Sign combinations (correlation of x_2 with x_1, slope on x_2) and the answer
+combos <- tribble(
+  ~correlation, ~slope, ~answer,
+  "positively", "positive", larger,
+  "negatively", "negative", larger,
+  "positively", "negative", smaller,
+  "negatively", "positive", smaller,
+  "not", "positive", same,
+  "positively", "zero", same
+)
+
+context <- pick(contexts)
+row     <- combos |> slice_sample(n = 1)
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+
+# Signs for the solution
+delta_sign <- switch(row$correlation, positively = "> 0", negatively = "< 0", not = "= 0")
+beta_sign  <- switch(row$slope, positive = "> 0", negative = "< 0", zero = "= 0")
+bias_sign  <- if (row$answer == larger) "> 0" else if (row$answer == smaller) "< 0" else "= 0"
+verdict    <- if (row$answer == larger) "larger" else if (row$answer == smaller) "smaller" else "the same"
+```
+
+Question
+========
+`r context`. In the multiple regression of y on $x_1$ and $x_2$, the slope on $x_2$ is `r row$slope`. $x_2$ is `r row$correlation` correlated with $x_1$. Compared with $\beta_1$ in the multiple regression, the slope of $x_1$ in the simple regression of y on $x_1$ is...
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$\beta - \beta_1 = \delta\beta_2$: the bias is positive when $\delta$ and $\beta_2$ have the same sign, negative when opposite, and zero if either is zero.
+
+Here: $\delta `r delta_sign`$ and $\beta_2 `r beta_sign`$, so $\delta\beta_2 `r bias_sign`$: the simple slope is `r verdict`.
+
+Meta-information
+================
+exname: 10.07.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

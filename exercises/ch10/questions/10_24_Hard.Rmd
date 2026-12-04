@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "No: $-0.036$ is the gender gap at age zero, which is meaningless; the gap at a given age is $-0.036 - 0.003 \\times age$.",
+  "No: the implied gap is about $-0.11$ at age 25 and about $-0.17$ at age 45."
+)
+
+distractors <- c(
+  "Yes: the female coefficient is the average gender gap.",
+  "Yes: once age is interacted with gender, gender does not matter.",
+  "Yes, at all ages, because the interaction coefficient is small.",
+  "No: the gap is $-0.036$ at every age.",
+  "No, because the female coefficient should always be ignored."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+$(\ln w)^E = 3.117 + 0.009\,age - 0.036\,female - 0.003\,female \times age$; the SE of the female coefficient is 0.035.
+
+The female coefficient is small and not significant. Does this mean there is no gender gap?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+With an interaction, main-effect coefficients refer to the other variable at zero. Here the gender gap widens with age, which only the interaction reveals.
+
+Meta-information
+================
+exname: 10.24.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

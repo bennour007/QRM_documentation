@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "A pooled regression with an interaction gives exactly the same lines as separate regressions for the two groups.",
+  "The pooled regression allows a direct t-test of whether the slopes differ ($H_0: \\beta_3 = 0$).",
+  "In the case study, the age slope is 0.003 lower for women, with 95% CI $[-0.005, -0.001]$, so the difference is significant at 5%."
+)
+
+distractors <- c(
+  "Separate regressions give different slopes from the pooled regression with interaction.",
+  "The pooled regression with interaction assumes the same slope in both groups.",
+  "Separate regressions allow a direct test of whether the slopes are equal.",
+  "In the case study, the age slope is higher for women than for men.",
+  "The interaction coefficient shows the average gender gap."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Separate regressions are easier to interpret (women 0.006, men 0.009); the pooled version gives the difference ($-0.003$) and its SE directly.
+
+Meta-information
+================
+exname: 10.23.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

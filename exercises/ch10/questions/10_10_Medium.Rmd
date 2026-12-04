@@ -1,0 +1,47 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "Comparing employees of the same age, women earn about 18.5% less than men, on average.",
+  "The difference between $-0.195$ and $-0.185$ equals $-1.48 \\times 0.007 \\approx -0.01$: women are younger on average, and younger employees earn less.",
+  "Age accounts for only about 5% of the gender gap here.",
+  "The 95% CI of the conditional gap, about $[-0.20, -0.17]$, contains $-0.195$, so the two gaps may not differ in the population."
+)
+
+distractors <- c(
+  "Women in the sample are older than men, on average.",
+  "Controlling for age makes the gender gap disappear.",
+  "The $-0.195$ estimate is wrong, and $-0.185$ is the true gender gap.",
+  "The coefficient on age shows that age causes higher wages, for women only.",
+  "Since the two coefficients differ in the data, they must differ in the population."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Employees with a graduate degree, USA 2014 (N = 18,241); robust SE in parentheses.
+
+- (1) ln wage on female: $-0.195$ (0.008).
+- (2) ln wage on female and age: female $-0.185$ (0.008), age 0.007 (0.000).
+- (3) age on female: $-1.484$ (0.159).
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The omitted variable formula holds exactly in the data. Women with graduate degrees are younger because fewer women born before 1970 earned graduate degrees.
+
+Meta-information
+================
+exname: 10.10.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,59 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Wrap a negative number in parentheses, for the worked line in the solution
+paren <- function(x) if (str_starts(x, "-")) str_c("(", x, ")") else x
+
+part <- pick(c("a", "b"))
+
+# Coefficients with three decimals, drawn as integers in thousandths:
+# beta_1 in [0.004, 0.015], beta_3 in [-0.006, 0.002], beta_2 in [-0.10, 0.05];
+# answers are exact at three decimals, so on_half() never triggers
+repeat {
+  b1_k <- pick(4:15)
+  b3_k <- pick(-6:2)
+  b2_k <- pick(-100:50)
+  age  <- pick(c(25, 30, 35, 40, 45, 50, 55))
+  answer <- if (part == "a") (b1_k + b3_k) / 1000 else (b2_k + b3_k * age) / 1000
+  if (!on_half(answer, 3)) break
+}
+
+b1_shown     <- fmt(b1_k / 1000, 3)
+b2_shown     <- fmt(b2_k / 1000, 3)
+b3_shown     <- fmt(b3_k / 1000, 3)
+answer_shown <- fmt(answer, 3)
+
+ask <- if (part == "a") {
+  "What is the slope of ln wage on age for women?"
+} else {
+  str_c("What is the average gender difference in ln wage at age ", age, "?")
+}
+
+worked <- if (part == "a") {
+  str_c("the slope for women is $\\beta_1 + \\beta_3$ = ", b1_shown, " + ", paren(b3_shown), " = ", answer_shown)
+} else {
+  str_c(
+    "the gap at age ", age, " is $\\beta_2 + \\beta_3 \\times ", age, "$ = ",
+    b2_shown, " + ", paren(b3_shown), " $\\times$ ", age, " = ",
+    b2_shown, " + ", paren(fmt(b3_k * age / 1000, 3)), " = ", answer_shown
+  )
+}
+```
+
+Question
+========
+$(\ln w)^E = \beta_0 + \beta_1 \, age + \beta_2 \, female + \beta_3 \, female \times age$, with $\beta_1 = `r b1_shown`$, $\beta_2 = `r b2_shown`$ and $\beta_3 = `r b3_shown`$. `r ask` Round to three decimals.
+
+Solution
+========
+With an interaction, the female coefficient is the gap at age zero; the gap at other ages adds $\beta_3$ times age.
+
+Here: `r worked`.
+
+Meta-information
+================
+exname: 10.22.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.001

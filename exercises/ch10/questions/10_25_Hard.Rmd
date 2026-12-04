@@ -1,0 +1,76 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# Interaction coefficient in [-0.010, 0.010] at three decimals, non-zero;
+# SE in [0.001, 0.008] at three decimals, with |t| outside [1.6, 2.4].
+# Draw in thousandths (integers) so the t-ratio bounds are compared exactly.
+repeat {
+  coef_k <- pick(c(-10:-1, 1:10))
+  se_k   <- pick(1:8)
+  t_stat <- coef_k / se_k
+  if (abs(t_stat) < 1.6 || abs(t_stat) > 2.4) break
+}
+
+coef_int    <- coef_k / 1000
+se_int      <- se_k / 1000
+significant <- abs(t_stat) > 2
+
+# |100c| in percentage points, one decimal
+pp <- fmt(abs(coef_k) / 10, 1)
+
+slope_word   <- if (coef_int < 0) "smaller" else "larger"
+price_word   <- if (coef_int < 0) "cheaper" else "more expensive"
+sig_right    <- if (significant) "this is statistically significant at 5%" else "this is not statistically significant at 5%"
+sig_wrong    <- if (significant) "this is not statistically significant at 5%" else "this is statistically significant at 5%"
+overreach_is <- if (significant) "significant" else "not significant"
+overreach_as <- if (significant) "a strong" else "no"
+
+interpretation <- str_c(
+  "Among routes with 1000 more daily passengers, the price difference that goes with 1000 more miles is ",
+  pp, " percentage points ", slope_word, "; "
+)
+
+# Correct form
+right <- str_c(interpretation, sig_right, ".")
+# Wrong significance: the same interpretation, with the opposite significance statement
+wrong_significance <- str_c(interpretation, sig_wrong, ".")
+# Main-effect reading
+main_effect <- str_c("Routes with 1000 more passengers are ", pp, "% ", price_word, ", on average.")
+# Overreach
+overreach <- str_c("Since the interaction is ", overreach_is, ", distance has ", overreach_as, " association with price.")
+
+options <- c(right, wrong_significance, main_effect, overreach)
+q <- list(options = options, solution = mark_correct(options, right))
+
+t_relation <- if (significant) "above" else "below"
+sig_here   <- if (significant) "is" else "is not"
+
+# The spec's second feedback sentence holds only when the interaction is not significant
+feedback_extra <- if (significant) {
+  ""
+} else {
+  " Here we cannot reject that the price-distance pattern is the same on busier and less busy routes; distance itself is still strongly related to price."
+}
+```
+
+Question
+========
+For the most popular US airline routes in 2018, a regression of ln price on distance (in thousand miles) and passengers (thousand passengers per day) adds the interaction distance $\times$ passengers, with coefficient `r fmt(coef_int, 3)` and SE `r fmt(se_int, 3)`. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+An interaction between two quantitative variables shows how the slope of one differs with the other.`r feedback_extra`
+
+Here: t = `r fmt(coef_int, 3)` / `r fmt(se_int, 3)` = `r fmt(t_stat, 2)`, so |t| is `r t_relation` 2 and the interaction `r sig_here` statistically significant at 5%. Among routes with 1000 more daily passengers, the price difference that goes with 1000 more miles is `r pp` percentage points `r slope_word`.
+
+Meta-information
+================
+exname: 10.25.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "False: it conditions only on the variables included, as they are measured in the data.",
+  "False: ceteris paribus would need conditioning on every relevant confounder, which is impossible in general.",
+  "It can bring us closer to comparing like with like, but getting closer is not getting there."
+)
+
+distractors <- c(
+  "True: including covariates always gives ceteris paribus comparisons.",
+  "True, as long as the R-squared is high.",
+  "True, if robust SEs are used.",
+  "False: multiple regression never gets closer to causal comparisons than simple regression.",
+  "True, because all omitted variables average out in large samples."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+True or false: "Multiple regression analysis of observational data shows expected differences in y corresponding to differences in an x variable, ceteris paribus."
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Ceteris paribus says what we want to condition on; a multiple regression conditions on what the data has. In observational data, use comparison language, not "effect".
+
+Meta-information
+================
+exname: 10.26.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

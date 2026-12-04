@@ -1,0 +1,50 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "Comparing employees with the same measured characteristics (column 4), women earn about 14% less than men, on average.",
+  "For a narrow notion of labor market discrimination we want to condition on occupation; for a broader notion of gender inequality we would not.",
+  "The 14.1% cannot be attributed to discrimination: productivity is poorly measured, and some covariates may themselves reflect discrimination or preferences.",
+  "The gap is largest among middle-aged employees, which fits several explanations, such as glass ceilings or preferences for flexible jobs."
+)
+
+distractors <- c(
+  "The 14.1% is the effect of discrimination.",
+  "Adding covariates reduced the gap, which proves that there is no discrimination.",
+  "Since the R-squared rose to 0.195, the regression captures all relevant differences.",
+  "Occupation should always be controlled for, whatever notion of discrimination we study.",
+  "Women earn 14.1% less than men at every age."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Employees aged 40–60 with a graduate degree (N = 9816); female coefficient in ln wage regressions:
+
+- (1) no covariates: $-0.224$;
+- (2) age and education: $-0.212$;
+- (3) plus family, demographics, job characteristics (occupation, industry, hours, union, employer type): $-0.151$;
+- (4) plus age and hours polynomials: $-0.141$.
+
+SEs are 0.012; the R-squared rises from 0.036 to 0.195.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Which covariates to include depends on the question (narrow vs broad discrimination). Multiple regression narrowed the comparison but could not pin down the causes.
+
+Meta-information
+================
+exname: 10.28.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Joint hypotheses, such as all coefficients on regional dummies being zero, are tested with an F-test.",
+  "Coefficients may be individually not significant but jointly significant.",
+  "In practice, we use the p-value reported by the software, computed with robust SEs in cross-sectional data."
+)
+
+distractors <- c(
+  "The global F-test asks whether the intercept is zero.",
+  "If no coefficient is individually significant, they cannot be jointly significant.",
+  "An F-test is a series of t-tests at 5%, one for each coefficient.",
+  "The F-test needs no standard errors.",
+  "A joint null is rejected only if every coefficient differs from zero."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about testing joint hypotheses is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The global F-test asks whether all slope coefficients are zero. The logic is as usual: reject if the p-value is below the level of significance.
+
+Meta-information
+================
+exname: 10.15.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

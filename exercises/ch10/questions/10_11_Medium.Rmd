@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "A larger R-squared means smaller residuals, which makes the SE smaller and the CI narrower.",
+  "The more $x_k$ is correlated with the other right-hand-side variables, the wider its CI.",
+  "Strong correlation among right-hand-side variables means that few observations differ in $x_k$ but not in the others.",
+  "More observations make the CI narrower.",
+  "A larger standard deviation of $x_k$ makes the CI narrower."
+)
+
+distractors <- c(
+  "A larger R-squared makes the CI wider.",
+  "Correlation among the right-hand-side variables makes the CI narrower.",
+  "The width of the CI does not depend on the other right-hand-side variables.",
+  "Strong correlation among the right-hand-side variables biases the coefficient estimates.",
+  "The width of the CI depends only on the number of observations."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about the 95% CI of a slope coefficient $\hat\beta_k$ in a multiple regression are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$SE(\hat\beta_k) = Std[e]/(\sqrt{n}\,Std[x_k]\sqrt{1 - R_k^2})$, where $R_k^2$ is the R-squared of $x_k$ on the other x variables. High $R_k^2$ plays the same role as few observations.
+
+Meta-information
+================
+exname: 10.11.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

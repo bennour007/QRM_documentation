@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Without an interaction, a regression on $x_1$ and a binary $x_2$ gives two parallel lines: the same slope, different intercepts.",
+  "Adding the interaction term $x_1 x_2$ allows the slope of $x_1$ to differ between the two groups.",
+  "A variable that changes how x relates to y, such as smoking changing a drug's effect, is called a moderator."
+)
+
+distractors <- c(
+  "Without an interaction, the two groups have different slopes.",
+  "An interaction term is the sum of two variables.",
+  "Interactions can be formed only from two binary variables.",
+  "With an interaction, the intercepts of the two groups must be equal.",
+  "An interaction shows how $x_1$ and $x_2$ are correlated."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about interactions is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The interaction term is the product of two variables. Binary, qualitative, quantitative, spline and polynomial variables can all be interacted.
+
+Meta-information
+================
+exname: 10.20.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

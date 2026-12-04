@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "A qualitative variable with $k$ categories enters as $k - 1$ binary (dummy) variables.",
+  "The left-out category is the reference; each dummy's coefficient compares its category with the reference.",
+  "The intercept is average y in the reference category (with the other x variables at zero).",
+  "A reference category with many observations gives smaller SEs."
+)
+
+distractors <- c(
+  "A qualitative variable with $k$ categories enters as $k$ dummies plus the intercept.",
+  "A qualitative variable is entered as one variable coded 1, 2, 3, and so on.",
+  "Each dummy's coefficient compares its category with the average of all categories.",
+  "Changing the reference category changes which comparisons the data allows.",
+  "The reference category should have as few observations as possible."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about qualitative right-hand-side variables is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Any other comparison can be computed from the coefficients, e.g., high vs medium is $\beta_{high} - \beta_{medium}$. Choose the reference substantively (home country, lowest group) and, statistically, with many observations.
+
+Meta-information
+================
+exname: 10.17.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
