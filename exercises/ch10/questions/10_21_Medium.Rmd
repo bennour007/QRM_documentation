@@ -1,0 +1,80 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# Contexts: y, D1, D2, the scale of the coefficients (integers, divided by
+# `unit` for display), and their ranges in those integer units
+contexts <- tribble(
+  ~y,                                ~d1,           ~d2,              ~unit, ~decimals, ~b0_range, ~b_range,
+  "monthly spending on cigarettes",  "high income", "high education", 1,     0,         30:80,     2:20,
+  "ln wage",                         "female",      "PhD",            100,   2,         250:350,   1:30,
+  "weekly sales",                    "promotion",   "weekend",        1,     0,         200:800,   10:150
+)
+
+ctx <- contexts |> slice_sample(n = 1)
+
+# The cell: mostly (1, 1)
+cell <- pick(c("11", "11", "11", "10", "01", "00"))
+
+# beta_0 positive; beta_1 to beta_3 of either sign and not zero;
+# all four group averages positive, and every sum that can appear
+# as an option numerically different
+repeat {
+  b0 <- pick(ctx$b0_range[[1]])
+  b1 <- pick(c(-1, 1)) * pick(ctx$b_range[[1]])
+  b2 <- pick(c(-1, 1)) * pick(ctx$b_range[[1]])
+  b3 <- pick(c(-1, 1)) * pick(ctx$b_range[[1]])
+  sums <- c(
+    "b0"          = b0,
+    "b0+b1"       = b0 + b1,
+    "b0+b2"       = b0 + b2,
+    "b0+b1+b2+b3" = b0 + b1 + b2 + b3,
+    "b0+b3"       = b0 + b3,
+    "b0+b1+b2"    = b0 + b1 + b2,
+    "b1+b2+b3"    = b1 + b2 + b3
+  )
+  if (all(sums[1:4] > 0) && !anyDuplicated(sums)) break
+}
+
+# The correct form for the cell, and three wrong forms from the spec's list
+correct_form <- c("00" = "b0", "10" = "b0+b1", "01" = "b0+b2", "11" = "b0+b1+b2+b3")[[cell]]
+wrong_pool   <- setdiff(c("b0+b3", "b0+b1+b2", "b1+b2+b3", "b0+b1", "b0+b2"), correct_form)
+wrong_forms  <- sample(wrong_pool, 3)
+
+# Shown numbers: integer units divided by the context's unit
+disp <- function(x) fmt(x / ctx$unit, ctx$decimals)
+
+options <- disp(sums[c(correct_form, wrong_forms)])
+q <- list(options = unname(options), solution = c(TRUE, FALSE, FALSE, FALSE))
+
+d1_value <- str_sub(cell, 1, 1)
+d2_value <- str_sub(cell, 2, 2)
+
+# The worked sum for the solution, e.g. "40 + 10 + (-15) + (-5)"
+paren   <- function(x) if (str_starts(x, "-")) str_c("(", x, ")") else x
+terms   <- c(b0 = disp(b0), b1 = disp(b1), b2 = disp(b2), b3 = disp(b3))
+used    <- str_split(correct_form, "\\+")[[1]]
+worked  <- str_c(map_chr(terms[used], paren), collapse = " + ")
+formula <- str_c("\\beta_", str_remove(used, "b"), collapse = " + ")
+```
+
+Question
+========
+$y^E = \beta_0 + \beta_1 D_1 + \beta_2 D_2 + \beta_3 D_1 D_2$, where y is `r ctx$y`, and $D_1$ (`r ctx$d1`) and $D_2$ (`r ctx$d2`) are binary. The coefficients are $\beta_0 = `r disp(b0)`$, $\beta_1 = `r disp(b1)`$, $\beta_2 = `r disp(b2)`$ and $\beta_3 = `r disp(b3)`$. What is average y for observations with $D_1 = `r d1_value`$ and $D_2 = `r d2_value`$?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$\beta_1$ is the $D_1$ difference when $D_2 = 0$; $\beta_1 + \beta_3$ is the $D_1$ difference when $D_2 = 1$. So $\beta_3$ shows how much the $D_1$ difference itself differs between the two $D_2$ groups.
+
+Here: average y with $D_1 = `r d1_value`$ and $D_2 = `r d2_value`$ is $`r formula`$ = `r worked` = `r disp(sums[[correct_form]])`.
+
+Meta-information
+================
+exname: 10.21.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

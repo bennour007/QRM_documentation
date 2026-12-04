@@ -1,0 +1,48 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Contexts with their ranges for the coefficient and its SE (in thousandths)
+contexts <- tribble(
+  ~variable, ~beta_range,    ~se_range,
+  "stars",   100:300,        20:80,
+  "female",  -250:-100,      8:30
+)
+
+ctx   <- contexts |> slice_sample(n = 1)
+bound <- pick(c("lower", "upper"))
+
+# Coefficient and SE with three decimals, drawn as integers in thousandths;
+# the bound is computed from the shown numbers;
+# redraw if it sits exactly half-way at two decimals, or would show as 0.00
+repeat {
+  beta_k <- pick(ctx$beta_range[[1]])
+  se_k   <- pick(ctx$se_range[[1]])
+  lower  <- (beta_k - 2 * se_k) / 1000
+  upper  <- (beta_k + 2 * se_k) / 1000
+  answer <- if (bound == "lower") lower else upper
+  if (!on_half(answer, 2) && abs(answer) >= 0.01) break
+}
+
+beta_shown   <- fmt(beta_k / 1000, 3)
+se_shown     <- fmt(se_k / 1000, 3)
+answer_shown <- fmt(answer, 2)
+op           <- if (bound == "lower") "-" else "+"
+```
+
+Question
+========
+In a multiple regression, the coefficient on *`r ctx$variable`* is `r beta_shown` with SE `r se_shown`. What is the `r bound` bound of its 95% CI? Round to two decimals.
+
+Solution
+========
+The CI is built as in simple regression; its interpretation keeps the conditioning on the other variables.
+
+Here: the 95% CI is `r beta_shown` $\pm$ 2 $\times$ `r se_shown` = [`r fmt(lower, 3)`, `r fmt(upper, 3)`], so the `r bound` bound is `r beta_shown` `r op` 2 $\times$ `r se_shown` = `r answer_shown`.
+
+Meta-information
+================
+exname: 10.14.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

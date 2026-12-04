@@ -1,0 +1,79 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+variable <- pick(c("stars", "rating", "distance"))
+
+# Coefficient in hundredths, within the spec's range for that variable
+b <- switch(variable,
+  stars    = pick(10:30),
+  rating   = pick(10:50),
+  distance = pick(-20:-5)
+) / 100
+
+# The other two variables, the one-unit comparison, and the causal wording
+others <- switch(variable,
+  stars    = "distance and rating",
+  rating   = "distance and number of stars",
+  distance = "rating and number of stars"
+)
+one_more <- switch(variable,
+  stars    = "one more star",
+  rating   = "one more rating point",
+  distance = "one more mile of distance"
+)
+causal_variable <- switch(variable,
+  stars    = "number of stars",
+  rating   = "rating",
+  distance = "distance"
+)
+unit <- switch(variable,
+  stars    = "star",
+  rating   = "point",
+  distance = "mile"
+)
+
+more_less    <- if (b > 0) "more" else "less"
+higher_lower <- if (b > 0) "higher" else "lower"
+b_shown      <- fmt(b, 2)
+pct          <- fmt(abs(100 * b), 0)
+dollars      <- fmt(abs(b), 2)
+
+# The four forms, each computed from the shown coefficient
+correct_form <- str_glue(
+  "Comparing hotels with the same {others}, those with {one_more} are about {pct}% {more_less} expensive, on average."
+)
+unconditional <- str_glue(
+  "Comparing all hotels, without regard to their {others}, those with {one_more} are about {pct}% {more_less} expensive, on average."
+)
+wrong_unit <- str_glue(
+  "Comparing hotels with the same {others}, those with {one_more} are {dollars} dollars {more_less} expensive, on average."
+)
+causal <- str_glue(
+  "Changing a hotel's {causal_variable} by one {unit} would make its price {pct}% {higher_lower}."
+)
+
+options <- as.character(c(correct_form, unconditional, wrong_unit, causal))
+q <- list(options = options, solution = mark_correct(options, as.character(correct_form)))
+```
+
+Question
+========
+Log hotel price is regressed on distance to the center (miles), average customer rating and the number of stars, using a cross-section of hotels in a city. The coefficient on `r variable` is $`r b_shown`$. Which interpretation is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+In a multiple regression the comparison holds the other right-hand-side variables fixed. With log price, the coefficient is (approximately) a percent difference.
+
+Here: the coefficient on `r variable` is `r b_shown`, so comparing hotels with the same `r others`, those with `r one_more` are about `r pct`% `r more_less` expensive, on average.
+
+Meta-information
+================
+exname: 10.03.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

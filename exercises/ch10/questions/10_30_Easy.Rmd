@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "It plots actual y (vertical axis) against predicted $\\hat{y}$ (horizontal axis), together with the 45 degree line.",
+  "It shows the fit of a multiple regression, which a single x–y scatterplot cannot show.",
+  "Observations far below the 45 degree line have large negative residuals, such as hotels much cheaper than predicted."
+)
+
+distractors <- c(
+  "It plots y against each x variable separately.",
+  "The 45 degree line is drawn for reference only; it is not a regression line.",
+  "Points above the 45 degree line are overpredictions.",
+  "It can be used only with a single x variable.",
+  "A good fit shows up as points far from the 45 degree line."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the $\hat{y}$–y plot is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The 45 degree line is the regression of y on $\hat{y}$. Points below it are overpredictions ($\hat{y} > y$); points above it are underpredictions.
+
+Meta-information
+================
+exname: 10.30.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

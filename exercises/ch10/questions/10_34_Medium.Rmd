@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "The best deals are the hotels with the most negative residuals: lowest price for their distance, stars and rating.",
+  "Adding stars and rating raised the R-squared from 0.37 to 0.55.",
+  "Only two hotels from the distance-only list remain: the others were cheap partly because of low quality.",
+  "The list is a shortlist: the quality measures are imperfect, so details and photos should be checked."
+)
+
+distractors <- c(
+  "The best deals are the cheapest hotels in the data.",
+  "The regression captures everything about quality, so the top hotel is certainly the best deal.",
+  "The 3-star category is included as a dummy, next to 3.5 and 4 stars.",
+  "A residual of $-0.565$ means the hotel is 0.565 dollars cheaper than predicted.",
+  "Adding stars and rating cannot change which hotels are good deals."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+- Log price of Vienna hotels on: a distance spline (knots at 1 and 4 miles), a rating spline (knot at 3.5), and dummies for 3.5 and 4 stars.
+- R-squared 0.55, vs 0.37 with the distance spline alone.
+- The best deal: a 4-star hotel 1.1 miles from the center, rated 4.1, costing 60 dollars, with residual $-0.565$.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+With log price, a residual of $-0.565$ means the price is about 43% below the predicted price (exactly, $e^{-0.565} - 1$), or 57 log points. Better prediction gives a better shortlist; it does not replace a closer look.
+
+Meta-information
+================
+exname: 10.34.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

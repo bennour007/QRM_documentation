@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "The 100-variable regression fits the data somewhat better.",
+  "Adding variables never lowers the R-squared, so 0.43 vs 0.40 is not enough to prefer it.",
+  "The 100-variable regression has a higher risk of overfitting: capturing patterns that are not in the general pattern.",
+  "The 10-variable regression is simpler, easier to explain and likely more robust.",
+  "A systematic choice needs measures beyond R-squared that take the number of variables into account."
+)
+
+distractors <- c(
+  "The 100-variable regression will predict better outside the data, since its R-squared is higher.",
+  "The 10-variable regression cannot overfit.",
+  "Adding variables usually lowers the R-squared, so the rise to 0.43 shows that the interactions matter a lot.",
+  "With 100 variables, the R-squared measures fit outside the data.",
+  "More variables always mean better predictions."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+To predict y, a regression with 10 x variables gives an R-squared of 0.40. Adding many interactions, a regression with 100 variables gives 0.43. Which statements are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+What matters is the fit in the general pattern of the target observations, not in the data. A small gain in R-squared from 90 extra variables is a warning sign of overfitting.
+
+Meta-information
+================
+exname: 10.31.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

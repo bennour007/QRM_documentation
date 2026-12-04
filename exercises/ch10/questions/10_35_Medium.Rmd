@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "$\\hat\\beta_1$ equals the slope from regressing y on the residual of a regression of $x_1$ on $x_2$.",
+  "That residual is the part of $x_1$ not related to $x_2$, so $\\beta_1$ uses only this variation in $x_1$.",
+  "The procedure gives the right coefficient but wrong SEs, so in practice we run the multiple regression."
+)
+
+distractors <- c(
+  "$\\hat\\beta_1$ equals the sum of the simple slopes of y on $x_1$ and of y on $x_2$.",
+  "The procedure gives the right SEs but the wrong coefficient.",
+  "The residual of $x_1$ on $x_2$ is the part of $x_1$ explained by $x_2$.",
+  "The procedure works only with exactly two right-hand-side variables.",
+  "$\\hat\\beta_1$ equals the average of the simple slopes of y on $x_1$ and on $x_2$."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the two-step procedure for $\hat\beta_1$ in $y^E = \beta_0 + \beta_1 x_1 + \beta_2 x_2$ is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+With more variables, regress $x_1$ on all the other x variables in the first step. This shows what "holding the others fixed" means: comparing observations by the part of $x_1$ the others do not predict.
+
+Meta-information
+================
+exname: 10.35.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

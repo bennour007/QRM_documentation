@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Splines and polynomials are multiple regressions technically: their coefficients, SEs and tests are computed the same way.",
+  "With a spline, testing whether adjacent slopes are equal helps decide whether to merge two segments.",
+  "Polynomial terms are often strongly correlated, which leads to large SEs.",
+  "If a variable is only a covariate, its functional form matters only if it changes the coefficient of interest; the gender gap is $-0.185$ to $-0.183$ whatever the form of age."
+)
+
+distractors <- c(
+  "The coefficients of a spline or polynomial are interpreted like multiple regression coefficients, holding the other terms fixed.",
+  "$x$ and $x^2$ are perfectly collinear, so they cannot both be included.",
+  "The functional form of every covariate must always be captured precisely.",
+  "The higher R-squared of a fourth-order age polynomial shows that its gender gap estimate is better.",
+  "Polynomial terms are never correlated with each other."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Substantively, a spline or polynomial in one x is not a multiple regression: we cannot compare observations with the same x but a different $x^2$. Nonlinearity matters for prediction; for a single coefficient of interest, often it does not.
+
+Meta-information
+================
+exname: 10.16.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

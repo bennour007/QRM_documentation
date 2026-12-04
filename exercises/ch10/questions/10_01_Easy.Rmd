@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "To uncover more patterns of association, often to generate questions for further analysis.",
+  "To make better predictions, by using more x variables to explain more of the variation in y.",
+  "To get closer to a causal interpretation, by comparing observations that are similar in other variables."
+)
+
+distractors <- c(
+  "To guarantee that the slope on x shows a causal effect.",
+  "Because simple regression cannot be estimated with cross-sectional data.",
+  "To reduce the number of observations needed.",
+  "To make the R-squared smaller.",
+  "Because a multiple regression needs no variation in x."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which is a reason to estimate a multiple regression instead of a simple regression?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The three reasons are exploration, prediction and getting closer to causality. Getting closer is not the same as getting there.
+
+Meta-information
+================
+exname: 10.01.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

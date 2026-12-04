@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "With perfect collinearity (one x is an exact linear function of others), the coefficients cannot be computed.",
+  "With strong but imperfect correlation (multicollinearity), the coefficients can be computed, but their SEs are large.",
+  "Multicollinearity has a similar effect to having too few observations.",
+  "If our own price and competitors' prices move together, we need both in the regression to avoid omitted variable bias, but that makes the own-price coefficient imprecise."
+)
+
+distractors <- c(
+  "Multicollinearity makes the coefficient estimates biased.",
+  "With perfect collinearity, the SEs are large but can still be computed.",
+  "Including both $x$ and $x^2$ is a case of perfect collinearity.",
+  "Multicollinearity can always be fixed, without changing the question, by dropping one of the variables.",
+  "Multicollinearity makes the R-squared negative."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Dropping one of the correlated variables gives a different regression, which may or may not answer our question. $x^2$ is not a linear function of $x$, so the two can both be included.
+
+Meta-information
+================
+exname: 10.13.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

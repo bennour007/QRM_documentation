@@ -1,0 +1,70 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+contexts <- tribble(
+  ~y, ~x1, ~x2,
+  "sales", "own price", "competitor price",
+  "wage", "female", "age",
+  "hotel price", "distance", "quality"
+)
+context <- contexts |> slice_sample(n = 1)
+
+# (a) find the simple slope; (b) find the multiple-regression slope
+variant <- pick(c("a", "b"))
+
+# beta_1, beta_2 in [-3, 3] with one decimal; delta in [-1.5, 1.5] with two decimals;
+# beta_2 and delta not zero; the simple slope beta is shown rounded to two decimals;
+# redraw if the answer sits exactly half-way at two decimals
+repeat {
+  beta_1 <- pick(-30:30) / 10
+  beta_2 <- pick(-30:30) / 10
+  delta  <- pick(-150:150) / 100
+  beta   <- round(beta_1 + delta * beta_2, 2)
+  answer <- if (variant == "a") beta_1 + delta * beta_2 else beta - delta * beta_2
+  if (beta_2 != 0 && delta != 0 && !on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+
+givens <- as.character(if (variant == "a") {
+  str_glue(
+    "In the multiple regression, $\\beta_1 = {fmt(beta_1, 1)}$ and $\\beta_2 = {fmt(beta_2, 1)}$; ",
+    "the slope of $x_2$ on $x_1$ is $\\delta = {fmt(delta, 2)}$. ",
+    "What is the slope of $x_1$ in the simple regression?"
+  )
+} else {
+  str_glue(
+    "The simple slope is $\\beta = {fmt(beta, 2)}$; in the multiple regression, $\\beta_2 = {fmt(beta_2, 1)}$; ",
+    "the slope of $x_2$ on $x_1$ is $\\delta = {fmt(delta, 2)}$. ",
+    "What is $\\beta_1$?"
+  )
+})
+
+here <- as.character(if (variant == "a") {
+  str_glue(
+    "$\\beta_1 + \\delta\\beta_2 = {fmt(beta_1, 1)} + ({fmt(delta, 2)}) \\times ({fmt(beta_2, 1)}) = {answer_shown}$"
+  )
+} else {
+  str_glue(
+    "$\\beta - \\delta\\beta_2 = {fmt(beta, 2)} - ({fmt(delta, 2)}) \\times ({fmt(beta_2, 1)}) = {answer_shown}$"
+  )
+})
+```
+
+Question
+========
+Consider the regression of `r context$y` on `r context$x1` ($x_1$) and `r context$x2` ($x_2$). `r givens` Round to two decimals.
+
+Solution
+========
+The simple slope mixes the direct comparison ($\beta_1$) with what typically comes along with $x_1$: $\delta$ units of $x_2$, each worth $\beta_2$.
+
+Here: `r here`.
+
+Meta-information
+================
+exname: 10.06.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

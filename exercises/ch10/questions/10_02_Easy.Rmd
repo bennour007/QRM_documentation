@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "$\\beta_1$ shows how much larger y is, on average, for observations with one unit larger $x_1$ but the same $x_2$.",
+  "Including $x_2$ means that we condition on, or control for, $x_2$ when comparing observations by $x_1$.",
+  "When the focus is on $x_1$, $x_2$ is a covariate; if omitting it changes the slope on $x_1$, it is a confounder.",
+  "$\\beta_0$ is average y for observations with both $x_1$ and $x_2$ equal to zero."
+)
+
+distractors <- c(
+  "$\\beta_1$ shows how much larger y is for one unit larger $x_1$, whatever the value of $x_2$.",
+  "$\\beta_1$ equals the slope of a simple regression of y on $x_1$.",
+  "Controlling for $x_2$ means dropping the observations with different $x_2$.",
+  "A covariate is the dependent variable of the regression.",
+  "$\\beta_0$ is average y in the data."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Consider $y^E = \beta_0 + \beta_1 x_1 + \beta_2 x_2$. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Multiple regression compares observations that differ in one x but are the same in the other x variables: a conditional, or controlled, difference.
+
+Meta-information
+================
+exname: 10.02.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

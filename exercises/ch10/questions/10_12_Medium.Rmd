@@ -1,0 +1,35 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# s_e in [0.2, 2] and s_x in [0.5, 10], one decimal; R_1^2 such that sqrt(1 - R_1^2)
+# is a round number; answer at least 0.005;
+# redraw if the answer sits exactly half-way at three decimals
+repeat {
+  n   <- pick(c(100, 400, 900, 2500))
+  s_e <- pick(2:20) / 10
+  s_x <- pick(5:100) / 10
+  r2  <- pick(c(0, 0.36, 0.64, 0.75, 0.84, 0.91, 0.96, 0.99))
+  answer <- s_e / (sqrt(n) * s_x * sqrt(1 - r2))
+  if (answer >= 0.005 && !on_half(answer, 3)) break
+}
+
+answer_shown <- fmt(answer, 3)
+```
+
+Question
+========
+In a multiple regression with $n = `r n`$ observations, $Std[e] = `r fmt(s_e, 1)`$ and $Std[x_1] = `r fmt(s_x, 1)`$. The R-squared of $x_1$ regressed on the other x variables is $R_1^2 = `r fmt(r2, 2)`$. Using the simple formula, what is $SE(\hat\beta_1)$? Round to three decimals.
+
+Solution
+========
+Compared with simple regression, the new factor is $\sqrt{1 - R_1^2}$. With $R_1^2 = 0.75$, the SE doubles; with $R_1^2 = 0.99$, it is ten times as large.
+
+Here: $SE(\hat\beta_1) = s_e/(\sqrt{n}\, s_x \sqrt{1 - R_1^2}) = `r fmt(s_e, 1)`/(`r fmt(sqrt(n), 0)` \times `r fmt(s_x, 1)` \times `r fmt(sqrt(1 - r2), 1)`) = `r answer_shown`$.
+
+Meta-information
+================
+exname: 10.12.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.001
