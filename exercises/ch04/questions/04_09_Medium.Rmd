@@ -1,0 +1,61 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# p_A, p_B in {0.2, 0.3, ..., 0.8}, drawn in tenths.
+# With probability 1/2 the events are independent (p_AB = p_A * p_B);
+# otherwise p_AB differs from the product by at least 0.05.
+# p_AB is drawn in hundredths and kept between max(0.01, p_A + p_B - 1)
+# and min(p_A, p_B), so that the three probabilities are consistent.
+independent <- pick(c(TRUE, FALSE))
+
+repeat {
+  p_a_10 <- pick(2:8)
+  p_b_10 <- pick(2:8)
+  product_100 <- p_a_10 * p_b_10
+  low  <- max(1, 10 * (p_a_10 + p_b_10) - 100)
+  high <- 10 * min(p_a_10, p_b_10)
+  candidates <- (low:high)[abs(low:high - product_100) >= 5]
+  if (independent || length(candidates) > 0) break
+}
+
+p_ab_100 <- if (independent) product_100 else pick(candidates)
+
+p_a_shown     <- fmt(p_a_10 / 10, 1)
+p_b_shown     <- fmt(p_b_10 / 10, 1)
+p_ab_shown    <- fmt(p_ab_100 / 100, 2)
+product_shown <- fmt(product_100 / 100, 2)
+
+# Options as in the spec
+yes_product <- "Yes, because $P(A \\,\\&\\, B) = P(A) \\times P(B)$."
+no_product  <- "No, because $P(A \\,\\&\\, B) \\ne P(A) \\times P(B)$."
+yes_below   <- "Yes, because both probabilities are below 1."
+no_together <- "No, because independent events cannot happen together."
+options     <- c(yes_product, no_product, yes_below, no_together)
+
+answer <- if (independent) yes_product else no_product
+q <- list(options = options, solution = mark_correct(options, answer))
+
+relation <- if (independent) "equals" else "differs from"
+```
+
+Question
+========
+$P(A) = `r p_a_shown`$, $P(B) = `r p_b_shown`$ and $P(A \,\&\, B) = `r p_ab_shown`$. Are A and B independent?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Two events are independent if the probability of one does not depend on whether the other occurs. Equivalently, their joint probability equals the product of their probabilities. Independent events can happen at the same time.
+
+Here: $P(A) \times P(B) = `r p_a_shown` \times `r p_b_shown` = `r product_shown`$, which `r relation` $P(A \,\&\, B) = `r p_ab_shown`$.
+
+Meta-information
+================
+exname: 04.09.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Conditioning means comparing values of y by values of x.",
+  "In conditioning, y is the outcome variable and x is the conditioning variable.",
+  "Further conditioning compares y by x among observations with similar values of z.",
+  "A conditional comparison uncovers y for observations that differ in x but are the same in z."
+)
+
+distractors <- c(
+  "Conditioning means removing observations with missing values.",
+  "In conditioning, x is the outcome variable and y the conditioning variable.",
+  "Conditioning is only possible when x is binary.",
+  "Conditioning changes the values of y so that they match x.",
+  "Further conditioning means using a second y variable."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about conditioning is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Conditioning is the statistical word for comparison. Further conditioning adds a third variable: compare y by x among observations that are similar in z.
+
+Meta-information
+================
+exname: 04.04.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

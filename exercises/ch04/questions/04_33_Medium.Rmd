@@ -1,0 +1,55 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+latent  <- "Latent concept"
+proxy   <- "Observed proxy"
+options <- c(latent, proxy)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "The quality of management of a firm.", latent,
+  "The skills of an employee.", latent,
+  "The risk tolerance of an investor.", latent,
+  "The health of a person.", latent,
+  "The wealth of a country.", latent,
+  "A person's intelligence.", latent,
+  "The average of 18 interviewer scores on management practices.", proxy,
+  "An employee's highest qualification.", proxy,
+  "The share of an investor's savings held in stocks.", proxy,
+  "The result of a doctor's diagnosis.", proxy,
+  "GDP per capita.", proxy,
+  "A score on an IQ test.", proxy
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# Turn the scenario into a phrase for the stem: drop the final period and
+# lower-case the first letter (unless the first word is an acronym)
+item <- row$text |> str_remove("\\.$")
+if (!str_detect(item, "^[A-Z]{2,}\\b")) {
+  str_sub(item, 1, 1) <- str_to_lower(str_sub(item, 1, 1))
+}
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+Is `r item` a latent concept or an observed proxy variable?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Latent variables are abstract concepts; proxies are what we actually measure in their place.
+
+Meta-information
+================
+exname: 04.33.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

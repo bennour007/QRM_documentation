@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "A bin scatter shows the mean of y for each bin of x.",
+  "A bin scatter shows conditional means for bins created from a quantitative x.",
+  "Each bin is placed at a meaningful value of x, such as its midpoint or median.",
+  "A bin scatter helps see the pattern of association when x has many values."
+)
+
+distractors <- c(
+  "A bin scatter shows every observation as a separate dot.",
+  "A bin scatter shows the distribution of x only.",
+  "A bin scatter shows the full joint distribution of y and x.",
+  "Each bin of a bin scatter contains exactly one observation.",
+  "A bin scatter puts y on the horizontal axis and x on the vertical axis."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about a bin scatter is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+When x has many values, we create bins of x (e.g. three size groups, or ten equal-sized groups) and plot the mean of y in each bin: a bin scatter.
+
+Meta-information
+================
+exname: 04.19.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

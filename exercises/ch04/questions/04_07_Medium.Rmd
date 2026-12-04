@@ -1,0 +1,35 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Work in hundredths to avoid floating-point steps:
+# p_B in {0.20, 0.25, ..., 0.80}, p_AB in [0.05, p_B - 0.05] in steps of 0.05;
+# redraw if the key sits exactly half-way at two decimals
+repeat {
+  p_b_100  <- pick(seq(20, 80, by = 5))
+  p_ab_100 <- pick(seq(5, p_b_100 - 5, by = 5))
+  answer   <- p_ab_100 / p_b_100
+  if (!on_half(answer, 2)) break
+}
+
+p_b_shown    <- fmt(p_b_100 / 100, 2)
+p_ab_shown   <- fmt(p_ab_100 / 100, 2)
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+$P(B) = `r p_b_shown`$ and $P(A \,\&\, B) = `r p_ab_shown`$. What is $P(A \mid B)$? Round to two decimals.
+
+Solution
+========
+The conditional probability is the joint probability divided by the probability of the conditioning event.
+
+Here: $P(A \mid B) = `r p_ab_shown` / `r p_b_shown` = `r answer_shown`$.
+
+Meta-information
+================
+exname: 04.07.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

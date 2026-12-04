@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "The histograms use the same bins of y.",
+  "The histograms use the same scale on the vertical axis.",
+  "The histograms are fully comparable across the values of x."
+)
+
+distractors <- c(
+  "The bins are chosen separately to fit each group best.",
+  "Each histogram sets its own vertical axis.",
+  "One group is shown as a density plot and the other as a histogram.",
+  "Colours within each histogram encode the frequencies.",
+  "Only the histogram of the largest group is shown."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+You compare histograms of a quantitative y for different values of x. What should you make sure of?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Conditional histograms are useful only if they can be compared: same bins of y and same vertical scale. Quantitative comparisons then need conditional statistics such as conditional means.
+
+Meta-information
+================
+exname: 04.16.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Without variation in x, all observations have the same x value, so there is nothing to compare.",
+  "To learn how sales respond to price, we need observations with different prices.",
+  "The more variation in x, the better the chances for comparison."
+)
+
+distractors <- c(
+  "We need variation in y, but x can be the same for all observations.",
+  "Variation in x makes comparisons less reliable.",
+  "If prices never change, the data still shows how sales respond to price.",
+  "Variation in x is needed only for prediction, not for causal analysis.",
+  "Variation in x is needed only when x is binary."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Why do we need variation in the conditioning variable x?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Comparing y across values of x requires different values of x. If x never changes (or barely changes), the data cannot show how y differs with x.
+
+Meta-information
+================
+exname: 04.37.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

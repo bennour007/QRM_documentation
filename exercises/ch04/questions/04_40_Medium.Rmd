@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "Larger firms tend to be better managed, on average.",
+  "The correlation of 0.30 shows a positive association of moderate strength.",
+  "The spread of the management score is somewhat larger among larger firms.",
+  "The strength of the correlation between size and management varies across industries."
+)
+
+distractors <- c(
+  "Every large firm is better managed than every small firm.",
+  "With a correlation of 0.30, firm size almost fully determines the management score.",
+  "The association is negative: larger firms have lower scores.",
+  "The correlation is the same in every industry.",
+  "Small firms differ more from each other in their management score than large firms."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+- Data: 300 Mexican manufacturing firms with 100–5000 employees.
+- Mean management score: 2.68 for small firms (100–199 employees), 2.94 for medium (200–999), 3.19 for large (1000+).
+- The correlation between employment and the management score is 0.30.
+
+Which statement is supported by the case study?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Mean management scores rise with firm size and the correlation is moderate. There is a lot of spread at every size, and somewhat more among larger firms. The strength of the association differs across industries.
+
+Meta-information
+================
+exname: 04.40.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

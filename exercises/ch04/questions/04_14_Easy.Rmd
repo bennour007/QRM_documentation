@@ -1,0 +1,62 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Contexts from the spec, with group labels and the phrase used in the stem
+contexts <- tribble(
+  ~y, ~group, ~levels, ~phrase,
+  "management score", "Size bin", list(c("100-199", "200-999", "1000+")), "firms in the {g} size bin",
+  "hotel price", "Stars", list(c("3", "4", "5")), "{g}-star hotels",
+  "test score", "Study group", list(c("A", "B", "C")), "study group {g}"
+)
+
+ctx <- contexts |> slice_sample(n = 1)
+
+# 2-3 groups with 3-5 observations each, 8-12 observations in total;
+# integer y values from 1 to 20;
+# redraw if the key sits exactly half-way at two decimals
+repeat {
+  n_groups <- pick(2:3)
+  sizes    <- sample(3:5, n_groups, replace = TRUE)
+  groups   <- ctx$levels[[1]][seq_len(n_groups)]
+  data <- tibble(
+    group = rep(groups, times = sizes),
+    y     = sample(1:20, sum(sizes), replace = TRUE)
+  ) |>
+    slice_sample(prop = 1)
+  g      <- pick(groups)
+  y_g    <- data |> filter(group == g) |> pull(y)
+  answer <- mean(y_g)
+  if (sum(sizes) %in% 8:12 && !on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+target <- as.character(str_glue(ctx$phrase))
+
+# Table shown to students, with readable column names
+table_shown <- data |>
+  set_names(c(ctx$group, str_to_sentence(ctx$y)))
+```
+
+Question
+========
+The table lists `r ctx$y` and `r str_to_lower(ctx$group)` for `r nrow(data)` observations.
+
+```{r, echo = FALSE, results = "asis"}
+md_table(table_shown)
+```
+
+What is the mean of `r ctx$y` for `r target`? Round to two decimals.
+
+Solution
+========
+The conditional mean uses only the observations with the given value of the conditioning variable.
+
+Here: the `r ctx$y` values for `r target` are `r str_c(y_g, collapse = ", ")`, so the mean is (`r str_c(y_g, collapse = " + ")`) / `r length(y_g)` = `r answer_shown`.
+
+Meta-information
+================
+exname: 04.14.Easy
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

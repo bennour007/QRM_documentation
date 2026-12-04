@@ -1,0 +1,54 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+positive <- "Both positive"
+negative <- "Both negative"
+zero     <- "Both zero"
+opposite <- "Opposite signs"
+options  <- c(positive, negative, zero, opposite)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Management score and number of employees of Mexican firms (larger firms tend to be better managed).", positive,
+  "Hours spent studying and exam score, where students who study more tend to score higher.", positive,
+  "Height and weight of adults.", positive,
+  "Hotel price and distance to the city centre, where farther hotels tend to be cheaper.", negative,
+  "Age and price of used cars of the same model.", negative,
+  "Number of absences and course grade, where students who miss more classes tend to get lower grades.", negative,
+  "Two independent fair coin flips, each coded 1 for heads and 0 for tails.", zero,
+  "A randomly assigned lottery number and the student's grade.", zero,
+  "Results of two independent die rolls.", zero
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# Turn the scenario into a phrase for the stem: drop the final period and
+# lower-case the first letter (unless the first word is an acronym)
+pair <- row$text |> str_remove("\\.$")
+if (!str_detect(pair, "^[A-Z]{2,}\\b")) {
+  str_sub(pair, 1, 1) <- str_to_lower(str_sub(pair, 1, 1))
+}
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+Consider `r pair`. What are the signs of their covariance and correlation coefficient?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The covariance and the correlation always share the same sign: positive for positive association, negative for negative association, zero for independent variables.
+
+Meta-information
+================
+exname: 04.25.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

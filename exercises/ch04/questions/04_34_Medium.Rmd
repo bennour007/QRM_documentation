@@ -1,0 +1,50 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+single  <- "Use a single variable"
+average <- "Take the (standardized) average"
+pca     <- "Principal component analysis (PCA)"
+options <- c(single, average, pca)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Easy to interpret.", single,
+  "Discards potentially useful information in the other variables.", single,
+  "Can be a sensible start.", single,
+  "Uses all variables in a simple way.", average,
+  "Requires the variables to be on the same scale, e.g. after standardizing them.", average,
+  "Gives every variable equal weight.", average,
+  "Gives higher weights to variables that are better measures.", pca,
+  "Harder to explain to non-expert audiences.", pca,
+  "Recommended as a robustness check, if at all.", pca
+)
+
+# The statement stands on its own after the question, so it is shown as a full sentence
+row <- scenarios |> slice_sample(n = 1)
+statement <- row$text
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+We have several proxies for the same latent variable. Which way of combining them does this statement describe? "`r statement`"
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- **A single variable** is easy to interpret but wastes information.
+- **An average** uses everything with equal weights, after bringing the variables to the same scale.
+- **PCA** weights better measures more, but is harder to explain.
+
+Meta-information
+================
+exname: 04.34.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

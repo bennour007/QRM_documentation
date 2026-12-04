@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "All dots lie in the area where both x and y are positive, and they tend to go upward from left to right.",
+  "Dots lie in the positive quadrant, with higher y values tending to come with higher x values."
+)
+
+distractors <- c(
+  "Dots tend to go downward from left to right.",
+  "Dots are spread over all four quadrants around the origin.",
+  "All dots lie exactly on an upward-sloping straight line.",
+  "Dots form a flat horizontal band.",
+  "Dots lie only where x is negative."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Two quantitative variables can only take positive values and are positively correlated. What does their scatterplot look like?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Positive values put all dots in the upper-right quadrant. Positive correlation means y tends to be higher where x is higher. Not perfectly: the dots are spread around an upward pattern.
+
+Meta-information
+================
+exname: 04.18.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

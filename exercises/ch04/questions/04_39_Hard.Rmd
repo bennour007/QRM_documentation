@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "In the data, price changed together with other things (costs, expected demand, competitors' prices) that may also affect sales.",
+  "The price variation is observational: it was decided in response to circumstances that may themselves affect sales."
+)
+
+distractors <- c(
+  "Because the number of weeks is too small to compute a mean.",
+  "Because sales are measured with error.",
+  "Because price is a qualitative variable.",
+  "Because the comparison would only work if prices never changed.",
+  "Because a negative association can never be causal."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+A retailer's price varied over time, and weeks with higher prices had lower sales. Why does this comparison not tell what would happen if the retailer raised its price?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The question is about changing price as an autonomous decision. In observational data, price moves together with other factors that also affect sales. With experimental variation, nothing else would need to be measured.
+
+Meta-information
+================
+exname: 04.39.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

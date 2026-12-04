@@ -1,0 +1,37 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Base rate b and false-positive rate f, both in percent;
+# redraw if the key sits exactly half-way at one decimal
+repeat {
+  b <- pick(c(5, 10, 20, 30, 50))
+  f <- pick(c(5, 10, 20))
+  answer <- 100 * b / (b + f * (100 - b) / 100)
+  if (!on_half(answer, 1)) break
+}
+
+answer_shown <- fmt(answer, 1)
+
+# Frequencies out of 10,000 athletes (whole numbers for every b and f)
+dopers     <- 100 * b
+non_dopers <- 10000 - dopers
+false_pos  <- f * (100 - b)
+```
+
+Question
+========
+A doping test is always positive for athletes who dope, and positive for `r f`% of athletes who do not dope. Suppose `r b`% of athletes dope. What is the probability that an athlete with a positive test dopes? Answer in percent, rounded to one decimal.
+
+Solution
+========
+$P(\text{doped} \mid \text{positive})$ is the inverse of $P(\text{positive} \mid \text{doped})$, and the two differ. The answer depends heavily on the base rate: thinking in frequencies (out of 1000) is the easiest way to compute it.
+
+Here: of 10,000 athletes, `r dopers` dope (all positive) and `r false_pos` of the `r non_dopers` non-dopers test positive, so 100 $\times$ `r dopers` / (`r dopers` + `r false_pos`) = `r answer_shown`%.
+
+Meta-information
+================
+exname: 04.12.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.1

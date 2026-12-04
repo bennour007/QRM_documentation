@@ -1,0 +1,68 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC-variant
+
+# Upper-case the first letter of a sentence
+cap_first <- function(s) {
+  str_sub(s, 1, 1) <- str_to_upper(str_sub(s, 1, 1))
+  s
+}
+
+# Each context has its own y, x and correct statements
+contexts <- list(
+  list(
+    y = "hotel price",
+    x = "distance to the city centre",
+    correct = c(
+      "Hotels farther from the centre tend to be cheaper, on average.",
+      "On average, hotels closer to the centre tend to charge higher prices."
+    )
+  ),
+  list(
+    y = "used-car price",
+    x = "car age",
+    correct = c(
+      "Older cars tend to be cheaper, on average.",
+      "Newer cars tend to have higher prices, on average."
+    )
+  )
+)
+
+# Draw the context first; it decides which statements are correct
+ctx <- pick(contexts)
+y <- ctx$y
+x <- ctx$x
+
+# Distractors (both contexts), filled in with this context's y and x
+distractors <- c(
+  str_glue("Every observation with a larger {x} has a lower {y} than every observation with a smaller {x}."),
+  str_glue("Increasing {x} would cause {y} to fall."),
+  str_glue("{y} and {x} are unrelated."),
+  str_glue("Higher {x} tends to go with higher {y}."),
+  str_glue("{y} falls by exactly one unit for each unit of {x}.")
+) |>
+  as.character() |>
+  cap_first()
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(ctx$correct, distractors)
+```
+
+Question
+========
+`r cap_first(y)` and `r x` are negatively correlated. What does this mean?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A negative correlation means that, on average, higher values of one variable go with lower values of the other. It is not a rule for every observation, it does not show causation, and it is not a slope in units.
+
+Meta-information
+================
+exname: 04.29.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "y is the variable whose values we are interested in; we compare them across observations with different values of x.",
+  "In prediction, we want to know what value of y to expect for given values of several x variables.",
+  "In causal analysis, we want to know what value of y to expect if we changed the value of x.",
+  "Deciding what is y and what is x is the first step of any meaningful analysis."
+)
+
+distractors <- c(
+  "The roles of y and x are interchangeable, so the choice does not matter.",
+  "In prediction, we know y and want to find the values of x.",
+  "In causal analysis, z denotes the outcome variable.",
+  "x is the variable with the larger number of observations.",
+  "Prediction requires that x causes y."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the y and the x variables is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Data analysis compares values of y by values of x. The roles are asymmetric and follow from the goal: prediction (expected y for given x variables) or causal analysis (expected y if x were changed, often holding other variables z similar).
+
+Meta-information
+================
+exname: 04.01.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

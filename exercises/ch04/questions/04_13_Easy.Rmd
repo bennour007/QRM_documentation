@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "$E[y \\mid x]$ is the mean of y among observations with a given value of x.",
+  "The conditional mean is a function: for each value of x, it gives a mean of y.",
+  "While $E[y]$ is a single number, $E[y \\mid x]$ can differ across values of x.",
+  "The conditional mean is also called the conditional expectation."
+)
+
+distractors <- c(
+  "$E[y \\mid x]$ is the mean of x for each value of y.",
+  "$E[y \\mid x]$ is a single number for the whole data table.",
+  "$E[y \\mid x]$ is the mean of y multiplied by x.",
+  "$E[y \\mid x]$ is the most frequent value of y for each value of x.",
+  "$E[y \\mid x]$ equals $E[y]$ in every dataset."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the conditional mean $E[y \mid x]$ is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The conditional mean, $E[y \mid x]$, is the most important conditional statistic: the average of y for each value of x. Example: mean management score by firm-size bin.
+
+Meta-information
+================
+exname: 04.13.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

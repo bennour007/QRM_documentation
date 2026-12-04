@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "For small differences, the difference in natural logs approximates the relative (percentage) difference.",
+  "A log difference of 0.1 corresponds to about a 10% difference.",
+  "The log of zero or of a negative number does not exist.",
+  "For larger differences (above about 0.3), the approximation becomes poor."
+)
+
+distractors <- c(
+  "A log difference of 1.0 corresponds to about a 100% difference.",
+  "The log approximation is most accurate for large differences.",
+  "Logs can be taken of any number, including zero.",
+  "A log difference measures the absolute difference in units of the variable.",
+  "$\\ln(1.1)$ is exactly 0.1."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about log differences is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$\ln(x + \Delta x) - \ln(x) \approx \Delta x/x$ for small differences (e.g. $\ln(1.1) = 0.095$). For large ones the approximation fails: a log difference of 1.0 is about a 170% difference.
+
+Meta-information
+================
+exname: 04.41.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

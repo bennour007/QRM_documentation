@@ -1,0 +1,56 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Fixed options, in the spec's order
+weak     <- "Weak"
+moderate <- "Moderate"
+strong   <- "Strong"
+no_units <- "Cannot be judged without knowing the units"
+options  <- c(weak, moderate, strong, no_units)
+
+# |r| in [0, 0.15], [0.30, 0.60] or [0.75, 1] (two decimals, away from the cut-offs),
+# one of the three bands drawn first so each answer is equally likely; either sign
+bands <- list(
+  round(seq(0, 0.15, by = 0.01), 2),
+  round(seq(0.30, 0.60, by = 0.01), 2),
+  round(seq(0.75, 1, by = 0.01), 2)
+)
+abs_r <- pick(pick(bands))
+# Plain 0 when |r| is 0, so it is not shown as -0.00
+r <- if (abs_r == 0) 0 else pick(c(-1, 1)) * abs_r
+
+answer <- if (abs_r <= 0.2) weak else if (abs_r > 0.7) strong else moderate
+q <- list(options = options, solution = mark_correct(options, answer))
+
+r_shown   <- fmt(r, 2)
+abs_shown <- fmt(abs_r, 2)
+reason <- if (answer == weak) {
+  "at most 0.2"
+} else if (answer == strong) {
+  "above 0.7"
+} else {
+  "above 0.2 but not above 0.7"
+}
+```
+
+Question
+========
+The correlation coefficient between two variables is `r r_shown`. Following the usual convention, how strong is the association?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The magnitude of the correlation, not its sign, shows strength. Analysts usually call $\lvert r \rvert \le 0.2$ weak and $\lvert r \rvert > 0.7$ strong. Correlation is unit-free.
+
+Here: $\lvert r \rvert$ = `r abs_shown`, which is `r reason`, so the association is `r str_to_lower(answer)`.
+
+Meta-information
+================
+exname: 04.28.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

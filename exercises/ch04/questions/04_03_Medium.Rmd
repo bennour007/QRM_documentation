@@ -1,0 +1,48 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+prediction <- "Prediction"
+causal     <- "Causal analysis"
+options    <- c(prediction, causal)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "What price can I expect to get for my used car?", prediction,
+  "Will this loan applicant repay the loan?", prediction,
+  "What will our sales be next month?", prediction,
+  "What nightly price can a new Airbnb listing expect?", prediction,
+  "Which customers are likely to cancel their subscription?", prediction,
+  "What price would a new 4-star hotel near the centre charge?", prediction,
+  "Would sales rise if we cut the price?", causal,
+  "Does vaccination reduce the share of people getting sick?", causal,
+  "Does a training program raise employment chances?", causal,
+  "Would a merger improve the management of the merged firms?", causal,
+  "Does working from home make employees more productive?", causal,
+  "Would raising the minimum wage reduce employment?", causal
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+*`r row$text`* Is this a prediction question or a causal question?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Prediction asks what y to expect when we know x but not y. Causal analysis asks what would happen to y if we changed x.
+
+Meta-information
+================
+exname: 04.03.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

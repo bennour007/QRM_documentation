@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "It can give a quick first review of patterns in the data.",
+  "Its judgement of whether a correlation is weak or strong is often wrong.",
+  "You need to know which pattern you want to pursue.",
+  "It can explain different measures of dependence."
+)
+
+distractors <- c(
+  "Its judgement of correlation strength can be accepted without checking.",
+  "It decides which question your analysis should answer.",
+  "It makes scatterplots and bin scatters unnecessary.",
+  "It can measure latent variables directly."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about using generative AI to explore patterns in data are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Generative AI gives a fast first look and explanations, but its judgements need checking. The analyst decides which pattern matters and how to measure it.
+
+Meta-information
+================
+exname: 04.42.Easy
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
