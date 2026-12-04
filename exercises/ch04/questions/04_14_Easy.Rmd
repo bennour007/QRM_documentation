@@ -3,11 +3,21 @@ source(getOption("qrm_helpers"))
 # Template: C-NUM
 
 # Contexts from the spec, with group labels and the phrase used in the stem
+# Fix (Antigravity / Gemini 4 Neon): tribble() already wraps non-scalar cells into
+# a list-column; wrapping in list(c(...)) double-nested `levels`, making
+# `ctx$levels[[1]]` a length-1 list and breaking subsetting/filtering below.
+# Problematic version:
+# contexts <- tribble(
+#   ~y, ~group, ~levels, ~phrase,
+#   "management score", "Size bin", list(c("100-199", "200-999", "1000+")), "firms in the {g} size bin",
+#   "hotel price", "Stars", list(c("3", "4", "5")), "{g}-star hotels",
+#   "test score", "Study group", list(c("A", "B", "C")), "study group {g}"
+# )
 contexts <- tribble(
   ~y, ~group, ~levels, ~phrase,
-  "management score", "Size bin", list(c("100-199", "200-999", "1000+")), "firms in the {g} size bin",
-  "hotel price", "Stars", list(c("3", "4", "5")), "{g}-star hotels",
-  "test score", "Study group", list(c("A", "B", "C")), "study group {g}"
+  "management score", "Size bin", c("100-199", "200-999", "1000+"), "firms in the {g} size bin",
+  "hotel price", "Stars", c("3", "4", "5"), "{g}-star hotels",
+  "test score", "Study group", c("A", "B", "C"), "study group {g}"
 )
 
 ctx <- contexts |> slice_sample(n = 1)

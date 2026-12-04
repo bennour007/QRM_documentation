@@ -52,3 +52,7 @@ Totals: 31 SC, 3 MC, 8 NUM.
 - **04.28**: r is drawn with two decimals, picking one of the three bands first (each equally likely), and r = 0 is shown as 0.00 rather than -0.00.
 - **04.29**: the spec names the contexts but not the y and x labels, so I used "hotel price" / "distance to the city centre" and "used-car price" / "car age" (filled into the stem and distractors, first letter capitalised where a sentence starts with y).
 - **04.34**: the statement comes after the question as a standalone sentence, so it is shown in quotation marks with its capital letter and full stop kept, not turned into a lower-case fragment.
+
+## Fixes
+
+- **04.14** *(Antigravity / Gemini 4 Neon)*: removed redundant `list(...)` wrappers around `c(...)` in `contexts <- tribble(...)` in `questions/04_14_Easy.Rmd`. `tribble()` already puts non-scalar cells in a list-column, so `list(c(...))` double-nested `levels` and broke `ctx$levels[[1]][seq_len(n_groups)]` / `filter(group == g)` at runtime.
