@@ -1,0 +1,43 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "The lowess curve lies within the CI bands of both the spline and the quadratic.",
+  "The spline and the quadratic are statistically indistinguishable: each lies (almost) within the other's band.",
+  "With only 281 observations the bands are wide, but every pattern within them is steep at young ages and flat after 40.",
+  "Overlapping bands over the whole range mean the two forms are similar approximations of the general pattern."
+)
+
+distractors <- c(
+  "The quadratic must be rejected because it is too steep above age 50 in the data.",
+  "The spline is better because it has a slightly higher R-squared in the data.",
+  "The CI bands show where the earnings of individual analysts will be.",
+  "Overlapping CI bands show that the pattern is linear.",
+  "With wide bands, nothing can be learned about the shape of the pattern."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Log hourly earnings of 281 market analysts on age: a lowess curve, a piecewise linear spline (knots at 30 and 40), and a quadratic. The 95% CI bands of the spline and the quadratic overlap over the whole age range.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The CI of the regression line tells us where else the line could be in the population. Differences that stay inside each other's bands are not distinguishable with this much data.
+
+Meta-information
+================
+exname: 09.16.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

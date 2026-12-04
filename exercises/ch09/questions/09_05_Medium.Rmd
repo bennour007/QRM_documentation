@@ -1,0 +1,37 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# n from the spec; s_e in [0.5, 50] and s_x in [0.5, 10], both in steps of 0.5;
+# keep the SE of the slope between 0.010 and 5,
+# and redraw if it sits exactly half-way at three decimals
+repeat {
+  n      <- pick(c(100, 400, 900, 2500))
+  s_e    <- pick(seq(0.5, 50, by = 0.5))
+  s_x    <- pick(seq(0.5, 10, by = 0.5))
+  answer <- s_e / (sqrt(n) * s_x)
+  if (answer >= 0.010 && answer <= 5 && !on_half(answer, 3)) break
+}
+
+# Steps of 0.5 are exact, so the shown values are the values used
+s_e_shown    <- as.character(s_e)
+s_x_shown    <- as.character(s_x)
+answer_shown <- fmt(answer, 3)
+```
+
+Question
+========
+In a simple linear regression with `r n` observations, the standard deviation of the residuals is `r s_e_shown` and the standard deviation of x is `r s_x_shown`. Using the simple formula, what is the SE of the slope? Round to three decimals.
+
+Solution
+========
+Plug in the three ingredients. In practice, use the robust SE, which has the same ingredients.
+
+Here: $`r s_e_shown` / (\sqrt{`r n`} \times `r s_x_shown`) = `r s_e_shown` / (`r sqrt(n)` \times `r s_x_shown`) =$ `r answer_shown`.
+
+Meta-information
+================
+exname: 09.05.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.001

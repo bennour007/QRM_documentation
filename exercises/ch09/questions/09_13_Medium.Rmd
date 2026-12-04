@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Actual y values are spread around their average; the prediction interval adds this spread, measured by $Std[e]$.",
+  "The CI of $\\hat{y}$ is about where average y is for a given x; the prediction interval is about where an individual y is.",
+  "With a very large sample, the CI of $\\hat{y}$ becomes very narrow, but the prediction interval does not."
+)
+
+distractors <- c(
+  "The prediction interval is narrower than the CI of $\\hat{y}$.",
+  "With a very large sample, the prediction interval also becomes very narrow.",
+  "The prediction interval ignores the uncertainty in $\\hat\\alpha$ and $\\hat\\beta$.",
+  "The prediction interval is about average y; the CI is about individual y.",
+  "The two intervals are the same once the robust SE is used."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+What additional uncertainty is there when we predict $y_j$ instead of $\hat{y}_j$?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$SPE(\hat{y}_j)$ has an extra 1 under the square root compared with $SE(\hat{y}_j)$, which does not vanish as n grows. Its simple formula assumes homoskedasticity.
+
+Meta-information
+================
+exname: 09.13.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

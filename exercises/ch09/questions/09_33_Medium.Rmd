@@ -1,0 +1,62 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# One column from Tables 9.3, 9.5 or 9.6 (7 versions)
+columns <- tribble(
+  ~data, ~b, ~se,
+  "hotels in Vienna on a November 2017 weekday", -0.31, 0.038,
+  "hotels in Vienna on a November weekend", -0.44, 0.052,
+  "hotels in Vienna on a December holiday", -0.36, 0.041,
+  "hotels in Vienna on a June weekend", -0.31, 0.037,
+  "hotels in Amsterdam on a November 2017 weekday", -0.27, 0.040,
+  "hotels in Barcelona on a November 2017 weekday", -0.06, 0.034,
+  "apartments in Vienna on a November 2017 weekday", -0.26, 0.069
+)
+
+# Four forms, each computed from the shown numbers (CI = b +/- 2 SE);
+# redraw until all four options are distinct as displayed
+repeat {
+  row <- columns |> slice_sample(n = 1)
+  b   <- row$b
+  se  <- row$se
+  L   <- b - 2 * se
+  U   <- b + 2 * se
+
+  # Percent versions, rounded to whole percents for display
+  pct_b <- abs(round(100 * b))
+  pct_L <- round(100 * L)
+  pct_U <- round(100 * U)
+
+  correct     <- str_glue("Among those within 2 miles of the center, those 1 mile farther away are about {pct_b}% cheaper on average; with 95% confidence, the difference is between {pct_L}% and {pct_U}% in the general pattern the data represents.")
+  individuals <- str_glue("95% of those 1 mile farther away are between {abs(pct_U)}% and {abs(pct_L)}% cheaper.")
+  wrong_unit  <- str_glue("Those 1 mile farther away are {fmt(abs(b), 2)} dollars cheaper on average.")
+  general     <- str_glue("In any city and on any date, prices are {pct_b}% lower for each additional mile.")
+  options     <- as.character(c(correct, individuals, wrong_unit, general))
+
+  if (n_distinct(options) == 4) break
+}
+
+q <- list(options = options, solution = c(TRUE, FALSE, FALSE, FALSE))
+```
+
+Question
+========
+In a regression of log price on a distance spline (knot at 2 miles), using data on `r row$data`, the slope below 2 miles is `r fmt(b, 2)` with robust SE `r fmt(se, 3)`. Which interpretation is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+With log price on the left, the slope is read as a percent difference (approximately, here `r pct_b` log points). The CI concerns the general pattern behind the data, not individual hotels or other cities.
+
+Here: the 95% CI is $`r fmt(b, 2)` \pm 2 \times `r fmt(se, 3)`$ = [`r fmt(L, 3)`, `r fmt(U, 3)`], so those 1 mile farther away are about `r pct_b`% cheaper on average, with a difference between `r pct_L`% and `r pct_U`% with 95% confidence.
+
+Meta-information
+================
+exname: 09.33.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

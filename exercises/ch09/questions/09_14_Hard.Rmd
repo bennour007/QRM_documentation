@@ -1,0 +1,43 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Which interval ingredient is asked
+target <- pick(c("SE of the predicted value", "standard prediction error"))
+is_spe <- target == "standard prediction error"
+
+# n from the spec; s_e in [0.2, 2] with one decimal; V an integer in [25, 400];
+# the mean of x an integer in [40, 80]; x_j an integer with |x_j - mean| <= 2 sqrt(V);
+# redraw if the answer sits exactly half-way at three decimals
+repeat {
+  n      <- pick(c(100, 200, 400))
+  s_e    <- round(pick(seq(0.2, 2, by = 0.1)), 1)
+  v      <- pick(25:400)
+  x_bar  <- pick(40:80)
+  x_j    <- x_bar + pick(-floor(2 * sqrt(v)):floor(2 * sqrt(v)))
+  inside <- (if (is_spe) 1 else 0) + 1 / n + (x_j - x_bar)^2 / (n * v)
+  answer <- s_e * sqrt(inside)
+  if (!on_half(answer, 3)) break
+}
+
+s_e_shown    <- fmt(s_e, 1)
+one_term     <- if (is_spe) "1 + " else ""
+answer_shown <- fmt(answer, 3)
+```
+
+Question
+========
+A simple linear regression has `r n` observations, residual standard deviation `r s_e_shown`, $\bar{x} = `r x_bar`$, and $Var[x] = `r v`$. For an observation with $x_j = `r x_j`$, compute the `r target` with the simple formula. Round to three decimals.
+
+Solution
+========
+The SPE is dominated by $s_e$: the spread of individual y values around the line. The traps are forgetting $1/n$, or the extra 1 in the SPE.
+
+Here: $`r s_e_shown`\sqrt{`r one_term`1/`r n` + (`r x_j` - `r x_bar`)^2/(`r n` \times `r v`)} =$ `r answer_shown`.
+
+Meta-information
+================
+exname: 09.14.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.001

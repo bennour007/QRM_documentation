@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Homoskedasticity means that the spread of y around the regression line is the same across the range of x.",
+  "Heteroskedasticity means that this spread differs at different values of x.",
+  "The simple SE formula is correct only under homoskedasticity; the robust SE is correct under both.",
+  "In reasonably large samples, the robust SE should be the default."
+)
+
+distractors <- c(
+  "The robust SE changes the coefficient estimates.",
+  "Heteroskedasticity makes the OLS slope estimate wrong.",
+  "The simple SE is correct under both homoskedasticity and heteroskedasticity.",
+  "The robust SE is always much larger than the simple SE.",
+  "Homoskedasticity means that y has the same distribution as x."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The robust (White or Huber) SE changes only the SE; the coefficients and R-squared stay the same. Often the two SEs are similar; when they differ, the robust one is usually the better choice.
+
+Meta-information
+================
+exname: 09.06.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

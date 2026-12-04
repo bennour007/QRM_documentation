@@ -1,0 +1,53 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+# Setting (shown in every version)
+setting <- tibble(
+  `Vienna hotels`     = "$-0.31$ (0.038)",
+  `Amsterdam hotels`  = "$-0.27$ (0.040)",
+  `Barcelona hotels`  = "$-0.06$ (0.034)",
+  `Vienna apartments` = "$-0.26$ (0.069)"
+)
+
+correct <- c(
+  "Vienna and Amsterdam have similar slopes, but Barcelona's is close to zero, and its CI does not overlap with Vienna's.",
+  "Hotels and apartments in Vienna show similar slopes within 2 miles of the center."
+)
+
+distractors <- c(
+  "Since all three cities are in Europe, the Vienna slope applies to all of them.",
+  "Barcelona's slope shows that its hotel data is mismeasured.",
+  "The apartment slope has a larger SE because apartments are more expensive.",
+  "The Vienna-Amsterdam difference is statistically significant because the estimates differ.",
+  "External validity across space is perfect."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+November 2017 weekday, slope of log price on distance below 2 miles:
+
+```{r, echo = FALSE, results = "asis"}
+md_table(setting)
+```
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The Vienna–Amsterdam difference is small relative to its SE ($t \approx -0.7$). Barcelona is clearly different, perhaps because of a different city structure. The apartment SE is larger mainly because there are fewer apartments (92).
+
+Meta-information
+================
+exname: 09.32.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

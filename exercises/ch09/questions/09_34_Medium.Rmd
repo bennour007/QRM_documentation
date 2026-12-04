@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "By the law of large numbers, $\\hat\\beta$ is very close to the true $\\beta$ in large samples.",
+  "By the central limit theorem, $\\hat\\beta$ is approximately normal across repeated large samples, which gives its SE.",
+  "Software uses $n - 2$ degrees of freedom in the SE of the slope; this matters little in simple regressions.",
+  "The SE of the intercept is larger the farther $\\bar{x}$ is from zero."
+)
+
+distractors <- c(
+  "The central limit theorem requires y to be normally distributed.",
+  "Degrees-of-freedom adjustments change the coefficient estimates.",
+  "The SE of the intercept does not depend on $\\bar{x}$.",
+  "The law of large numbers says that $\\hat\\beta$ equals $\\beta$ in every sample with more than 30 observations.",
+  "The simple SE formula follows from the general formula without any extra assumption."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$\hat\beta$ is a ratio of two averages, so the LLN and CLT apply. The general (robust) formula reduces to the simple one only under homoskedasticity.
+
+Meta-information
+================
+exname: 09.34.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

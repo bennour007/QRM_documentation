@@ -1,0 +1,49 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+ci_pred <- "CI of the predicted value"
+pi_pred <- "Prediction interval"
+options <- c(ci_pred, pi_pred)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Where is the average log wage of all 30-year-old market analysts?", ci_pred,
+  "Where will the wage of a particular 30-year-old job applicant be?", pi_pred,
+  "Where could the regression line be in the population?", ci_pred,
+  "What price range to expect for a specific new hotel 1 mile from the center?", pi_pred,
+  "Where is the average price of hotels 1 mile from the center in the general pattern?", ci_pred,
+  "Are a spline and a quadratic statistically indistinguishable?", ci_pred,
+  "What sales to expect next month for one particular store, given its advertising?", pi_pred,
+  "Where is average life expectancy for countries with a given GDP per capita?", ci_pred,
+  "What life expectancy to expect for one particular country with a known GDP per capita?", pi_pred,
+  "What price to expect for a specific used car of a given age?", pi_pred
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The question opens the stem, so it stays as written (capital letter and question mark)
+question_text <- row$text
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r question_text` Which interval answers it?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Averages call for the CI of the predicted value; individual observations call for the prediction interval, which is always wider.
+
+Meta-information
+================
+exname: 09.15.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

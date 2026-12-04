@@ -1,0 +1,50 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Ranges of the estimate and its SE for the three contexts in the spec,
+# with the number of decimals shown for each
+contexts <- list(
+  female   = list(b = seq(-0.25, -0.05, by = 0.01), s = seq(0.01, 0.08, by = 0.01), digits = 2),
+  distance = list(b = seq(-20, -8, by = 0.1), s = seq(1, 4, by = 0.1), digits = 1),
+  age      = list(b = seq(0.01, 0.07, by = 0.001), s = seq(0.003, 0.02, by = 0.001), digits = 3)
+)
+ctx <- pick(contexts)
+
+# Confidence level and its multiplier, and which bound is asked
+level      <- pick(c(90, 95, 99))
+multiplier <- c("90" = 1.6, "95" = 2, "99" = 2.6)[[as.character(level)]]
+bound      <- pick(c("lower", "upper"))
+sign       <- if (bound == "lower") -1 else 1
+
+# Round the shown numbers first; redraw if the bound would show as 0.00
+# or sit exactly half-way at two decimals
+repeat {
+  b      <- round(pick(ctx$b), ctx$digits)
+  s      <- round(pick(ctx$s), ctx$digits)
+  answer <- b + sign * multiplier * s
+  if (abs(answer) >= 0.005 && !on_half(answer, 2)) break
+}
+
+b_shown      <- fmt(b, ctx$digits)
+s_shown      <- fmt(s, ctx$digits)
+op           <- if (bound == "lower") "-" else "+"
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+The slope estimate is `r b_shown` with SE `r s_shown`. What is the `r bound` bound of its `r level`% CI? Use the multipliers 1.6, 2 and 2.6. Round to two decimals.
+
+Solution
+========
+The CI is symmetric around the estimate: estimate $\pm$ multiplier $\times$ SE.
+
+Here: $`r b_shown` `r op` `r multiplier` \times `r s_shown` =$ `r answer_shown`.
+
+Meta-information
+================
+exname: 09.09.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "External validity cannot be assessed with our own data, but other data can help.",
+  "We can estimate the slope in other years, places or groups and see whether it is stable.",
+  "The three common dimensions of generalization are time, space and other groups."
+)
+
+distractors <- c(
+  "External validity can be measured exactly with robust SEs.",
+  "More observations from the same city and date show whether results hold in other cities.",
+  "If the slope is statistically significant, external validity is high.",
+  "External validity concerns only the intercept.",
+  "Comparing slopes across groups says nothing about external validity."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about assessing external validity is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Re-estimating the same regression on other data shows whether the slope is stable, or whether its changes follow a pattern, such as across more or less open economies.
+
+Meta-information
+================
+exname: 09.30.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

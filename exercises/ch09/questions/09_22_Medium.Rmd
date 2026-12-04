@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "A 1% level is more conservative than 5%: it needs stronger evidence to reject, making false positives rarer.",
+  "When exploring or seeking a proof of concept, a more lenient level such as 10% may be used, stated openly, to avoid missing something important.",
+  "When proof beyond reasonable doubt is needed, as in a court case on gender pay, a 1% level or lower is appropriate."
+)
+
+distractors <- c(
+  "A 5% level is more conservative than 1%.",
+  "A more conservative level makes false negatives less likely.",
+  "The level of significance should be chosen after seeing the p-value.",
+  "A lenient level makes false positives impossible.",
+  "A proof of concept requires a 1% level."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about choosing the level of significance for $H_0: \beta = 0$ is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Stricter levels trade fewer false positives for more false negatives. The convention is 5%, but the purpose can justify deviating either way, as long as it is stated in advance and openly.
+
+Meta-information
+================
+exname: 09.22.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

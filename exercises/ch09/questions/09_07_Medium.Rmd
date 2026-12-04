@@ -1,0 +1,49 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+homo    <- "Homoskedasticity"
+hetero  <- "Heteroskedasticity"
+options <- c(homo, hetero)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Restaurant spending varies little among low-income households but a lot among high-income ones.", hetero,
+  "Hotel prices vary much more around the line close to the center than far from it.", hetero,
+  "Wages of young employees are tightly clustered, while wages of older employees vary widely.", hetero,
+  "Sales of large stores vary much more around the line than sales of small stores.", hetero,
+  "Growth rates scatter more widely among small firms than among large firms.", hetero,
+  "Test scores scatter around the line equally widely at all levels of study hours.", homo,
+  "Residuals of a price–size regression have the same spread for small and large apartments.", homo,
+  "Life expectancy scatters around the line equally widely at all income levels.", homo,
+  "Daily temperatures scatter around the trend line equally widely in every month.", homo,
+  "The residuals have the same spread at every value of x.", homo
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The description opens the stem, so it stays a full sentence (capital letter and full stop)
+description <- row$text
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r description` Is this homoskedasticity or heteroskedasticity?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The question is whether the fit is the same across the range of x. Since we rarely know, the robust SE is the safe default.
+
+Meta-information
+================
+exname: 09.07.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "It is smaller when x is more spread out, since there is more variation in x to compare.",
+  "It is larger when the R-squared is smaller, since the residuals are more spread out.",
+  "It is smaller when there are more observations.",
+  "It depends on the standard deviation of the residuals.",
+  "The robust SE depends on the same three things as the simple formula."
+)
+
+distractors <- c(
+  "It is larger when x is more spread out.",
+  "It does not depend on the fit of the regression.",
+  "It is larger when there are more observations.",
+  "It depends only on the number of observations.",
+  "It is smaller when the residuals are more spread out."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about the SE of the slope in a simple linear regression are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$SE(\hat\beta) = Std[e]/(\sqrt{n}\,Std[x])$. A better fit (smaller $Std[e]$), more variation in x and more observations all make the slope more precise.
+
+Meta-information
+================
+exname: 09.04.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

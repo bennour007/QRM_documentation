@@ -1,0 +1,60 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Level of significance and the answer: half the versions are Yes
+level      <- pick(c(5, 1))
+answer_yes <- pick(c(TRUE, FALSE))
+
+# |t| must be outside [1.8, 2.2] at 5% and outside [2.4, 2.8] at 1%
+lower    <- if (level == 5) 1.8 else 2.4
+upper    <- if (level == 5) 2.2 else 2.8
+critical <- if (level == 5) 2 else 2.6
+
+# Coefficient in +/-[0.001, 0.500] and SE in [0.005, 0.100], three decimals
+repeat {
+  beta    <- round(pick(c(-1, 1)) * pick(seq(0.001, 0.500, by = 0.001)), 3)
+  se      <- round(pick(seq(0.005, 0.100, by = 0.001)), 3)
+  t_value <- beta / se
+  ok      <- if (answer_yes) abs(t_value) > upper else abs(t_value) < lower
+  if (ok) break
+}
+
+beta_shown <- fmt(beta, 3)
+se_shown   <- fmt(se, 3)
+t_shown    <- fmt(abs(t_value), 2)
+
+# Fixed options, in the spec's order
+yes         <- "Yes"
+no          <- "No"
+not_robust  <- "Only if the SE is not robust"
+needs_p     <- "It cannot be told without the p-value"
+options     <- c(yes, no, not_robust, needs_p)
+
+answer <- if (answer_yes) yes else no
+q <- list(options = options, solution = mark_correct(options, answer))
+
+relation   <- if (answer_yes) "above" else "below"
+conclusion <- if (answer_yes) "significant" else "not significant"
+```
+
+Question
+========
+A regression table reports a coefficient of `r beta_shown` with robust SE `r se_shown` in parentheses. Is the coefficient statistically significant at the `r level`% level?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+"Significant at 5%" means we can reject $H_0: \beta_{true} = 0$ at 5%, i.e., zero is outside the 95% CI. Compare $\lvert \hat\beta / s \rvert$ with 2 (5%) or 2.6 (1%).
+
+Here: $\lvert `r beta_shown` / `r se_shown` \rvert = `r t_shown`$, which is `r relation` `r critical`, so the coefficient is `r conclusion` at `r level`%.
+
+Meta-information
+================
+exname: 09.20.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

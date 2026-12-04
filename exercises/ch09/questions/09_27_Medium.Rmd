@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "To test whether two slopes are equal, the null is $\\beta_{1,true} - \\beta_{2,true} = 0$.",
+  "A joint null, such as both spline slopes being zero, is rejected if at least one of them is not zero.",
+  "For joint hypotheses, we rely on the p-value computed by statistical software."
+)
+
+distractors <- c(
+  "To test whether two slopes are equal, test each one against zero separately.",
+  "A joint null is rejected only if all the coefficients differ from zero.",
+  "Joint hypotheses cannot be tested.",
+  "The SE of the difference of two coefficients is the difference of their SEs.",
+  "Two slopes are equal if their t-statistics are equal."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Write the null as "something equals zero", get the SE of that something, and test as usual. Joint nulls ($\beta_1 = 0$ and $\beta_2 = 0$) have the alternative "at least one is not zero".
+
+Meta-information
+================
+exname: 09.27.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

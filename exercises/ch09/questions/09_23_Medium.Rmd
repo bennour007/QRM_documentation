@@ -1,0 +1,47 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+lenient      <- "More lenient (e.g., 10%)"
+conservative <- "More conservative (e.g., 1% or lower)"
+options      <- c(lenient, conservative)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Exploring with cross-country data how policies may relate to CO2 emissions.", lenient,
+  "Using a short company time series to see whether changes in the marketing mix may affect sales.", lenient,
+  "A small pilot to decide whether an idea deserves a larger experiment.", lenient,
+  "An early look at small, noisy data, where missing a potential association would be costly.", lenient,
+  "An exploratory analysis of whether store layout relates to sales.", lenient,
+  "Showing a judge that a firm sued for gender pay discrimination pays women less.", conservative,
+  "Testing one hypothesis for each of 50 product groups.", conservative,
+  "Testing thousands of genes for association with a disease.", conservative,
+  "Presenting a result as established beyond reasonable doubt.", conservative,
+  "Evidence to be used in court.", conservative
+)
+
+# The situation opens the stem as its own sentence, so it is shown as written
+row <- scenarios |> slice_sample(n = 1)
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r row$text` Compared with the conventional 5%, which level of significance fits better?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Proof of concept favours avoiding false negatives; proof beyond reasonable doubt and multiple testing favour avoiding false positives.
+
+Meta-information
+================
+exname: 09.23.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

@@ -1,0 +1,73 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# Occupations from the spec, with the phrases that fill the stem and the options
+occupations <- tribble(
+  ~group,                        ~women,
+  "computer science employees",  "women in computer science",
+  "market analysts",             "female market analysts",
+  "accountants",                 "female accountants",
+  "sales managers",              "female sales managers"
+)
+occ <- occupations |> slice_sample(n = 1)
+
+# Slope in [-0.25, -0.05] and SE in [0.01, 0.06], both with two decimals;
+# CI = b +/- 2 SE (it includes zero in some versions)
+repeat {
+  b  <- round(pick(seq(-0.25, -0.05, by = 0.01)), 2)
+  se <- round(pick(seq(0.01, 0.06, by = 0.01)), 2)
+  l  <- round(b - 2 * se, 2)
+  # Adding 0 turns a negative zero into 0, so it never shows as -0.00
+  u  <- round(b + 2 * se, 2) + 0
+
+  # Percentages shown in the options
+  pct_b <- round(abs(100 * b))
+  pct_l <- round(100 * l)
+  pct_u <- round(100 * u)
+
+  # The four forms from the spec, each from one named mistake
+  correct_form <- str_c(
+    "In the data, women earn about ", pct_b, "% less than men on average; among all ",
+    occ$group, " in the USA in 2014, the difference is between ", pct_l, "% and ",
+    pct_u, "%, with 95% confidence."
+  )
+  individuals <- str_c(
+    "95% of ", occ$women, " earn between ", abs(pct_u), "% and ", abs(pct_l),
+    "% less than men."
+  )
+  wrong_unit <- str_c(
+    "In the data, women earn ", fmt(abs(b), 2), " dollars per hour less than men on average."
+  )
+  causal <- str_c(
+    "Being a woman causes ", occ$group, " to earn ", pct_b,
+    "% less, in any year and any country."
+  )
+  options <- c(correct_form, individuals, wrong_unit, causal)
+
+  if (!anyDuplicated(options)) break
+}
+
+q <- list(options = options, solution = mark_correct(options, correct_form))
+```
+
+Question
+========
+Log hourly wage is regressed on a female dummy, using a random sample of `r occ$group` in the USA in 2014. The slope is `r fmt(b, 2)` and its 95% CI is [`r fmt(l, 2)`, `r fmt(u, 2)`]. Which interpretation is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+With log wage on the left, the slope is a percent difference. The CI is about the average difference in the population represented by the data.
+
+Here: the slope `r fmt(b, 2)` means that women earn about `r pct_b`% less than men in the data; the CI [`r fmt(l, 2)`, `r fmt(u, 2)`] says that, among all `r occ$group` in the USA in 2014, the average difference is between `r pct_l`% and `r pct_u`%, with 95% confidence.
+
+Meta-information
+================
+exname: 09.11.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
