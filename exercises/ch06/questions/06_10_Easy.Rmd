@@ -1,0 +1,57 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC-variant
+
+concepts <- list(
+  size = c(
+    "The probability of a false positive that we tolerate, usually fixed at 5%.",
+    "The probability of rejecting the null when it is true."
+  ),
+  power = c(
+    "The probability of avoiding a false negative.",
+    "The probability of rejecting the null when it is false."
+  ),
+  critical = c(
+    "The threshold that the test statistic has to exceed for us to reject the null.",
+    "A value fixed before looking at the data, such as 2 for a two-sided t-test at 5%."
+  )
+)
+
+always_wrong <- c(
+  "The probability that the null is true.",
+  "The probability of not rejecting the null when it is true."
+)
+
+questions <- c(
+  size     = "What is the **size, or level of significance,** of a test?",
+  power    = "What is the **power** of a test?",
+  critical = "What is the **critical value** of a test?"
+)
+
+# Pick the variant first: it decides which statements are correct
+variant <- pick(names(concepts))
+correct <- concepts[[variant]]
+other   <- concepts[names(concepts) != variant] |> unlist(use.names = FALSE)
+
+# 1 statement of the asked concept + 3 from the other two concepts and the always-wrong list
+q <- draw_sc(correct, c(other, always_wrong))
+```
+
+Question
+========
+`r questions[[variant]]`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Size and level of significance concern false positives; power concerns false negatives. The critical value is the decision rule that sets the size.
+
+Meta-information
+================
+exname: 06.10.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

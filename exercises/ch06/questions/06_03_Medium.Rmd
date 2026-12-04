@@ -1,0 +1,56 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+two_sided <- "Two-sided"
+one_sided <- "One-sided"
+options   <- c(two_sided, one_sided)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Do online and offline prices of the same products differ, on average?", two_sided,
+  "Is the starting wage of women different from that of men?", two_sided,
+  "Did the training program have any effect on customer satisfaction?", two_sided,
+  "Do firms with young and old managers grow at different rates?", two_sided,
+  "Is the likelihood of bankruptcy the same for young and old firms?", two_sided,
+  "Does the new version of the ad have a different follow-up rate from the old one?", two_sided,
+  "Is the average hotel price in the city equal to 100 euros?", two_sided,
+  "Do hotel prices differ between weekdays and weekends?", two_sided,
+  "Do management scores differ between exporting and non-exporting firms?", two_sided,
+  "Is the average customer rating the same for two hotel chains?", two_sided,
+  "Do daily losses of 5% or more occur on less than 1% of days?", one_sided,
+  "Does the new ad lead to more follow-ups than the old one?", one_sided,
+  "Did the advertising campaign increase average spending?", one_sided,
+  "Is the average delivery time longer than 3 days?", one_sided,
+  "Do firms with young managers grow faster than firms with old managers?", one_sided,
+  "Is the share of defective products below 2%?", one_sided,
+  "Are online prices lower than offline prices, on average?", one_sided,
+  "Does the training program raise customer satisfaction?", one_sided,
+  "Is the average monthly return on the portfolio above zero?", one_sided,
+  "Do exporting firms have higher management scores than non-exporters?", one_sided
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r row$text` Which alternative hypothesis fits this question?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A two-sided alternative ($s_{true} \neq 0$) fits when we care about any difference. A one-sided alternative fits when the question has a direction (larger, smaller, above, below).
+
+Meta-information
+================
+exname: 06.03.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

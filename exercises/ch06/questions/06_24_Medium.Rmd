@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "The p-value is designed for a single null hypothesis tested by itself.",
+  "If many nulls are all true, some will be rejected by chance alone.",
+  "The probability that at least one true null is wrongly rejected is larger than the level of significance of each test.",
+  "It is good practice to use a stricter level of significance, such as 1% or lower.",
+  "Reporting only the hypotheses that happen to be rejected among many tests is misleading."
+)
+
+distractors <- c(
+  "Testing many hypotheses reduces the chance of false positives.",
+  "Each p-value automatically takes the other tests into account.",
+  "With many tests, a more lenient level, such as 10%, is good practice.",
+  "The problem arises only in small samples.",
+  "If all the nulls are true, no test will reject them at 5%."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about testing multiple hypotheses are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+With 20 true nulls tested at 5%, we expect about one rejection. The single-test p-value answers a different question from "is any of these nulls wrongly rejected?", so use more conservative criteria.
+
+Meta-information
+================
+exname: 06.24.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

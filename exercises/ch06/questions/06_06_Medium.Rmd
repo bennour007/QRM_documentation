@@ -1,0 +1,77 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Context: average vs a number, or difference of two averages
+context  <- pick(c("average", "difference"))
+variable <- pick(c("price", "rating", "growth rate"))
+
+# Scale of each variable: hypothesized values, decimals, SE grid and distance grid
+if (variable == "price") {
+  c_values  <- 50:200
+  digits    <- 1
+  se_values <- seq(0.5, 5, by = 0.1)
+  d_values  <- seq(0.1, 20, by = 0.1)
+} else if (variable == "rating") {
+  c_values  <- c(3, 3.5, 4)
+  digits    <- 2
+  se_values <- seq(0.02, 0.30, by = 0.01)
+  d_values  <- seq(0.01, 1, by = 0.01)
+} else {
+  c_values  <- 1:5
+  digits    <- 1
+  se_values <- seq(0.1, 2, by = 0.1)
+  d_values  <- seq(0.1, 8, by = 0.1)
+}
+
+# The sign of t is drawn first, so half the versions are positive
+sign_t <- pick(c(-1, 1))
+
+# Round the shown numbers first, then compute t from them;
+# keep |t| <= 5 and redraw if t sits exactly half-way at two decimals
+repeat {
+  null_value <- if (context == "average") pick(c_values) else 0
+  se         <- round(pick(se_values), digits)
+  estimate   <- round(null_value + sign_t * pick(d_values), digits)
+  answer     <- (estimate - null_value) / se
+  if (abs(answer) <= 5 && !on_half(answer, 2)) break
+}
+
+estimate_shown <- fmt(estimate, digits)
+se_shown       <- fmt(se, digits)
+null_shown     <- fmt(null_value, if (null_value == round(null_value)) 0 else 1)
+answer_shown   <- fmt(answer, 2)
+
+if (context == "average") {
+  stem <- str_glue(
+    "The average {variable} in the data is {estimate_shown}, with standard error {se_shown}. ",
+    "Compute the t-statistic for $H_0$: the true average equals {null_shown}."
+  )
+  here <- str_glue(
+    "({estimate_shown} - {null_shown}) / {se_shown} = {fmt(estimate - null_value, digits)} / {se_shown} = {answer_shown}"
+  )
+} else {
+  stem <- str_glue(
+    "The difference between the average {variable} in group A and group B is {estimate_shown}, with standard error {se_shown}. ",
+    "Compute the t-statistic for $H_0$: no difference."
+  )
+  here <- str_glue("{estimate_shown} / {se_shown} = {answer_shown}")
+}
+```
+
+Question
+========
+`r stem` Round to two decimals.
+
+Solution
+========
+The t-statistic is the distance between the estimate and its value under the null, divided by the standard error. Keep the sign: a negative estimate gives a negative t.
+
+Here: `r here`.
+
+Meta-information
+================
+exname: 06.06.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

@@ -1,0 +1,53 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+yes     <- "Yes"
+no      <- "No"
+options <- c(yes, no)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Running the test with and without extreme values, and reporting only the version that rejects the null.", yes,
+  "Testing 20 product groups and reporting only those where the null is rejected.", yes,
+  "Trying several definitions of the outcome and showing only the one with the smallest p-value.", yes,
+  "Dropping a year of data because the result becomes significant without it, and not mentioning this.", yes,
+  "Trying several time periods and presenting only the one where the test rejects the null.", yes,
+  "Analyzing several groups of retailers and presenting only those where online and offline prices differ.", yes,
+  "Reporting only the cleaning choice that supports your prior view, when an equally sensible choice gives the opposite decision.", yes,
+  "Fixing the 5% level before the test and reporting the decision whatever it is.", no,
+  "Reporting the main result with robustness checks using different cleaning choices next to it.", no,
+  "Noting that including extreme values leads to a weaker conclusion.", no,
+  "Testing 16 retailers and reporting all 16 p-values.", no,
+  "Deciding how to treat extreme values before looking at the test results, and reporting the choice.", no,
+  "Reporting a failure to reject the null as the main finding.", no,
+  "Using a stricter 1% level because many hypotheses are tested.", no
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The practice is a full sentence that opens the stem, so it keeps its capital and full stop
+practice <- row$text
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r practice` Is this p-hacking?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+p-hacking means choosing what to show based on the test result. Showing all results, or robustness checks next to the main result, is the remedy.
+
+Meta-information
+================
+exname: 06.26.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

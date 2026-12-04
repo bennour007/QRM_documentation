@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Hypothesis testing means analyzing the data to decide whether to reject a hypothesis about the population, or general pattern, the data represents.",
+  "We reject the hypothesis if there is enough evidence against it, and do not reject it otherwise.",
+  "We may fail to reject a hypothesis because it is true, or because it is false but the evidence against it is weak.",
+  "Rejecting a hypothesis is a more conclusive decision than not rejecting it."
+)
+
+distractors <- c(
+  "Hypothesis testing proves that a hypothesis is true.",
+  "A hypothesis is a statement about the values in our data.",
+  "Not rejecting a hypothesis shows that it is true.",
+  "Not rejecting a hypothesis is a more conclusive decision than rejecting it.",
+  "Hypothesis testing removes the need to assess external validity."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about hypothesis testing is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A test decides between two outcomes: reject (enough evidence against the hypothesis) or do not reject (not enough evidence). Not rejecting is the weaker decision. Testing is a form of inference about the general pattern behind the data, so external validity still needs assessing.
+
+Meta-information
+================
+exname: 06.01.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

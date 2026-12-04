@@ -1,0 +1,54 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC-variant
+
+type_1 <- c(
+  "A false positive.",
+  "Rejecting the null when it is true."
+)
+
+type_2 <- c(
+  "A false negative.",
+  "Not rejecting the null when it is false."
+)
+
+always_wrong <- c(
+  "Rejecting the null when it is false.",
+  "Not rejecting the null when it is true."
+)
+
+# The variant decides which error is asked:
+# 1 statement of that error + 3 from the other error and the always-wrong list
+variant <- pick(c("a", "b"))
+
+if (variant == "a") {
+  ask         <- "What is a **Type-I error**?"
+  correct     <- type_1
+  distractors <- c(type_2, always_wrong)
+} else {
+  ask         <- "What is a **Type-II error**?"
+  correct     <- type_2
+  distractors <- c(type_1, always_wrong)
+}
+
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+`r ask`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Type-I = false positive (wrongly rejecting); Type-II = false negative (wrongly not rejecting). The other two cells of Table 6.1 are correct decisions.
+
+Meta-information
+================
+exname: 06.31.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

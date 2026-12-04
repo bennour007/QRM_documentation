@@ -1,0 +1,75 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Two statistics, from the spec's worked examples:
+# the online minus offline price difference (dollars) and the share of large-loss days (percent)
+context <- pick(c("price", "loss"))
+
+# Half the versions have v inside the CI (|s - v| <= 1.6 SE), half outside (|s - v| >= 2.4 SE)
+inside <- pick(c(TRUE, FALSE))
+
+# Work in hundredths (integers), so the CI ends are exact at two decimals;
+# the share-of-days CI must stay above zero
+repeat {
+  if (context == "price") {
+    s_hat <- pick(-40:40)
+    se    <- pick(5:20)
+    v     <- pick(seq(-50, 50, by = 10))
+  } else {
+    s_hat <- pick(30:150)
+    se    <- pick(5:30)
+    v     <- pick(c(50, 100, 150, 200))
+  }
+  lower    <- s_hat - 2 * se
+  upper    <- s_hat + 2 * se
+  distance <- abs(s_hat - v) / se
+  ok       <- if (inside) distance <= 1.6 else distance >= 2.4
+  if (ok && (context == "price" || lower > 0)) break
+}
+
+if (context == "price") {
+  statistic <- "the average online minus offline price difference, in dollars,"
+  unit      <- ""
+} else {
+  statistic <- "the share of days with a loss of 5% or more"
+  unit      <- "\\%"
+}
+
+ci_shown <- str_glue("$[{fmt(lower / 100, 2)}{unit}, {fmt(upper / 100, 2)}{unit}]$")
+v_shown  <- str_glue("${v / 100}{unit}$")
+
+# Fixed options, in the spec's order
+reject     <- "Reject $H_0$"
+not_reject <- "Do not reject $H_0$"
+accept     <- "Accept that $H_0$ is true"
+need_p     <- "It cannot be decided without the p-value"
+options    <- c(reject, not_reject, accept, need_p)
+
+answer <- if (inside) not_reject else reject
+q <- list(options = options, solution = mark_correct(options, answer))
+
+where    <- if (inside) "inside" else "outside"
+decision <- if (inside) "we do not reject the null" else "we reject the null"
+```
+
+Question
+========
+The 95% CI of `r statistic` is `r ci_shown`. You test $H_0$: the true value equals `r v_shown`, against a two-sided alternative, at the 5% level. What is your decision?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The 95% CI contains the values we cannot reject at 5%. If the hypothesized value is outside it, reject the null. The CI says more than the test: it also shows how far the true value is likely to be from the null.
+
+Here: the hypothesized value `r v_shown` is `r where` the CI `r ci_shown`, so `r decision`.
+
+Meta-information
+================
+exname: 06.18.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

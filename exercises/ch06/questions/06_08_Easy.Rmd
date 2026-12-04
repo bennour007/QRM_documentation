@@ -1,0 +1,56 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+tp      <- "True positive"
+tn      <- "True negative"
+fp      <- "False positive"
+fn      <- "False negative"
+options <- c(tp, tn, fp, fn)
+
+contexts <- tribble(
+  ~context, ~h0,
+  "A criminal court", "the accused is innocent",
+  "A medical test", "the person does not have the condition",
+  "An ad experiment", "the new and old ads have the same follow-up rate",
+  "Online and offline prices", "online and offline prices are the same on average",
+  "A training program", "the training has no effect on customer satisfaction",
+  "Starting wages", "women's and men's average starting wages are the same"
+)
+
+# Each context with all 4 truth-decision combinations
+row       <- contexts |> slice_sample(n = 1)
+null_true <- pick(c(TRUE, FALSE))
+rejects   <- pick(c(TRUE, FALSE))
+
+truth    <- if (null_true) "true" else "false"
+decision <- if (rejects) "rejects" else "does not reject"
+
+answer <- case_when(
+  rejects & null_true   ~ fp,
+  rejects & !null_true  ~ tp,
+  !rejects & null_true  ~ tn,
+  !rejects & !null_true ~ fn
+)
+q <- list(options = options, solution = mark_correct(options, answer))
+```
+
+Question
+========
+`r row$context`. The null hypothesis is that `r row$h0`. Suppose that, in reality, the null is `r truth`, and the test `r decision` it. What kind of decision is this?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+"Positive" means rejecting the null, the active decision; "false" means the decision is wrong.
+
+Meta-information
+================
+exname: 06.08.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

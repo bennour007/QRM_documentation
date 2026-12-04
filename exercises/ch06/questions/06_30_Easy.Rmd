@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "The denominator is the SE of the difference, which has its own formula.",
+  "The AI's formula combines the standard deviations and sample sizes of both groups.",
+  "AI answers are mostly correct but need checking.",
+  "Statistical software has this formula built in."
+)
+
+distractors <- c(
+  "The SE of the difference is the SE of one of the two group means.",
+  "The AI's formula can be used without checking.",
+  "A t-statistic for a difference of means needs no standard error.",
+  "There is no formula; only the bootstrap works."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+You ask a generative AI for the formula of a t-test for the difference of two means. Which statements are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The t-statistic for $\bar{x}_A - \bar{x}_B$ divides by $SE(\bar{x}_A - \bar{x}_B)$, which uses both groups' spread and size. AI can produce it, but you should be able to check it.
+
+Meta-information
+================
+exname: 06.30.Easy
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

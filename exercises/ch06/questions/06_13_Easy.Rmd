@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "It is the smallest level of significance at which we can reject the null, given the test statistic in the data.",
+  "It is the probability that the test statistic would be as large as, or larger than, the one in the data, if the null were true.",
+  "It summarizes all the information we need for the decision: reject the null if it is below the level of significance we set."
+)
+
+distractors <- c(
+  "It is the probability that the null is true.",
+  "It is the probability that the alternative is true.",
+  "It is the level of significance we choose before the test.",
+  "It is the power of the test.",
+  "It is the share of observations that support the null."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the p-value is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The p-value is computed as if the null were true. Comparing it with the pre-set level of significance replaces comparing the test statistic with a critical value.
+
+Meta-information
+================
+exname: 06.13.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
