@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "It shows the direction of the association (whether mean y tends to rise with x), but not its strength, because it hides the spread of y around the bin means.",
+  "We can tell whether mean y tends to rise or fall with x, but not how strongly y and x are correlated, since the spread within bins is not shown."
+)
+
+distractors <- c(
+  "Yes to both: the steeper the bin scatter, the stronger the correlation.",
+  "No to both: a bin scatter shows nothing about correlation.",
+  "It shows the strength of the correlation, but not its sign.",
+  "Yes to both, as long as there are at least ten bins.",
+  "It shows the correlation exactly, because it uses all observations."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Can you tell from the shape of a bin scatter whether y and x are positively correlated? Can you tell how strong their correlation is?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A rising bin scatter means a positive association in means. Correlation also depends on how much y varies around those means. A steep bin scatter can come with a weak correlation if y is very spread out within bins.
+
+Meta-information
+================
+exname: 04.20.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,51 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+experimental  <- "Experimental (controlled)"
+observational <- "Observational"
+options       <- c(experimental, observational)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Patients receive a drug or a placebo, decided by a coin flip.", experimental,
+  "Website visitors see ad version A or B, assigned at random by a computer.", experimental,
+  "A random half of employees is selected for a training program.", experimental,
+  "A computer randomly assigns which customers get a discount.", experimental,
+  "School places are allocated by lottery.", experimental,
+  "A random half of employees is assigned to work from home.", experimental,
+  "A retailer's prices changed over time as managers saw fit.", observational,
+  "Firms of different sizes in a management survey.", observational,
+  "People who chose to take aspirin regularly, compared with people who did not.", observational,
+  "Immunization rates that differ across countries.", observational,
+  "Customers who chose to shop online, compared with those who shop in stores.", observational,
+  "Employees who volunteered for training, compared with those who did not.", observational
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The scenario opens the stem: drop the final period (the stem adds it back)
+scenario <- row$text |> str_remove("\\.$")
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r scenario`. Is the variation in x experimental or observational?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+In experimental data, someone sets the values of x by a rule (controlled variation). In observational data, x results from many people's decisions, so its variation has many sources.
+
+Meta-information
+================
+exname: 04.38.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

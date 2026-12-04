@@ -1,0 +1,50 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC-variant
+
+pools <- list(
+  dependent = c(
+    "The conditional distributions of y differ across values of x.",
+    "Knowing x changes what we expect the distribution of y to look like."
+  ),
+  independent = c(
+    "The distribution of y is the same whatever the value of x.",
+    "Conditioning on x does not change the distribution of y."
+  ),
+  `mean-dependent` = c(
+    "The mean of y differs for different values of x.",
+    "$E[y \\mid x]$ varies with the value of x."
+  )
+)
+
+always_wrong <- c(
+  "y and x have the same mean.",
+  "y and x are measured in the same units."
+)
+
+# Draw the question variant first: it decides which statements are correct
+concept <- pick(names(pools))
+
+# 1 statement of the asked concept + 3 from the other two concepts and the always-wrong list
+distractors <- c(unlist(pools[names(pools) != concept], use.names = FALSE), always_wrong)
+q <- draw_sc(pools[[concept]], distractors)
+```
+
+Question
+========
+What does it mean that y and x are **`r concept`**?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Dependence means the conditional distributions of y differ by x (in mean, spread, shape...). Mean-dependence, the most important form, means $E[y \mid x]$ varies with x.
+
+Meta-information
+================
+exname: 04.23.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,38 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Work in hundredths: p_A, p_B in {0.10, 0.15, ..., 0.70};
+# p_AB in {0.05, ..., min(p_A, p_B)}; p_A + p_B - p_AB <= 1
+repeat {
+  p_a_100  <- pick(seq(10, 70, by = 5))
+  p_b_100  <- pick(seq(10, 70, by = 5))
+  p_ab_100 <- pick(seq(5, min(p_a_100, p_b_100), by = 5))
+  answer_100 <- p_a_100 + p_b_100 - p_ab_100
+  if (answer_100 <= 100) break
+}
+
+answer <- answer_100 / 100
+
+p_a_shown    <- fmt(p_a_100 / 100, 2)
+p_b_shown    <- fmt(p_b_100 / 100, 2)
+p_ab_shown   <- fmt(p_ab_100 / 100, 2)
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+$P(A) = `r p_a_shown`$, $P(B) = `r p_b_shown`$ and $P(A \,\&\, B) = `r p_ab_shown`$. What is the probability that A or B happens? Round to two decimals.
+
+Solution
+========
+Adding the two probabilities counts the cases where both happen twice, so the joint probability is subtracted once. For mutually exclusive events it is zero.
+
+Here: $`r p_a_shown` + `r p_b_shown` - `r p_ab_shown` = `r answer_shown`$.
+
+Meta-information
+================
+exname: 04.08.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

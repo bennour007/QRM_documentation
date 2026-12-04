@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "No: $P(A \\,\\&\\, B) = 0$, but $P(A) \\times P(B) > 0$, so the condition for independence fails.",
+  "No: if A happens, B cannot happen, so knowing A changes the probability of B to zero."
+)
+
+distractors <- c(
+  "Yes: mutually exclusive events never influence each other.",
+  "Yes: \"mutually exclusive\" and \"independent\" mean the same thing.",
+  "Yes, if both probabilities are below 0.5.",
+  "No, because independent events can never happen at the same time.",
+  "It depends on the number of observations."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Two events A and B both have positive probability and are mutually exclusive. Can they be independent?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Mutually exclusive is the opposite of independent: learning that one event happened tells us the other did not. Independent events can, and often do, happen together.
+
+Meta-information
+================
+exname: 04.11.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

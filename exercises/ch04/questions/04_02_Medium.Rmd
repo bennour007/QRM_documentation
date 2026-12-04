@@ -1,0 +1,51 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+scenarios <- tribble(
+  ~question, ~y, ~x, ~z, ~other,
+  "Does working on case studies in groups help students learn coding in R better than working alone?", "score on an R coding test", "group vs individual work", "prior programming experience", "number of case studies in the course",
+  "Are larger firms better managed?", "management score", "number of employees", "industry", "firm's founding year",
+  "Do hotels closer to the city centre charge more?", "price", "distance to the centre", "stars", "number of rooms",
+  "Does a training program help unemployed people find jobs?", "employment after the program", "participation in the program", "skills and motivation", "age of the trainer",
+  "How would sales change if the retailer raised its price?", "sales", "price", "competitors' prices", "store opening hours",
+  "Does measles vaccination reduce child mortality?", "child mortality rate", "vaccination rate", "income per capita", "country area",
+  "Do online and offline prices of the same product differ?", "price", "online vs offline channel", "retailer", "product weight",
+  "Does working from home make employees more productive?", "number of tasks completed", "working from home or not", "job type", "commute distance of managers",
+  "Does advertising spending increase sales?", "sales", "advertising spending", "season", "firm age",
+  "Do home teams score more than away teams?", "goal difference", "home vs away game", "team quality", "stadium capacity"
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# Options built from the scenario: correct, swapped, z as x, unrelated variable as y
+correct_option <- as.character(str_glue("y = {row$y}, x = {row$x}"))
+options <- c(
+  correct_option,
+  str_glue("y = {row$x}, x = {row$y}"),
+  str_glue("y = {row$y}, x = {row$z}"),
+  str_glue("y = {row$other}, x = {row$x}")
+) |>
+  as.character()
+
+q <- list(options = options, solution = mark_correct(options, correct_option))
+```
+
+Question
+========
+You want to answer the question: *`r row$question`* What are the y and the x variables?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+y is what the question is about (the outcome); x is what we compare by. Variables we want to keep similar are z variables, not x.
+
+Meta-information
+================
+exname: 04.02.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

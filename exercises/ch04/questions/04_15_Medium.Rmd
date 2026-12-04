@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "They show the relative frequencies of the values of y, stacked on top of each other, separately for each value of x.",
+  "They are a good choice when both y and x have few values.",
+  "Comparing the bars shows how the distribution of y differs across values of x.",
+  "Each bar adds up to 100%."
+)
+
+distractors <- c(
+  "They show the joint distribution of two quantitative variables with many values.",
+  "They show the mean of y for bins of x.",
+  "They are best when x has very many values.",
+  "Bars for different values of x should have different total heights.",
+  "Each segment shows the absolute number of observations, not a share."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about stacked bar charts of conditional probabilities is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A stacked bar chart shows the conditional distribution of a few-valued y for each value of x. Example: the shares of management scores 1–5 among small, medium and large firms. Each bar sums to 100%.
+
+Meta-information
+================
+exname: 04.15.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

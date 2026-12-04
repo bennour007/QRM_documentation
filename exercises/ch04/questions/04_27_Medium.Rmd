@@ -1,0 +1,64 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Contexts: x, y, the values the two standard deviations can take,
+# their decimals shown, and the decimals of the covariance
+contexts <- list(
+  list(
+    x = "firm size (employment)", y = "the management score",
+    sx_values = 500:1500, sx_digits = 0,
+    sy_values = round(seq(0.4, 0.9, by = 0.1), 1), sy_digits = 1,
+    c_digits = 0
+  ),
+  list(
+    x = "hours spent studying", y = "the exam score",
+    sx_values = round(seq(2, 10, by = 0.5), 1), sx_digits = 1,
+    sy_values = 5:20, sy_digits = 0,
+    c_digits = 1
+  ),
+  list(
+    x = "distance to the city centre (km)", y = "the hotel price (dollars)",
+    sx_values = round(seq(1, 5, by = 0.1), 1), sx_digits = 1,
+    sy_values = 20:80, sy_digits = 0,
+    c_digits = 1
+  )
+)
+ctx <- pick(contexts)
+
+# r in [-0.9, 0.9] in steps of 0.05 (not 0); the covariance c = r * s_x * s_y is
+# rounded for display, and the answer is computed from the rounded c;
+# redraw if the answer sits exactly half-way at two decimals
+r_values <- round(seq(-0.9, 0.9, by = 0.05), 2)
+r_values <- r_values[r_values != 0]
+repeat {
+  s_x    <- pick(ctx$sx_values)
+  s_y    <- pick(ctx$sy_values)
+  r      <- pick(r_values)
+  cov_xy <- round(r * s_x * s_y, ctx$c_digits)
+  answer <- cov_xy / (s_x * s_y)
+  if (!on_half(answer, 2)) break
+}
+
+cov_shown    <- fmt(cov_xy, ctx$c_digits)
+sx_shown     <- fmt(s_x, ctx$sx_digits)
+sy_shown     <- fmt(s_y, ctx$sy_digits)
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+The covariance between `r ctx$x` and `r ctx$y` is `r cov_shown`. The standard deviation of `r ctx$x` is `r sx_shown` and that of `r ctx$y` is `r sy_shown`. What is the correlation coefficient? Round to two decimals.
+
+Solution
+========
+The correlation coefficient standardizes the covariance by the two standard deviations, so it is unit-free and between $-1$ and $1$.
+
+Here: `r cov_shown` / (`r sx_shown` $\times$ `r sy_shown`) = `r answer_shown`.
+
+Meta-information
+================
+exname: 04.27.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

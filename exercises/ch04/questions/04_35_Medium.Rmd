@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Take the simple average of the observed variables, after making sure they are on the same scale.",
+  "Standardize variables measured on different scales (z-scores) before averaging them.",
+  "Use PCA, if at all, as a robustness check."
+)
+
+distractors <- c(
+  "Always use PCA, because simple averages are misleading.",
+  "Average variables measured on different scales directly, without standardizing.",
+  "Keep only the single variable with the highest values.",
+  "Sum the variables only if they are uncorrelated with each other.",
+  "If the average and PCA differ, keep the one that confirms the hypothesis."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which way of combining several proxies does the textbook recommend?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The simple average of variables on a common scale is simple and transparent, and usually close to PCA. If the two differ a lot, go back and examine the content of the variables.
+
+Meta-information
+================
+exname: 04.35.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "$P(A \\mid B)$ is the probability of A if B happens.",
+  "In general, $P(A \\mid B)$ is not equal to $P(B \\mid A)$.",
+  "$P(A \\mid B)$ equals the joint probability $P(A \\,\\&\\, B)$ divided by $P(B)$.",
+  "In $P(A \\mid B)$, A is the conditional event and B is the conditioning event."
+)
+
+distractors <- c(
+  "$P(A \\mid B)$ always equals $P(B \\mid A)$.",
+  "$P(A \\mid B)$ is the probability that A or B happens.",
+  "$P(A \\mid B)$ equals $P(A) \\times P(B)$ for any two events.",
+  "$P(A \\mid B)$ equals $P(A \\,\\&\\, B)$ divided by $P(A)$.",
+  "In $P(A \\mid B)$, B is the conditional event and A is the conditioning event."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about conditional probabilities is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A conditional probability is the probability of one event given another. It is not symmetric: inverse conditional probabilities, $P(A \mid B)$ and $P(B \mid A)$, differ in general.
+
+Meta-information
+================
+exname: 04.05.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

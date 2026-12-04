@@ -1,0 +1,114 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Contexts: y, x, a plausible range for the bin means, and decimals shown
+contexts <- tribble(
+  ~y,                 ~x,                               ~lo,  ~hi, ~digits,
+  "management score", "firm size (employment)",         1.5,  4.5, 2,
+  "hotel price",      "distance to the city centre",     60,  300, 0,
+  "exam score",       "hours spent studying",            40,   95, 1
+)
+ctx <- contexts |> slice_sample(n = 1)
+
+# Fixed options, in the spec's order
+positive  <- "Positive association: mean y tends to be higher for larger x."
+negative  <- "Negative association: mean y tends to be lower for larger x."
+flat      <- "No clear association: mean y is about the same for all values of x."
+u_shaped  <- "Non-monotonic association: mean y first falls, then rises."
+options   <- c(positive, negative, flat, u_shaped)
+
+pattern <- pick(c("increasing", "decreasing", "flat", "u_shaped"))
+
+# k in [3, 10]; build the bin means for the drawn pattern, add noise of at most
+# 5% of their range (and below half a step, so the pattern survives), round,
+# and redraw until the rounded means show the pattern
+repeat {
+  k     <- pick(3:10)
+  width <- ctx$hi - ctx$lo
+
+  if (pattern %in% c("increasing", "decreasing")) {
+    # Start in the lower half of the range; total change 15-40% of the start
+    start <- runif(1, ctx$lo + 0.1 * width, ctx$lo + 0.5 * width)
+    base  <- seq(start, start * (1 + runif(1, 0.15, 0.40)), length.out = k)
+    if (pattern == "decreasing") base <- rev(base)
+    step  <- abs(base[2] - base[1])
+    noise <- min(0.05 * (max(base) - min(base)), 0.4 * step)
+    means <- round(base + runif(k, -noise, noise), ctx$digits)
+  }
+
+  if (pattern == "flat") {
+    # All means within 1.5% of a central level (the check below uses 2%)
+    level <- runif(1, ctx$lo + 0.25 * width, ctx$hi - 0.25 * width)
+    means <- round(level * (1 + runif(k, -0.015, 0.015)), ctx$digits)
+  }
+
+  if (pattern == "u_shaped") {
+    # Minimum in a middle bin; each end 15-40% above the minimum
+    low   <- pick(2:(k - 1))
+    m     <- runif(1, ctx$lo + 0.1 * width, ctx$lo + 0.5 * width)
+    left  <- m * (1 + runif(1, 0.15, 0.40))
+    right <- m * (1 + runif(1, 0.15, 0.40))
+    base  <- c(seq(left, m, length.out = low), seq(m, right, length.out = k - low + 1)[-1])
+    step  <- min(abs(diff(base)))
+    noise <- min(0.05 * (max(base) - min(base)), 0.4 * step)
+    means <- round(base + runif(k, -noise, noise), ctx$digits)
+  }
+
+  d <- diff(means)
+  ok <- switch(pattern,
+    increasing = all(d > 0),
+    decreasing = all(d < 0),
+    # within 2% of their average, and not monotone (so it does not look like a trend)
+    flat = all(abs(means - mean(means)) <= 0.02 * mean(means)) && !all(d > 0) && !all(d < 0),
+    u_shaped = {
+      j <- which.min(means)
+      sum(means == min(means)) == 1 && j > 1 && j < k &&
+        means[1] >= 1.1 * means[j] && means[k] >= 1.1 * means[j] &&
+        all(diff(means[1:j]) < 0) && all(diff(means[j:k]) > 0)
+    }
+  )
+  if (ok) break
+}
+
+means_shown <- fmt(means, ctx$digits) |> str_c(collapse = ", ")
+
+answer <- switch(pattern,
+  increasing = positive,
+  decreasing = negative,
+  flat       = flat,
+  u_shaped   = u_shaped
+)
+q <- list(options = options, solution = mark_correct(options, answer))
+
+here <- switch(pattern,
+  increasing = "the bin means rise from each bin to the next, which suggests a positive association",
+  decreasing = "the bin means fall from each bin to the next, which suggests a negative association",
+  flat       = "all bin means are within 2% of their average, which suggests no clear association",
+  u_shaped   = str_c(
+    "the bin means fall to their lowest value in bin ", which.min(means), " of ", k,
+    " and then rise, which suggests a non-monotonic association"
+  )
+)
+```
+
+Question
+========
+A bin scatter shows the mean of `r ctx$y` for `r k` bins of `r ctx$x`, from the smallest to the largest: `r means_shown`. What does it suggest?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A bin scatter shows how the conditional mean of y changes across bins of x. Its shape reveals the direction and form of mean-dependence.
+
+Here: `r here`.
+
+Meta-information
+================
+exname: 04.21.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

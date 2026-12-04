@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "The correlation coefficient is the covariance divided by the product of the two standard deviations.",
+  "The correlation coefficient is always between $-1$ and $1$.",
+  "The covariance and the correlation coefficient always have the same sign.",
+  "Both are zero if the two variables are independent.",
+  "The covariance can take any positive or negative value."
+)
+
+distractors <- c(
+  "The covariance is always between $-1$ and $1$.",
+  "The correlation coefficient is the covariance multiplied by the two standard deviations.",
+  "The covariance and the correlation coefficient can have opposite signs.",
+  "A negative correlation means that the variables are independent.",
+  "The correlation coefficient changes when x is measured in different units."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about the covariance and the correlation coefficient are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The correlation coefficient is the standardized covariance: $Corr[x, y] = Cov[x, y]/(Std[x]\,Std[y])$. It is bounded by $-1$ and $1$ and does not depend on units. Both measure mean-dependence and share the same sign.
+
+Meta-information
+================
+exname: 04.24.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "The joint distribution shows the frequency of each value combination of two variables.",
+  "A scatterplot visualizes the joint distribution of two variables.",
+  "In a scatterplot, each dot is one observation, placed at its x and y values.",
+  "With very many observations, a scatterplot can look like one big cloud."
+)
+
+distractors <- c(
+  "The joint distribution is the distribution of one variable only.",
+  "A scatterplot shows the mean of y for each bin of x.",
+  "In a scatterplot, each dot is the average of a group of observations.",
+  "A scatterplot works best with very many observations.",
+  "The joint distribution only exists for qualitative variables."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the joint distribution and the scatterplot is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The joint distribution covers all value combinations of two variables. The scatterplot shows it directly for quantitative variables, and it works best with small or moderately large data.
+
+Meta-information
+================
+exname: 04.17.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

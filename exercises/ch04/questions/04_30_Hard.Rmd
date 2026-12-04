@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "If y and x are independent, their correlation is zero.",
+  "Independence implies mean-independence.",
+  "Zero correlation does not imply independence.",
+  "A symmetric U-shaped $E[y \\mid x]$ can come with zero correlation.",
+  "The spread of y may differ across values of x even when $E[y \\mid x]$ is constant."
+)
+
+distractors <- c(
+  "Zero correlation implies that y and x are independent.",
+  "If $E[y \\mid x]$ is U-shaped, the correlation must be strongly positive.",
+  "Mean-independence implies full independence.",
+  "Independent variables can have a correlation of 0.5.",
+  "A difference in the spread of y across values of x always shows up in the correlation."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Independence is the strongest condition: it implies mean-independence and zero correlation. The reverse does not hold. A symmetric U-shape averages out to zero correlation; differences in spread are not captured by the correlation at all.
+
+Meta-information
+================
+exname: 04.30.Hard
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

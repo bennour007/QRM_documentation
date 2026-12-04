@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "A latent variable is an abstract concept that is not an actual variable in the data.",
+  "A proxy variable is an observed variable that substitutes for a latent variable.",
+  "Data analysis can examine latent variables only through proxies.",
+  "Management quality is a latent variable; survey scores on management practices are its proxies."
+)
+
+distractors <- c(
+  "A latent variable is a variable with many missing values.",
+  "A proxy variable is the true, error-free version of a latent variable.",
+  "Latent variables can be observed directly if the dataset is large enough.",
+  "A proxy variable is a variable created by imputing missing values.",
+  "An employee's skills are usually measured directly in data."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about latent and proxy variables is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Abstract concepts (management quality, skills, health) are latent; the data contains only proxies for them. The content of a variable is determined by how it is measured, not by its name.
+
+Meta-information
+================
+exname: 04.32.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

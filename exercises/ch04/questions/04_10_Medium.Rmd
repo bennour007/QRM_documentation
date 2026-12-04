@@ -1,0 +1,58 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+independent <- "Independent"
+exclusive   <- "Mutually exclusive"
+neither     <- "Neither"
+options     <- c(independent, exclusive, neither)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "The first flip of a fair coin is heads; the second flip is heads.", independent,
+  "A die shows 6; a separate coin flip shows heads.", independent,
+  "A randomly drawn card is red; a separate die shows an even number.", independent,
+  "Two customers chosen at random from a long list each make a purchase.", independent,
+  "A single die roll shows 1; the same roll shows 6.", exclusive,
+  "A football game ends in a home win; the same game ends in a draw.", exclusive,
+  "A firm is in the 100-199 employee bin; the same firm is in the 1000+ bin.", exclusive,
+  "A student passes an exam; the same student fails the same exam.", exclusive,
+  "It rains today; you carry an umbrella today.", neither,
+  "A firm is large; the same firm has a management score above 3.", neither,
+  "A customer buys bread; the same customer buys butter on the same trip.", neither,
+  "A hotel is close to the centre; the same hotel is expensive.", neither
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# Turn the scenario into a phrase for the stem: drop the final period and
+# lower-case the first letter (unless the first word is an acronym)
+pair <- row$text |> str_remove("\\.$")
+if (!str_detect(pair, "^[A-Z]{2,}\\b")) {
+  str_sub(pair, 1, 1) <- str_to_lower(str_sub(pair, 1, 1))
+}
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+Consider the two events: `r pair`. Which describes them?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- **Independent:** one event does not change the probability of the other. Independent events can happen together.
+- **Mutually exclusive:** the events can never happen together; their joint probability is zero.
+- **Neither:** the events can happen together, but they are related.
+
+Meta-information
+================
+exname: 04.10.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

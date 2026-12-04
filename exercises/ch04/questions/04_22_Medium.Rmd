@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "With raw employment, most observations crowd at the left of the graph; log employment spreads them out.",
+  "Taking the log stretches differences at low values of x and compresses them at high values.",
+  "With log employment, the pattern of association is easier to see."
+)
+
+distractors <- c(
+  "Taking logs removes the association between y and x.",
+  "Taking logs changes the sign of the association.",
+  "Logs are needed because employment has negative values.",
+  "Taking logs makes extreme values more extreme.",
+  "Taking logs turns a quantitative variable into a qualitative one."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Firm size (employment) is very skewed, with a long right tail. Why does a scatterplot of the management score against log employment help?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A skewed x squeezes most observations into a small part of the graph. Log x is closer to symmetric, so the same association becomes visible, without changing its direction.
+
+Meta-information
+================
+exname: 04.22.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

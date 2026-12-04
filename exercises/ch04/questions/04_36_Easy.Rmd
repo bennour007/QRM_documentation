@@ -1,0 +1,34 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# k in [4, 8] practices, integer scores from 1 to 5;
+# redraw if the mean sits exactly half-way at two decimals
+repeat {
+  k      <- pick(4:8)
+  scores <- sample(1:5, k, replace = TRUE)
+  answer <- mean(scores)
+  if (!on_half(answer, 2)) break
+}
+
+scores_shown <- str_c(scores, collapse = ", ")
+sum_scores   <- sum(scores)
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+A firm's scores on `r k` management practices (each from 1 to 5) are: `r scores_shown`. Its management score is the simple average of these scores. What is it? Round to two decimals.
+
+Solution
+========
+The management score is the simple average of the practice scores, so it stays within the 1–5 range of its items.
+
+Here: (`r str_c(scores, collapse = " + ")`) / `r k` = `r sum_scores` / `r k` = `r answer_shown`.
+
+Meta-information
+================
+exname: 04.36.Easy
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

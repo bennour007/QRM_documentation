@@ -1,0 +1,54 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+score <- pick(c("lean management", "performance tracking"))
+variant <- pick(c("large", "small"))
+
+# Counts a, b, c, d in [5, 150]; the high-score share between 5% and 80%
+# in each row; redraw if the key sits exactly half-way at one decimal
+repeat {
+  a <- pick(5:150)
+  b <- pick(5:150)
+  c <- pick(5:150)
+  d <- pick(5:150)
+  share_small <- a / (a + b)
+  share_large <- c / (c + d)
+  answer <- if (variant == "large") 100 * share_large else 100 * share_small
+  ok <- between(share_small, 0.05, 0.80) &&
+    between(share_large, 0.05, 0.80) &&
+    !on_half(answer, 1)
+  if (ok) break
+}
+
+answer_shown <- fmt(answer, 1)
+
+# Numbers for the "Here:" line
+row_label <- if (variant == "large") "Large firms" else "Small firms"
+row_high  <- if (variant == "large") c else a
+row_total <- if (variant == "large") c + d else a + b
+```
+
+Question
+========
+The table shows firms by size and by whether their `r score` score is high (4 or 5).
+
+| | High score | Not high | Total |
+|:---|---:|---:|---:|
+| Small firms | `r a` | `r b` | `r a + b` |
+| Large firms | `r c` | `r d` | `r c + d` |
+
+What is $P(\text{high score} \mid \text{`r variant` firm})$? Answer in percent, rounded to one decimal.
+
+Solution
+========
+The conditional probability uses only the observations with the conditioning value (here one row of the table). The trap is dividing by all firms or by the column total.
+
+Here: `r row_label` have `r row_high` firms with a high score out of `r row_total`, so 100 $\times$ `r row_high` / `r row_total` = `r answer_shown`%.
+
+Meta-information
+================
+exname: 04.06.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.1

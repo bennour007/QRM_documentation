@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "The formulas can be computed for binary and ordered qualitative variables, too.",
+  "For such variables they give a quick, not meaningless picture of mean-dependence.",
+  "They are more appropriate for quantitative variables, because differences from the mean make more sense there."
+)
+
+distractors <- c(
+  "The correlation cannot be computed if one of the variables is binary.",
+  "The correlation is the best measure of association for nominal variables with many categories.",
+  "For ordered qualitative variables, the correlation is always zero.",
+  "The correlation is more appropriate for qualitative than for quantitative variables.",
+  "Binary variables must be converted to text before computing a correlation."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about covariance and correlation with binary or ordered qualitative variables is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The covariance and correlation work with any numeric coding, and their sign still reflects mean-dependence. But deviations from the mean are most meaningful for quantitative variables; other measures exist for qualitative ones.
+
+Meta-information
+================
+exname: 04.31.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,47 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# n in [4, 6]; x and y integers from 0 to 10 with integer means;
+# neither variable constant; redraw if the covariance sits exactly half-way at two decimals
+repeat {
+  n <- pick(4:6)
+  x <- sample(0:10, n, replace = TRUE)
+  y <- sample(0:10, n, replace = TRUE)
+  integer_means <- sum(x) %% n == 0 && sum(y) %% n == 0
+  varies <- n_distinct(x) > 1 && n_distinct(y) > 1
+  if (integer_means && varies) {
+    mean_x   <- sum(x) / n
+    mean_y   <- sum(y) / n
+    products <- (x - mean_x) * (y - mean_y)
+    answer   <- sum(products) / n
+    if (!on_half(answer, 2)) break
+  }
+}
+
+answer_shown <- fmt(answer, 2)
+
+# Two-row table as in the spec: x values in the header row, y values below
+data_table <- matrix(c("y", y), nrow = 1, dimnames = list(NULL, c("x", x)))
+```
+
+Question
+========
+Compute the covariance of x and y, dividing by $n$ as in the textbook. Round to two decimals.
+
+```{r, echo = FALSE, results = "asis"}
+md_table(data_table)
+```
+
+Solution
+========
+Each product is positive when x and y are on the same side of their means, and negative otherwise. The covariance is the average of these products.
+
+Here: the mean of x is `r mean_x` and the mean of y is `r mean_y`. The products of deviations are `r str_c(products, collapse = ", ")`. Their sum is `r sum(products)`, so the covariance is `r sum(products)` / `r n` = `r answer_shown`.
+
+Meta-information
+================
+exname: 04.26.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01
