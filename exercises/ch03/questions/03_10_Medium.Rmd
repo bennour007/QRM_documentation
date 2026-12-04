@@ -1,0 +1,43 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "Density plots are continuous curves that can be thought of as wrapped around a histogram.",
+  "The bandwidth of a density plot plays a role similar to the bin size of a histogram.",
+  "Histograms are more precise, and are preferable when possible.",
+  "Density plots make it easier to compare several distributions on one graph.",
+  "For a qualitative variable with few values, a histogram shows one bar per value."
+)
+
+distractors <- c(
+  "Density plots show the exact range of the data more precisely than histograms.",
+  "Density plots have no settings that change how they look.",
+  "Histograms cannot show relative frequencies.",
+  "Density plots are the best choice for qualitative variables with few values.",
+  "Histograms and density plots look the same whatever their settings."
+)
+
+# 5 statements shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about histograms and density plots are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- **Histograms** are more precise; they show the range and extreme values clearly.
+- **Density plots** (kernel density estimates) are smooth curves and are easier to overlay when comparing groups. They depend on the bandwidth.
+- **Qualitative variables with few values** are best shown as bars, one per value.
+
+Meta-information
+================
+exname: 03.10.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

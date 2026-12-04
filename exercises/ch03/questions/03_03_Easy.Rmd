@@ -1,0 +1,52 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+absolute <- c(
+  "The number of observations with that particular value.",
+  "The count of that value in the data."
+)
+
+relative <- c(
+  "The proportion of observations with that value among all observations.",
+  "The frequency of that value expressed as a percentage of the observations."
+)
+
+always_wrong <- c(
+  "The value with the highest frequency in the data.",
+  "The difference between the largest and the smallest value.",
+  "The probability of the value in a dataset that cannot exist."
+)
+
+variants <- tribble(
+  ~kind,      ~stem,
+  "absolute", "What is the **absolute frequency** of a value?",
+  "relative", "What is the **relative frequency** of a value?"
+)
+
+# Pick the variant first: it decides which statements are correct
+v <- variants |> slice_sample(n = 1)
+correct <- if (v$kind == "absolute") absolute else relative
+other   <- if (v$kind == "absolute") relative else absolute
+
+# 1 statement of the asked kind + 3 from the other kind and the always-wrong list
+q <- draw_sc(correct, c(other, always_wrong))
+```
+
+Question
+========
+`r v$stem`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The absolute frequency is a count; the relative frequency is a proportion or percentage. With missing values, proportions are usually computed among the non-missing observations.
+
+Meta-information
+================
+exname: 03.03.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

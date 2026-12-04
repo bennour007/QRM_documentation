@@ -1,0 +1,54 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Fixed options, in the spec's order
+all_three   <- "Mean, median and mode"
+median_mode <- "Median and mode only"
+mode_only   <- "Mode only"
+none        <- "None of them"
+options     <- c(all_three, median_mode, mode_only, none)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Number of years spent in higher education.", all_three,
+  "Monthly salary in dollars.", all_three,
+  "Age in years.", all_three,
+  "Level of education: high school, undergraduate, graduate, doctoral.", median_mode,
+  "Self-rated job satisfaction: low, medium, high.", median_mode,
+  "Field of education (IT, engineering, business, ...).", mode_only,
+  "Department (sales, finance, IT, ...).", mode_only,
+  "Country of birth.", mode_only,
+  "A binary variable showing whether the employee has a university degree.", all_three,
+  "A binary variable showing whether the employee works part time.", all_three
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# Turn the scenario into a phrase for the stem: drop the final period and
+# lower-case the first letter (unless the first word is an acronym)
+variable <- row$text |> str_remove("\\.$")
+if (!str_detect(variable, "^[A-Z]{2,}\\b")) {
+  str_sub(variable, 1, 1) <- str_to_lower(str_sub(variable, 1, 1))
+}
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+Data on employees includes `r variable`. Which of the mean, median and mode can be meaningfully calculated?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Nominal variables only have a mode. Ordered variables also have a median, but no meaningful mean, because differences between their values are not comparable. Quantitative variables have all three. A 0/1 variable has all three; its mean is the share of ones.
+
+Meta-information
+================
+exname: 03.30.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

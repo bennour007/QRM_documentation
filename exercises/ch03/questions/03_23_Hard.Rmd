@@ -1,0 +1,35 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# n in [4, 8]; integers from 0 to 20, redrawn until the mean is an integer
+# (and the values are not all equal, which would give a trivial standard deviation of 0)
+repeat {
+  n      <- pick(4:8)
+  values <- sample(0:20, n, replace = TRUE)
+  x_bar  <- sum(values) / n
+  ss     <- sum((values - x_bar)^2)
+  answer <- sqrt(ss / n)
+  ok <- sum(values) %% n == 0 && n_distinct(values) > 1 && !on_half(answer, 2)
+  if (ok) break
+}
+
+values_shown <- str_c(values, collapse = ", ")
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+A variable takes the values `r values_shown`. Compute its standard deviation, dividing by $n$ as in the textbook. Round to two decimals.
+
+Solution
+========
+Subtract the mean, square, average, then take the square root. The textbook divides by $n$; dividing by $n - 1$ gives a slightly different number, which matters little in large datasets.
+
+Here: mean `r fmt(x_bar, 0)`; squared deviations sum to `r fmt(ss, 0)`; sqrt(`r fmt(ss, 0)` / `r n`) = `r answer_shown`.
+
+Meta-information
+================
+exname: 03.23.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

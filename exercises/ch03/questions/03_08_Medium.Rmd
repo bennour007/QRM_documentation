@@ -1,0 +1,74 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Fixed options, in the specification's order
+shape_options <- c(
+  "Skewed with a long right tail",
+  "Skewed with a long left tail",
+  "Roughly symmetric with one mode",
+  "Two modes"
+)
+
+shapes <- tribble(
+  ~key,    ~answer,                           ~base,
+  "right", "Skewed with a long right tail",   c(5, 25, 30, 18, 10, 6, 4, 2),
+  "left",  "Skewed with a long left tail",    c(2, 4, 6, 10, 18, 30, 25, 5),
+  "sym",   "Roughly symmetric with one mode", c(3, 8, 17, 22, 22, 17, 8, 3),
+  "two",   "Two modes",                       c(4, 18, 25, 8, 6, 22, 13, 4)
+)
+
+# Eight price bins of 20 dollars: 50-70, 70-90, ..., 190-210
+lower <- seq(50, 190, by = 20)
+bins <- str_c(lower, "-", lower + 20)
+
+# Draw one shape, then add noise of at most 2 per bin; keep a total of 100.
+# Every peak in the base frequencies beats its neighbours outside the peak by more than 4,
+# so noise of at most 2 per bin cannot change the shape.
+row <- shapes |> slice_sample(n = 1)
+repeat {
+  freq <- row$base[[1]] + sample(-2:2, 8, replace = TRUE)
+  if (sum(freq) == 100) break
+}
+
+table_shown <- tibble(`Price (dollars)` = bins, `Number of hotels` = freq)
+
+q <- list(
+  options  = shape_options,
+  solution = mark_correct(shape_options, row$answer)
+)
+
+# The peaks sit in fixed bins: 3 (right tail), 6 (left tail), 4-5 (symmetric), 3 and 6 (two modes)
+here <- switch(row$key,
+  right = str_glue("Here: the frequencies peak at {freq[3]} hotels in the {bins[3]} bin and then fall off slowly to {freq[8]} hotels in the {bins[8]} bin, a long right tail."),
+  left  = str_glue("Here: the frequencies rise slowly from {freq[1]} hotels in the {bins[1]} bin to a peak of {freq[6]} hotels in the {bins[6]} bin, a long left tail."),
+  sym   = str_glue("Here: the frequencies rise to a single peak in the middle ({freq[4]} and {freq[5]} hotels in the {bins[4]} and {bins[5]} bins) and fall off in a similar way on both sides."),
+  two   = str_glue("Here: there are two peaks, {freq[3]} hotels in the {bins[3]} bin and {freq[6]} hotels in the {bins[6]} bin, with lower frequencies in between.")
+)
+```
+
+Question
+========
+The table shows the number of hotels in each price bin (100 hotels). Which best describes the shape of the distribution?
+
+```{r, echo = FALSE, results = "asis"}
+md_table(table_shown)
+```
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- A **long right tail** means a few observations with values far above the centre.
+- A **long left tail** is the mirror image.
+- **Modes** are peaks that stand out from their neighbourhood.
+
+`r here`
+
+Meta-information
+================
+exname: 03.08.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

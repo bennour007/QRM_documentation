@@ -1,0 +1,33 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Mean in [80, 220] and standard deviation in [30, 90], both integers;
+# the price x is a positive integer with |z| <= 3;
+# redraw if the z-score sits exactly half-way at two decimals
+repeat {
+  mean_price <- pick(80:220)
+  sd_price   <- pick(30:90)
+  price      <- pick((mean_price - 3 * sd_price):(mean_price + 3 * sd_price))
+  answer     <- (price - mean_price) / sd_price
+  if (price > 0 && !on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+Hotel prices have mean `r mean_price` and standard deviation `r sd_price`. One hotel costs `r price` dollars. What is its standardized value (z-score)? Round to two decimals.
+
+Solution
+========
+The standardized value expresses the difference from the mean in units of the standard deviation.
+
+Here: (`r price` - `r mean_price`) / `r sd_price` = `r price - mean_price` / `r sd_price` = `r answer_shown`.
+
+Meta-information
+================
+exname: 03.25.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

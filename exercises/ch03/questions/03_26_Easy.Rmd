@@ -1,0 +1,46 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Draw the variable and the standardized value
+variable <- pick(c("price", "height", "income"))
+z        <- pick(c(-2.5, -2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2, 2.5))
+z_abs    <- abs(z)
+side     <- if (z > 0) "above" else "below"
+
+# Singular nouns when |z| = 1, so the options read correctly
+s   <- if (z_abs == 1) "" else "s"
+are <- if (z_abs == 1) "is" else "are"
+
+correct <- str_glue("Its value is {z_abs} standard deviation{s} {side} the mean.")
+others  <- c(
+  str_glue("Its value is {z_abs} unit{s} of the variable {side} the mean."),
+  str_glue("Its value is {z_abs} percent {side} the mean."),
+  str_glue("There {are} {z_abs} observation{s} {side} it.")
+)
+
+q <- list(
+  options  = as.character(c(correct, others)),
+  solution = c(TRUE, FALSE, FALSE, FALSE)
+)
+```
+
+Question
+========
+An observation's standardized `r variable` is `r z`. What does this mean?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A standardized value of 1 means one standard deviation above the mean; $-1$ means one standard deviation below it.
+
+Here: the standardized value is `r z`, so the `r variable` is `r z_abs` standard deviation`r s` `r side` the mean.
+
+Meta-information
+================
+exname: 03.26.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

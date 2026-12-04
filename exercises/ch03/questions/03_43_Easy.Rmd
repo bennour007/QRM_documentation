@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# statement pools copied from the specification
+correct <- c(
+  "Its histogram is bell-shaped and symmetric.",
+  "It has two parameters: the mean $\\mu$ and the standard deviation $\\sigma$.",
+  "Its mean, median and mode are the same.",
+  "The standard normal distribution has mean 0 and standard deviation 1."
+)
+distractors <- c(
+  "It only takes positive values.",
+  "It has a long right tail.",
+  "It has a single parameter, the mean.",
+  "Extreme values are very likely in it.",
+  "Its median is larger than its mean."
+)
+
+# one correct statement and three distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the normal distribution is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The normal (Gaussian) distribution is bell-shaped and symmetric, defined by $\mu$ and $\sigma$. It can take any value, and extreme values are very unlikely in it.
+
+Meta-information
+================
+exname: 03.43.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

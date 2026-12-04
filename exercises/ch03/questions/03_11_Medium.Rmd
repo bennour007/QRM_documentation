@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "Use the same bin width in both histograms.",
+  "Use the same range on the axes in both histograms.",
+  "Show relative frequencies, because the cities have different numbers of hotels."
+)
+
+distractors <- c(
+  "Use a different bin width for each city, fitted to its own data.",
+  "Show absolute frequencies, so that the larger city stands out.",
+  "Let each histogram choose its own axis ranges.",
+  "Use a different colour for each bar within a histogram.",
+  "Sort the bars by frequency instead of by price."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+You want to compare the price distributions of hotels in two cities with histograms side by side. The two cities have very different numbers of hotels. What should you do?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Histograms are comparable only with the same bin size, the same axis ranges and, when group sizes differ, relative frequencies.
+
+Meta-information
+================
+exname: 03.11.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

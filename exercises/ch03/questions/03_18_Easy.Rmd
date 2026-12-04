@@ -1,0 +1,33 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# n in [5, 7]; integer prices from 50 to 300
+repeat {
+  n      <- pick(5:7)
+  values <- sample(50:300, n, replace = TRUE)
+  total  <- sum(values)
+  answer <- total / n
+  if (!on_half(answer, 2)) break
+}
+
+values_shown <- str_c(values, collapse = ", ")
+values_sum   <- str_c(values, collapse = " + ")
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+The prices (in dollars) of `r n` hotels are: `r values_shown`. What is the mean price? Round to two decimals.
+
+Solution
+========
+The mean is the sum of the values divided by the number of observations.
+
+Here: (`r values_sum`) / `r n` = `r total` / `r n` = `r answer_shown` dollars.
+
+Meta-information
+================
+exname: 03.18.Easy
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

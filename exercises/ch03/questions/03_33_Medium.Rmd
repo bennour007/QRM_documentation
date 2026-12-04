@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# First quartile in [20, 150]; IQR in [10, 100]; both integers;
+# variant: upper or lower adjacent value;
+# redraw if the key sits exactly half-way at one decimal (cannot happen
+# with integer quartiles, kept for the chapter convention)
+repeat {
+  q1      <- pick(20:150)
+  iqr     <- pick(10:100)
+  q3      <- q1 + iqr
+  variant <- pick(c("upper", "lower"))
+  answer  <- if (variant == "upper") q3 + 1.5 * iqr else q1 - 1.5 * iqr
+  if (!on_half(answer, 1)) break
+}
+
+answer_shown <- fmt(answer, 1)
+
+# The "Here:" line for this variant
+here <- if (variant == "upper") {
+  str_glue("{q3} + 1.5 x {iqr} = {answer_shown}")
+} else {
+  str_glue("{q1} - 1.5 x {iqr} = {answer_shown}")
+}
+```
+
+Question
+========
+A variable has first quartile `r q1` and third quartile `r q3`. Following the usual box-plot rule, where does the `r variant` adjacent value lie?
+
+Solution
+========
+The whiskers are usually drawn to 1.5 times the IQR beyond the quartiles. These end points are the adjacent values.
+
+Here: IQR = `r q3` - `r q1` = `r iqr`, so the `r variant` adjacent value is `r here`.
+
+Meta-information
+================
+exname: 03.33.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.1

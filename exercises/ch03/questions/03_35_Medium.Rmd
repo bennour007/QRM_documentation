@@ -1,0 +1,48 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Statement pools from the spec
+correct <- c(
+  "Hotel prices are higher on average in London than in Vienna.",
+  "Prices are more spread out in London than in Vienna.",
+  "In both cities the mean is above the median, suggesting a long right tail.",
+  "By the mean–median measure, prices in Vienna are more skewed than in London."
+)
+
+distractors <- c(
+  "Prices are more spread out in Vienna than in London.",
+  "Both distributions have a long left tail.",
+  "The Vienna data has more observations than the London data.",
+  "In London, the median price is above the mean price.",
+  "The cheapest hotel in London is far more expensive than the cheapest in Vienna."
+)
+
+# One correct statement and 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Hotel prices (3–4 star hotels, one November 2017 weekday):
+
+| City | N | Mean | Median | Min | Max | Std | Skew |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| London | 435 | 202.36 | 186 | 49 | 491 | 88.13 | 0.186 |
+| Vienna | 207 | 109.98 | 100 | 50 | 383 | 42.22 | 0.236 |
+
+Which statement is supported by the table?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+London prices are higher and more spread out (SD 88 vs 42), with a similar minimum. Both distributions have a long right tail. The standardized skewness is larger in Vienna (0.236 vs 0.186).
+
+Meta-information
+================
+exname: 03.35.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

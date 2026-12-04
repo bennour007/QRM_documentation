@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# statement pools copied from the specification
+correct <- c(
+  "One graph should convey one message.",
+  "Use one encoding only for a piece of information.",
+  "Make conscious decisions instead of letting default settings decide.",
+  "Axis titles should name the variable and its unit of measurement."
+)
+distractors <- c(
+  "Use several colours and shades to encode the same information.",
+  "Let the software's default settings determine the look of the graph.",
+  "The graph title should list every detail about the data.",
+  "Avoid gridlines, as they distract from the data.",
+  "The same design fits every audience."
+)
+
+# one correct statement and three distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement reflects the textbook's advice on good graphs?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Good graphs follow from their usage. One message per graph; one encoding; scaffolding (titles, units, gridlines) that helps reading; notes for the details; conscious choices throughout.
+
+Meta-information
+================
+exname: 03.39.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

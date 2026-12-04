@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# statement pools copied from the specification
+correct <- c(
+  "Show totals together with their components, e.g. 100% at the bottom of a column of percentages.",
+  "Include the number of observations.",
+  "Communication tables should have few decimals.",
+  "Titles and headings should be short; the details go in the notes.",
+  "Notes should give the data source and how variables or groups were built."
+)
+distractors <- c(
+  "Show as many decimals as possible, to be precise.",
+  "Communication tables should include every statistic available.",
+  "Leave out the number of observations, to keep the table simple.",
+  "Row and column headings should be long and fully detailed.",
+  "Notes are unnecessary when the title is clear."
+)
+
+# five statements, two or three of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements reflect good practice for tables?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Like graphs, tables follow from their usage. Choose the numbers and their precision for the audience; always include the number of observations and totals; keep titles and headings short; put the details in the notes.
+
+Meta-information
+================
+exname: 03.41.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

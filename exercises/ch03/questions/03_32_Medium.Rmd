@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Statement pools from the spec
+correct <- c(
+  "The line inside the box of a box plot is at the median.",
+  "The box of a box plot spans from the 25th to the 75th percentile.",
+  "The whiskers usually end at 1.5 times the inter-quartile range beyond the quartiles.",
+  "In a box plot, observations beyond the whiskers are shown as separate dots.",
+  "A violin plot overlays a density plot on a box plot, giving a better feel for the shape of the distribution."
+)
+
+distractors <- c(
+  "The line inside the box of a box plot is at the mean.",
+  "The box of a box plot spans from the minimum to the maximum.",
+  "A basic violin plot shows extreme values as separate dots.",
+  "The two sides of a violin plot show two different groups.",
+  "The whiskers of a box plot end at the minimum and the maximum in every case."
+)
+
+# Five statements shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about box plots and violin plots are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- **Box plot:** shows the median, the quartiles, the adjacent values and the extreme observations.
+- **Violin plot:** adds the density shape, mirrored on both sides purely for looks, but shows fewer statistics.
+
+The two complement each other.
+
+Meta-information
+================
+exname: 03.32.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,44 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "The range is the maximum minus the minimum.",
+  "The inter-quartile range is the third quartile minus the first quartile.",
+  "The variance is the average squared difference from the mean.",
+  "The standard deviation is the square root of the variance, in the same unit as the variable.",
+  "The standard deviation captures the typical difference between an observation and the mean."
+)
+
+distractors <- c(
+  "The variance is measured in the same unit as the variable.",
+  "The inter-quartile range is the maximum minus the minimum.",
+  "The range is not affected by extreme values.",
+  "The variance is the square root of the standard deviation.",
+  "The standard deviation is exactly the average absolute difference from the mean."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about measures of spread are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- **Range:** $\max - \min$.
+- **Inter-quartile range (IQR):** $q_{75} - q_{25}$.
+- **Variance:** $\sum (x_i - \bar{x})^2 / n$.
+- **Standard deviation:** the square root of the variance, in the variable's own unit. It is similar to, but not exactly, the average distance from the mean.
+
+Meta-information
+================
+exname: 03.21.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

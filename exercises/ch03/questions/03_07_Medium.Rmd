@@ -1,0 +1,52 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+wide <- c(
+  "Several modes may be lumped together into one bar.",
+  "The histogram shows fewer details, so features of the distribution may stay hidden."
+)
+
+narrow <- c(
+  "Many ups and downs appear for random reasons, blurring important features.",
+  "The histogram becomes so detailed that key properties are hard to see."
+)
+
+always_wrong <- c(
+  "The number of observations in the data changes.",
+  "The mean of the variable changes.",
+  "Extreme values disappear from the data."
+)
+
+variants <- tribble(
+  ~kind,    ~stem,
+  "wide",   "What may happen if the bins of a histogram are **very wide**?",
+  "narrow", "What may happen if the bins of a histogram are **very narrow**?"
+)
+
+# Pick the variant first: it decides which statements are correct
+v <- variants |> slice_sample(n = 1)
+correct <- if (v$kind == "wide") wide else narrow
+other   <- if (v$kind == "wide") narrow else wide
+
+# 1 statement of the asked kind + 3 from the other kind and the always-wrong list
+q <- draw_sc(correct, c(other, always_wrong))
+```
+
+Question
+========
+`r v$stem`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Bin size is a trade-off: wide bins hide details (and can merge modes), narrow bins show noise. It is good practice to try several bin widths and choose one for the purpose and audience.
+
+Meta-information
+================
+exname: 03.07.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

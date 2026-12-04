@@ -1,0 +1,48 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Context and mean p in {0.10, 0.15, ..., 0.90};
+# p = 0.50 is left out: there, "50% have value 0" would also be true
+context <- pick(c(
+  "a customer made a purchase",
+  "a firm's manager is female",
+  "an employee quit within a year"
+))
+p <- pick(setdiff(seq(10, 90, by = 5), 50)) / 100
+
+p_shown   <- fmt(p, 2)
+pct_shown <- fmt(100 * p, 0)
+
+correct <- str_glue("{pct_shown}% of the observations have value 1.")
+others  <- c(
+  str_glue("{pct_shown}% of the observations have value 0."),
+  str_glue("A typical observation has value {p_shown}."),
+  str_glue("Exactly {p_shown} observations have value 1.")
+)
+
+q <- list(
+  options  = as.character(c(correct, others)),
+  solution = c(TRUE, FALSE, FALSE, FALSE)
+)
+```
+
+Question
+========
+A 0/1 variable showing whether `r context` has mean $p = `r p_shown`$. What does this mean?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The mean of a 0/1 variable is the proportion of observations with value 1. No observation has the value $p$ itself.
+
+Here: a mean of `r p_shown` means that `r pct_shown`% of the observations have value 1, and `r fmt(100 - 100 * p, 0)`% have value 0.
+
+Meta-information
+================
+exname: 03.31.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
