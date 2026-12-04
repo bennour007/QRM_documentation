@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Whether a slope shows a causal effect depends on the source of variation in x, which is a feature of the data, not of the method.",
+  "The same regression can uncover the effect of x on y in a well-designed experiment, where variation in x is controlled."
+)
+
+distractors <- c(
+  "Regression can never show a causal effect, whatever the data.",
+  "Regression shows causation, but correlation does not.",
+  "In observational data, the slope shows the effect of x as long as it is estimated by OLS.",
+  "With enough observations, the slope shows the effect of x.",
+  "Causation can be inferred from observational data when the R-squared is high."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Why should "correlation does not imply causation" be a statement about the data rather than about the method?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Regression compares observations that differ in x. In observational data, they may differ for many reasons; in an experiment, x is manipulated so that other influences are ruled out. The book's preferred phrasing: we should not infer cause and effect from comparisons, especially in observational data.
+
+Meta-information
+================
+exname: 07.37.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

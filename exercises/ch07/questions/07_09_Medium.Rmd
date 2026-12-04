@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+outcome <- pick(c("price", "sales", "wage"))
+
+# Bin edges lo < edge < hi (edge is shared by the two bins), integers, bin widths in {1, 2, 3, 4}, unequal in half of the versions;
+# bin averages integers in [50, 200] and different from each other;
+# redraw if the key sits exactly half-way at two decimals
+unequal <- pick(c(TRUE, FALSE))
+repeat {
+  lo      <- pick(0:10)
+  widths  <- if (unequal) sample(1:4, 2) else rep(pick(1:4), 2)
+  edge    <- lo + widths[1]
+  hi      <- edge + widths[2]
+  y1      <- pick(50:200)
+  y2      <- pick(50:200)
+  mid1    <- (lo + edge) / 2
+  mid2    <- (edge + hi) / 2
+  answer  <- (y2 - y1) / (mid2 - mid1)
+  if (y1 != y2 && !on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+A bin scatter shows average `r outcome` of `r y1` in the bin $[`r lo`, `r edge`]$ and `r y2` in the adjacent bin $[`r edge`, `r hi`]$, each plotted at its bin's midpoint. What is the difference in average y per one-unit difference in x between the two bins? Round to two decimals.
+
+Solution
+========
+Divide the difference in averages by the distance between the midpoints. The trap is dividing by 1, or by the bin width, when the bins are unequal.
+
+Here: the midpoints are `r mid1` and `r mid2`, so (`r y2` - `r y1`) / (`r mid2` - `r mid1`) = `r y2 - y1` / `r mid2 - mid1` = `r answer_shown`.
+
+Meta-information
+================
+exname: 07.09.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

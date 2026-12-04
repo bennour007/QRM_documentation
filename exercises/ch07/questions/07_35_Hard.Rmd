@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Galton found a slope below one when regressing children's height on parents' height, because the two had the same standard deviation, so the slope equalled the correlation.",
+  "Mean reversion means that events further from the mean tend to be followed by events closer to the mean."
+)
+
+distractors <- c(
+  "The method is called regression because its slope is always below one.",
+  "Regression toward the mean means that all observations eventually equal the mean.",
+  "Galton found that children of tall parents tend to be even taller than their parents.",
+  "Mean reversion and regression analysis are the same thing.",
+  "With equal standard deviations, the slope of a simple regression equals one."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the origin of the name "regression" is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+With $Std[x] = Std[y]$, $\hat\beta = Corr[x, y]$, which lies between $-1$ and $1$. Galton's substantive finding gave the method its name; the book calls the phenomenon mean reversion and keeps "regression" for the method.
+
+Meta-information
+================
+exname: 07.35.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

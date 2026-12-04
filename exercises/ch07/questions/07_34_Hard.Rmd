@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "$\\hat\\beta$ and $\\hat\\delta$ always have the same sign.",
+  "$\\hat\\beta$ and $\\hat\\delta$ differ unless $Var[x] = Var[y]$.",
+  "The two regressions have the same R-squared."
+)
+
+distractors <- c(
+  "$\\hat\\delta = 1/\\hat\\beta$.",
+  "The two regressions have different R-squared values.",
+  "$\\hat\\delta = \\hat\\beta$ in every dataset.",
+  "$\\hat\\beta$ and $\\hat\\delta$ can have opposite signs.",
+  "$\\hat\\delta = Cov[x, y]/Var[x]$."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Consider $y^E = \alpha + \beta x$ and the reverse regression $x^E = \gamma + \delta y$, both estimated by OLS on the same data. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$\hat\delta = Cov[x, y]/Var[y]$ and $\hat\beta = \hat\delta\, Var[y]/Var[x]$. Both share the sign of the covariance. The R-squared of both is the squared correlation, which is symmetric. The interpretation changes with the roles of the variables.
+
+Meta-information
+================
+exname: 07.34.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

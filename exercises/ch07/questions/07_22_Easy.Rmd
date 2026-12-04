@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "The predicted value, $\\hat{y}_i = \\hat\\alpha + \\hat\\beta x_i$, is our best guess of average y for a given x.",
+  "The residual is the actual minus the predicted value: $e_i = y_i - \\hat{y}_i$.",
+  "The residual is the vertical distance between a point and the regression line: positive above the line, negative below it.",
+  "Predicted values can be computed for any x; residuals only for the observations in the data."
+)
+
+distractors <- c(
+  "The residual is the predicted minus the actual value.",
+  "The residual is the horizontal distance between a point and the regression line.",
+  "Residuals can be computed for any value of x.",
+  "Points above the regression line have negative residuals.",
+  "Predicted values can be computed only for x values that are in the data."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about predicted values and residuals is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The regression line is the set of predicted values. A residual needs an actual y, so it exists only for observations in the data.
+
+Meta-information
+================
+exname: 07.22.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

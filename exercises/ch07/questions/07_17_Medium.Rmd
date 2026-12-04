@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "$\\hat\\beta = Cov[x, y] / Var[x]$.",
+  "$\\hat\\alpha = \\bar{y} - \\hat\\beta \\bar{x}$.",
+  "$\\hat\\beta = \\frac{\\frac{1}{n}\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\frac{1}{n}\\sum (x_i - \\bar{x})^2}$."
+)
+
+distractors <- c(
+  "$\\hat\\beta = Cov[x, y] / Var[y]$.",
+  "$\\hat\\beta = Cov[x, y] / (Std[x]\\,Std[y])$.",
+  "$\\hat\\beta = Var[x] / Cov[x, y]$.",
+  "$\\hat\\alpha = \\bar{x} - \\hat\\beta \\bar{y}$.",
+  "$\\hat\\alpha = \\bar{y} + \\hat\\beta \\bar{x}$."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which formula is correct for the OLS estimates of $y^E = \alpha + \beta x$?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The slope is the covariance normalized by the variance of x; the intercept follows from the means. Dividing by $Var[y]$ gives the reverse regression, and dividing by both standard deviations gives the correlation. In practice, software plugs in the data.
+
+Meta-information
+================
+exname: 07.17.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

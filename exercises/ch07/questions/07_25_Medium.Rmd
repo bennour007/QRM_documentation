@@ -1,0 +1,70 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Fixed options, in the spec's order
+interpolation <- "Interpolation"
+extrapolation <- "Extrapolation"
+neither       <- "Neither: $x_0$ is a value in the data"
+options       <- c(interpolation, extrapolation, neither)
+
+# x0 equally often a listed value, a value inside the range that is not listed,
+# or a value outside the range (below or above)
+kind <- pick(c("listed", "between", "outside"))
+side <- pick(c("below", "above"))
+
+# Distances are drawn in tenths of a mile (integers) to avoid rounding issues:
+# 6-8 distinct values in [0.1, 4.0]; redraw if the drawn kind has no candidate x0
+repeat {
+  n_hotels   <- pick(6:8)
+  tenths     <- sort(sample(1:40, n_hotels))
+  candidates <- switch(kind,
+    listed  = tenths,
+    between = setdiff(min(tenths):max(tenths), tenths),
+    outside = if (side == "below") seq_len(min(tenths) - 1) else max(tenths) + 1:20
+  )
+  if (length(candidates) > 0) break
+}
+
+x0_tenths <- pick(candidates)
+
+answer <- switch(kind,
+  listed  = neither,
+  between = interpolation,
+  outside = extrapolation
+)
+q <- list(options = options, solution = mark_correct(options, answer))
+
+distances <- str_c(fmt(tenths / 10, 1), collapse = ", ")
+x0        <- fmt(x0_tenths / 10, 1)
+smallest  <- fmt(min(tenths) / 10, 1)
+largest   <- fmt(max(tenths) / 10, 1)
+
+here <- case_when(
+  kind == "listed"  ~ str_c("$x_0 = ", x0, "$ is one of the listed distances."),
+  kind == "between" ~ str_c("$x_0 = ", x0, "$ is not listed but lies between the smallest (", smallest, ") and the largest (", largest, ") distance."),
+  side == "below"   ~ str_c("$x_0 = ", x0, "$ lies below the smallest distance (", smallest, ")."),
+  TRUE              ~ str_c("$x_0 = ", x0, "$ lies above the largest distance (", largest, ").")
+)
+```
+
+Question
+========
+The data has hotels at these distances from the center (miles): `r distances`. You compute the predicted price at $x_0 = `r x0`$ miles. This is...
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Interpolation predicts for x values not in the data but between existing ones; it is usually benign. Extrapolation predicts outside the range of x; it assumes the pattern continues, which the data cannot check.
+
+Here: `r here`
+
+Meta-information
+================
+exname: 07.25.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

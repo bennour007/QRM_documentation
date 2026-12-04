@@ -1,0 +1,51 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+parametric     <- "Parametric"
+non_parametric <- "Non-parametric"
+options        <- c(parametric, non_parametric)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "$y^E = a + bx$", parametric,
+  "$y^E = a + bx + cx^2$", parametric,
+  "$y^E = a x^b$", parametric,
+  "$y^E = a + b \\ln x$", parametric,
+  "$y^E = a + b/x$", parametric,
+  "A line fitted by OLS through the scatterplot of price and distance", parametric,
+  "Average price compared across hotels with 3, 3.5 and 4 stars", non_parametric,
+  "A bin scatter with four distance bins", non_parametric,
+  "A lowess curve with a bandwidth of 0.8 miles", non_parametric,
+  "A step function of average price over seven distance bins", non_parametric,
+  "Average wage computed for each year of education from 0 to 20", non_parametric,
+  "Average sales computed for each month of the year", non_parametric
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The scenario opens the stem, so its first letter stays as it is
+regression <- row$text |> str_remove("\\.$")
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r regression`. Is this a parametric or a non-parametric regression?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A parametric regression has a formula with parameters to estimate. A non-parametric one computes averages for values, bins or smoothed neighbourhoods of x, with no formula imposed.
+
+Meta-information
+================
+exname: 07.04.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

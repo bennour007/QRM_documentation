@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  '"y is $\\beta$ higher, on average, for observations with one unit higher x" is a correct interpretation, whatever else is true.',
+  "Saying that y increases by $\\beta$ when x is increased is not correct in general, since cross-sectional data compares different observations."
+)
+
+distractors <- c(
+  "The slope shows the effect of x on y whenever the regression fits the data well.",
+  'Saying "y increases by $\\beta$ when x is increased by one" is always correct.',
+  "The comparison interpretation is valid only in experimental data.",
+  "In cross-sectional data, the slope shows how y changes over time for each observation.",
+  "A causal interpretation needs no extra assumptions if the R-squared is high."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Using cross-sectional data, the slope of a regression of y on x is $\beta$. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The comparison of conditional means is always true. "Increase" may be right for a regression of changes on changes in time series; "effect" needs additional assumptions and evidence. State the comparison first, then any ambitious interpretation with its assumptions.
+
+Meta-information
+================
+exname: 07.14.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

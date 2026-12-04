@@ -1,0 +1,71 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+y_var   <- "The y variable"
+x_var   <- "The x variable"
+options <- c(y_var, x_var)
+
+# Template 1 (12 versions): a name for the y or the x variable
+terms <- tribble(
+  ~term, ~answer,
+  "dependent variable", y_var,
+  "left-hand-side variable", y_var,
+  "explained variable", y_var,
+  "regressand", y_var,
+  "outcome variable", y_var,
+  "predicted variable", y_var,
+  "explanatory variable", x_var,
+  "right-hand-side variable", x_var,
+  "independent variable", x_var,
+  "regressor", x_var,
+  "feature variable", x_var,
+  "predictor variable", x_var
+)
+
+template_1 <- terms |>
+  mutate(stem = str_c("In regression analysis, the ", term, " is..."))
+
+# Template 2 (8 versions): "we regress A on B", asking about A or B
+pairs <- tribble(
+  ~a, ~b,
+  "hotel price", "distance",
+  "sales", "advertising",
+  "wage", "years of education",
+  "car price", "age"
+)
+
+template_2 <- bind_rows(
+  pairs |> mutate(stem = str_c("We regress ", a, " on ", b, ". In this regression, ", a, " is..."), answer = y_var),
+  pairs |> mutate(stem = str_c("We regress ", a, " on ", b, ". In this regression, ", b, " is..."), answer = x_var)
+)
+
+# Draw one of the 20 versions
+row <- bind_rows(
+  template_1 |> select(stem, answer),
+  template_2 |> select(stem, answer)
+) |>
+  slice_sample(n = 1)
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r row$stem`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+"Regress y on x" puts y on the left-hand side (dependent, outcome) and x on the right-hand side (explanatory, regressor, predictor).
+
+Meta-information
+================
+exname: 07.02.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

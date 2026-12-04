@@ -1,0 +1,64 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC-forms
+
+# Contexts: y (with its unit), the two groups, and ranges for alpha and |beta|
+contexts <- tribble(
+  ~y_stem, ~y, ~unit, ~group1, ~group0, ~being1, ~alpha_lo, ~alpha_hi, ~beta_lo, ~beta_hi, ~digits,
+  "hourly wage (dollars)", "hourly wage", " dollars", "women", "men", "Being a woman", 18, 35, 1, 6, 0,
+  "hotel price (dollars)", "hotel price", " dollars", "weekends", "weekdays", "Being a weekend", 80, 150, 5, 30, 0,
+  "weekly sales (thousand dollars)", "weekly sales", " thousand dollars", "promotion weeks", "other weeks", "Being a promotion week", 20, 60, 2, 15, 1,
+  "satisfaction score", "satisfaction score", "", "the trained", "the untrained", "Being trained", 5, 7.5, 0.3, 1.5, 1
+)
+
+# One value on the grid [lo, hi] with the given number of decimals
+draw_value <- function(lo, hi, digits) {
+  pick(seq(lo, hi, by = 10^-digits)) |> round(digits)
+}
+
+ctx <- contexts |> slice_sample(n = 1)
+
+# A number with the context's decimals and unit
+show_value <- function(v) str_c(fmt(v, ctx$digits), ctx$unit)
+
+# beta is negative in half of the versions;
+# redraw until the four options are distinct as displayed
+repeat {
+  beta_sign <- pick(c(-1, 1))
+  alpha     <- draw_value(ctx$alpha_lo, ctx$alpha_hi, ctx$digits)
+  beta      <- beta_sign * draw_value(ctx$beta_lo, ctx$beta_hi, ctx$digits)
+  mean1     <- round(alpha + beta, ctx$digits)
+  direction <- if (beta > 0) "higher" else "lower"
+
+  correct  <- str_glue("Average {ctx$y} is {show_value(alpha)} for {ctx$group0} and {show_value(mean1)} for {ctx$group1}.")
+  reversed <- str_glue("Average {ctx$y} is {show_value(alpha)} for {ctx$group1} and {show_value(mean1)} for {ctx$group0}.")
+  level    <- str_glue("Average {ctx$y} is {show_value(alpha)} for {ctx$group0} and {show_value(beta)} for {ctx$group1}.")
+  causal   <- str_glue("{ctx$being1} causes {ctx$y} to be {show_value(abs(beta))} {direction}.")
+  options  <- as.character(c(correct, reversed, level, causal))
+
+  if (n_distinct(options) == 4) break
+}
+
+q <- list(options = options, solution = mark_correct(options, as.character(correct)))
+```
+
+Question
+========
+In a regression of `r ctx$y_stem` on a binary variable that is 1 for `r ctx$group1` and 0 for `r ctx$group0`, the intercept is `r fmt(alpha, ctx$digits)` and the slope is `r fmt(beta, ctx$digits)`. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+With a binary x, $\alpha = E[y \mid x = 0]$, $\beta = E[y \mid x = 1] - E[y \mid x = 0]$ and $E[y \mid x = 1] = \alpha + \beta$. Here linear regression is also the non-parametric regression.
+
+Here: average `r ctx$y` is `r fmt(alpha, ctx$digits)` for `r ctx$group0` (the intercept) and `r fmt(alpha, ctx$digits)` + (`r fmt(beta, ctx$digits)`) = `r fmt(mean1, ctx$digits)` for `r ctx$group1`.
+
+Meta-information
+================
+exname: 07.15.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

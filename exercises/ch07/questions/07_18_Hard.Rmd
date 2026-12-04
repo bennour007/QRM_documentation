@@ -1,0 +1,66 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+target <- pick(c("slope", "intercept"))
+
+# n in {4, 5, 6}; x and y integers 0-10 with integer means;
+# Var[x] > 0 and a non-zero slope.
+# For the intercept, the slope must be exact at two decimals, so a student
+# who rounds the slope first still lands within the tolerance.
+# Redraw if the answer sits exactly half-way at two decimals.
+repeat {
+  n <- pick(4:6)
+  x <- sample(0:10, n, replace = TRUE)
+  y <- sample(0:10, n, replace = TRUE)
+  if (sum(x) %% n != 0 || sum(y) %% n != 0) next
+
+  x_bar <- mean(x)
+  y_bar <- mean(y)
+  s_xy  <- sum((x - x_bar) * (y - y_bar))
+  s_xx  <- sum((x - x_bar)^2)
+  if (s_xx == 0 || s_xy == 0) next
+
+  slope       <- s_xy / s_xx
+  intercept   <- y_bar - slope * x_bar
+  answer      <- if (target == "slope") slope else intercept
+  slope_exact <- abs(slope * 100 - round(slope * 100)) < 1e-9
+
+  if ((target == "slope" || slope_exact) && !on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+
+# List the observations in order of x
+ord   <- order(x, y)
+x     <- x[ord]
+y     <- y[ord]
+pairs <- str_c("(", x, ", ", y, ")", collapse = ", ")
+
+# The intercept line of the solution, only for the intercept variant
+intercept_line <- if (target == "intercept") {
+  str_c(
+    " The intercept is $\\hat\\alpha = ", y_bar, " - (", fmt(slope, 2), ") \\times ", x_bar,
+    " = ", answer_shown, "$."
+  )
+} else {
+  ""
+}
+```
+
+Question
+========
+The data has `r n` observations of $(x, y)$: `r pairs`. Compute the OLS `r target` of the regression of y on x. Round to two decimals.
+
+Solution
+========
+Compute the deviations from the means, then the covariance and the variance of x. The intercept needs the slope first. The traps are dividing by $Var[y]$, and forgetting that the intercept uses the slope.
+
+Here: $\bar{x} = `r x_bar`$ and $\bar{y} = `r y_bar`$. The sum of $(x_i - \bar{x})(y_i - \bar{y})$ is `r s_xy` and the sum of $(x_i - \bar{x})^2$ is `r s_xx`, so $Cov[x, y] = `r s_xy`/`r n`$, $Var[x] = `r s_xx`/`r n`$ and $\hat\beta = `r s_xy`/`r s_xx` = `r fmt(slope, 2)`$.`r intercept_line`
+
+Meta-information
+================
+exname: 07.18.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

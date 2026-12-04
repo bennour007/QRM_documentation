@@ -1,0 +1,43 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Variant: the residual variance or the variance of the predicted values is given
+variant <- pick(c("residual", "predicted"))
+
+# Var[y] an integer in [100, 5000]; the other variance an integer
+# between 5% and 95% of Var[y]; redraw if R-squared sits exactly half-way at two decimals
+repeat {
+  v_y     <- pick(100:5000)
+  v_other <- pick(ceiling(0.05 * v_y):floor(0.95 * v_y))
+  answer  <- if (variant == "residual") 1 - v_other / v_y else v_other / v_y
+  if (!on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+
+other_label <- if (variant == "residual") "Var[e]" else "Var[\\hat{y}]"
+
+here <- as.character(if (variant == "residual") {
+  str_glue("1 - {fmt(v_other)} / {fmt(v_y)} = {answer_shown}")
+} else {
+  str_glue("{fmt(v_other)} / {fmt(v_y)} = {answer_shown}")
+})
+```
+
+Question
+========
+In a regression of y on x, $Var[y] = `r fmt(v_y)`$ and $`r other_label` = `r fmt(v_other)`$. What is the R-squared? Round to two decimals.
+
+Solution
+========
+R-squared is the share of $Var[y]$ in the predicted values, or one minus the share left in the residuals. The trap is reporting $V_e/V_y$.
+
+Here: `r here`.
+
+Meta-information
+================
+exname: 07.29.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

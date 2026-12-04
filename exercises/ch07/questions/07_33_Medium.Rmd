@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# R-squared from the spec's list; the sign of the slope drawn at random;
+# redraw if the correlation sits exactly half-way at two decimals
+r2_values <- c(0.01, 0.04, 0.09, 0.16, 0.25, 0.36, 0.49, 0.50, 0.64, 0.80, 0.81)
+
+repeat {
+  r2        <- pick(r2_values)
+  sign_word <- pick(c("positive", "negative"))
+  answer    <- if (sign_word == "positive") sqrt(r2) else -sqrt(r2)
+  if (!on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+r2_shown     <- fmt(r2, 2)
+
+here <- paste0(
+  "$\\sqrt{", r2_shown, "} = ", fmt(sqrt(r2), 4),
+  "$, with the sign of the ", sign_word, " slope: ", answer_shown
+)
+```
+
+Question
+========
+The R-squared of a simple linear regression of y on x is `r r2_shown`, and the slope is `r sign_word`. What is the correlation between x and y? Round to two decimals.
+
+Solution
+========
+In simple linear regression, $R^2 = (Corr[x, y])^2$. The correlation takes the sign of the slope. A small R-squared can still mean a non-negligible correlation: $R^2 = 0.01$ gives $\lvert r \rvert = 0.1$.
+
+Here: `r here`.
+
+Meta-information
+================
+exname: 07.33.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "$R^2 = Var[\\hat{y}]/Var[y] = 1 - Var[e]/Var[y]$.",
+  "It shows the share of the variation in y captured by the regression.",
+  "It is between zero and one; it is one when all points lie on the regression line.",
+  "It is zero when all predicted values equal average y, so the regression line is flat."
+)
+
+distractors <- c(
+  "$R^2 = Var[e]/Var[y]$.",
+  "It is negative when the slope is negative.",
+  "It shows the slope of the regression.",
+  "An R-squared of one means the slope is one.",
+  "It can be computed only for linear regressions."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about R-squared is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$Var[y] = Var[\hat{y}] + Var[e]$: R-squared is the part explained by the regression. Any regression with predicted values, parametric or not, has an R-squared.
+
+Meta-information
+================
+exname: 07.28.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

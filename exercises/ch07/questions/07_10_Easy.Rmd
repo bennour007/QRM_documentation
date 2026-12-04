@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Linear regression is linear in its coefficients: an intercept plus a slope times x, or times a function of x.",
+  "With coefficients estimated by OLS, the linear regression is the best-fitting line through the scatterplot.",
+  "Whatever the shape of the true pattern, linear regression approximates its average slope."
+)
+
+distractors <- c(
+  "Linear regression cannot be used with transformed variables, such as logs.",
+  "Linear regression captures any nonlinear pattern exactly.",
+  "The linear regression line passes through every point of the scatterplot.",
+  "A simple linear regression has three coefficients: intercept, slope and curvature.",
+  "Linear regression is a non-parametric method."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about linear regression is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$y^E = \alpha + \beta x$ is the simplest parametric regression. Linearity can be viewed as an assumption, but more usefully as an approximation of the average slope of $f(x)$.
+
+Meta-information
+================
+exname: 07.10.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
