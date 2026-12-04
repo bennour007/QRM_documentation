@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "In the general pattern behind these 11 years, we can be 95% confident that the chance of a 5%+ daily loss is between about 0.2% and 0.8%.",
+  "The data cannot tell the likelihood of a 20% daily loss, since the largest loss in it is 9%.",
+  "Because the period includes the 2008 crisis but not the 2000–2001 crash, the CI is likely too narrow for next year.",
+  "The proportion of large-loss days is the average of a binary variable, so the SE formula and the bootstrap apply."
+)
+
+distractors <- c(
+  "There will be exactly 13 such days next year.",
+  "The chance of a 5%+ loss next year is certainly below 0.78%.",
+  "The CI is too wide, because 2519 days is a very large sample.",
+  "The data shows that daily losses above 10% are impossible.",
+  "The proportion cannot have a standard error, because it is not an average."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+- Daily returns on the S&P500 between August 2006 and August 2016: 2519 days.
+- On 13 days (0.5%) the index lost more than 5%; the largest daily loss was 9%.
+- The standard error is 0.14 percentage points, so the 95% CI is [0.22%, 0.78%].
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The CI captures statistical uncertainty about the general pattern of the past 11 years. Whether next year follows that pattern is uncertain, so sound decisions should allow for higher loss probabilities than the CI's upper end.
+
+Meta-information
+================
+exname: 05.26.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

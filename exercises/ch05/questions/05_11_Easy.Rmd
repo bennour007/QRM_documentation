@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "A CI gives a range where we can expect the true value of the statistic to be, with a chosen likelihood.",
+  "The most common choices are 95% and 90%.",
+  "The 95% CI is about the estimate plus or minus two standard errors.",
+  "A CI is a symmetric range around the estimated value."
+)
+
+distractors <- c(
+  "A CI gives the range of values of the variable in the data.",
+  "A 95% CI contains 95% of the observations.",
+  "The usual choice is a 50% CI.",
+  "A CI is centred on the true value.",
+  "A CI gives the range where the estimate will be next year."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about confidence intervals is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The CI is the main measure of statistical inference: estimate $\pm$ a multiple of the SE. For 95% the multiple is about 2 (1.96); for 90%, 1.6; for 99%, 2.6.
+
+Meta-information
+================
+exname: 05.11.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,53 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+time      <- "Stability in time"
+space     <- "Stability in space"
+subgroups <- "Stability across subgroups"
+options   <- c(time, space, subgroups)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Data from 2006–2016 is used for next year.", time,
+  "A 2015 survey is used to design a policy for 2030.", time,
+  "Shopping data from before a major shock is used to plan for the years after it.", time,
+  "Data that includes the 2008 crisis but not the 2000 crash is used for future crashes.", time,
+  "Results on Mexican firms are used for firms in Germany.", space,
+  "A study of one city is used for another city with very different transport.", space,
+  "Gender earnings gaps in one country are applied to another.", space,
+  "Results for US retailers are applied to retailers in India.", space,
+  "An experiment on call-centre employees is applied to programmers.", subgroups,
+  "Patterns among 25–30-year-olds are applied to people over 60.", subgroups,
+  "Results for large firms are applied to small firms.", subgroups,
+  "A study of one occupation is applied to all occupations.", subgroups
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# Drop the final period (the stem adds it); the scenario opens the stem,
+# so its first letter stays upper case
+scenario <- row$text |> str_remove("\\.$")
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r scenario`. Which kind of stability is the main challenge to external validity here?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The general pattern we care about may differ from the one in the data because of time (data is from the past), space (another country or region) or subgroups (other kinds of people or firms).
+
+Meta-information
+================
+exname: 05.23.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

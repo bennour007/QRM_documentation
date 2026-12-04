@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "Draw observations from the original data with replacement until the sample has the same size as the original.",
+  "Repeat this many times to get many bootstrap samples.",
+  "Compute the statistic in each bootstrap sample.",
+  "The bootstrap SE is the standard deviation of the statistic across the bootstrap samples.",
+  "A typical bootstrap sample includes some observations several times and leaves out others."
+)
+
+distractors <- c(
+  "Draw observations without replacement, so each appears exactly once.",
+  "Each bootstrap sample is much smaller than the original data.",
+  "The bootstrap SE is the mean of the statistic across the bootstrap samples.",
+  "One bootstrap sample is enough.",
+  "The bootstrap creates new observations that are not in the original data."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements describe how to estimate the bootstrap SE of an average from cross-sectional data?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Sampling with replacement, at the original size, gives samples that differ from each other but represent the same general pattern. The spread of the statistic across them approximates its sampling distribution.
+
+Meta-information
+================
+exname: 05.15.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

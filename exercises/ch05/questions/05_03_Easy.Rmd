@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "A sample is representative if the distribution of all variables, including joint and conditional distributions, is very similar in the sample and the population.",
+  "Random sampling is the best way to achieve a representative sample.",
+  "A large enough random sample is representative with high likelihood."
+)
+
+distractors <- c(
+  "A sample is representative if it is large, whatever the way it was selected.",
+  "A sample is representative if it includes at least 10% of the population.",
+  "Random sampling guarantees a perfectly representative sample.",
+  "A sample is representative if the mean of one variable matches the population.",
+  "Representativeness has nothing to do with how the sample was selected."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about representative samples is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Representativeness concerns all distributions, not one number. Random sampling is the best way to get there, though any single random sample can still differ by chance.
+
+Meta-information
+================
+exname: 05.03.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "The true value is the value of the statistic in the population, or general pattern, that the data represents.",
+  "The estimated value is the value of the statistic computed from our data.",
+  "Statistical inference aims to uncover the true value, starting from the estimated value."
+)
+
+distractors <- c(
+  "The true value is the value computed from the data after cleaning.",
+  "In large samples, the estimated value is always exactly equal to the true value.",
+  "The true value is the value in whatever situation we care about, regardless of what the data represents.",
+  "The estimated value is a guess made before looking at the data.",
+  "The true value is the average of all estimates published in the literature."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the true value and the estimated value of a statistic is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+We compute the estimated value from the data to learn about the true value in the population, or general pattern, the data represents. Whether that true value also holds where we need it is a question of external validity.
+
+Meta-information
+================
+exname: 05.06.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,50 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Fixed options, in the spec's order
+inference <- "Statistical inference"
+external  <- "External validity"
+options   <- c(inference, external)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "Our random sample of 500 firms might, by chance, overstate the average.", inference,
+  "With only 300 observations, the estimated proportion could differ from the true one.", inference,
+  "Another random draw from the same population would give a somewhat different mean.", inference,
+  "The CI of the average price is wide because the sample is small.", inference,
+  "The 11 years of returns could have turned out differently if history had played out differently.", inference,
+  "Our data is from 2006-2016, but we care about next year.", external,
+  "The survey covers Mexican firms, but we care about firms in our own country.", external,
+  "The experiment was run with call-centre staff, but we care about programmers.", external,
+  "The data includes the 2008 crisis but not the 2000-2001 dotcom crash.", external,
+  "Wage differences measured in 2015 may not hold five years from now.", external
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The concern opens the stem as a full sentence: drop only the final period,
+# the template adds it back
+concern <- row$text |> str_remove("\\.$")
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r concern`. Is this a question of statistical inference or of external validity?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Statistical inference deals with the uncertainty from having one sample of the general pattern the data represents. External validity deals with differences between that pattern and the one we care about: in time, in space or across subgroups.
+
+Meta-information
+================
+exname: 05.02.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

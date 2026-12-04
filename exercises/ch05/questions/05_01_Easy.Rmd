@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Inference is generalizing from our data to a more general pattern, to use that knowledge in another situation.",
+  "The first step is statistical inference: from the data to the population, or general pattern, it represents.",
+  "The second step is assessing external validity: how that general pattern compares to the one behind the situation we care about.",
+  "In practice, inference means conjecturing the true value of a statistic from its estimated value."
+)
+
+distractors <- c(
+  "Inference means computing a statistic in the data; nothing beyond the data is involved.",
+  "Statistical inference alone tells us whether the results apply to another country.",
+  "External validity is assessed with confidence intervals.",
+  "The two steps of inference are data cleaning and data analysis.",
+  "Inference is needed only when the data covers an entire population."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about inference is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Inference has two steps. Statistical inference generalizes to the general pattern the data represents, with tools that quantify uncertainty. External validity asks whether that pattern matches the situation we care about; it is a matter of knowledge, not statistics.
+
+Meta-information
+================
+exname: 05.01.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

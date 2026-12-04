@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "It needs observations that are independent; the simple bootstrap does not work for time series with dependence across observations.",
+  "It gives standard errors that are far too small when the data has very extreme values.",
+  "It may give poor standard errors for medians or other quantiles in small samples.",
+  "In large datasets, it can give CIs for statistics other than averages, such as quantiles.",
+  "In moderately large data, more than a third of the original observations are typically left out of a bootstrap sample."
+)
+
+distractors <- c(
+  "It works best when the data has very extreme values, as with a power-law distribution.",
+  "It requires the variable to be normally distributed.",
+  "It works only for averages.",
+  "It preserves the time order of the observations.",
+  "It always gives exactly the same SE as the formula."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about the bootstrap are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Resampling observations one by one destroys any dependence between them, so independence is needed. Extreme values and small-sample quantiles are weak spots. In large data, the bootstrap's big advantage is that it works for statistics with no SE formula.
+
+Meta-information
+================
+exname: 05.16.Hard
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

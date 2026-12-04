@@ -1,0 +1,47 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC-variant
+
+lln <- c(
+  "In large samples, the sample average is very likely to be very close to the true mean.",
+  "As the sample grows, the sample average gets as close to the expected value as we want, with probability as high as we want."
+)
+
+clt <- c(
+  "In large samples, the sample average is approximately normally distributed around the true mean.",
+  "The variance of the sample average is approximately the variance of the variable divided by $n$."
+)
+
+always_wrong <- c(
+  "The variable itself becomes normally distributed in large samples.",
+  "The sample average equals the true mean in any sample of 30 or more observations.",
+  "Both theorems require the variable to be normally distributed."
+)
+
+# Pick the variant first: it decides which statements are correct
+variant <- pick(c("law of large numbers", "central limit theorem"))
+correct <- if (variant == "law of large numbers") lln else clt
+other   <- if (variant == "law of large numbers") clt else lln
+
+# 1 statement of the asked theorem + 3 from the other theorem and the always-wrong list
+q <- draw_sc(correct, c(other, always_wrong))
+```
+
+Question
+========
+What does the **`r variant`** tell us?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The LLN says the average gets close to the truth; the CLT says how close, by giving its approximately normal distribution with variance $Var[x]/n$, whatever the distribution of x.
+
+Meta-information
+================
+exname: 05.27.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

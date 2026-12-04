@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Yes: the data can be seen as one realization of a general pattern, and the CI shows where the true value of that pattern is likely to be.",
+  "Yes: even with all countries included, their values could have turned out differently, so there is uncertainty about the general pattern."
+)
+
+distractors <- c(
+  "No: with all countries included, there is no uncertainty at all.",
+  "No: CIs can only be computed for random samples from a population.",
+  "Yes: the CI shows the range of the statistic across countries.",
+  "Yes: the CI shows how the statistic will change in the future.",
+  "No: CIs are only meaningful for time series data."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+You computed a statistic from cross-country data that includes all countries in the world. Does it make sense to create a confidence interval for it?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Even data that covers a whole population is one realization of what could have happened in a world like ours. Statistical inference then concerns that general pattern, which is usually what we care about.
+
+Meta-information
+================
+exname: 05.05.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

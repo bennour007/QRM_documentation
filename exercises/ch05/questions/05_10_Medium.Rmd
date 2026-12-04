@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "To create an artificial world where the true value is known and see how estimates behave across repeated samples.",
+  "To illustrate the sampling distribution by drawing many samples from data treated as the population.",
+  "To check whether a method can uncover a known true value."
+)
+
+distractors <- c(
+  "To replace the data with better data.",
+  "To find the true value of the statistic in the real world.",
+  "To show that every sample gives exactly the true value.",
+  "To increase the number of observations in the original data.",
+  "To test the external validity of the results."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+In the case study, the 11-year data was treated as the population, and many smaller random samples were drawn from it. What is the purpose of such a simulation exercise?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+We cannot re-run history. In a simulation we pretend we know the truth, draw many samples, and see how much the estimate varies: its sampling distribution and standard error.
+
+Meta-information
+================
+exname: 05.10.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

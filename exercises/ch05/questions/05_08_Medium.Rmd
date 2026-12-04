@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "Its mean is approximately equal to the true value (unbiasedness).",
+  "It is approximately normal (asymptotic normality).",
+  "Its standard deviation is smaller in larger samples, in proportion to the square root of the sample size (root-n convergence).",
+  "The approximations are better in larger samples.",
+  "These properties hold when the statistic is an average."
+)
+
+distractors <- c(
+  "It has the same shape as the distribution of the variable itself.",
+  "The standard error is inversely proportional to the sample size itself.",
+  "It is approximately uniform.",
+  "Its mean is always zero.",
+  "The properties hold only if the variable is normally distributed."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about the sampling distribution of an average are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+For averages, the sampling distribution is centred on the true value, close to normal, and shrinks with $\sqrt{n}$, whatever the distribution of the variable, as long as the sample is large enough.
+
+Meta-information
+================
+exname: 05.08.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

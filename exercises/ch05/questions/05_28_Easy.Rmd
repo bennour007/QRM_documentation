@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "It can explain the concepts again, e.g. what affects the SE and the CI.",
+  "It can calculate SEs and CIs with data.",
+  "It can suggest threats to external validity and examples of what may go wrong.",
+  "Its output needs review."
+)
+
+distractors <- c(
+  "It can quantify the uncertainty from low external validity exactly.",
+  "Its calculations need no checking.",
+  "It knows the general pattern your data represents without being told.",
+  "It removes the need for statistical inference."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about using generative AI for generalizing from data are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Generative AI helps explain, calculate and brainstorm threats to external validity. The analyst still checks its work and judges external validity.
+
+Meta-information
+================
+exname: 05.28.Easy
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
