@@ -1,0 +1,59 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC-variant
+
+repeated <- c(
+  "The idea that our data is one of many datasets that could have been observed.",
+  "Many samples of the same size drawn from the same population or general pattern."
+)
+
+sampling <- c(
+  "The distribution of the estimates of a statistic across repeated samples of the same size.",
+  "How the estimated value of a statistic varies from sample to sample."
+)
+
+std_error <- c(
+  "The standard deviation of the sampling distribution.",
+  "The typical size of the error of an estimate relative to the true value."
+)
+
+always_wrong <- c(
+  "The standard deviation of the variable in the data.",
+  "The difference between the largest and the smallest value in the data."
+)
+
+pools <- list(repeated = repeated, sampling = sampling, std_error = std_error)
+
+stems <- c(
+  repeated  = "What is the idea of **repeated samples**?",
+  sampling  = "What is the **sampling distribution**?",
+  std_error = "What is the **standard error**?"
+)
+
+# Pick the variant first: it decides which statements are correct
+variant <- pick(names(pools))
+correct <- pools[[variant]]
+other   <- pools[names(pools) != variant] |> unlist(use.names = FALSE)
+
+# 1 statement of the asked concept + 3 from the other two concepts and the always-wrong list
+q <- draw_sc(correct, c(other, always_wrong))
+```
+
+Question
+========
+`r stems[[variant]]`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Our data is one of many possible samples. Across these, the estimate varies: that is its sampling distribution, and its standard deviation is the standard error.
+
+Meta-information
+================
+exname: 05.07.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

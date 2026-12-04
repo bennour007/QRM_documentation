@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "External validity is high when the general pattern our data represents is the same as the one behind the situation we care about.",
+  "External validity is low when the two general patterns are very different.",
+  "With low external validity, the CI understates the true uncertainty.",
+  "Assessing external validity requires knowledge about the situations, not statistical methods alone."
+)
+
+distractors <- c(
+  "External validity is high whenever the sample is large.",
+  "External validity is measured by the width of the CI.",
+  "External validity is about whether the data was cleaned correctly.",
+  "Low external validity makes the CI too wide.",
+  "External validity can be quantified exactly with the bootstrap."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about external validity is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+External validity compares the general pattern the data represents with the one we care about. It is a continuum from high to low, and it is assessed by thinking and knowledge, not by statistical formulas.
+
+Meta-information
+================
+exname: 05.21.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

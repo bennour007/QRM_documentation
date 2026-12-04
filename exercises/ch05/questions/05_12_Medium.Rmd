@@ -1,0 +1,57 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Confidence levels and their multipliers
+conf_levels <- tribble(
+  ~level, ~m,
+  90, 1.6,
+  95, 2,
+  99, 2.6
+)
+
+context <- pick(c("correlation", "price"))
+lvl     <- conf_levels |> slice_sample(n = 1)
+bound   <- pick(c("lower", "upper"))
+
+statistic <- if (context == "correlation") "correlation coefficient" else "average price"
+direction <- if (bound == "lower") -1 else 1
+op        <- if (bound == "lower") "-" else "+"
+
+# Correlation: estimate in [0.20, 0.80], SE in [0.02, 0.08];
+# average price: estimate in [50.00, 300.00], SE in [1.00, 15.00];
+# all shown with two decimals; redraw if the bound sits exactly half-way at two decimals
+repeat {
+  if (context == "correlation") {
+    estimate <- pick(20:80) / 100
+    se       <- pick(2:8) / 100
+  } else {
+    estimate <- pick(5000:30000) / 100
+    se       <- pick(100:1500) / 100
+  }
+  answer <- estimate + direction * lvl$m * se
+  if (!on_half(answer, 2)) break
+}
+
+estimate_shown <- fmt(estimate, 2)
+se_shown       <- fmt(se, 2)
+m_shown        <- format(lvl$m)
+answer_shown   <- fmt(answer, 2)
+```
+
+Question
+========
+The estimated `r statistic` is `r estimate_shown`, with standard error `r se_shown`. What is the `r bound` bound of its `r lvl$level`% confidence interval? Use the multipliers 1.6, 2 and 2.6. Round to two decimals.
+
+Solution
+========
+The CI is symmetric around the estimate: estimate $\pm$ multiplier $\times$ SE. Higher confidence needs a larger multiplier and a wider interval.
+
+Here: the `r lvl$level`% multiplier is `r m_shown`, so the `r bound` bound is $`r estimate_shown` `r op` `r m_shown` \times `r se_shown` = `r answer_shown`$.
+
+Meta-information
+================
+exname: 05.12.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

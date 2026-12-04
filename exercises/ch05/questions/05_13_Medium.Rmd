@@ -1,0 +1,56 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC-variant
+
+contexts <- list(
+  list(
+    text    = "The proportion of daily losses above 2% on a portfolio is 5% in the data; its 95% CI is [4, 6] percent.",
+    correct = c(
+      "In the data, 5% of days had such losses; in the general pattern behind the data, the true proportion is between 4% and 6% with 95% confidence.",
+      "We can be 95% confident that the likelihood of such losses in the general pattern behind the data is between 4% and 6%."
+    )
+  ),
+  list(
+    text    = "In a random sample of your country's population last year, 30-year-old market analysts earn 30% more than 25-year-olds; the 95% CI is [25, 35] percent.",
+    correct = c(
+      "The estimated difference is 30%; in the population of market analysts last year, it is between 25% and 35% with 95% confidence.",
+      "We can be 95% confident that, among all market analysts in the country last year, the age difference in earnings was 25% to 35%."
+    )
+  )
+)
+
+distractors <- c(
+  "95% of the observations lie within the interval.",
+  "The interval contains next year's value with 95% probability, whatever changes.",
+  "The estimate is wrong, because it differs from the interval bounds.",
+  "There is a 95% chance that the data contains an error.",
+  "The true value is exactly the midpoint of the interval."
+)
+
+# Pick the context first: it decides which statements are correct
+ctx <- pick(contexts)
+
+# 1 correct statement of this context + 3 distractors
+q <- draw_sc(ctx$correct, distractors)
+```
+
+Question
+========
+*`r ctx$text`*
+
+Which interpretation of this confidence interval is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A CI speaks about the true value in the population, or general pattern, that the data represents. It says nothing about individual observations. Whether it holds for the future or elsewhere is a question of external validity.
+
+Meta-information
+================
+exname: 05.13.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

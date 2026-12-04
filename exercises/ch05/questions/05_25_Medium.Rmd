@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "With very many observations, CIs are very narrow, so statistical inference matters little.",
+  "Big Data does not change the need to assess external validity.",
+  "A smaller representative dataset may be better than a huge non-representative one."
+)
+
+distractors <- c(
+  "With Big Data, external validity is automatically high.",
+  "With Big Data, CIs become wider.",
+  "With Big Data, the estimate always equals the value in the situation we care about.",
+  "Many observations make a non-representative sample representative.",
+  "Big Data removes the need to define the general pattern we care about."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about Big Data with very many observations is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Root-n convergence makes CIs tiny in Big Data, but external validity does not depend on the number of observations: many observations that poorly represent what we care about remain a problem.
+
+Meta-information
+================
+exname: 05.25.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

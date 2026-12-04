@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "It is as important as statistical inference.",
+  "It is not a statistical question; it requires knowledge about the situations.",
+  "Benchmarking can help assess it, but cannot fully establish it.",
+  "With low external validity, the true uncertainty is larger than the CI suggests.",
+  "Its extra uncertainty is usually described in qualitative terms."
+)
+
+distractors <- c(
+  "It can be quantified exactly with standard errors.",
+  "It improves automatically when the dataset is larger.",
+  "With low external validity, the CI is too wide.",
+  "It matters only for time series data.",
+  "Random sampling of the data guarantees high external validity for any situation."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about external validity are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+No statistical method measures external validity directly. We describe it qualitatively, and with low external validity we should treat the CI as too narrow.
+
+Meta-information
+================
+exname: 05.24.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

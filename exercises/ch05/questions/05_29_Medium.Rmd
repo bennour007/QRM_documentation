@@ -1,0 +1,30 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# n1 and k from the spec's lists; SE_1 between 0.2 and 5.0, one decimal
+n1  <- pick(c(100, 200, 250, 500, 1000))
+k   <- pick(2:4)
+se1 <- pick(round(seq(0.2, 5, by = 0.1), 1))
+
+# The answer is a whole number, so it can never sit half-way
+answer       <- k^2 * n1
+answer_shown <- fmt(answer, 0)
+```
+
+Question
+========
+With `r n1` observations, the SE of an average is `r fmt(se1, 1)`. How many observations would make the SE `r k` times smaller, with the variable's spread unchanged?
+
+Solution
+========
+Since $SE = Std/\sqrt{n}$, making the SE $k$ times smaller needs $k^2$ times as many observations. The trap is to multiply $n$ by $k$.
+
+Here: $`r k`^2 \times `r n1` = `r answer_shown`$ observations.
+
+Meta-information
+================
+exname: 05.29.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0

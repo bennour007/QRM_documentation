@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "The true value is not repeated, so the 95% is not a frequency; it expresses our degree of confidence, a subjective probability.",
+  "Treating the CI as a probability assumes that, before seeing the data, we had no prior idea about the true value."
+)
+
+distractors <- c(
+  "Because the true value changes from sample to sample.",
+  "Because 95% is the share of observations inside the interval.",
+  "Because the population is repeated many times, which makes 95% a frequency.",
+  "Because confidence and probability are unrelated, so the 95% has no meaning.",
+  "Because the 95% holds only in Bayesian statistics."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Why do we speak of 95% *confidence* rather than 95% *probability* when interpreting a CI?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Across repeated samples, 95% of such intervals contain the true value. For our single interval, the 95% is a statement of confidence. Interpreting it as a probability relies on having no prior idea about the true value.
+
+Meta-information
+================
+exname: 05.14.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

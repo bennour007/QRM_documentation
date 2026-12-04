@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+threshold <- pick(c("2%", "3%", "4%", "5%"))
+side      <- pick(c("lower", "upper"))
+
+# n in [500, 5000]; p = k/n between 0.5% and 10%;
+# the lower bound stays above zero;
+# redraw if the asked bound sits exactly half-way at two decimals
+repeat {
+  n      <- pick(500:5000)
+  k      <- pick(ceiling(n / 200):floor(n / 10))
+  p      <- k / n
+  std    <- sqrt(p * (1 - p))
+  se     <- std / sqrt(n)
+  lower  <- 100 * (p - 2 * se)
+  upper  <- 100 * (p + 2 * se)
+  answer <- if (side == "lower") lower else upper
+  if (lower > 0 && !on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+On `r k` of `r n` days, a portfolio lost more than `r threshold` of its value. Assuming independence across days, compute the `r side` bound of the 95% CI of the proportion of such days, in percent (use $\pm 2$ SE). Round to two decimals.
+
+Solution
+========
+A proportion is the average of a binary variable, so the SE formula for an average applies. The standard deviation of a 0/1 variable is $\sqrt{p(1-p)}$.
+
+Here: p = `r k`/`r n` = `r fmt(100 * p, 3)`%, Std = $\sqrt{p(1-p)}$ = `r fmt(std, 4)`, SE = Std/$\sqrt{`r n`}$ = `r fmt(100 * se, 3)`%. The 95% CI is [`r fmt(lower, 2)`%, `r fmt(upper, 2)`%], so the `r side` bound is `r answer_shown`.
+
+Meta-information
+================
+exname: 05.20.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

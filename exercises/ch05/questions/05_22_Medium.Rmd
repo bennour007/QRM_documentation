@@ -1,0 +1,43 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+scenarios <- tribble(
+  ~data, ~higher, ~lower,
+  "Age differences in analysts' earnings, random sample in your country last year", "Analysts in your country next year", "Analysts in a very different country five years from now",
+  "Management quality and exporting in medium-income countries", "Firms in another medium-income country", "Firms in a very low-income country",
+  "A working-from-home experiment with call-centre staff in China", "Call-centre staff at a similar Chinese firm", "Programmers at an IT company in another country",
+  "Rainfall and crop yields in a region over 20 years", "The same region next year", "A region with a very different climate",
+  "Daily S&P500 returns, 2006–2016", "Next year, if markets work as in the data", "A year with a kind of crisis never seen in the data",
+  "Online–offline prices at large US retailers, 2015–2016", "The same retailers a year later", "Small retailers in another country"
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The two situations in random order, then the two fixed options;
+# the correct answer is always situation 1 (higher)
+both    <- "Both equally"
+cannot  <- "External validity cannot be compared at all"
+options <- c(sample(c(row$higher, row$lower)), both, cannot)
+
+q <- list(options = options, solution = mark_correct(options, row$higher))
+```
+
+Question
+========
+`r row$data`. For which situation would results from this data have higher external validity?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+External validity is higher the more similar the situation we care about is to what the data represents: in time, in space, and in the kind of subjects.
+
+Meta-information
+================
+exname: 05.22.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

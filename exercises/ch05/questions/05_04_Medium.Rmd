@@ -1,0 +1,85 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+# Each dataset comes with its own options: the correct one first, then 3 wrong ones
+datasets <- list(
+  list(
+    text    = "The monthly unemployment rate in Chile, 2000-2018.",
+    correct = "The general pattern that determined Chile's unemployment in that period, which could have turned out differently.",
+    wrong   = c(
+      "The unemployment rates of all countries.",
+      "Chile's unemployment in every future year, whatever happens.",
+      "Nothing: a time series is not a sample, so it represents nothing."
+    )
+  ),
+  list(
+    text    = "GDP of Vietnam, 1990-2020.",
+    correct = "The general pattern behind Vietnam's GDP in that period, of which the observed history is one realization.",
+    wrong   = c(
+      "The GDP of all countries in that period.",
+      "Vietnam's GDP in every future year.",
+      "Nothing beyond the 31 observed values."
+    )
+  ),
+  list(
+    text    = "Data on all firms in India that were in business in 2016.",
+    correct = "The general pattern behind firms in a country like India in a year like 2016.",
+    wrong   = c(
+      "Nothing, since the data covers the whole population.",
+      "Firms in every country in every year.",
+      "Only the firms selected at random from the data."
+    )
+  ),
+  list(
+    text    = "Daily returns on the S&P500, 2006-2016.",
+    correct = "The general pattern that determined daily returns in those 11 years.",
+    wrong   = c(
+      "The returns of every stock in the world.",
+      "Returns in the coming year, with certainty.",
+      "Nothing: past returns represent nothing beyond themselves."
+    )
+  ),
+  list(
+    text    = "A random sample of market analysts in your country last year.",
+    correct = "All market analysts in your country last year.",
+    wrong   = c(
+      "All employees in your country.",
+      "Market analysts in every country.",
+      "Only the analysts in the sample."
+    )
+  )
+)
+
+ds <- pick(datasets)
+
+# Turn the dataset into a phrase for the stem: drop the final period and
+# lower-case the first letter (unless the first word is an acronym)
+dataset <- ds$text |> str_remove("\\.$")
+if (!str_detect(dataset, "^[A-Z]{2,}\\b")) {
+  str_sub(dataset, 1, 1) <- str_to_lower(str_sub(dataset, 1, 1))
+}
+
+# All 4 options of this dataset; their order is shuffled (exshuffle: TRUE)
+options <- c(ds$correct, ds$wrong)
+q <- list(options = options, solution = mark_correct(options, ds$correct))
+```
+
+Question
+========
+What population, or general pattern, does *`r dataset`* represent?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A random sample represents a population. Without a population (time series, or data covering everyone), the data is one realization of a general pattern that could have turned out differently.
+
+Meta-information
+================
+exname: 05.04.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

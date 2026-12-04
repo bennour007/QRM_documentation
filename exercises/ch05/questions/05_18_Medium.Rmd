@@ -1,0 +1,32 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# s: integer in [1, 100]; n from the spec's list;
+# redraw if the SE sits exactly half-way at three decimals
+repeat {
+  s      <- pick(1:100)
+  n      <- pick(c(50, 100, 400, 900, 1600, 2500))
+  answer <- s / sqrt(n)
+  if (!on_half(answer, 3)) break
+}
+
+answer_shown <- fmt(answer, 3)
+```
+
+Question
+========
+A variable has standard deviation `r s` in a sample of `r n` independent observations. What is the standard error of its average? Round to three decimals.
+
+Solution
+========
+The SE of an average is the standard deviation of the variable divided by the square root of the number of observations.
+
+Here: $`r s`/\sqrt{`r n`} = `r answer_shown`$.
+
+Meta-information
+================
+exname: 05.18.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.005

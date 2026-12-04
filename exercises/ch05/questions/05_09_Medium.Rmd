@@ -1,0 +1,38 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# n1 from the spec's set; n2 = n1 times a factor in {1/4, 4, 9, 16}, kept only
+# if it is a whole number of observations; SE1 in [0.10, 5.00] with two decimals;
+# redraw if the answer sits exactly half-way at two decimals
+repeat {
+  n1     <- pick(c(100, 250, 500, 1000))
+  ratio  <- pick(c(1/4, 4, 9, 16))
+  n2     <- n1 * ratio
+  se1    <- pick(10:500) / 100
+  answer <- se1 * sqrt(n1 / n2)
+  if (n2 == round(n2) && !on_half(answer, 2)) break
+}
+
+se1_shown    <- fmt(se1, 2)
+n1_shown     <- fmt(n1, 0)
+n2_shown     <- fmt(n2, 0)
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+In samples of `r n1_shown` observations, the standard error of an average is `r se1_shown`. What is the standard error in samples of `r n2_shown` observations? Round to two decimals.
+
+Solution
+========
+The standard error is inversely proportional to $\sqrt{n}$: four times as many observations halve it. The trap is to scale by $n$ instead of $\sqrt{n}$.
+
+Here: $SE_2 = SE_1 \sqrt{n_1/n_2} = `r se1_shown` \times \sqrt{`r n1_shown`/`r n2_shown`} = `r answer_shown`$.
+
+Meta-information
+================
+exname: 05.09.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

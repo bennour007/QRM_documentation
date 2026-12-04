@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "$SE(\\bar{x}) = Std[x]/\\sqrt{n}$.",
+  "The SE is larger when the sample is smaller.",
+  "The SE is larger when the variable is more spread out (larger standard deviation).",
+  "The formula assumes that the values of x are independent across observations."
+)
+
+distractors <- c(
+  "$SE(\\bar{x}) = Std[x] \\times \\sqrt{n}$.",
+  "The SE is larger when the sample is larger.",
+  "The SE does not depend on how spread out the variable is.",
+  "The formula works only for normally distributed variables.",
+  "The SE is the standard deviation of the variable in the data."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the standard error formula for an average is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$SE(\bar{x}) = Std[x]/\sqrt{n}$ for independent observations. More observations and less spread in x both make the average more precise; if x never varied, the SE would be zero.
+
+Meta-information
+================
+exname: 05.17.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

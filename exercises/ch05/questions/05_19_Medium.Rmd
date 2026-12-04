@@ -1,0 +1,60 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Context decides the range of the standard deviations and how they are shown
+context   <- pick(c("hotel price", "management score"))
+s_values  <- if (context == "hotel price") 20:150 else round(seq(0.2, 1.5, by = 0.1), 1)
+s_digits  <- if (context == "hotel price") 0 else 1
+se_digits <- s_digits + 2
+
+# Sample sizes are perfect squares, so the SEs are easy to compute
+n_values <- c(100, 400, 900, 1600)
+
+# In half of the versions, the group with more observations has the larger SE
+more_n_larger_se <- pick(c(TRUE, FALSE))
+
+# Different sample sizes; the larger SE is at least 20% above the smaller one
+repeat {
+  n_a  <- pick(n_values)
+  n_b  <- pick(n_values)
+  s_a  <- pick(s_values)
+  s_b  <- pick(s_values)
+  se_a <- s_a / sqrt(n_a)
+  se_b <- s_b / sqrt(n_b)
+  gap_ok <- max(se_a, se_b) >= 1.2 * min(se_a, se_b)
+  larger_se_has_more_n <- (se_a > se_b) == (n_a > n_b)
+  if (n_a != n_b && gap_ok && larger_se_has_more_n == more_n_larger_se) break
+}
+
+# Fixed options, in the spec's order
+group_a <- "Group A"
+group_b <- "Group B"
+equal   <- "They are equal"
+means   <- "It cannot be told without the means"
+options <- c(group_a, group_b, equal, means)
+
+answer <- if (se_a > se_b) group_a else group_b
+q <- list(options = options, solution = mark_correct(options, answer))
+```
+
+Question
+========
+You estimate the average `r context` in two groups. Group A has `r n_a` observations and standard deviation `r fmt(s_a, s_digits)`; group B has `r n_b` and `r fmt(s_b, s_digits)`. Which average has the larger standard error (and the wider CI)?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Compare $s/\sqrt{n}$, not the sample sizes alone: a larger sample can still have a larger SE if the variable is much more spread out.
+
+Here: A has SE $= `r fmt(s_a, s_digits)`/\sqrt{`r n_a`} = `r fmt(se_a, se_digits)`$ and B has SE $= `r fmt(s_b, s_digits)`/\sqrt{`r n_b`} = `r fmt(se_b, se_digits)`$, so `r answer` has the larger SE.
+
+Meta-information
+================
+exname: 05.19.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE
