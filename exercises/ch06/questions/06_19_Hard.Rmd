@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# Each version of the ad was shown to n = 1 million people
+n <- 10^6
+
+# k_old in [50, 200]; k_new - k_old in [10, 80];
+# the SE is shown to three significant digits and the answer uses the SE as shown;
+# redraw if the t-statistic sits exactly half-way at two decimals
+repeat {
+  k_old    <- pick(50:200)
+  k_new    <- k_old + pick(10:80)
+  r_old    <- k_old / n
+  r_new    <- k_new / n
+  se       <- sqrt(r_old * (1 - r_old) / n + r_new * (1 - r_new) / n)
+  se_shown <- signif(se, 3)
+  answer   <- ((k_new - k_old) / n) / se_shown
+  if (!on_half(answer, 2)) break
+}
+
+# Decimals needed to show three significant digits of the SE (7 for 0.0000141)
+se_digits <- 2 - floor(log10(se_shown))
+se_text   <- fmt(se_shown, se_digits)
+
+diff_text    <- fmt((k_new - k_old) / n, 6)
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+Two versions of an online ad were each shown to 1 million people. Of those who saw the old version, `r k_old` followed up; of those who saw the new version, `r k_new`. The standard error of the difference in follow-up rates is `r se_text`. Compute the t-statistic for $H_0: r_{new} - r_{old} = 0$. Round to two decimals.
+
+Solution
+========
+The rates are tiny (per million), and so is the difference, but so is the SE. Two million observations do not make the test trivial when the event is rare. The trap is the conversion: the rates are counts divided by one million.
+
+Here: the difference in rates is (`r k_new` - `r k_old`) / $10^6$ = `r diff_text`, so t = `r diff_text` / `r se_text` = `r answer_shown`.
+
+Meta-information
+================
+exname: 06.19.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

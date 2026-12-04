@@ -1,0 +1,64 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+contexts <- c(
+  "Bankruptcy of young vs old firms",
+  "Online vs offline prices",
+  "Old vs new ad follow-ups",
+  "Trained vs untrained employees"
+)
+
+# p-values in thousandths and levels in percent, so the comparisons are exact;
+# keep only pairs with p <= alpha/2 or p >= 2 alpha
+grid <- expand_grid(
+  p_shown   = c("0.001", "0.004", "0.01", "0.02", "0.03", "0.08", "0.12", "0.20", "0.35", "0.66"),
+  alpha_pct = c(1, 5, 10)
+) |>
+  mutate(
+    p_1000     = round(as.numeric(p_shown) * 1000),
+    alpha_1000 = alpha_pct * 10
+  ) |>
+  filter(2 * p_1000 <= alpha_1000 | p_1000 >= 2 * alpha_1000)
+
+context <- pick(contexts)
+row     <- grid |> slice_sample(n = 1)
+reject  <- row$p_1000 < row$alpha_1000
+
+# Fixed options, in the spec's order
+reject_h0 <- "Reject $H_0$"
+keep_h0   <- "Do not reject $H_0$"
+accept_h0 <- "Accept that $H_0$ is true"
+reject_ha <- "Reject $H_A$"
+options   <- c(reject_h0, keep_h0, accept_h0, reject_ha)
+
+answer <- if (reject) reject_h0 else keep_h0
+q <- list(options = options, solution = mark_correct(options, answer))
+
+here <- if (reject) {
+  str_glue("the p-value ({row$p_shown}) is below the level of significance ({row$alpha_pct}%), so we reject the null.")
+} else {
+  str_glue("the p-value ({row$p_shown}) is above the level of significance ({row$alpha_pct}%), so we do not reject the null.")
+}
+```
+
+Question
+========
+`r context`. The test of the null of no difference gives a p-value of `r row$p_shown`. Your level of significance is `r row$alpha_pct`%. What is your decision?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Reject the null if the p-value is below the level of significance set before the test; do not reject it otherwise. Not rejecting never proves the null.
+
+Here: `r here`
+
+Meta-information
+================
+exname: 06.14.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

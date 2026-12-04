@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "With very many observations, we reject the null whenever the estimate is not literally equal to the value in the null.",
+  "Big Data does not help with external validity: whether the decision holds where we care is a separate question.",
+  "With rare events, such as tiny follow-up rates, small differences still need proper testing, even with millions of observations.",
+  "With very many variables, multiple testing becomes a serious problem, and very conservative levels of significance are needed."
+)
+
+distractors <- c(
+  "With many observations, external validity is automatically high.",
+  "With very many variables, the conventional 5% level works well.",
+  "With Big Data, test statistics are always small.",
+  "With millions of observations, rare events can never be tested.",
+  "With Big Data, p-values are always above 5%."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about testing hypotheses with Big Data is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Many observations make SEs tiny, so the null is almost always rejected. Two caveats: rare events make the data effectively smaller, and many variables mean many tests. External validity is not helped by size.
+
+Meta-information
+================
+exname: 06.28.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

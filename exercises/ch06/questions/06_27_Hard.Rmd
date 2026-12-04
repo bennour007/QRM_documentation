@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "If mostly significant results get published, the published evidence can show an effect that does not exist.",
+  "Published results are worth reading, but with healthy skepticism: they may not give the final answer."
+)
+
+distractors <- c(
+  "If many published studies find an effect, the effect must be real.",
+  "At a 5% level of significance, at most 5% of published results can be false positives.",
+  "Publication bias makes published p-values too large.",
+  "Because of publication bias, reading the literature is useless.",
+  "Publication bias arises only when researchers fabricate data."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about publication bias is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Suppose 100 experiments test an intervention with no effect. About 5 reject the null by chance; if only those 5 are published, all published studies show an effect. The 5% applies to all tests run, not to the ones that get published.
+
+Meta-information
+================
+exname: 06.27.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

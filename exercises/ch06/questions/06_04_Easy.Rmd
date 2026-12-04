@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "The null is protected: it should not be easy to reject it, otherwise the conclusions of testing would not be strong.",
+  "Like an accused person who is presumed innocent, the null is maintained unless there is enough evidence against it.",
+  "In the criminal court analogy, the null is that the accused is innocent, and the alternative is that they are guilty."
+)
+
+distractors <- c(
+  "In the criminal court analogy, the null is that the accused is guilty.",
+  "Because the null is protected, it can never be rejected.",
+  "The null is the hypothesis we believe is true before the analysis.",
+  "The null is the hypothesis we want to prove.",
+  "Protecting the null means that false negatives are treated as the bigger mistake."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the null hypothesis is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Testing asks whether the evidence is strong enough to reject the null. As at court, a person is judged guilty only with enough evidence, even though they were brought to court because of suspicion. Wrongly rejecting the null (a false positive) is the bigger mistake.
+
+Meta-information
+================
+exname: 06.04.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

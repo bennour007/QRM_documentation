@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "It measures how far the estimate is from the value stated in the null, in units of standard error.",
+  "It is the estimated value of the statistic, minus the value in the null, divided by its standard error.",
+  "A t-statistic of 1 means that the estimate is one standard error away from the value in the null."
+)
+
+distractors <- c(
+  "It measures the distance of the estimate from zero in the units of the variable.",
+  "It is the standard error divided by the estimate.",
+  "It is always positive.",
+  "It measures how far the estimate is from the true value.",
+  "It is the probability that the null is true."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about the t-statistic is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The t-statistic standardizes the distance of $\hat{s}$ from its value under the null by dividing it by $SE(\hat{s})$. Its sign is the sign of the difference; with a two-sided alternative, only its magnitude matters.
+
+Meta-information
+================
+exname: 06.05.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

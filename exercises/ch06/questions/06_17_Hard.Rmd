@@ -1,0 +1,89 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Two contexts; direction = sign of an estimate in the region of the alternative;
+# the size of the estimate is drawn from size_values, shown with digits decimals
+if (pick(c("ad", "losses")) == "ad") {
+  ctx <- list(
+    label       = "New vs old ad",
+    statistic   = "the new minus old follow-up rate",
+    h0          = "$H_0: s_{true} \\le 0$",
+    ha          = "$H_A: s_{true} > 0$",
+    direction   = 1,
+    digits      = 5,
+    size_values = seq(0.00001, 0.00009, by = 0.00001)
+  )
+} else {
+  ctx <- list(
+    label       = "Large losses",
+    statistic   = "the proportion of days with a 5%+ loss minus 0.01",
+    h0          = "$H_0: s_{true} \\ge 0$",
+    ha          = "$H_A: s_{true} < 0$",
+    direction   = -1,
+    digits      = 3,
+    size_values = seq(0.001, 0.009, by = 0.001)
+  )
+}
+
+# Three version types, equally likely
+type <- pick(1:3)
+if (type == 1) {
+  # Estimate in the direction of the alternative, p in [0.055, 0.090]
+  sign_s   <- ctx$direction
+  p        <- pick(seq(55, 90, by = 1)) / 1000
+  p_digits <- 3
+} else if (type == 2) {
+  # Estimate in the direction of the alternative, p in [0.12, 0.40]
+  sign_s   <- ctx$direction
+  p        <- pick(seq(12, 40, by = 1)) / 100
+  p_digits <- 2
+} else {
+  # Estimate in the region of the null, p in [0.001, 0.040]
+  sign_s   <- -ctx$direction
+  p        <- pick(seq(1, 40, by = 1)) / 1000
+  p_digits <- 3
+}
+
+estimate       <- sign_s * pick(ctx$size_values)
+estimate_shown <- str_c(if (estimate > 0) "+" else "", fmt(estimate, ctx$digits))
+p_shown        <- fmt(p, p_digits)
+half_shown     <- fmt(p / 2, p_digits + 1)
+
+# Fixed options, in the spec's order
+reject_h0 <- "Reject $H_0$"
+keep_h0   <- "Do not reject $H_0$"
+accept_h0 <- "Accept that $H_0$ is true"
+no_t      <- "It cannot be decided without the t-statistic"
+options   <- c(reject_h0, keep_h0, accept_h0, no_t)
+
+answer <- if (type == 1) reject_h0 else keep_h0
+q <- list(options = options, solution = mark_correct(options, answer))
+
+here <- case_when(
+  type == 1 ~ str_glue("the estimate is in the region of the alternative, and the one-sided p-value is {p_shown} / 2 = {half_shown}, below 0.05, so we reject the null (although the two-sided test would not reject it)."),
+  type == 2 ~ str_glue("the estimate is in the region of the alternative, and the one-sided p-value is {p_shown} / 2 = {half_shown}, above 0.05, so we do not reject the null."),
+  TRUE      ~ str_glue("the estimate ({estimate_shown}) is in the region of the null, so we do not reject the null, whatever the p-value.")
+)
+```
+
+Question
+========
+`r ctx$label`: let $s$ be `r ctx$statistic`. You test `r ctx$h0` against `r ctx$ha` at the 5% level of significance. The estimate $\hat{s}$ is `r estimate_shown`. The p-value of the two-sided test of $s_{true} = 0$ is `r p_shown`. What is your decision?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Step 1: if the estimate is in the region of the null, do not reject, whatever the p-value. Step 2: otherwise, halve the two-sided p-value and compare it with the level of significance.
+
+Here: `r here`
+
+Meta-information
+================
+exname: 06.17.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

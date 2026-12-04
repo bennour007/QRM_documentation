@@ -1,0 +1,37 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+contexts <- c("product groups", "retailers", "lifestyle factors", "management scores")
+
+# m in [10, 200], integer; alpha in {1, 5, 10}%;
+# redraw if m * alpha sits exactly half-way at one decimal
+repeat {
+  m         <- pick(10:200)
+  alpha_pct <- pick(c(1, 5, 10))
+  answer    <- m * alpha_pct / 100
+  if (!on_half(answer, 1)) break
+}
+
+context      <- pick(contexts)
+alpha_text   <- fmt(alpha_pct / 100, 2)
+exact_text   <- as.character(round(answer, 2))
+answer_shown <- fmt(answer, 1)
+```
+
+Question
+========
+You test `r m` null hypotheses, one for each of `r m` `r context`, each at the `r alpha_pct`% level of significance. Suppose all `r m` nulls are true. How many of them do you expect to reject? Round to one decimal.
+
+Solution
+========
+Each true null is rejected with probability $\alpha$, so across $m$ tests we expect $m\alpha$ false positives. Picking those out as "findings" is a mistake.
+
+Here: $`r m` \times `r alpha_text` = `r exact_text`$, which rounds to `r answer_shown`.
+
+Meta-information
+================
+exname: 06.22.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.05

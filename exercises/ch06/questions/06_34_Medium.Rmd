@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "If the null is true, the t-statistic is approximately standard normal, and the probability of it falling below $-2$ or above $+2$ is about 5%.",
+  "Under the null, the t-statistic has mean zero and standard deviation one, with about 2.5% probability beyond each of $-2$ and $+2$.",
+  "The sampling distribution of an average is approximately normal, and dividing by the SE makes the t-statistic's standard deviation one."
+)
+
+distractors <- c(
+  "Because 95% of the observations in the data lie within two standard deviations of the mean.",
+  "Because the t-statistic is uniformly distributed between $-2$ and $+2$.",
+  "Because the critical value is estimated from the data.",
+  "Because the t-statistic is standard normal when the alternative is true.",
+  "Because two standard errors equal 5% of the estimate."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Why does a critical value of $\pm 2$ give a 5% probability of a false positive?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The 5% comes from the sampling distribution of the t-statistic if the null were true: N(0, 1), with 2.5% in each tail beyond $\pm 2$. It concerns repeated samples, not the observations in one dataset.
+
+Meta-information
+================
+exname: 06.34.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

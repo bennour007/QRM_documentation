@@ -1,0 +1,49 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Half the versions reject and half have a negative t, both drawn first;
+# |t| is kept out of [1.8, 2.2], so 2 and 1.96 give the same decision
+reject <- pick(c(TRUE, FALSE))
+sign_t <- pick(c(-1, 1))
+size_t <- if (reject) pick(seq(2.21, 4, by = 0.01)) else pick(seq(0.01, 1.79, by = 0.01))
+t_stat <- round(sign_t * size_t, 2)
+t_shown <- fmt(t_stat, 2)
+
+# Fixed options, in the spec's order
+reject_h0 <- "Reject $H_0$"
+keep_h0   <- "Do not reject $H_0$"
+accept_h0 <- "Accept that $H_0$ is true"
+reject_ha <- "Reject $H_A$"
+options   <- c(reject_h0, keep_h0, accept_h0, reject_ha)
+
+answer <- if (abs(t_stat) > 2) reject_h0 else keep_h0
+q <- list(options = options, solution = mark_correct(options, answer))
+
+here <- if (abs(t_stat) > 2) {
+  str_glue("$t = {t_shown}$ is beyond $\\pm 2$, so we reject the null.")
+} else {
+  str_glue("$t = {t_shown}$ is between $-2$ and $+2$, so we do not reject the null.")
+}
+```
+
+Question
+========
+You test $H_0: s_{true} = 0$ against $H_A: s_{true} \neq 0$ at the 5% level of significance. The t-statistic is `r t_shown`. What is your decision?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+With a two-sided alternative at 5%, reject the null if $t$ is below $-2$ or above $+2$; the sign does not matter. Not rejecting never shows that the null is true, and the alternative is never "rejected".
+
+Here: `r here`
+
+Meta-information
+================
+exname: 06.07.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

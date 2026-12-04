@@ -1,0 +1,43 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "If all 16 nulls were true, we would expect fewer than one rejection at 5%, so 8 is more than chance alone would give.",
+  "The pooled average can be close to zero while some retailers' averages are not, because positive and negative differences cancel out.",
+  "The retailer-level differences may reflect measurement error, such as time lags between collecting online and offline prices."
+)
+
+distractors <- c(
+  "The pooled test must be wrong, because half of the retailers show significant differences.",
+  "With 16 tests at 5%, we expect about 8 rejections by chance.",
+  "Since 8 of 16 tests reject, the average over all retailers must differ from zero.",
+  "Because of multiple testing, none of the 16 tests can be interpreted.",
+  "Using a 1% level instead of 5% would lead to more rejections."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+- Pooling all products, the test of zero average online–offline price difference gives a p-value of 0.66.
+- Testing each of the 16 retailers separately, 8 have p-values below 0.05 (5 with negative and 3 with positive differences), and 4 are below 0.01.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$16 \times 0.05 = 0.8$, so 8 rejections is far above chance, and even at 1% four nulls are rejected. The single pooled test and the 16 retailer tests answer different questions, so they are not in conflict.
+
+Meta-information
+================
+exname: 06.33.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

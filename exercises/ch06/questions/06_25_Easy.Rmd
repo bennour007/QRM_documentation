@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "p-hacking is carrying out tests on different versions of the data or analysis and presenting only the results that lead to the preferred decision.",
+  "p-hacking is presenting only results that reinforce prior beliefs, while other, similarly meaningful results are not shown.",
+  "A good way to reduce its perils is to report robustness checks next to the main results."
+)
+
+distractors <- c(
+  "p-hacking is using a wrong formula for the p-value.",
+  "p-hacking is reporting the p-value with too many decimals.",
+  "p-hacking is using a 5% level of significance.",
+  "p-hacking can be avoided by using more observations.",
+  "p-hacking is any test that rejects the null."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about p-hacking is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The methods in p-hacking are fine, but not everything is shown. That is what makes it a dangerous way to mislead, including ourselves.
+
+Meta-information
+================
+exname: 06.25.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

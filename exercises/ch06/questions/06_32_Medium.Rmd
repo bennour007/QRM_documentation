@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "Either the null is true, or it is false but the evidence against it is too weak.",
+  "We cannot conclude that the null is true.",
+  "If the test has high power (for example, many observations), the true value is likely equal or close to the value in the null."
+)
+
+distractors <- c(
+  "The null is proven true.",
+  "The alternative is proven false.",
+  "We made a false negative.",
+  "The data must contain errors.",
+  "The estimate in the data is exactly equal to the value in the null."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+A test does not reject the null. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Not rejecting is the weaker decision: it can come from a true null or from low power. With high power, it suggests that any departure from the null is small.
+
+Meta-information
+================
+exname: 06.32.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

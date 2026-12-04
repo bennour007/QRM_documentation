@@ -1,0 +1,52 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-subset
+
+# Pair forms P1 to P6, in the spec's order
+pairs <- c(
+  P1 = "$H_0: s_{true} = 0$, $H_A: s_{true} \\neq 0$",
+  P2 = "$H_0: s_{true} \\le 0$, $H_A: s_{true} > 0$",
+  P3 = "$H_0: s_{true} \\ge 0$, $H_A: s_{true} < 0$",
+  P4 = "$H_0: s_{true} \\neq 0$, $H_A: s_{true} = 0$",
+  P5 = "$H_0: s_{true} > 0$, $H_A: s_{true} \\le 0$",
+  P6 = "$H_0: s_{true} < 0$, $H_A: s_{true} \\ge 0$"
+)
+
+scenarios <- tribble(
+  ~question, ~statistic, ~form,
+  "Do online and offline prices of the same products differ, on average?", "average online minus offline price", "P1",
+  "Is the average starting wage of women different from that of men?", "women's minus men's average wage", "P1",
+  "Did the training program have any effect on customer satisfaction?", "trained minus untrained employees' average satisfaction score", "P1",
+  "Is the likelihood of bankruptcy different for young and old firms?", "young minus old firms' bankruptcy rate", "P1",
+  "Did the advertising campaign increase average spending?", "exposed minus non-exposed customers' average spending", "P2",
+  "Do firms with young managers grow faster than firms with old managers?", "young minus old managers' firms' average growth", "P2",
+  "Is the average hotel price in the city above 100 euros?", "average price minus 100", "P2",
+  "Does the new ad lead to more follow-ups than the old one?", "new minus old follow-up rate", "P2",
+  "Do daily losses of 5% or more occur on less than 1% of days?", "proportion of such days minus 0.01", "P3",
+  "Is the share of defective products below 2%?", "share of defective products minus 0.02", "P3"
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The correct pair + 3 of the other five, kept in the order P1 to P6
+q <- draw_subset(unname(pairs), pairs[[row$form]])
+```
+
+Question
+========
+`r row$question` Let $s$ be the `r row$statistic`. Which pair of hypotheses fits the question?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The hypotheses are about the true value of the statistic. What we want to show goes into the alternative, and the equality always goes into the null. "Different" means a two-sided alternative; "more", "above" or "below" means a one-sided one.
+
+Meta-information
+================
+exname: 06.02.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

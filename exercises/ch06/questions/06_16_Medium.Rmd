@@ -1,0 +1,37 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+contexts <- c(
+  "new vs old ad follow-ups",
+  "campaign effect on spending",
+  "young vs old managers' firm growth"
+)
+context <- pick(contexts)
+
+# Two-sided p in [0.010, 0.200], three decimals, even in the third decimal,
+# so half of it is exact at three decimals (never half-way)
+p_1000 <- pick(seq(10, 200, by = 2))
+p      <- p_1000 / 1000
+answer <- p_1000 / 2 / 1000
+
+p_shown      <- fmt(p, 3)
+answer_shown <- fmt(answer, 3)
+```
+
+Question
+========
+You test `r context` with $H_0: s_{true} \le 0$ against $H_A: s_{true} > 0$. The estimate is positive. The software reports a p-value of `r p_shown` for the two-sided test of $s_{true} = 0$. What is the p-value of the one-sided test? Round to three decimals.
+
+Solution
+========
+When the estimate is in the region of the alternative, a false positive can happen only on one side, so the one-sided p-value is half the two-sided one.
+
+Here: `r p_shown` / 2 = `r answer_shown`.
+
+Meta-information
+================
+exname: 06.16.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.001

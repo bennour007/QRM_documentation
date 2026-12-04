@@ -1,0 +1,49 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-SC
+
+# Level of significance and critical value, as pairs
+pairs <- tribble(
+  ~level, ~critical,
+  "10%",  "$\\pm 1.6$",
+  "5%",   "$\\pm 2$",
+  "1%",   "$\\pm 2.6$"
+)
+
+# Two directions x three pairs = 6 versions
+direction <- pick(c("forward", "reverse"))
+row       <- pairs |> slice_sample(n = 1)
+
+# Fixed options, in the spec's order
+if (direction == "forward") {
+  stem    <- str_glue("For a two-sided t-test at the {row$level} level of significance, which critical value do we use?")
+  options <- c("$\\pm 1$", "$\\pm 1.6$", "$\\pm 2$", "$\\pm 2.6$")
+  answer  <- row$critical
+} else {
+  stem    <- str_glue("A two-sided t-test uses the critical values {row$critical}. What is the probability of a false positive?")
+  options <- c("1%", "2.5%", "5%", "10%")
+  answer  <- row$level
+}
+q <- list(options = options, solution = mark_correct(options, answer))
+```
+
+Question
+========
+`r stem`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Higher critical values make rejecting harder and false positives rarer. 2.5% is the probability in one tail beyond $\pm 2$, not the level of the two-sided test.
+
+Here: a two-sided t-test at the `r row$level` level of significance uses the critical values `r row$critical`.
+
+Meta-information
+================
+exname: 06.12.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

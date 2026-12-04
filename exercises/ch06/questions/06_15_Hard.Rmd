@@ -1,0 +1,52 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+# The p-value, with 100p and 1 - p written out for the statements
+p_values <- tribble(
+  ~p,      ~p_pct, ~one_minus_p,
+  "0.001", "0.1",  "0.999",
+  "0.002", "0.2",  "0.998",
+  "0.005", "0.5",  "0.995",
+  "0.01",  "1",    "0.99",
+  "0.02",  "2",    "0.98"
+)
+
+v <- p_values |> slice_sample(n = 1)
+
+correct <- c(
+  str_glue("The smallest level of significance at which we could reject the null is {v$p_pct}%."),
+  str_glue("If the null were true, a test statistic at least as large as ours would occur with probability {v$p}."),
+  "We reject the null at the 5% level of significance."
+)
+
+distractors <- c(
+  str_glue("The probability that the null is true is {v$p}."),
+  str_glue("The probability that the alternative is true is {v$one_minus_p}."),
+  "The true value of the statistic must be large and economically important.",
+  str_glue("If we repeated the study, we would reach the same decision with probability {v$one_minus_p}."),
+  str_glue("Only {v$p_pct}% of the observations are consistent with the null.")
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+A test of $H_0: s_{true} = 0$ against $H_A: s_{true} \neq 0$ gives a p-value of `r v$p`. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The p-value is computed assuming the null is true, so it is not the probability that the null (or the alternative) is true. A small p-value says the estimate is far from the null in SE units, not that the effect is large; with many observations, tiny effects give tiny p-values.
+
+Meta-information
+================
+exname: 06.15.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

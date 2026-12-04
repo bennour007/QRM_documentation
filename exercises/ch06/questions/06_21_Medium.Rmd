@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: Case-study
+
+correct <- c(
+  "We do not reject the null that online and offline prices are the same, on average.",
+  "With over six thousand products the test likely has high power, so the true average difference is zero or very small.",
+  "The CI suggests that the true average difference is unlikely to be below $-30$ cents or above $+20$ cents.",
+  "Whether the result holds for another country or year is a question of external validity."
+)
+
+distractors <- c(
+  "Online and offline prices are equal for every product.",
+  "We reject the null, because the t-statistic is negative.",
+  "There is a 66% probability that the null is true.",
+  "The test shows that the data contains errors.",
+  "With a standard deviation of 10 dollars, the difference must be significant."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+- Online minus offline prices of 6439 products at large US retailers, 2015–2016.
+- Average difference $-0.054$ dollars, standard error 0.124.
+- $t = -0.44$; the p-value is 0.66; the 95% CI is $[-0.30, 0.19]$.
+
+Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+$\lvert t \rvert < 2$ and $p > 0.05$ both mean not rejecting the null. Not rejecting with a large sample suggests a zero or tiny true difference. The test is about the average difference in the general pattern behind the data, not about individual products.
+
+Meta-information
+================
+exname: 06.21.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

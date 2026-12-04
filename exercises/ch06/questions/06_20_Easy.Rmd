@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "The first step is defining the statistic that corresponds to the question.",
+  "External validity is assessed before stating the hypotheses, to see if it makes sense to continue.",
+  "External validity is assessed again at the end, to see if the decision holds for the situation we care about.",
+  "The critical value, or level of significance, is chosen before calculating the test statistic.",
+  "Instead of a test statistic and critical value, we can compare the p-value with a pre-set level of significance."
+)
+
+distractors <- c(
+  "The level of significance is chosen after seeing the p-value.",
+  "External validity is assessed only at the very end.",
+  "The hypotheses are stated after calculating the test statistic.",
+  "The last step is calculating the p-value.",
+  "The hypotheses are statements about the estimated value of the statistic in the data."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements describe the steps of hypothesis testing correctly?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Define the statistic, check external validity, state $H_0$ and $H_A$, fix the critical value or level of significance, compute the test statistic or p-value, decide, interpret, and finally reassess external validity.
+
+Meta-information
+================
+exname: 06.20.Easy
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

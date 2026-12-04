@@ -1,0 +1,49 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: B-fixed
+
+contexts <- tribble(
+  ~context, ~no_effect, ~effect,
+  "Starting wages of new graduates", "women's and men's average starting wages are the same", "they differ",
+  "An advertising campaign", "the campaign does not increase average spending", "it increases average spending",
+  "A training program", "the training has no effect on customer satisfaction", "it has an effect",
+  "A criminal court", "the accused is innocent", "the accused is guilty",
+  "A medical test", "the person does not have the condition", "the person has the condition",
+  "Online and offline prices", "they are the same on average", "they differ on average",
+  "Firm age and bankruptcy", "young and old firms are equally likely to go bankrupt", "the likelihood differs",
+  "Manager age and firm growth", "firms with young and old managers grow at the same rate", "they grow at different rates"
+)
+
+# 8 contexts x 2 variants
+row     <- contexts |> slice_sample(n = 1)
+variant <- pick(c("false positive", "false negative"))
+
+# All four descriptions of the context, built from its two statements
+fp_text <- str_glue("We conclude that {row$effect}, but in fact {row$no_effect}.")
+fn_text <- str_glue("We conclude that {row$no_effect}, but in fact {row$effect}.")
+tp_text <- str_glue("We conclude that {row$effect}, and in fact {row$effect}.")
+tn_text <- str_glue("We conclude that {row$no_effect}, and in fact {row$no_effect}.")
+options <- c(fp_text, fn_text, tp_text, tn_text) |> as.character()
+
+answer <- if (variant == "false positive") as.character(fp_text) else as.character(fn_text)
+q <- list(options = options, solution = mark_correct(options, answer))
+```
+
+Question
+========
+`r row$context`. What would a `r variant` be in this test?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A false positive rejects a true null: we claim an effect that is not there. A false negative fails to reject a false null: we miss an effect that is there.
+
+Meta-information
+================
+exname: 06.09.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

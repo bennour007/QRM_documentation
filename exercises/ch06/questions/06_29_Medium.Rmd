@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-SC
+
+correct <- c(
+  "The proportion of such days is the average of a binary indicator variable, so the t-test for averages applies.",
+  "With $s$ = proportion minus 0.01, the hypotheses are $H_0: s_{true} \\ge 0$ and $H_A: s_{true} < 0$.",
+  "The SE of the proportion can be estimated by formula or by bootstrap, as for any average."
+)
+
+distractors <- c(
+  "The t-test cannot be used for probabilities, because they are not averages.",
+  "The hypothesis we want to show (below 1%) goes into the null.",
+  "The SE of a proportion is always zero, because the variable takes only two values.",
+  "In a one-sided test, the equality goes into the alternative.",
+  "A probability can be assessed only with a CI, never with a test."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+You want to test whether daily losses of 5% or more occur on less than 1% of days. Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A relative frequency is the mean of a 0/1 variable. What we want to establish (losses are rarer than 1%) goes into the alternative; the null contains the equality.
+
+Meta-information
+================
+exname: 06.29.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

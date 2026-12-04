@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: A-MC
+
+correct <- c(
+  "More observations in the data.",
+  "A true value further away from the value stated in the null.",
+  "A smaller spread (standard deviation) of the variable.",
+  "A smaller standard error of the estimate.",
+  "A lower (less conservative) critical value."
+)
+
+distractors <- c(
+  "Fewer observations in the data.",
+  "A true value closer to the value stated in the null.",
+  "A larger spread (standard deviation) of the variable.",
+  "A stricter level of significance, such as 1% instead of 5%.",
+  "Power does not depend on the number of observations."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Holding everything else fixed, which changes increase the power of a test?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Power is the chance of rejecting a false null. It is higher when the estimate is precise (many observations, little spread, small SE) and when the truth is far from the null. A stricter critical value makes rejecting harder, so it lowers power.
+
+Meta-information
+================
+exname: 06.11.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

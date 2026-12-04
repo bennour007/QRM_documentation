@@ -1,0 +1,30 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+# Template: C-NUM
+
+# 8 values of m x 3 levels = 24 versions; every answer is exact at three decimals,
+# so no half-way check is needed
+m         <- pick(c(5, 8, 10, 20, 25, 40, 50, 100))
+alpha_pct <- pick(c(1, 5, 10))
+
+# Answer in percent
+answer       <- alpha_pct / m
+answer_shown <- fmt(answer, 3)
+```
+
+Question
+========
+You test `r m` hypotheses and aim for an overall level of significance of `r alpha_pct`%. With the Bonferroni correction, what p-value threshold do you use for each test? Give the answer in percent.
+
+Solution
+========
+The Bonferroni correction divides the single-test level by the number of hypotheses. It is a very strict rule.
+
+Here: `r alpha_pct`% / `r m` = `r answer_shown`%.
+
+Meta-information
+================
+exname: 06.23.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0
