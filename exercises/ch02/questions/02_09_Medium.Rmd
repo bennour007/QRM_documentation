@@ -1,0 +1,32 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Starting stock in [100, 500]; production and sales in [200, 800];
+# redraw until the end-of-month stock is not negative
+repeat {
+  stock_start <- pick(100:500)
+  produced    <- pick(200:800)
+  sold        <- pick(200:800)
+  if (stock_start + produced - sold >= 0) break
+}
+
+answer <- stock_start + produced - sold
+answer_shown <- fmt(answer, 0)
+```
+
+Question
+========
+A chocolate factory had `r stock_start` kg of chocolate in stock at the end of last month. This month it produced `r produced` kg and sold `r sold` kg. How much chocolate is in stock at the end of this month?
+
+Solution
+========
+The change in a stock between two points in time equals the related flows during that period: here, production minus sales.
+
+Here: `r stock_start` + `r produced` - `r sold` = `r answer_shown` kg.
+
+Meta-information
+================
+exname: 02.09.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0

@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Statement pools from the spec
+correct <- c(
+  "In 1:m matching, one observation in the first table can be matched with many observations in the second.",
+  "m:m problems are often best rephrased as a set of 1:m and m:1 matches.",
+  "After a merge, some observations may remain unmatched in either table.",
+  "Depending on the goal, analysts may keep all observations or only the matched ones.",
+  "Linking requires ID variables that identify the same entities in both tables."
+)
+
+distractors <- c(
+  "A merge always links every observation in both tables.",
+  "1:m and m:1 matching are fundamentally different operations.",
+  "m:1 matching is only possible with time series data.",
+  "Names are the most reliable IDs for linking tables.",
+  "Unmatched observations must always be deleted."
+)
+
+# Five statements shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about merging data tables are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Merges may leave unmatched observations on either side, and keeping or dropping them is the analyst's choice. 1:m is m:1 with the order of tables reversed. Reliable IDs, preferably numeric, are what make linking work.
+
+Meta-information
+================
+exname: 02.23.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+options <- c("1", "2", "3", "4")
+
+# scenario pool: text as it continues "... each observation in ..."
+scenarios <- tribble(
+  ~text,                                                                   ~answer,
+  "prices of hotels in Vienna on one night, one row per hotel",            "1",
+  "the daily closing price of one stock, one row per day",                 "1",
+  "a country-year table in long format",                                   "2",
+  "a team-game football table, one row per team per game",                 "2",
+  "weekly sales of stores, one row per store per week",                    "2",
+  "yearly financial data of firms, one row per firm per year",             "2",
+  "a table of customers with their age and income",                        "1",
+  "a table of countries with their area and access to the sea",            "1"
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+How many ID variables are needed to identify each observation in `r row$text`?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Cross-sectional observations are identified by the unit ID; time series observations by the time ID. In xt data, an observation is a unit in a period, so it needs two ID variables: one for the unit and one for time.
+
+Meta-information
+================
+exname: 02.15.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

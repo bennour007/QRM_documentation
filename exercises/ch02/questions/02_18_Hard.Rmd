@@ -1,0 +1,44 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# contexts: unit, time-invariant variables (Table 1), time-varying variables (Table 2)
+contexts <- tribble(
+  ~unit,     ~invariant,                    ~varying,
+  "country", "area and access to the sea",  "GDP and population",
+  "firm",    "industry and founding year",  "revenue and employment",
+  "store",   "floor size and city",         "sales and number of visitors"
+)
+
+ctx <- contexts |> slice_sample(n = 1)
+
+correct <- str_glue("Not tidy: reshape Table 2 into long format, one row per {ctx$unit}-year with {ctx$unit} and year as IDs; keep Table 1 as it is.")
+
+distractors <- c(
+  "Tidy: each table has one kind of observation, so nothing needs to change.",
+  "Not tidy: reshape Table 1 into long format, and keep Table 2 as it is.",
+  str_glue("Not tidy: merge both tables into a single wide table with one row per {ctx$unit}."),
+  "Not tidy: split Table 2 into one separate table per year.",
+  "Not tidy: keep only the most recent year in Table 2 and drop the others."
+)
+
+q <- draw_sc(as.character(correct), as.character(distractors))
+```
+
+Question
+========
+Table 1 has one row per `r ctx$unit`, with `r ctx$invariant`. Table 2 has one row per `r ctx$unit`, with `r ctx$varying` for several years, each year in a separate column. Is this a tidy dataset, and if not, how can it be made tidy?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Table 1 is tidy: it holds time-invariant information on units. Table 2 is wide, with years in column names; the tidy version has one row per unit–year. The two tables are then linked by the unit ID when building a workfile.
+
+Meta-information
+================
+exname: 02.18.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

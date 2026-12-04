@@ -1,0 +1,50 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Scenario pool from the spec, with the correct type of matching
+scenarios <- tribble(
+  ~text, ~answer,
+  "Table 1: customers with age and income. Table 2: the same customers with their rating of their last store visit.", "1:1",
+  "Table 1: country–year data with population. Table 2: country–year data with GDP per capita.", "1:1",
+  "Table 1: football teams. Table 2: each team's current stadium.", "1:1",
+  "Table 1: customers, with their zip code as a variable. Table 2: zip codes with average family income.", "m:1",
+  "Table 1: country–year macro data. Table 2: countries with their area.", "m:1",
+  "Table 1: current players, with their team as a variable. Table 2: teams with their stadium.", "m:1",
+  "Table 1: single-plant firms with the zip code of their plant. Table 2: zip codes with average house prices.", "m:1",
+  "Table 1: zip codes with average family income. Table 2: customers with their zip code.", "1:m",
+  "Table 1: countries with their area. Table 2: country–year macro data.", "1:m",
+  "Table 1: football teams. Table 2: their current players.", "1:m",
+  "Table 1: companies. Table 2: managers, where companies had several managers over time and managers worked for several companies.", "m:m",
+  "Table 1: football teams. Table 2: every manager who ever coached them, some of whom coached several teams.", "m:m",
+  "Table 1: hotels with their price. Table 2: the same hotels with their average rating.", "1:1"
+)
+
+# Draw one scenario
+row <- slice_sample(scenarios, n = 1)
+
+# Fixed options, in the spec's order
+options <- c("1:1", "m:1", "1:m", "m:m")
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+You start with Table 1 and merge Table 2 into it: `r row$text` What type of matching is this?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- **1:1** merges tables with the same kind of observation.
+- **m:1** attaches information on a more aggregated unit to many observations.
+- **1:m** is the same, with the order of tables reversed.
+- **m:m** allows many matches on both sides and is often best rephrased as a set of 1:m and m:1 matches.
+
+Meta-information
+================
+exname: 02.21.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

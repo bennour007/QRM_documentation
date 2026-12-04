@@ -1,0 +1,46 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+quantitative <- c(
+  "It is born as a number and stored in numeric format.",
+  "It typically takes many values, such as price, age or distance."
+)
+
+qualitative <- c(
+  "Its values denote categories, such as a product brand or a country name.",
+  "It is also called a categorical or factor variable."
+)
+
+always_wrong <- c(
+  "Its values are always stored as text.",
+  "It can only take two values.",
+  "It is the same thing as an ID variable."
+)
+
+# Pick the variant first: it decides which statements are correct
+variant <- pick(c("quantitative", "qualitative"))
+correct <- if (variant == "quantitative") quantitative else qualitative
+other   <- if (variant == "quantitative") qualitative else quantitative
+
+# 1 statement of the asked kind + 3 from the other kind and the always-wrong list
+q <- draw_sc(correct, c(other, always_wrong), k = 3)
+```
+
+Question
+========
+Which statement describes a **`r variant`** variable?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Quantitative variables are born as numbers and typically take many values. Qualitative (categorical, factor) variables denote categories. Qualitative variables may be stored as text or as numbers with value labels, so storage format alone does not decide the type.
+
+Meta-information
+================
+exname: 02.01.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Statement pools from the spec
+correct <- c(
+  "Pulling variables from different data tables for the same, well-identified entities into a new data table.",
+  "Combining tables with the help of ID variables that identify the same entities in each table."
+)
+
+distractors <- c(
+  "Stacking the rows of two tables with the same variables on top of each other.",
+  "Sorting a data table by its ID variable.",
+  "Removing duplicate rows from a data table.",
+  "Converting a table from long to wide format.",
+  "Replacing missing values with values from another variable."
+)
+
+# One correct statement and three distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+What does linking (also called joining, merging or matching) two data tables mean?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+In a relational dataset, tables on different kinds of observations are linked through ID variables. Linking pulls the variables we need for well-identified entities into a single table, the workfile.
+
+Meta-information
+================
+exname: 02.20.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

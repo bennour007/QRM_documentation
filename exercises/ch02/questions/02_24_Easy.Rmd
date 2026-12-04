@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Statement pools from the spec
+correct <- c(
+  "Resolving issues with the entities in a data table, such as duplicates, ambiguous identification and non-entity rows.",
+  "Making sure each real-world entity appears in the data with one, unambiguous ID."
+)
+
+distractors <- c(
+  "Replacing missing values with the mean of the variable.",
+  "Reshaping a data table from wide to long format.",
+  "Converting qualitative variables to numbers with value labels.",
+  "Choosing which variables to keep in the workfile.",
+  "Correcting values that fall outside the admissible range."
+)
+
+# One correct statement and three distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+What is entity resolution?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Entity resolution deals with the entities, not the values of variables: removing duplicates, giving the same entity the same ID across tables (disambiguation), and dropping rows that are not entities.
+
+Meta-information
+================
+exname: 02.24.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

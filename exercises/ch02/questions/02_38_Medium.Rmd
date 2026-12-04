@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "Values outside the admissible range are best set to missing, unless the intended value is obvious.",
+  "Units of measurement should always be indicated with the variables.",
+  "When qualitative variables are stored as numbers, value labels should record what each number means.",
+  "It is good practice to keep the tidy data file lean, with only the variables you need.",
+  "Binary variables are best stored as 0 or 1."
+)
+
+distractors <- c(
+  "Values outside the admissible range should be kept unchanged.",
+  "Every variable in the raw data should be cleaned, even those you will not use.",
+  "Variable labels are unnecessary if variable names are short.",
+  "Units of measurement only need to be noted in the final report.",
+  "Raw data can be deleted once a clean version exists."
+)
+
+# Five options, two or three of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements describe good data cleaning practice?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Cleaning gets each variable into an appropriate format with variable and value labels, checks admissible ranges, and records units. Time is better spent on the variables you need; raw data is kept, so you can always come back to the others.
+
+Meta-information
+================
+exname: 02.38.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

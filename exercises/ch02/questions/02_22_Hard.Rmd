@@ -1,0 +1,67 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Contexts from the spec: the unit table and the area table
+contexts <- tribble(
+  ~unit, ~units, ~key, ~unit_var, ~area, ~area_var,
+  "single-plant firm", "single-plant firms", "zip code of the plant", "average wage", "zip code", "average house prices",
+  "customer", "customers", "zip code of residence", "spending", "zip code", "average family income",
+  "country-year", "country-years", "country", "GDP per capita", "country", "access to the sea",
+  "student", "students", "school ID", "test score", "school", "average class size"
+)
+
+# Draw one context
+ctx <- slice_sample(contexts, n = 1)
+
+stem <- str_glue(
+  "Table 1 has one row per {ctx$unit}, including {ctx$key} and {ctx$unit_var}. ",
+  "Table 2 has one row per {ctx$area}, with {ctx$area_var}. ",
+  "You want to analyse how {ctx$unit_var} is related to {ctx$area_var}. ",
+  "How should you create the workfile?"
+) |>
+  as.character()
+
+# Correct option and distractors, filled with this context
+correct <- str_glue(
+  "Start with the {ctx$unit} table and merge the {ctx$area} variables onto it by {ctx$key} (m:1 matching); ",
+  "the workfile has one row per {ctx$unit}."
+) |>
+  as.character()
+
+distractors <- c(
+  str_glue("Start with the {ctx$area} table, keep one row per {ctx$area}, and drop the {ctx$unit} information."),
+  str_glue("Merge the two tables 1:1 by the name of the {ctx$unit}."),
+  str_glue("Append the rows of the {ctx$area} table below the rows of the {ctx$unit} table."),
+  str_glue("Merge them m:m, matching every {ctx$unit} with every {ctx$area}."),
+  "No merge is needed: analyse each table separately."
+) |>
+  as.character()
+
+# One correct option and three distractors
+q <- draw_sc(correct, distractors)
+
+feedback <- str_glue(
+  "The analysis is about {ctx$units}, so the workfile has one row per {ctx$unit}. ",
+  "Each {ctx$area} row is linked to every {ctx$unit} in that {ctx$area} through the shared ID: an m:1 match."
+) |>
+  as.character()
+```
+
+Question
+========
+`r stem`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+`r feedback`
+
+Meta-information
+================
+exname: 02.22.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

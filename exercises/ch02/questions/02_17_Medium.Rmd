@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# parameters (n_years instead of T, which is short for TRUE in R)
+n_units <- pick(20:200)
+n_years <- pick(3:10)
+n_vars  <- pick(2:6)
+units   <- pick(c("countries", "firms", "stores"))
+
+# variant (a): rows of the long table; variant (b): columns of the wide table
+variant <- pick(c("a", "b"))
+
+if (variant == "a") {
+  ask          <- "How many **rows** does the long-format table have?"
+  answer       <- n_units * n_years
+  answer_shown <- fmt(answer, 0)
+  here         <- str_glue("${n_units} \\times {n_years} = {answer_shown}$ rows")
+} else {
+  ask          <- "How many **columns** does the wide-format table have, counting the unit ID column?"
+  answer       <- 1 + n_vars * n_years
+  answer_shown <- fmt(answer, 0)
+  here         <- str_glue("$1 + {n_vars} \\times {n_years} = {answer_shown}$ columns")
+}
+```
+
+Question
+========
+A balanced xt dataset covers `r n_units` `r units` over `r n_years` years, with `r n_vars` variables besides the IDs. `r ask`
+
+Solution
+========
+In long format each unit–year is a row. In wide format each unit is a row, and every variable gets one column per year, plus the unit ID column.
+
+Here: `r here`.
+
+Meta-information
+================
+exname: 02.17.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0

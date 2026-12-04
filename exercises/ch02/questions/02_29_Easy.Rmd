@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Scenario pool: the variable, the values it takes (shown as options), and the missing code
+scenarios <- tribble(
+  ~variable,                          ~values,                                     ~answer,
+  "A yes/no variable",                c("0", "1", "9"),                            "9",
+  "A percentage between 0 and 100",   c("12", "45", "87", "9999"),                 "9999",
+  "Annual income in dollars",         c("3500", "42000", "87000", "9999999999"),   "9999999999",
+  "Age in years",                     c("23", "41", "67", "999"),                  "999",
+  "Number of children",               c("0", "2", "3", "-1"),                      "-1",
+  "A rating from 1 to 5",             c("2", "4", "5", "99"),                      "99"
+)
+
+# Draw one scenario; its values are the options
+row <- slice_sample(scenarios, n = 1)
+options <- row$values[[1]]
+
+q <- list(
+  options  = options,
+  solution = mark_correct(options, row$answer)
+)
+```
+
+Question
+========
+`r row$variable` takes the following values in the data. Which value most likely codes a missing value?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Missing values are sometimes stored as numbers outside the admissible range (9, 9999, ...). They must be found and replaced with a marker the software recognises; otherwise they are treated as real, often extreme, values. Note that 0 can be a valid value.
+
+Meta-information
+================
+exname: 02.29.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

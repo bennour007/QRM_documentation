@@ -1,0 +1,48 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+options <- c(
+  "xt panel data",
+  "Multi-dimensional, but not xt",
+  "Cross-sectional data",
+  "Time series data"
+)
+
+# scenario pool: text as it continues "A data table contains ..."
+scenarios <- tribble(
+  ~text,                                                                               ~answer,
+  "GDP per capita of 150 countries, every year from 2000 to 2020",                     "xt panel data",
+  "weekly sales of 40 retail stores over two years",                                   "xt panel data",
+  "yearly financial data on all companies in a country, 2010-2020",                    "xt panel data",
+  "prices of 200 products in each of 15 stores, all on the same day",                  "Multi-dimensional, but not xt",
+  "trade flows between every pair of 50 countries in 2019",                            "Multi-dimensional, but not xt",
+  "ratings of 30 films by 500 users, all collected in the same month",                 "Multi-dimensional, but not xt",
+  "GDP per capita of 150 countries in 2019",                                           "Cross-sectional data",
+  "the daily closing price of one stock over five years",                              "Time series data",
+  "quarterly unemployment rates of 30 countries, 2000-2020",                           "xt panel data",
+  "prices of 50 hotels on each of 10 booking websites, all for the same night",        "Multi-dimensional, but not xt"
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+A data table contains `r row$text`. What kind of data is it?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Multi-dimensional data have observations across several dimensions. xt (panel) data is the most common case, with a cross-sectional and a time dimension. Other dimensions, such as product and store, or country pairs, also make data multi-dimensional, but not xt.
+
+Meta-information
+================
+exname: 02.11.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

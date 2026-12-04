@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "They may be mistaken for valid values, e.g. when coded as 9 or 9999.",
+  "They leave fewer observations with valid information.",
+  "Observations with missing values may differ from the rest, causing selection bias.",
+  "Identifying missing values and storing them in a format the software recognises is always a must."
+)
+
+distractors <- c(
+  "They are only a problem when more than half of the observations are affected.",
+  "Missing values always mean zero.",
+  "They increase the number of observations we can use.",
+  "Statistical software always detects numeric missing codes such as 9999 by itself.",
+  "They cannot cause selection bias, because missing values are random by definition."
+)
+
+# Five statements shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Why can missing values be a problem? Select all correct statements.
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Missing values can be misread as values (often extreme ones), they reduce the number of usable observations, and they may cause selection bias if observations with missing values differ from the others.
+
+Meta-information
+================
+exname: 02.32.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

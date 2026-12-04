@@ -1,0 +1,44 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Question variants, each with its own correct statement
+variants <- tribble(
+  ~question, ~correct,
+  "What does it mean that values are missing at random?",
+  "Observations with missing values are very similar to those with valid values, so there is no selection bias.",
+  "How can we check whether values of $y$ are missing at random?",
+  "Compare statistics, such as means, of related variables between observations with missing and non-missing $y$ (benchmarking)."
+)
+
+# Distractors shared by both variants
+distractors <- c(
+  "The missing values sit in randomly chosen rows of the data table.",
+  "The missing values were replaced with random numbers.",
+  "Count the missing values: below 10%, they are missing at random.",
+  "Impute the missing values and check whether the mean changes.",
+  "Every variable has the same number of missing values."
+)
+
+# Pick the variant first, then one correct statement and three distractors
+variant <- slice_sample(variants, n = 1)
+q <- draw_sc(variant$correct, distractors)
+```
+
+Question
+========
+`r variant$question`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Missing at random means no selection bias. We can assess it the same way we assess whether a sample is representative: benchmarking, comparing related variables across observations with and without missing values, and understanding how the data was born.
+
+Meta-information
+================
+exname: 02.34.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

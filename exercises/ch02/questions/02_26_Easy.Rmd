@@ -1,0 +1,37 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Kind of unit in the table
+unit <- pick(c("hotel", "used-car", "firm"))
+
+# Distinct IDs and number of duplicated rows, within the spec's ranges
+D <- pick(100:2000)
+n_dup <- pick(1:10)
+
+# Rows in the raw table
+R <- D + n_dup
+
+# Answer computed from the numbers shown
+answer <- R - D
+answer_shown <- fmt(answer, 0)
+
+# Singular or plural for the feedback sentence
+rows_word <- if (answer == 1) "row" else "rows"
+```
+
+Question
+========
+A raw `r unit` data table has `r fmt(R, 0)` rows, but only `r fmt(D, 0)` distinct ID values. All repeated rows are perfect duplicates, each appearing exactly twice. How many rows must be dropped?
+
+Solution
+========
+Perfect duplicates have the same values for all variables, so all but one copy is deleted. The clean table has one row per distinct ID.
+
+Here: `r fmt(R, 0)` - `r fmt(D, 0)` = `r answer_shown` `r rows_word` to drop.
+
+Meta-information
+================
+exname: 02.26.Easy
+extype: num
+exsolution: `r answer_shown`
+extol: 0

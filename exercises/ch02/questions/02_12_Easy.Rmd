@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "In a data table, each observation forms a row.",
+  "In a data table, each variable forms a column.",
+  "Each kind of observation forms its own data table.",
+  "Each observation has a unique identifier (ID)."
+)
+
+distractors <- c(
+  "Each time period forms its own column.",
+  "All kinds of observations are stored together in one data table.",
+  "Each data table contains exactly one variable.",
+  "Summary rows with totals are kept at the bottom of each table.",
+  "Each variable is stored in a separate file."
+)
+
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which of the following is a principle of the tidy data approach?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Tidy data tables have one observation per row and one variable per column, store each kind of observation in its own table, and give each observation a unique ID. Tidy tables are transparent, easy to work with and easy to extend.
+
+Meta-information
+================
+exname: 02.12.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,31 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+n_teams   <- pick(c(16, 18, 20, 22, 24))
+n_seasons <- pick(1:12)
+
+# "1 season", "2 seasons", ...
+seasons_text <- if_else(n_seasons == 1, "1 season", str_c(n_seasons, " seasons"))
+
+# each team plays every other team twice per season
+games_per_team <- 2 * (n_teams - 1)
+answer         <- n_seasons * n_teams * games_per_team
+answer_shown   <- fmt(answer, 0)
+```
+
+Question
+========
+A football league has `r n_teams` teams. In each season, every team plays every other team twice (once at home, once away). The data cover `r seasons_text`. How many rows does the team–game table have, with one row per team per game?
+
+Solution
+========
+Each team plays $2(n-1)$ games per season. The game-level table has $n(n-1)$ rows per season, and the team–game table has twice as many, because each game appears once for each team. Forgetting this doubling is the most common mistake.
+
+Here: each team plays $2 \times (`r n_teams` - 1) = `r games_per_team`$ games per season, so $`r n_seasons` \times `r n_teams` \times `r games_per_team` = `r answer_shown`$ rows.
+
+Meta-information
+================
+exname: 02.19.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0

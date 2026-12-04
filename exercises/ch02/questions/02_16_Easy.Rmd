@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "In long format, one row is one cross-sectional unit in one time period.",
+  "In wide format, one row is one cross-sectional unit, and each time period has its own columns.",
+  "The tidy approach stores xt data in long format and reshapes it to wide only when needed.",
+  "Adding a new variable to a long table means adding just one new column."
+)
+
+distractors <- c(
+  "In long format, each time period is stored in a separate column.",
+  "The tidy approach recommends storing xt data in wide format.",
+  "In wide format, two ID variables are needed to identify each row.",
+  "In wide format, one row is one time period for all units.",
+  "The long and the wide format of the same data contain different information."
+)
+
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about long and wide format xt data is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Long format is tidy: one row per unit and period, identified by two IDs. Wide format puts periods into columns, which can help presentation but is harder to manage. The tidy approach stores data long and reshapes for analysis when needed.
+
+Meta-information
+================
+exname: 02.16.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "A binary variable can take exactly two values.",
+  "Binary variables are best stored as 0 and 1, with 1 meaning yes.",
+  "A binary variable with 0/1 values is also called a dummy or indicator variable.",
+  "A flag is a binary variable showing whether some issue exists, such as a missing value in another variable."
+)
+
+distractors <- c(
+  "A binary variable is a special case of a quantitative variable.",
+  "Binary variables are best stored as 1 for no and 2 for yes.",
+  "A dummy variable is any variable that has missing values.",
+  "A binary variable can take any value between 0 and 1.",
+  "A flag is an ID variable that marks the first row of a table."
+)
+
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about binary variables is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A binary variable is a special case of a qualitative variable with two values, usually answering a yes/no question. It is best coded 0 for no and 1 for yes; such variables are called dummy or indicator variables. A flag is a binary variable that signals an issue, such as an originally missing value.
+
+Meta-information
+================
+exname: 02.02.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

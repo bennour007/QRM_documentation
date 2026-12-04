@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "It can help understand the structure of your data.",
+  "It can help combine datasets and summarize the data.",
+  "It can help find potential problems in the data.",
+  "Its output must be reviewed, because it does not know what you want.",
+  "Code it produces should be copied and re-run, to keep the work reproducible."
+)
+
+distractors <- c(
+  "It knows your analysis goals without being told.",
+  "Its cleaning steps can be accepted without review.",
+  "Using it removes the need for reproducible code.",
+  "It knows more about your data than you do.",
+  "It makes documenting the cleaning steps unnecessary."
+)
+
+# Five options, two or three of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about using generative AI for data wrangling are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Generative AI helps with structure, merging, summaries and spotting problems. The analyst still knows more about the goal, must review and control its steps, and keeps the work reproducible.
+
+Meta-information
+================
+exname: 02.44.Easy
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

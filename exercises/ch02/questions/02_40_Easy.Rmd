@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "Part of the procedure can be changed and the whole procedure re-run from start to end.",
+  "The process can be repeated when the raw data changes.",
+  "Others can reproduce the procedure, which makes the analysis more credible.",
+  "The code becomes the skeleton of the documentation.",
+  "Platforms such as GitHub help collaboration on code."
+)
+
+distractors <- c(
+  "Writing code is always faster than editing a spreadsheet.",
+  "Code removes the need for any written documentation.",
+  "Code guarantees that the data has no errors.",
+  "Code is only useful for Big Data.",
+  "Once written, cleaning code never needs to change."
+)
+
+# Five options, two or three of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+What are benefits of writing code for data cleaning?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Code takes more time to write than spreadsheet edits, but it pays off: cleaning is iterative and often has to be redone, and code makes this easy, reproducible and transparent.
+
+Meta-information
+================
+exname: 02.40.Easy
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

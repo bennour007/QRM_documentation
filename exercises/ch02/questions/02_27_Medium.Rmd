@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Statement pools from the spec
+correct <- c(
+  "Each kind of entity should have its own ID variable.",
+  "An entity's ID should be stored in every data table that has information on that entity.",
+  "Numerical IDs are good practice.",
+  "An ID should identify each entity uniquely, within and across data tables.",
+  "Names make poor IDs, because they are not unique and may be spelled differently."
+)
+
+distractors <- c(
+  "Names are the best IDs, because they are easy to read.",
+  "In a cross-sectional table, the same ID may appear in several rows.",
+  "Each data table should use its own ID for the same entity.",
+  "ID variables are only needed when a dataset has a single table.",
+  "An ID variable should be quantitative, so that it can be averaged."
+)
+
+# Five statements shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements describe good practice for ID variables?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Unique, unambiguous IDs are essential, especially for linking tables. The same entity should carry the same ID in every table. Names are not unique (more than one John Smith) and come in many spellings, so numerical IDs are preferred.
+
+Meta-information
+================
+exname: 02.27.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

@@ -1,0 +1,49 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+contexts <- tribble(
+  ~kind,   ~text,
+  "flow",  "sales during the quarter",
+  "stock", "inventory at the end of the quarter"
+)
+
+# Flow or stock with probability 1/2 each
+row <- contexts |> slice_sample(n = 1)
+
+# Quarterly values in thousand dollars: integers from 20 to 200.
+# For stocks, the sum must be even, so the average ends in .0 or .5
+# and is exact at one decimal (no rounding at the tolerance edge).
+repeat {
+  values <- sample(20:200, 4, replace = TRUE)
+  if (row$kind == "flow" || sum(values) %% 2 == 0) break
+}
+values_shown <- str_c(values, collapse = ", ")
+values_sum <- sum(values)
+
+# Flows add up over the year; stocks are averaged
+answer <- if (row$kind == "flow") values_sum else values_sum / 4
+answer_shown <- fmt(answer, 1)
+
+here <- if (row$kind == "flow") {
+  str_glue("Here: {str_c(values, collapse = ' + ')} = {values_sum} thousand dollars.")
+} else {
+  str_glue("Here: ({str_c(values, collapse = ' + ')})/4 = {values_sum}/4 = {answer_shown} thousand dollars.")
+}
+```
+
+Question
+========
+A firm reports `r row$text` for each quarter of a year: `r values_shown` (thousand dollars). Following the textbook's convention for aggregating this type of variable, what is the yearly figure? Round to one decimal.
+
+Solution
+========
+Flows add up over time (quarterly sales sum to annual sales). Stocks are snapshots, so adding them is meaningless; they are usually averaged (e.g. average end-of-quarter inventory). The trap is to treat both the same way.
+
+`r here`
+
+Meta-information
+================
+exname: 02.08.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.1

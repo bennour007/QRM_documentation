@@ -1,0 +1,37 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Country names for the [country] placeholder (the spec only names India)
+countries <- c("India", "Brazil", "Poland", "Mexico", "Chile", "Turkey", "Thailand", "Portugal")
+country   <- pick(countries)
+
+# Draw GDP per capita and a growth rate; the growth shown to the student
+# is recomputed from the rounded values and must stay between -5% and 12%,
+# at least 0.5 away from zero (so it never displays as 0.0 or -0.0)
+repeat {
+  g_prev      <- pick(1000:60000)
+  growth_draw <- runif(1, -5, 12)
+  g_now       <- round(g_prev * (1 + growth_draw / 100))
+  growth      <- (g_now / g_prev - 1) * 100
+  if (growth >= -5 & growth <= 12 & abs(growth) >= 0.5) break
+}
+
+answer_shown <- fmt(growth, 1)
+```
+
+Question
+========
+In a country–year table, `r country` has GDP per capita $g_{t-1} = `r fmt(g_prev)`$ in year $t-1$ and $g_t = `r fmt(g_now)`$ in year $t$. What is the growth rate of GDP per capita in year $t$, in percent? Round to one decimal.
+
+Solution
+========
+The growth rate compares each year's value with the previous year's value for the same unit. In long format, that is the previous row of the same country.
+
+Here: $(`r fmt(g_now)` / `r fmt(g_prev)` - 1) \times 100 = `r answer_shown`$ percent.
+
+Meta-information
+================
+exname: 02.46.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.1

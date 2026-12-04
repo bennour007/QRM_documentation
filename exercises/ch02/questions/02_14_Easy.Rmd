@@ -1,0 +1,46 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# each question variant comes with the correct statement that answers it
+variants <- tibble(
+  question = c(
+    "What is the difference between a dataset and a data table, and which one is used for the analysis?",
+    "What is a workfile?"
+  ),
+  correct = c(
+    "A dataset may consist of one or more related data tables; the analysis is done on a single data table, the workfile.",
+    "The workfile is a single data table created for the analysis, often by combining variables from several tidy tables via ID variables."
+  )
+)
+
+distractors <- c(
+  "A data table is a collection of datasets, and the analysis uses all datasets at once.",
+  "A dataset and a data table are the same thing, and the analysis is done on the raw files.",
+  "The workfile is the raw data as it was first downloaded.",
+  "The analysis is done directly on the raw data tables, never on a new table.",
+  "A workfile must contain every variable from every data table in the dataset."
+)
+
+v <- variants |> slice_sample(n = 1)
+
+q <- draw_sc(v$correct, distractors)
+```
+
+Question
+========
+`r v$question`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Data tables hold observations and variables; a dataset may consist of several related tables. For the analysis, analysts create a new data table, the workfile, by pulling the variables they need from the tidy tables using ID variables.
+
+Meta-information
+================
+exname: 02.14.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
