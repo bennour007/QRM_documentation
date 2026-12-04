@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "A probability is always between 0 and 1.",
+  "The probability that an event both happens and does not happen is zero.",
+  "In data, the probability of an event is its relative frequency.",
+  "Subjective probabilities can describe events for which no data exists."
+)
+
+distractors <- c(
+  "A probability can exceed 1 if the event happens often.",
+  "The probability that an event both happens and does not happen is one.",
+  "Probabilities can only be defined when data exists.",
+  "A probability is the number of times an event occurs.",
+  "Unlikely events have negative probabilities."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about probabilities is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A probability measures the likelihood of an event, so $0 \le P(event) \le 1$. In data it equals the relative frequency, but probabilities can also describe events without data, such as subjective probabilities.
+
+Meta-information
+================
+exname: 03.05.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

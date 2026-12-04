@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "Start with the most important variables, and come back to others later if needed.",
+  "For qualitative variables, list relative frequencies.",
+  "For quantitative variables, look at histograms.",
+  "Check for extreme values and decide what to do with them.",
+  "Look at summary statistics."
+)
+
+distractors <- c(
+  "Give all variables equal attention from the start.",
+  "For qualitative variables, start with density plots.",
+  "Drop all extreme values before looking at any graph.",
+  "EDA is done once; later steps never send you back to it.",
+  "Skip histograms whenever summary statistics are available."
+)
+
+# 5 statements shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements describe the recommended steps of EDA?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+EDA starts with the key variables: frequencies for qualitative ones, histograms for quantitative ones, then extreme values and summary statistics. It is iterative and may send us back to data cleaning.
+
+Meta-information
+================
+exname: 03.02.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

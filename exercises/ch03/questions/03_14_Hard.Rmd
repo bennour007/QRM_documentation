@@ -1,0 +1,47 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Fixed options, in the spec's order
+keep_y    <- "Keep them, because dropping them would change the results of the comparisons."
+drop_x    <- "They may be dropped to narrow the scope of the comparisons, stating this explicitly."
+drop_all  <- "Drop them in every case, because extreme values distort any analysis."
+mean_repl <- "Replace them with the mean of the variable."
+options   <- c(keep_y, drop_x, drop_all, mean_repl)
+
+contexts <- tribble(
+  ~y, ~x,
+  "hotel price", "distance to the centre",
+  "wage", "firm size",
+  "sales", "advertising spending",
+  "test score", "class size"
+)
+
+# Each context is used with both roles: 4 x 2 = 8 versions
+context <- contexts |> slice_sample(n = 1)
+role    <- pick(c("y", "x"))
+
+extreme_variable <- if (role == "y") context$y else context$x
+answer           <- if (role == "y") keep_y else drop_x
+
+q <- list(options = options, solution = mark_correct(options, answer))
+```
+
+Question
+========
+An analysis studies how `r context$y` differs by `r context$x`. A few observations have genuine (not erroneous) extreme values of `r extreme_variable`. What does the textbook recommend?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- **Extreme $x$:** dropping them narrows the range of comparisons. That is a transparent choice about scope.
+- **Extreme $y$:** dropping them changes the results of the comparisons themselves, so analysts keep them unless they are errors.
+
+Meta-information
+================
+exname: 03.14.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

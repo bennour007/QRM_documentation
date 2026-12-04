@@ -1,0 +1,32 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# draw n and p; redraw if the key would sit exactly half-way at two decimals
+repeat {
+  n <- pick(seq(10, 100, by = 10))
+  # round p so the value used is exactly the one shown
+  p <- round(pick(seq(0.1, 0.9, by = 0.1)), 1)
+  variance <- n * p * (1 - p)
+  answer <- sqrt(variance)
+  if (!on_half(answer, 2)) break
+}
+
+answer_shown <- fmt(answer, 2)
+```
+
+Question
+========
+Over `r n` independent trading days, a portfolio has a large loss on each day with probability `r fmt(p, 1)`. The number of large-loss days is binomial. What is its standard deviation? Round to two decimals.
+
+Solution
+========
+A binomial variable is the sum of $n$ independent Bernoulli variables with the same $p$. Its mean is $np$, its variance $np(1-p)$, and its standard deviation $\sqrt{np(1-p)}$.
+
+Here: $\sqrt{`r n` \times `r fmt(p, 1)` \times `r fmt(1 - p, 1)`} = \sqrt{`r fmt(variance, 2)`} = `r answer_shown`$.
+
+Meta-information
+================
+exname: 03.46.Hard
+extype: num
+exsolution: `r answer_shown`
+extol: 0.01

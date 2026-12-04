@@ -1,0 +1,38 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# statement pools copied from the specification
+correct <- c(
+  "On average, the home team scores 0.4 more goals per game than the away team.",
+  "The average goal difference is about one fifth of its typical deviation across games."
+)
+distractors <- c(
+  "Home teams win 40% of the games.",
+  "Home teams score 0.4 goals per game.",
+  "Every game is won by about 0.4 goals.",
+  "The home team advantage is 1.9 goals per game.",
+  "A goal difference of 1.9 is the most common result."
+)
+
+# one correct statement and three distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+In one Premier League season, the home-minus-away goal difference has mean 0.4 and standard deviation 1.9 (380 games). Which statement is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The mean of the goal difference measures home team advantage in goals. Comparing it with the standard deviation (0.4 vs 1.9) puts its size in context: not negligible, but not huge either.
+
+Meta-information
+================
+exname: 03.37.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

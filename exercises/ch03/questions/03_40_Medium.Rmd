@@ -1,0 +1,46 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# fixed options, in the specification's order
+options <- c("Results (communication) table", "Documentation table")
+
+# scenario pool copied from the specification
+scenarios <- tribble(
+  ~text, ~answer,
+  "The churn rate for four job ranks, for the firm's managers.", "Results (communication) table",
+  "Home team advantage summarized in six numbers, for football fans.", "Results (communication) table",
+  "Average hotel prices in two cities, for a travel company's directors.", "Results (communication) table",
+  "The share of customers who made a purchase, by region, for the sales director.", "Results (communication) table",
+  "The number of observations and key statistics before and after each cleaning step, for fellow analysts.", "Documentation table",
+  "Missing values and value ranges of all variables, for analysts who will reproduce the work.", "Documentation table",
+  "Churn by many job categories and years, with the numbers of leavers and stayers.", "Documentation table",
+  "Summary statistics of every variable in the data, as a reminder for your future self.", "Documentation table"
+)
+
+# draw one scenario
+row <- slice_sample(scenarios, n = 1)
+
+# the scenario opens the stem, so keep its capital and drop only the final full stop
+table_audience <- str_remove(row$text, "\\.$")
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r table_audience`. What type of table is this?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Results tables communicate a main finding to its users and should be simple and focused. Documentation tables record the details of the data and the cleaning for analysts, so they are larger and more detailed.
+
+Meta-information
+================
+exname: 03.40.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

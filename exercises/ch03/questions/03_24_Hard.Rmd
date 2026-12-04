@@ -1,0 +1,38 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "The deviations from the mean always sum to zero, so their sum cannot measure spread.",
+  "Positive and negative deviations cancel out exactly; squaring makes every deviation count."
+)
+
+distractors <- c(
+  "Squaring makes the measure insensitive to extreme values.",
+  "Squaring keeps the measure in the same unit as the variable.",
+  "The sum of the deviations is always negative.",
+  "The sum of the deviations equals the range.",
+  "Squaring is needed because the mean can be negative."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Why do we measure spread with the sum of squared deviations from the mean, rather than the sum of the deviations themselves?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+By the definition of the mean, deviations above and below it cancel, so their sum is zero for any distribution. Squaring makes all deviations positive. It also gives more weight to large deviations, and changes the unit, which the square root in the standard deviation restores.
+
+Meta-information
+================
+exname: 03.24.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

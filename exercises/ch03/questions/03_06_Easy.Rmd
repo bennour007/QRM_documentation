@@ -1,0 +1,55 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+distribution <- c(
+  "The frequency, absolute or relative, of each value of the variable in the data.",
+  "How often the variable takes each of its values in the data."
+)
+
+histogram <- c(
+  "A bar chart showing the frequency of each value, or of each bin of values.",
+  "Bars whose heights show the absolute or relative frequency of values or bins."
+)
+
+# Distractors for both variants. The other variant's statements are not used as
+# distractors: the distribution statements would also be true of a histogram.
+distractors <- c(
+  "How the variable is related to other variables in the data.",
+  "Only the mean and the standard deviation of the variable.",
+  "The order in which the observations were collected.",
+  "The number of variables in the data table.",
+  "The values of the variable after removing extreme values."
+)
+
+variants <- tribble(
+  ~kind,          ~stem,
+  "distribution", "What does the **distribution** of a variable show?",
+  "histogram",    "What does a **histogram** show?"
+)
+
+# Pick the variant first: it decides which statements are correct
+v <- variants |> slice_sample(n = 1)
+correct <- if (v$kind == "distribution") distribution else histogram
+
+# 1 statement of the asked kind + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+`r v$stem`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A distribution gives the frequency of each value and completely describes the variable on its own. The histogram visualizes it with bars, one per value or per bin.
+
+Meta-information
+================
+exname: 03.06.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

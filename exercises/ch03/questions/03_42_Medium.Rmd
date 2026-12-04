@@ -1,0 +1,52 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# question variants and their correct statements, copied from the specification
+variants <- tribble(
+  ~question, ~correct,
+  "How does the graph encode information?", "With the height of the bars: the share of games at each goal difference.",
+  "What is the graph's scaffolding?", "The x axis with the goal differences, the y axis with the share of games in percent, and the gridlines.",
+  "What is the table's encoding?", "The statistics shown: N, mean, median, minimum, maximum, standard deviation and skewness for each city.",
+  "What is the table's scaffolding?", "The title, the row and column headings, and the source note."
+)
+
+# extra distractors shared by all variants
+extra <- c(
+  "The colour of the bars, which changes with each goal difference.",
+  "A coloured rectangle highlighting the draws."
+)
+
+# draw the variant first; the other variants' correct statements become distractors
+v <- slice_sample(variants, n = 1)
+distractors <- c(setdiff(variants$correct, v$correct), extra)
+
+# one correct statement and three distractors
+q <- draw_sc(v$correct, distractors)
+```
+
+Question
+========
+- **Graph:** a histogram of the home-minus-away goal difference in one football season. Bars show the percentage of games at each goal difference, from $-6$ to $+6$; it has gridlines.
+- **Table:** for hotel prices in two cities, it shows N, mean, median, minimum, maximum, standard deviation and skewness, with a title and a source note.
+
+`r v$question`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The same layers apply to graphs and tables:
+
+- **Usage:** what the graph or table is for, and for whom.
+- **Encoding:** what is shown, and how.
+- **Scaffolding:** axes, headings, titles.
+- **Annotation:** optional emphasis.
+
+Meta-information
+================
+exname: 03.42.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

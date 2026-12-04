@@ -1,0 +1,42 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# statement pools copied from the specification
+correct <- c(
+  "If $x$ is normally distributed, then $e^x$ is lognormally distributed.",
+  "A lognormal variable only takes positive values.",
+  "The lognormal distribution has a long right tail.",
+  "Variables that are the product of many factors tend to be lognormal.",
+  "Variables that are the sum of many small factors tend to be normal.",
+  "The normal is a poor approximation when extreme values are important."
+)
+distractors <- c(
+  "The lognormal distribution is symmetric.",
+  "A normal variable never takes negative values.",
+  "If $x$ is normally distributed, then $\\ln(x)$ is lognormally distributed.",
+  "Extreme values are very likely under the normal distribution.",
+  "Variables that are the product of many factors tend to be normal."
+)
+
+# five statements, two or three of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about the normal and lognormal distributions are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The log of a lognormal variable is normal. Lognormal variables are positive and right-skewed (income, prices); normal variables are symmetric with rare extreme values (height).
+
+Meta-information
+================
+exname: 03.45.Hard
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

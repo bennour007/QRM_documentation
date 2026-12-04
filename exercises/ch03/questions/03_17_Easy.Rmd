@@ -1,0 +1,50 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+statements <- list(
+  mean = c(
+    "The sum of the values divided by the number of observations.",
+    "The value we can expect for a randomly chosen observation."
+  ),
+  median = c(
+    "The middle value: half of the observations have lower values, half higher.",
+    "The 50th percentile of the distribution."
+  ),
+  mode = c(
+    "The value with the highest frequency in the data.",
+    "The value, or bin, that occurs most often."
+  )
+)
+
+always_wrong <- c(
+  "The difference between the largest and the smallest value.",
+  "The typical distance between the observations and the mean."
+)
+
+# Pick the variant first: it decides which statements are correct
+variant <- pick(names(statements))
+correct <- statements[[variant]]
+others  <- statements[names(statements) != variant] |> unlist(use.names = FALSE)
+
+# 1 statement of the asked statistic + 3 from the other two statistics and the always-wrong list
+q <- draw_sc(correct, c(others, always_wrong))
+```
+
+Question
+========
+What is the **`r variant`** of a variable?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The mean, median and mode are measures of central tendency. They may coincide (in a symmetric distribution) or differ.
+
+Meta-information
+================
+exname: 03.17.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

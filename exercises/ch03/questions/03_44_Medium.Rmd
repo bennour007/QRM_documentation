@@ -1,0 +1,57 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# full list of categories, in the specification's order
+options <- c("Normal", "Lognormal", "Power-law", "Bernoulli", "Binomial")
+
+# scenario pool copied from the specification
+scenarios <- tribble(
+  ~text, ~answer,
+  "The height of adult women in a country.", "Normal",
+  "IQ scores in a population.", "Normal",
+  "Household income.", "Lognormal",
+  "Hotel room prices.", "Lognormal",
+  "The population of cities in a country (larger cities).", "Power-law",
+  "The frequency of words in texts.", "Power-law",
+  "Individuals' wealth (upper part of the distribution).", "Power-law",
+  "Whether a customer makes a purchase (yes/no).", "Bernoulli",
+  "Whether a firm's CEO is young (yes/no).", "Bernoulli",
+  "The number of times a portfolio has a large loss over a given number of independent days.", "Binomial",
+  "The number of correct predictions an expert makes about whether new films will be profitable.", "Binomial"
+)
+
+# draw one scenario
+row <- slice_sample(scenarios, n = 1)
+
+# insert as a fragment: drop the final full stop, lower-case the first letter unless it starts an acronym
+variable <- str_remove(row$text, "\\.$")
+if (!str_detect(variable, "^[A-Z]{2,}")) {
+  str_sub(variable, 1, 1) <- str_to_lower(str_sub(variable, 1, 1))
+}
+
+# the correct category and three others, kept in list order
+q <- draw_subset(options, row$answer)
+```
+
+Question
+========
+Which theoretical distribution is likely to approximate `r variable` well?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- **Normal:** suits variables that are sums of many small things.
+- **Lognormal:** suits products of many things; long right tail.
+- **Power-law:** suits variables with very extreme large values.
+- **Bernoulli:** describes any 0/1 variable.
+- **Binomial:** describes a sum of independent Bernoulli variables with the same $p$.
+
+Meta-information
+================
+exname: 03.44.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

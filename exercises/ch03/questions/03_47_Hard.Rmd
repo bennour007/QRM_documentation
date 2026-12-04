@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# statement pools copied from the specification
+correct <- c(
+  "How many observations there are around one value, relative to around another, depends only on the ratio of the two values (scale invariance).",
+  "A plot of log rank against log value is approximately a straight line.",
+  "It has a fatter right tail than the lognormal distribution.",
+  "Its histogram decreases continuously, unlike the up-then-down lognormal.",
+  "The share of the total held by the top $x$% (e.g. 80–20) is an informative statistic."
+)
+distractors <- c(
+  "It is symmetric around its mean.",
+  "It has a thinner right tail than the lognormal distribution.",
+  "Its histogram first rises, then falls, like the lognormal.",
+  "A plot of log rank against log value is bell-shaped.",
+  "Very large values are less likely than under the normal distribution."
+)
+
+# five statements, two or three of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about the power-law distribution are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The power-law (Pareto, scale-free) distribution has very extreme large values, and scale invariance. Its log rank–log value plot is a straight line. It often describes the upper part of city sizes, wealth or word frequencies.
+
+Meta-information
+================
+exname: 03.47.Hard
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

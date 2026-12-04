@@ -1,0 +1,53 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# fixed options, in the specification's order
+options <- c("Usage", "Geometric object and encoding", "Scaffolding", "Annotation")
+
+# scenario pool copied from the specification
+scenarios <- tribble(
+  ~text, ~answer,
+  "Deciding that the graph is for decision makers, not fellow analysts.", "Usage",
+  "Deciding that the graph should convey a single message.", "Usage",
+  "Choosing a set of bars as the main object of the graph.", "Geometric object and encoding",
+  "Showing frequencies by the height of the bars.", "Geometric object and encoding",
+  "Choosing a 0.5-mile bin width for a histogram of distance.", "Geometric object and encoding",
+  'Adding axis titles with units, such as "Distance to city center (miles)".', "Scaffolding",
+  "Adding horizontal and vertical gridlines.", "Scaffolding",
+  "Placing a legend next to each line of a time series graph.", "Scaffolding",
+  "Choosing a font size the audience can read.", "Scaffolding",
+  "Drawing a coloured rectangle around hotels beyond 8 miles.", "Annotation",
+  "Adding an arrow pointing to one observation on a scatterplot.", "Annotation",
+  "Adding a note with the data source and the number of observations.", "Annotation"
+)
+
+# draw one scenario
+row <- slice_sample(scenarios, n = 1)
+
+# the scenario opens the stem, so keep its capital and drop only the final full stop
+decision <- str_remove(row$text, "\\.$")
+
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r decision`. Which layer of graph design does this decision belong to?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+- **Usage:** purpose, focus, audience.
+- **Geometric object and encoding:** how the information is shown.
+- **Scaffolding:** axes, labels, legends, fonts.
+- **Annotation:** notes and visual emphasis.
+
+Meta-information
+================
+exname: 03.38.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

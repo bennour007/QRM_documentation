@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "The median is the 50th percentile.",
+  "The first quartile is the 25th percentile.",
+  "Quintiles divide the observations into five equal parts.",
+  "90 percent of the observations are below the 90th percentile."
+)
+
+distractors <- c(
+  "The median is the 25th percentile.",
+  "The third quartile is the 30th percentile.",
+  "Quintiles divide the observations into fifteen equal parts.",
+  "99 percent of the observations are below the first percentile.",
+  "A percentile is the percentage of observations equal to the mode."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which statement about quantiles is correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+A quantile divides the observations into two parts in given proportions. Percentiles use hundredths, quartiles fourths and quintiles fifths. The median is the 50th percentile, which is also the second quartile.
+
+Meta-information
+================
+exname: 03.20.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

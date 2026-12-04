@@ -1,0 +1,38 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "Values substantially larger or smaller than the rest, for one or a handful of observations.",
+  "Values far away from the rest of the distribution, which may be genuine or errors."
+)
+
+distractors <- c(
+  "All values above the mean.",
+  "Values that are errors by definition and must be dropped.",
+  "The most frequent values of the variable.",
+  "Values that are missing.",
+  "Any value in the top 10% of the distribution."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+What are extreme values?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Extreme values differ substantially from the rest. They may be errors or genuine parts of the distribution. The textbook avoids the term "outliers", because it suggests the values do not belong in the distribution.
+
+Meta-information
+================
+exname: 03.12.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

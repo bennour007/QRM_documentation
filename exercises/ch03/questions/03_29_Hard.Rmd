@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Statement pools from the spec
+correct <- c(
+  "The few very large values in the right tail pull the mean up, but barely move the median.",
+  "The median depends only on the middle of the distribution, while the mean uses all values, including the very large ones."
+)
+
+distractors <- c(
+  "Large values pull the median up more than they pull the mean.",
+  "More than half of the observations lie above the mean.",
+  "Skewness changes the median, but never the mean.",
+  "The mode is always larger than the median in such distributions.",
+  "The mean ignores values in the tails."
+)
+
+# One correct statement and 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+In a distribution with a long right tail, the mean is larger than the median. Why?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The median only depends on which value is in the middle. The mean adds up all values, so a few very large values tilt it to the right. That is why mean minus median measures skewness.
+
+Meta-information
+================
+exname: 03.29.Hard
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

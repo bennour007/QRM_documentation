@@ -1,0 +1,40 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "They may not show up in the data, even if they are part of the distribution, because they are rare.",
+  "A few extreme events may determine the overall result, such as the total gain or loss of an investment.",
+  "A few extreme values can pull the mean away from the median.",
+  "Deciding what to do requires knowing why they occur and what the question is."
+)
+
+distractors <- c(
+  "Extreme values are always errors.",
+  "The normal distribution makes extreme values very likely.",
+  "Extreme values never affect the mean.",
+  "Extreme values can always be dropped without consequences.",
+  "Extreme values only occur in qualitative variables."
+)
+
+# 5 shown, 2 or 3 of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Why are extreme values a challenge when they are relevant for the question of the analysis?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Extreme values can dominate outcomes (losses, damages), yet data may not contain them because they are rare. They also affect statistics such as the mean. What to do depends on their source and on the question.
+
+Meta-information
+================
+exname: 03.15.Medium
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

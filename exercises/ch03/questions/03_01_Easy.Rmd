@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+correct <- c(
+  "To check whether the data is clean and ready for analysis.",
+  "To guide the subsequent analysis.",
+  "To give context to the results of the subsequent analysis.",
+  "To answer simple questions directly.",
+  "To raise additional questions for further analysis."
+)
+
+distractors <- c(
+  "To replace data cleaning altogether.",
+  "To prove that one variable causes another.",
+  "To make the dataset larger.",
+  "To impute all missing values automatically.",
+  "To hide extreme values from decision makers."
+)
+
+# 1 correct statement + 3 distractors
+q <- draw_sc(correct, distractors)
+```
+
+Question
+========
+Which of the following is a reason to do exploratory data analysis (EDA)?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+EDA describes the most important variables. It serves five purposes: checking the cleaning, guiding further analysis, giving context, sometimes answering simple questions, and raising new ones.
+
+Meta-information
+================
+exname: 03.01.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

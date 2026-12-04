@@ -1,0 +1,39 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# statement pools copied from the specification
+correct <- c(
+  "It can create histograms and add scaffolding.",
+  "It can iterate on bin size, colours and font size.",
+  "It can simulate data from theoretical distributions with chosen parameters.",
+  "It can provide the code behind a graph."
+)
+distractors <- c(
+  "It knows which extreme values are errors without being told about the data.",
+  "Its graphs need no review.",
+  "It removes the need to decide on the usage of a graph.",
+  "It can only produce tables, not graphs."
+)
+
+# five statements, two or three of them correct
+q <- draw_mc(correct, distractors)
+```
+
+Question
+========
+Which statements about using generative AI for data exploration are correct?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Generative AI helps produce and refine graphs, and simulate distributions, with code. Decisions about usage, extreme values and interpretation remain the analyst's.
+
+Meta-information
+================
+exname: 03.49.Easy
+extype: mchoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE

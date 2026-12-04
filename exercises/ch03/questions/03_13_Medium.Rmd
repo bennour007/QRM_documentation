@@ -1,0 +1,49 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Fixed options, in the spec's order
+error        <- "Treat it as an error: correct it or set it to missing."
+out_of_scope <- "It is genuine, but outside the scope of the question: drop it and state the restriction."
+keep         <- "It is genuine and relevant: keep it."
+mean_impute  <- "Replace it with the mean of the variable."
+options      <- c(error, out_of_scope, keep, mean_impute)
+
+scenarios <- tribble(
+  ~text, ~answer,
+  "A worker reports 200 working hours in one week.", error,
+  "A 3-star hotel costs 1012 dollars on one night, but around 100 dollars on all other dates.", error,
+  "Earnings a thousand times the average in a low-skilled occupation.", error,
+  "One firm's revenue is in dollars, while all others are in millions of dollars.", error,
+  "A respondent's age is recorded as 340 years.", error,
+  "CEO salaries, in a study of how pay helps keep regular employees at the firm.", out_of_scope,
+  "The largest cities, in a study of how distance to highways affects commercial real estate prices in small towns.", out_of_scope,
+  "Hotels 11 and 13 miles from the centre, when looking for good deals for a city visit.", out_of_scope,
+  "The largest daily losses, when assessing the risk of an investment.", keep,
+  "The largest flood damages, when estimating the damage to expect from floods.", keep,
+  "A 383-dollar price for a 3-star hotel, with a similarly high price on another date.", keep
+)
+
+row <- scenarios |> slice_sample(n = 1)
+
+# The scenario opens the stem as a full sentence, so it keeps its capital and full stop
+q <- list(options = options, solution = mark_correct(options, row$answer))
+```
+
+Question
+========
+`r row$text` What should be done with this extreme value?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+The decision depends on why the extreme value occurs and on the question. Errors are corrected or set to missing. Genuine values are kept, unless the question is about the other observations; then the restriction is stated explicitly.
+
+Meta-information
+================
+exname: 03.13.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

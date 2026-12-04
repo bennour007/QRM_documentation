@@ -1,0 +1,32 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# draw r, N and B; redraw if the key would sit exactly half-way at zero decimals
+repeat {
+  # round r so the value used is exactly the one shown
+  r <- round(pick(seq(0.4, 0.8, by = 0.1)), 1)
+  N <- pick(seq(50, 500, by = 10))
+  B <- pick(c(150, 300, 500))
+  answer <- r * N
+  if (!on_half(answer, 0)) break
+}
+
+answer_shown <- fmt(answer, 0)
+```
+
+Question
+========
+City populations in a country follow a power law. There are `r fmt(r, 1)` times as many cities around 200 thousand inhabitants as around 100 thousand. There are `r N` cities around `r B` thousand inhabitants. About how many cities are there around `r 2 * B` thousand?
+
+Solution
+========
+With scale invariance, the relative frequency of values with the same ratio (here 2:1) is the same everywhere in the distribution.
+
+Here: $`r fmt(r, 1)` \times `r N` = `r answer_shown`$ cities around `r 2 * B` thousand.
+
+Meta-information
+================
+exname: 03.48.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0

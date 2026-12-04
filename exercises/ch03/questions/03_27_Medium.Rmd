@@ -1,0 +1,37 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Median: integer in [80, 200]; mean - median in [-30, 30], not 0, two decimals;
+# standard deviation in [30, 100], two decimals (as in the worked example);
+# redraw if the key sits exactly half-way at three decimals
+repeat {
+  median_price <- pick(80:200)
+  gap          <- pick(c(-3000:-1, 1:3000)) / 100
+  sd_shown     <- fmt(pick(3000:10000) / 100, 2)
+  mean_shown   <- fmt(median_price + gap, 2)
+
+  # Compute the key from the numbers the student sees
+  answer <- (as.numeric(mean_shown) - median_price) / as.numeric(sd_shown)
+  if (!on_half(answer, 3)) break
+}
+
+diff_shown   <- fmt(as.numeric(mean_shown) - median_price, 2)
+answer_shown <- fmt(answer, 3)
+```
+
+Question
+========
+A price distribution has mean `r mean_shown`, median `r median_price` and standard deviation `r sd_shown`. Compute the mean–median measure of skewness. Round to three decimals.
+
+Solution
+========
+The difference between the mean and the median, standardized by the standard deviation, makes skewness comparable across distributions. Positive values signal a long right tail.
+
+Here: (`r mean_shown` - `r median_price`) / `r sd_shown` = `r diff_shown` / `r sd_shown` = `r answer_shown`.
+
+Meta-information
+================
+exname: 03.27.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.005

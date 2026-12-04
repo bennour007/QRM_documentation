@@ -1,0 +1,32 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Home wins in [40, 55] percent and away wins in [20, 35] percent, integers;
+# draws are the rest (always positive with these ranges);
+# redraw if the key sits exactly half-way at one decimal
+repeat {
+  home   <- pick(40:55)
+  away   <- pick(20:35)
+  answer <- (home / away - 1) * 100
+  if (!on_half(answer, 1)) break
+}
+
+answer_shown <- fmt(answer, 1)
+```
+
+Question
+========
+In a football season, home teams won `r home`% of the games, and away teams won `r away`%; the rest were draws. By what percentage do home wins exceed away wins? Round to one decimal.
+
+Solution
+========
+Comparing the shares of home wins and away wins shows the home team advantage from the point of view that matters most: who wins.
+
+Here: (`r home` / `r away` - 1) x 100 = `r answer_shown`%.
+
+Meta-information
+================
+exname: 03.36.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.1

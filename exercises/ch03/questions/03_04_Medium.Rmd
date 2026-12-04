@@ -1,0 +1,32 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# N hotels, m with missing stars, three_star (c in the spec) with 3 stars (20% to 50% of the non-missing).
+# Redraw if the key sits exactly half-way at one decimal.
+repeat {
+  N <- pick(150:600)
+  m <- pick(1:15)
+  non_missing <- N - m
+  three_star <- pick(ceiling(0.2 * non_missing):floor(0.5 * non_missing))
+  answer <- 100 * three_star / non_missing
+  if (!on_half(answer, 1)) break
+}
+answer_shown <- fmt(answer, 1)
+```
+
+Question
+========
+A data table has `r N` hotels. The variable *stars* is missing for `r m` of them. `r three_star` hotels have 3 stars. What percentage of the hotels with non-missing stars have 3 stars? Round to one decimal.
+
+Solution
+========
+Relative frequencies are usually computed among observations with non-missing values. The trap is to divide by all observations.
+
+Here: $100 \times `r three_star`/(`r N` - `r m`) = 100 \times `r three_star`/`r non_missing` =$ `r answer_shown`%.
+
+Meta-information
+================
+exname: 03.04.Medium
+extype: num
+exsolution: `r answer_shown`
+extol: 0.1

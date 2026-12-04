@@ -1,0 +1,48 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# The one-mode shapes of the frequency table (same construction as 03.08)
+shapes <- list(
+  c(5, 25, 30, 18, 10, 6, 4, 2),
+  c(2, 4, 6, 10, 18, 30, 25, 5),
+  c(3, 8, 17, 22, 22, 17, 8, 3)
+)
+
+# Eight price bins of 20 dollars: 50-70, 70-90, ..., 190-210
+lower <- seq(50, 190, by = 20)
+bins <- str_c(lower, "-", lower + 20)
+
+# Draw one shape, then add noise of at most 2 per bin.
+# Keep a total of 100 and a unique largest frequency.
+base <- pick(shapes)
+repeat {
+  freq <- base + sample(-2:2, 8, replace = TRUE)
+  mode_bin <- which.max(freq)
+  answer <- lower[mode_bin]
+  if (sum(freq) == 100 && sum(freq == max(freq)) == 1 && !on_half(answer, 0)) break
+}
+answer_shown <- fmt(answer, 0)
+
+table_shown <- tibble(`Price (dollars)` = bins, `Number of hotels` = freq)
+```
+
+Question
+========
+The table shows the number of hotels in each price bin (100 hotels). What is the lower edge (in dollars) of the modal bin?
+
+```{r, echo = FALSE, results = "asis"}
+md_table(table_shown)
+```
+
+Solution
+========
+The mode is the value, or bin, with the highest frequency.
+
+Here: the highest frequency is `r max(freq)` hotels, in the `r bins[mode_bin]` bin, so the lower edge is `r answer_shown` dollars.
+
+Meta-information
+================
+exname: 03.09.Easy
+extype: num
+exsolution: `r answer_shown`
+extol: 0

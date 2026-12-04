@@ -1,0 +1,45 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Mean and median: integers in [20, 500], different,
+# with |mean - median| at least 5% of the median
+repeat {
+  mean_value   <- pick(20:500)
+  median_value <- pick(20:500)
+  if (abs(mean_value - median_value) >= 0.05 * median_value) break
+}
+
+# Fixed options, in the spec's order
+right     <- "Skewed with a long right tail"
+left      <- "Skewed with a long left tail"
+symmetric <- "Symmetric"
+central   <- "It cannot be skewed, because the mean is a central value"
+options   <- c(right, left, symmetric, central)
+
+answer <- if (mean_value > median_value) right else left
+q <- list(options = options, solution = mark_correct(options, answer))
+
+relation  <- if (mean_value > median_value) "above" else "below"
+tail_side <- if (mean_value > median_value) "right" else "left"
+```
+
+Question
+========
+A distribution has mean `r mean_value` and median `r median_value`. What does this suggest about its shape?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+In a symmetric distribution the mean and median are the same. A mean above the median signals a long right tail; a mean below the median, a long left tail.
+
+Here: the mean (`r mean_value`) is `r relation` the median (`r median_value`), which suggests a long `r tail_side` tail.
+
+Meta-information
+================
+exname: 03.28.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE

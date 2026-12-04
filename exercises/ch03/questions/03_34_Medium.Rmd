@@ -1,0 +1,59 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+# Quartiles as in 03.33: first quartile in [20, 150]; IQR in [10, 100]
+q1    <- pick(20:150)
+iqr   <- pick(10:100)
+q3    <- q1 + iqr
+upper <- q3 + 1.5 * iqr
+lower <- q1 - 1.5 * iqr
+
+# Side (above or below) and region, each with probability 1/2;
+# x keeps a margin of at least 10% of the IQR from the adjacent value.
+# Outside: up to one IQR beyond the adjacent value.
+# Inside: strictly between the quartile and the adjacent value.
+side    <- pick(c("upper", "lower"))
+outside <- pick(c(TRUE, FALSE))
+
+if (side == "upper" && outside) {
+  candidates <- ceiling(upper + 0.1 * iqr):floor(upper + iqr)
+} else if (side == "upper") {
+  candidates <- (q3 + 1):floor(upper - 0.1 * iqr)
+} else if (outside) {
+  candidates <- ceiling(lower - iqr):floor(lower - 0.1 * iqr)
+} else {
+  candidates <- ceiling(lower + 0.1 * iqr):(q1 - 1)
+}
+x <- pick(candidates)
+
+# Fixed options, in the spec's order
+dot     <- "Yes, it is shown as a separate dot"
+whisker <- "No, it is within the whiskers"
+options <- c(dot, whisker)
+
+answer <- if (outside) dot else whisker
+q <- list(options = options, solution = mark_correct(options, answer))
+
+where <- if (outside) "outside" else "within"
+```
+
+Question
+========
+A variable has first quartile `r q1` and third quartile `r q3`. In a box plot following the usual rule, is an observation with value `r x` drawn as a separate dot?
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+Compute the adjacent values ($q_3 + 1.5 \cdot IQR$ and $q_1 - 1.5 \cdot IQR$). Observations beyond them are drawn as dots.
+
+Here: IQR = `r q3` - `r q1` = `r iqr`, so the adjacent values are `r q1` - 1.5 x `r iqr` = `r lower` and `r q3` + 1.5 x `r iqr` = `r upper`; `r x` lies `r where` them.
+
+Meta-information
+================
+exname: 03.34.Medium
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: FALSE
