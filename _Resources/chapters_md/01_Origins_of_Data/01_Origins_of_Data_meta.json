@@ -1,0 +1,2221 @@
+{
+  "table_of_contents": [
+    {
+      "title": "1 Origins of Data",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          72.61302947998047,
+          78.38482390372984
+        ],
+        [
+          308.96543583369754,
+          78.38482390372984
+        ],
+        [
+          308.96543583369754,
+          113.54754638671875
+        ],
+        [
+          72.61302947998047,
+          113.54754638671875
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          117.88044706758085,
+          116.15811321299563
+        ],
+        [
+          472.7291719023164,
+          116.15811321299563
+        ],
+        [
+          472.7291719023164,
+          132.09921602638818
+        ],
+        [
+          117.88044706758085,
+          132.09921602638818
+        ]
+      ]
+    },
+    {
+      "title": "Motivation",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          121.46768687855113,
+          161.05416912776167
+        ],
+        [
+          176.6300608815013,
+          161.05416912776167
+        ],
+        [
+          176.6300608815013,
+          175.82330322265625
+        ],
+        [
+          121.46768687855113,
+          175.82330322265625
+        ]
+      ]
+    },
+    {
+      "title": "Learning outcomes",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          98.14033322634396,
+          196.03764490927418
+        ],
+        [
+          191.08320432009396,
+          196.03764490927418
+        ],
+        [
+          191.08320432009396,
+          210.22528076171875
+        ],
+        [
+          98.14033322634396,
+          210.22528076171875
+        ]
+      ]
+    },
+    {
+      "title": "1.1 What Is Data?",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          63.75901794433594,
+          319.09345276535197
+        ],
+        [
+          187.36847956730767,
+          319.09345276535197
+        ],
+        [
+          187.36847956730767,
+          336.89154052734375
+        ],
+        [
+          63.75901794433594,
+          336.89154052734375
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          62.55759302952906,
+          320.44127341649863
+        ],
+        [
+          79.99816220156796,
+          320.44127341649863
+        ],
+        [
+          79.99816220156796,
+          334.93392425865255
+        ],
+        [
+          62.55759302952906,
+          334.93392425865255
+        ]
+      ]
+    },
+    {
+      "title": "1.2 Data Structures",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          70.73301696777344,
+          267.8080810546875
+        ],
+        [
+          205.64331157124124,
+          267.8080810546875
+        ],
+        [
+          205.64331157124124,
+          285.19354248046875
+        ],
+        [
+          70.73301696777344,
+          285.19354248046875
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          69.3967512224104,
+          268.47467336347023
+        ],
+        [
+          89.69075253359921,
+          268.47467336347023
+        ],
+        [
+          89.69075253359921,
+          282.03558835265454
+        ],
+        [
+          69.3967512224104,
+          282.03558835265454
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 1.1 Structure and elements of data",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          103.63237765652316,
+          327.17538347141715
+        ],
+        [
+          316.57548042777535,
+          327.17538347141715
+        ],
+        [
+          316.57548042777535,
+          340.997314453125
+        ],
+        [
+          103.63237765652316,
+          340.997314453125
+        ]
+      ]
+    },
+    {
+      "title": "1.A1 CASE STUDY \u2013 Finding a Good Deal among Hotels: Data\nCollection",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          58.93264535757211,
+          482.8751349336357
+        ],
+        [
+          449.4960049715909,
+          482.8751349336357
+        ],
+        [
+          449.4960049715909,
+          519.9285430908203
+        ],
+        [
+          58.93264535757211,
+          519.9285430908203
+        ]
+      ]
+    },
+    {
+      "title": "Introducing the hotels-vienna dataset",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          104.20997766881555,
+          526.8367866105931
+        ],
+        [
+          267.1354130244755,
+          526.8367866105931
+        ],
+        [
+          267.1354130244755,
+          540.6012268066406
+        ],
+        [
+          104.20997766881555,
+          540.6012268066406
+        ]
+      ]
+    },
+    {
+      "title": "1.3 Data Quality",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          68.54732631870083,
+          604.0997436523437
+        ],
+        [
+          186.86677570476397,
+          604.0997436523437
+        ],
+        [
+          186.86677570476397,
+          621.7635345458984
+        ],
+        [
+          68.54732631870083,
+          621.7635345458984
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 1.2 Data quality",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          112.25577025513549,
+          195.979444343813
+        ],
+        [
+          244.57230557528408,
+          195.979444343813
+        ],
+        [
+          244.57230557528408,
+          211.01925659179688
+        ],
+        [
+          112.25577025513549,
+          211.01925659179688
+        ]
+      ]
+    },
+    {
+      "title": "1.B1 CASE STUDY \u2013 Comparing Online and Offline Prices: Data\nCollection",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          68.77803039550781,
+          391.9328232631888
+        ],
+        [
+          467.13827373798074,
+          391.9328232631888
+        ],
+        [
+          467.13827373798074,
+          429.322509765625
+        ],
+        [
+          68.77803039550781,
+          429.322509765625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          66.73241316788679,
+          392.9465346469674
+        ],
+        [
+          95.80105031687063,
+          392.9465346469674
+        ],
+        [
+          95.80105031687063,
+          408.9690747332829
+        ],
+        [
+          66.73241316788679,
+          408.9690747332829
+        ]
+      ]
+    },
+    {
+      "title": "Introducing the billion-prices dataset",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          110.4513064084353,
+          436.1114730342742
+        ],
+        [
+          270.2842968067089,
+          436.1114730342742
+        ],
+        [
+          270.2842968067089,
+          449.99517822265625
+        ],
+        [
+          110.4513064084353,
+          449.99517822265625
+        ]
+      ]
+    },
+    {
+      "title": "1.C1 CASE STUDY \u2013 Management Quality and Firm Performance:\nData Collection",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          60.52605270705856,
+          275.7035454862861
+        ],
+        [
+          474.0180909910402,
+          275.7035454862861
+        ],
+        [
+          474.0180909910402,
+          312.70556640625
+        ],
+        [
+          60.52605270705856,
+          312.70556640625
+        ]
+      ]
+    },
+    {
+      "title": "Introducing the wms-management-survey dataset",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          104.33114841701267,
+          319.6163416708669
+        ],
+        [
+          320.54514074792394,
+          319.6163416708669
+        ],
+        [
+          320.54514074792394,
+          333.37823486328125
+        ],
+        [
+          104.33114841701267,
+          333.37823486328125
+        ]
+      ]
+    },
+    {
+      "title": "1.4 How Data Is Born: The Big Picture",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          68.76596099213286,
+          253.38006696803595
+        ],
+        [
+          316.3162782042176,
+          253.38006696803595
+        ],
+        [
+          316.3162782042176,
+          272.1345520019531
+        ],
+        [
+          68.76596099213286,
+          272.1345520019531
+        ]
+      ]
+    },
+    {
+      "title": "1.5 Collecting Data from Existing Sources",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          63.75901794433594,
+          447.549476016465
+        ],
+        [
+          335.7732141881556,
+          447.549476016465
+        ],
+        [
+          335.7732141881556,
+          466.23854064941406
+        ],
+        [
+          63.75901794433594,
+          466.23854064941406
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          61.96459073153409,
+          448.7613121114751
+        ],
+        [
+          83.81627043610686,
+          448.7613121114751
+        ],
+        [
+          83.81627043610686,
+          464.45961480909773
+        ],
+        [
+          61.96459073153409,
+          464.45961480909773
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 1.3 Collecting data from existing sources",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          104.8493584052666,
+          76.65106089602234
+        ],
+        [
+          341.32860645214157,
+          76.65106089602234
+        ],
+        [
+          341.32860645214157,
+          90.88629150390625
+        ],
+        [
+          104.8493584052666,
+          90.88629150390625
+        ]
+      ]
+    },
+    {
+      "title": "1.A2 CASE STUDY \u2013 Finding a Good Deal among Hotels: Data\nCollection",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          57.780087685751745,
+          210.96942256804434
+        ],
+        [
+          449.5408448972902,
+          210.96942256804434
+        ],
+        [
+          449.5408448972902,
+          247.94854736328125
+        ],
+        [
+          57.780087685751745,
+          247.94854736328125
+        ]
+      ]
+    },
+    {
+      "title": "How the data was born",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          104.67876078999126,
+          255.2287652128486
+        ],
+        [
+          206.93687479512673,
+          255.2287652128486
+        ],
+        [
+          206.93687479512673,
+          268.6212463378906
+        ],
+        [
+          104.67876078999126,
+          268.6212463378906
+        ]
+      ]
+    },
+    {
+      "title": "1.B2 CASE STUDY \u2013 Comparing Online and Offline Prices: Data\nCollection",
+      "heading_level": null,
+      "page_id": 12,
+      "polygon": [
+        [
+          67.37136495096699,
+          151.73687931183844
+        ],
+        [
+          467.2255743280157,
+          151.73687931183844
+        ],
+        [
+          467.2255743280157,
+          189.1695556640625
+        ],
+        [
+          67.37136495096699,
+          189.1695556640625
+        ]
+      ]
+    },
+    {
+      "title": "How the data was born",
+      "heading_level": null,
+      "page_id": 12,
+      "polygon": [
+        [
+          111.11015590854457,
+          195.89446831159694
+        ],
+        [
+          214.06621708369755,
+          195.89446831159694
+        ],
+        [
+          214.06621708369755,
+          209.84124755859375
+        ],
+        [
+          111.11015590854457,
+          209.84124755859375
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          61.321309379097464,
+          60.60150484474756
+        ],
+        [
+          83.38342788802993,
+          60.60150484474756
+        ],
+        [
+          83.38342788802993,
+          74.93341126800865
+        ],
+        [
+          61.321309379097464,
+          74.93341126800865
+        ]
+      ]
+    },
+    {
+      "title": "1.6 Surveys",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          63.75901794433594,
+          60.704535420735674
+        ],
+        [
+          149.87677676327579,
+          60.704535420735674
+        ],
+        [
+          149.87677676327579,
+          77.66156005859375
+        ],
+        [
+          63.75901794433594,
+          77.66156005859375
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 1.4 Collecting data by surveys",
+      "heading_level": null,
+      "page_id": 14,
+      "polygon": [
+        [
+          110.94805728939029,
+          538.424264952957
+        ],
+        [
+          303.9606366777753,
+          538.424264952957
+        ],
+        [
+          303.9606366777753,
+          552.4181976318359
+        ],
+        [
+          110.94805728939029,
+          552.4181976318359
+        ]
+      ]
+    },
+    {
+      "title": "1.C2 CASE STUDY \u2013 Management Quality and Firm Size: Data\nCollection",
+      "heading_level": null,
+      "page_id": 15,
+      "polygon": [
+        [
+          60.98693736683238,
+          75.1364032048051
+        ],
+        [
+          452.0158257757867,
+          75.1364032048051
+        ],
+        [
+          452.0158257757867,
+          112.38958740234375
+        ],
+        [
+          60.98693736683238,
+          112.38958740234375
+        ]
+      ]
+    },
+    {
+      "title": "How the data was born",
+      "heading_level": null,
+      "page_id": 15,
+      "polygon": [
+        [
+          104.45473274284309,
+          119.19228436869959
+        ],
+        [
+          206.92671717930506,
+          119.19228436869959
+        ],
+        [
+          206.92671717930506,
+          133.06219482421875
+        ],
+        [
+          104.45473274284309,
+          133.06219482421875
+        ]
+      ]
+    },
+    {
+      "title": "1.7 Sampling",
+      "heading_level": null,
+      "page_id": 15,
+      "polygon": [
+        [
+          60.86892371544471,
+          422.04755032447076
+        ],
+        [
+          159.78247684932253,
+          422.04755032447076
+        ],
+        [
+          159.78247684932253,
+          440.61053466796875
+        ],
+        [
+          60.86892371544471,
+          440.61053466796875
+        ]
+      ]
+    },
+    {
+      "title": "1.8 Random Sampling",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          70.73301696777344,
+          370.4158382949009
+        ],
+        [
+          221.04916616586536,
+          370.4158382949009
+        ],
+        [
+          221.04916616586536,
+          388.6375427246094
+        ],
+        [
+          70.73301696777344,
+          388.6375427246094
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          68.85628713327688,
+          371.51402180989584
+        ],
+        [
+          89.47935287368881,
+          371.51402180989584
+        ],
+        [
+          89.47935287368881,
+          385.6511017830141
+        ],
+        [
+          68.85628713327688,
+          385.6511017830141
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 1.5 Basic concepts of sampling",
+      "heading_level": null,
+      "page_id": 17,
+      "polygon": [
+        [
+          103.00457294170673,
+          590.3266176285282
+        ],
+        [
+          299.28401544744315,
+          590.3266176285282
+        ],
+        [
+          299.28401544744315,
+          605.4942474365234
+        ],
+        [
+          103.00457294170673,
+          605.4942474365234
+        ]
+      ]
+    },
+    {
+      "title": "1.B3 CASE STUDY \u2013 Comparing Online and Offline Prices: Data\nCollection",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          66.50987787846918,
+          191.90971082461778
+        ],
+        [
+          466.9601951759178,
+          191.90971082461778
+        ],
+        [
+          466.9601951759178,
+          229.67855834960938
+        ],
+        [
+          66.50987787846918,
+          229.67855834960938
+        ]
+      ]
+    },
+    {
+      "title": "The process of sampling",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          111.29949020705855,
+          236.58683320732524
+        ],
+        [
+          216.18266157670453,
+          236.58683320732524
+        ],
+        [
+          216.18266157670453,
+          250.35122680664062
+        ],
+        [
+          111.29949020705855,
+          250.35122680664062
+        ]
+      ]
+    },
+    {
+      "title": "1.C3 CASE STUDY \u2013 Management Quality and Firm Size: Data\nCollection",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          67.28753030416848,
+          510.1317813340053
+        ],
+        [
+          459.53891294252617,
+          510.1317813340053
+        ],
+        [
+          459.53891294252617,
+          547.7685699462891
+        ],
+        [
+          67.28753030416848,
+          547.7685699462891
+        ]
+      ]
+    },
+    {
+      "title": "The process of sampling",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          111.57019981971153,
+          554.8587212019069
+        ],
+        [
+          216.3746267892264,
+          554.8587212019069
+        ],
+        [
+          216.3746267892264,
+          568.4412536621094
+        ],
+        [
+          111.57019981971153,
+          568.4412536621094
+        ]
+      ]
+    },
+    {
+      "title": "1.9 Big Data",
+      "heading_level": null,
+      "page_id": 19,
+      "polygon": [
+        [
+          63.759033203125,
+          280.2083517095094
+        ],
+        [
+          154.3274139190887,
+          280.2083517095094
+        ],
+        [
+          154.3274139190887,
+          298.25152587890625
+        ],
+        [
+          63.759033203125,
+          298.25152587890625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 19,
+      "polygon": [
+        [
+          61.52285455023492,
+          281.2321411132812
+        ],
+        [
+          81.51197868293815,
+          281.2321411132812
+        ],
+        [
+          81.51197868293815,
+          295.58431809948337
+        ],
+        [
+          61.52285455023492,
+          295.58431809948337
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 1.6 Big Data",
+      "heading_level": null,
+      "page_id": 21,
+      "polygon": [
+        [
+          104.34190084817526,
+          328.4690576696908
+        ],
+        [
+          222.66269428813374,
+          328.4690576696908
+        ],
+        [
+          222.66269428813374,
+          341.9092712402344
+        ],
+        [
+          104.34190084817526,
+          341.9092712402344
+        ]
+      ]
+    },
+    {
+      "title": "1.10 Good Practices in Data Collection",
+      "heading_level": null,
+      "page_id": 21,
+      "polygon": [
+        [
+          56.506019592285156,
+          474.3742792601226
+        ],
+        [
+          308.6188872650786,
+          474.3742792601226
+        ],
+        [
+          308.6188872650786,
+          492.24952697753906
+        ],
+        [
+          56.506019592285156,
+          492.24952697753906
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 21,
+      "polygon": [
+        [
+          55.81886139983064,
+          475.5698072864163
+        ],
+        [
+          83.88821449546546,
+          475.5698072864163
+        ],
+        [
+          83.88821449546546,
+          489.2912605531754
+        ],
+        [
+          55.81886139983064,
+          489.2912605531754
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 1.7 Some good practices for data collection",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          103.23345102163461,
+          66.20269084643292
+        ],
+        [
+          353.002566720389,
+          66.20269084643292
+        ],
+        [
+          353.002566720389,
+          80.92431640625
+        ],
+        [
+          103.23345102163461,
+          80.92431640625
+        ]
+      ]
+    },
+    {
+      "title": "1.11 Ethical and Legal Issues of Data Collection",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          56.506019592285156,
+          188.62952145812332
+        ],
+        [
+          364.3543429714816,
+          188.62952145812332
+        ],
+        [
+          364.3543429714816,
+          207.3775634765625
+        ],
+        [
+          56.506019592285156,
+          207.3775634765625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          55.60993251133632,
+          189.23405377787927
+        ],
+        [
+          81.30322137579218,
+          189.23405377787927
+        ],
+        [
+          81.30322137579218,
+          205.30207092941447
+        ],
+        [
+          55.60993251133632,
+          205.30207092941447
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 1.8 Ethical and legal principles",
+      "heading_level": null,
+      "page_id": 24,
+      "polygon": [
+        [
+          110.48926020268793,
+          117.76113681588122
+        ],
+        [
+          305.6613052474869,
+          117.76113681588122
+        ],
+        [
+          305.6613052474869,
+          132.8072509765625
+        ],
+        [
+          110.48926020268793,
+          132.8072509765625
+        ]
+      ]
+    },
+    {
+      "title": "1.12 Main Takeaways",
+      "heading_level": null,
+      "page_id": 24,
+      "polygon": [
+        [
+          61.684890256228144,
+          210.13290109942034
+        ],
+        [
+          210.47698974609375,
+          210.13290109942034
+        ],
+        [
+          210.47698974609375,
+          228.21554565429688
+        ],
+        [
+          61.684890256228144,
+          228.21554565429688
+        ]
+      ]
+    },
+    {
+      "title": "PRACTICE QUESTIONS",
+      "heading_level": null,
+      "page_id": 24,
+      "polygon": [
+        [
+          105.79497753223339,
+          339.0090861658896
+        ],
+        [
+          254.95037841796875,
+          339.0090861658896
+        ],
+        [
+          254.95037841796875,
+          357.0935974121094
+        ],
+        [
+          105.79497753223339,
+          357.0935974121094
+        ]
+      ]
+    },
+    {
+      "title": "DATA EXERCISES",
+      "heading_level": null,
+      "page_id": 25,
+      "polygon": [
+        [
+          98.15074249480988,
+          249.13490718718498
+        ],
+        [
+          213.6929168701172,
+          249.13490718718498
+        ],
+        [
+          213.6929168701172,
+          267.2144775390625
+        ],
+        [
+          98.15074249480988,
+          267.2144775390625
+        ]
+      ]
+    },
+    {
+      "title": "REFERENCES AND FURTHER READING",
+      "heading_level": null,
+      "page_id": 25,
+      "polygon": [
+        [
+          98.3465053745083,
+          597.9844927387852
+        ],
+        [
+          354.50298841783217,
+          597.9844927387852
+        ],
+        [
+          354.50298841783217,
+          616.7494964599609
+        ],
+        [
+          98.3465053745083,
+          616.7494964599609
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          79
+        ],
+        [
+          "Line",
+          35
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          3
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          128
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          173
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          128
+        ],
+        [
+          "Line",
+          39
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          155
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          98
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          93
+        ],
+        [
+          "Line",
+          38
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          88
+        ],
+        [
+          "Line",
+          39
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          96
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          91
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          105
+        ],
+        [
+          "Line",
+          47
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          89
+        ],
+        [
+          "Line",
+          38
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          83
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          90
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 14,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          90
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 15,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          96
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 16,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          95
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 17,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          100
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 18,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          81
+        ],
+        [
+          "Line",
+          34
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 19,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          90
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 20,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          91
+        ],
+        [
+          "Line",
+          47
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 21,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          90
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 22,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          91
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 23,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          97
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 24,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          109
+        ],
+        [
+          "Line",
+          36
+        ],
+        [
+          "ListItem",
+          16
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "ListGroup",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Text",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 25,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          109
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "ListItem",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Text",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 26,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          27
+        ],
+        [
+          "Line",
+          8
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/01_Origins_of_Data"
+}

@@ -1,0 +1,1429 @@
+{
+  "table_of_contents": [
+    {
+      "title": "24 Appropriate Control\nGroups for Panel Data",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          64.843017578125,
+          78.49328859390751
+        ],
+        [
+          394.1697082519531,
+          78.49328859390751
+        ],
+        [
+          394.1697082519531,
+          150.16259765625
+        ],
+        [
+          64.843017578125,
+          150.16259765625
+        ]
+      ]
+    },
+    {
+      "title": "Motivation",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          121.18219839242788,
+          209.8700022051411
+        ],
+        [
+          177.01228693181818,
+          209.8700022051411
+        ],
+        [
+          177.01228693181818,
+          224.14236450195312
+        ],
+        [
+          121.18219839242788,
+          224.14236450195312
+        ]
+      ]
+    },
+    {
+      "title": "Learning outcomes",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          98.3874790004917,
+          131.68846799788935
+        ],
+        [
+          191.06489087084788,
+          131.68846799788935
+        ],
+        [
+          191.06489087084788,
+          145.46734619140625
+        ],
+        [
+          98.3874790004917,
+          145.46734619140625
+        ]
+      ]
+    },
+    {
+      "title": "24.1 When and Why to Select a Control Group in xt Panel Data",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          56.506019592285156,
+          231.38201687720513
+        ],
+        [
+          458.0979499016608,
+          231.38201687720513
+        ],
+        [
+          458.0979499016608,
+          249.94158935546875
+        ],
+        [
+          56.506019592285156,
+          249.94158935546875
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          54.2544512982135,
+          233.44878973191783
+        ],
+        [
+          79.43336787723995,
+          233.44878973191783
+        ],
+        [
+          79.43336787723995,
+          246.58610721711187
+        ],
+        [
+          54.2544512982135,
+          246.58610721711187
+        ]
+      ]
+    },
+    {
+      "title": "24.2 Comparative Case Studies",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          55.26392728365384,
+          550.7148226173974
+        ],
+        [
+          263.5726063975087,
+          550.7148226173974
+        ],
+        [
+          263.5726063975087,
+          569.0216064453125
+        ],
+        [
+          55.26392728365384,
+          569.0216064453125
+        ]
+      ]
+    },
+    {
+      "title": "24.3 The Synthetic Control Method",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          60.74973187213177,
+          227.43333412088373
+        ],
+        [
+          295.20367371885925,
+          227.43333412088373
+        ],
+        [
+          295.20367371885925,
+          246.06460571289062
+        ],
+        [
+          60.74973187213177,
+          246.06460571289062
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 24.1 Synthetic control method to estimate the effect of a single event",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          102.09863486123251,
+          314.4789106471564
+        ],
+        [
+          465.7102593695367,
+          314.4789106471564
+        ],
+        [
+          465.7102593695367,
+          330.2443542480469
+        ],
+        [
+          102.09863486123251,
+          330.2443542480469
+        ]
+      ]
+    },
+    {
+      "title": "24.A1 CASE STUDY \u2013 Estimating the Effect of the 2010 Haiti\nEarthquake on GDP",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          53.519020080566406,
+          547.7451049804687
+        ],
+        [
+          435.95791630244753,
+          547.7451049804687
+        ],
+        [
+          435.95791630244753,
+          584.6855392456055
+        ],
+        [
+          53.519020080566406,
+          584.6855392456055
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          51.17352516867897,
+          548.2706279139364
+        ],
+        [
+          86.8505607551628,
+          548.2706279139364
+        ],
+        [
+          86.8505607551628,
+          564.494636781754
+        ],
+        [
+          51.17352516867897,
+          564.494636781754
+        ]
+      ]
+    },
+    {
+      "title": "Question, data, synthetic control",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          104.66899209189248,
+          590.9167773174983
+        ],
+        [
+          245.9812400977928,
+          590.9167773174983
+        ],
+        [
+          245.9812400977928,
+          605.358039855957
+        ],
+        [
+          104.66899209189248,
+          605.358039855957
+        ]
+      ]
+    },
+    {
+      "title": "24.4 Event Studies",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          60.60722212357954,
+          516.0981982159358
+        ],
+        [
+          193.2693451567963,
+          516.0981982159358
+        ],
+        [
+          193.2693451567963,
+          534.2075958251953
+        ],
+        [
+          60.60722212357954,
+          534.2075958251953
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 24.2 Event studies",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          104.44928789472246,
+          115.33858695081484
+        ],
+        [
+          248.34158175808565,
+          115.33858695081484
+        ],
+        [
+          248.34158175808565,
+          130.52435302734375
+        ],
+        [
+          104.44928789472246,
+          130.52435302734375
+        ]
+      ]
+    },
+    {
+      "title": "24.B1 CASE STUDY \u2013 Estimating the Impact of Replacing Football\nTeam Managers",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          51.22858562336101,
+          239.59083901682206
+        ],
+        [
+          471.09159951376745,
+          239.59083901682206
+        ],
+        [
+          471.09159951376745,
+          275.8446044921875
+        ],
+        [
+          51.22858562336101,
+          275.8446044921875
+        ]
+      ]
+    },
+    {
+      "title": "Question, data, event study with treated teams only",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          104.37804731889204,
+          280.2950684906334
+        ],
+        [
+          328.84011520705855,
+          280.2950684906334
+        ],
+        [
+          328.84011520705855,
+          293.528076171875
+        ],
+        [
+          104.37804731889204,
+          293.528076171875
+        ]
+      ]
+    },
+    {
+      "title": "24.5 Selecting a Control Group in Event Studies",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          56.506019592285156,
+          355.4484210926999
+        ],
+        [
+          365.6033865548514,
+          355.4484210926999
+        ],
+        [
+          365.6033865548514,
+          373.693603515625
+        ],
+        [
+          56.506019592285156,
+          373.693603515625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          53.742870069383734,
+          356.2842096144153
+        ],
+        [
+          82.50043023382867,
+          356.2842096144153
+        ],
+        [
+          82.50043023382867,
+          370.8632565734207
+        ],
+        [
+          53.742870069383734,
+          370.8632565734207
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 24.3 Selecting a control group for event studies",
+      "heading_level": null,
+      "page_id": 14,
+      "polygon": [
+        [
+          111.4417883386145,
+          529.078000829553
+        ],
+        [
+          378.12468415373684,
+          529.078000829553
+        ],
+        [
+          378.12468415373684,
+          542.8033599853516
+        ],
+        [
+          111.4417883386145,
+          542.8033599853516
+        ]
+      ]
+    },
+    {
+      "title": "24.B2 CASE STUDY \u2013 Estimating the Impact of Replacing Football\nTeam Managers",
+      "heading_level": null,
+      "page_id": 15,
+      "polygon": [
+        [
+          52.35108224295236,
+          64.71877111619519
+        ],
+        [
+          471.3987987598339,
+          64.71877111619519
+        ],
+        [
+          471.3987987598339,
+          101.53460693359375
+        ],
+        [
+          52.35108224295236,
+          101.53460693359375
+        ]
+      ]
+    },
+    {
+      "title": "Event study analysis with a control group of pseudo-interventions",
+      "heading_level": null,
+      "page_id": 15,
+      "polygon": [
+        [
+          104.09626498989292,
+          108.220802093834
+        ],
+        [
+          387.6910764040647,
+          108.220802093834
+        ],
+        [
+          387.6910764040647,
+          122.20709228515625
+        ],
+        [
+          104.09626498989292,
+          122.20709228515625
+        ]
+      ]
+    },
+    {
+      "title": "24.6 Main Takeaways",
+      "heading_level": null,
+      "page_id": 20,
+      "polygon": [
+        [
+          63.480018615722656,
+          65.6634766937584
+        ],
+        [
+          210.87450659691868,
+          65.6634766937584
+        ],
+        [
+          210.87450659691868,
+          83.63958740234375
+        ],
+        [
+          63.480018615722656,
+          83.63958740234375
+        ]
+      ]
+    },
+    {
+      "title": "PRACTICE QUESTIONS",
+      "heading_level": null,
+      "page_id": 20,
+      "polygon": [
+        [
+          105.62100548377403,
+          214.31608105731266
+        ],
+        [
+          254.95306396484375,
+          214.31608105731266
+        ],
+        [
+          254.95306396484375,
+          233.04559326171875
+        ],
+        [
+          105.62100548377403,
+          233.04559326171875
+        ]
+      ]
+    },
+    {
+      "title": "DATA EXERCISES",
+      "heading_level": null,
+      "page_id": 21,
+      "polygon": [
+        [
+          97.66427505599869,
+          176.8951674266528
+        ],
+        [
+          213.6953582763672,
+          176.8951674266528
+        ],
+        [
+          213.6953582763672,
+          195.63760375976562
+        ],
+        [
+          97.66427505599869,
+          195.63760375976562
+        ]
+      ]
+    },
+    {
+      "title": "REFERENCES AND FURTHER READING",
+      "heading_level": null,
+      "page_id": 22,
+      "polygon": [
+        [
+          105.55713146716565,
+          73.11963679816132
+        ],
+        [
+          362.3307354266827,
+          73.11963679816132
+        ],
+        [
+          362.3307354266827,
+          91.60968017578125
+        ],
+        [
+          105.55713146716565,
+          91.60968017578125
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          536
+        ],
+        [
+          "Line",
+          36
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Picture",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          178
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          117
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          133
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "ListItem",
+          8
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          127
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          150
+        ],
+        [
+          "Line",
+          57
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          302
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          253
+        ],
+        [
+          "Line",
+          57
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          211
+        ],
+        [
+          "Line",
+          51
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          95
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          103
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          94
+        ],
+        [
+          "Line",
+          32
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          129
+        ],
+        [
+          "Line",
+          36
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          575
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 14,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          214
+        ],
+        [
+          "Line",
+          53
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 15,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          104
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 16,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          107
+        ],
+        [
+          "Line",
+          39
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 17,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          233
+        ],
+        [
+          "Line",
+          50
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 18,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          255
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 19,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          90
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 20,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          121
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "ListItem",
+          16
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Text",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 21,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          153
+        ],
+        [
+          "Line",
+          39
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Text",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 22,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          53
+        ],
+        [
+          "Line",
+          14
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/24_Appropriate_Control_Groups_for_Panel_Data"
+}

@@ -1,0 +1,1609 @@
+{
+  "table_of_contents": [
+    {
+      "title": "15 Regression Trees",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          64.84302520751953,
+          78.74137394402617
+        ],
+        [
+          327.65025575010924,
+          78.74137394402617
+        ],
+        [
+          327.65025575010924,
+          113.816650390625
+        ],
+        [
+          64.84302520751953,
+          113.816650390625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          66.14363749043925,
+          80.6175061625819
+        ],
+        [
+          94.50106995055725,
+          80.6175061625819
+        ],
+        [
+          94.50106995055725,
+          108.73840003885248
+        ],
+        [
+          66.14363749043925,
+          108.73840003885248
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          116.81166684877621,
+          115.55604313676075
+        ],
+        [
+          456.39645774147726,
+          115.55604313676075
+        ],
+        [
+          456.39645774147726,
+          148.89092663180443
+        ],
+        [
+          116.81166684877621,
+          148.89092663180443
+        ]
+      ]
+    },
+    {
+      "title": "Motivation",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          120.90069059358609,
+          178.81375903057796
+        ],
+        [
+          176.86253073098774,
+          178.81375903057796
+        ],
+        [
+          176.86253073098774,
+          193.75634765625
+        ],
+        [
+          120.90069059358609,
+          193.75634765625
+        ]
+      ]
+    },
+    {
+      "title": "Learning outcomes",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          98.12320940777971,
+          60.50878133466166
+        ],
+        [
+          190.9513497732736,
+          60.50878133466166
+        ],
+        [
+          190.9513497732736,
+          74.7332763671875
+        ],
+        [
+          98.12320940777971,
+          74.7332763671875
+        ]
+      ]
+    },
+    {
+      "title": "15.1 The Case for Regression Trees",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          56.506019592285156,
+          219.72557281165993
+        ],
+        [
+          285.62982339925696,
+          219.72557281165993
+        ],
+        [
+          285.62982339925696,
+          238.09454345703125
+        ],
+        [
+          56.506019592285156,
+          238.09454345703125
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          56.2391270350743,
+          221.50706898679013
+        ],
+        [
+          78.26701506501311,
+          221.50706898679013
+        ],
+        [
+          78.26701506501311,
+          235.86840780934978
+        ],
+        [
+          56.2391270350743,
+          235.86840780934978
+        ]
+      ]
+    },
+    {
+      "title": "15.2 Regression Tree Basics",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          61.3201311871722,
+          163.14167063723326
+        ],
+        [
+          248.22417436079544,
+          163.14167063723326
+        ],
+        [
+          248.22417436079544,
+          181.30755615234375
+        ],
+        [
+          61.3201311871722,
+          181.30755615234375
+        ]
+      ]
+    },
+    {
+      "title": "15.3 Measuring Fit and Stopping Rules",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          56.506019592285156,
+          370.5638706658476
+        ],
+        [
+          310.27041493662585,
+          370.5638706658476
+        ],
+        [
+          310.27041493662585,
+          388.5305480957031
+        ],
+        [
+          56.506019592285156,
+          388.5305480957031
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          55.45692198426573,
+          371.6202533024613
+        ],
+        [
+          83.1280519285402,
+          371.6202533024613
+        ],
+        [
+          83.1280519285402,
+          386.99477670320897
+        ],
+        [
+          55.45692198426573,
+          386.99477670320897
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 15.1 Regression trees with one x variable",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          112.56062455610795,
+          202.81110505134828
+        ],
+        [
+          351.3509704163024,
+          202.81110505134828
+        ],
+        [
+          351.3509704163024,
+          217.331298828125
+        ],
+        [
+          112.56062455610795,
+          217.331298828125
+        ]
+      ]
+    },
+    {
+      "title": "15.A1 CASE STUDY \u2013 Predicting Used Car Value with a Regression\nTree",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          60.4930419921875,
+          366.75307354670696
+        ],
+        [
+          479.4647693127185,
+          366.75307354670696
+        ],
+        [
+          479.4647693127185,
+          403.3655700683594
+        ],
+        [
+          60.4930419921875,
+          403.3655700683594
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          59.70318287669362,
+          368.00506138955393
+        ],
+        [
+          97.185883379316,
+          368.00506138955393
+        ],
+        [
+          97.185883379316,
+          383.9021301269531
+        ],
+        [
+          59.70318287669362,
+          383.9021301269531
+        ]
+      ]
+    },
+    {
+      "title": "One quantitative x variable",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          111.2044227013221,
+          410.86859826528894
+        ],
+        [
+          229.14661617679195,
+          410.86859826528894
+        ],
+        [
+          229.14661617679195,
+          424.0382385253906
+        ],
+        [
+          111.2044227013221,
+          424.0382385253906
+        ]
+      ]
+    },
+    {
+      "title": "15.4 Regression Tree with Multiple Predictor Variables",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          61.21811463682801,
+          329.35564857400874
+        ],
+        [
+          416.2116026551573,
+          329.35564857400874
+        ],
+        [
+          416.2116026551573,
+          347.63055419921875
+        ],
+        [
+          61.21811463682801,
+          347.63055419921875
+        ]
+      ]
+    },
+    {
+      "title": "15.5 Pruning a Regression Tree",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          56.506019592285156,
+          65.56297707506405
+        ],
+        [
+          262.06001386309003,
+          65.56297707506405
+        ],
+        [
+          262.06001386309003,
+          83.4725341796875
+        ],
+        [
+          56.506019592285156,
+          83.4725341796875
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          56.21687293419471,
+          66.03796675487231
+        ],
+        [
+          80.74009710992132,
+          66.03796675487231
+        ],
+        [
+          80.74009710992132,
+          80.83611903036794
+        ],
+        [
+          56.21687293419471,
+          80.83611903036794
+        ]
+      ]
+    },
+    {
+      "title": "15.6 A Regression Tree is a Non-parametric Regression",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          56.506019592285156,
+          473.8231489940356
+        ],
+        [
+          409.460219760708,
+          473.8231489940356
+        ],
+        [
+          409.460219760708,
+          492.24952697753906
+        ],
+        [
+          56.506019592285156,
+          492.24952697753906
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          56.136412720580196,
+          475.1795588667674
+        ],
+        [
+          82.61207249781468,
+          475.1795588667674
+        ],
+        [
+          82.61207249781468,
+          488.3902855657762
+        ],
+        [
+          56.136412720580196,
+          488.3902855657762
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 15.2 Regression tree with multiple x variables, pruning, and\nregression trees as non-parametric regressions",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          111.68931159172858,
+          331.3048750682544
+        ],
+        [
+          428.4550071022727,
+          331.3048750682544
+        ],
+        [
+          428.4550071022727,
+          358.7613220214844
+        ],
+        [
+          111.68931159172858,
+          358.7613220214844
+        ]
+      ]
+    },
+    {
+      "title": "15.A2 CASE STUDY \u2013 Predicting Used Car Value with a Regression\nTree",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          60.4930419921875,
+          519.2030071299563
+        ],
+        [
+          479.7387961647727,
+          519.2030071299563
+        ],
+        [
+          479.7387961647727,
+          555.2375640869141
+        ],
+        [
+          60.4930419921875,
+          555.2375640869141
+        ]
+      ]
+    },
+    {
+      "title": "Multiple x variables and pruning",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          110.58111341783216,
+          561.9224054151965
+        ],
+        [
+          251.15771211210662,
+          561.9224054151965
+        ],
+        [
+          251.15771211210662,
+          575.9092636108398
+        ],
+        [
+          110.58111341783216,
+          575.9092636108398
+        ]
+      ]
+    },
+    {
+      "title": "15.7 Variable Importance",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          55.662144715635925,
+          551.1303118962113
+        ],
+        [
+          230.9991914335664,
+          551.1303118962113
+        ],
+        [
+          230.9991914335664,
+          569.8505401611328
+        ],
+        [
+          55.662144715635925,
+          569.8505401611328
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 15.3 Variable importance",
+      "heading_level": null,
+      "page_id": 14,
+      "polygon": [
+        [
+          110.86272416548294,
+          384.1288397676201
+        ],
+        [
+          283.5215004234047,
+          384.1288397676201
+        ],
+        [
+          283.5215004234047,
+          398.0232849121094
+        ],
+        [
+          110.86272416548294,
+          398.0232849121094
+        ]
+      ]
+    },
+    {
+      "title": "15.8 Pros and Cons of Using a Regression Tree for Prediction",
+      "heading_level": null,
+      "page_id": 14,
+      "polygon": [
+        [
+          62.929095245574736,
+          525.5402951476394
+        ],
+        [
+          452.61755012565555,
+          525.5402951476394
+        ],
+        [
+          452.61755012565555,
+          543.9475250244141
+        ],
+        [
+          62.929095245574736,
+          543.9475250244141
+        ]
+      ]
+    },
+    {
+      "title": "15.A3 CASE STUDY \u2013 Predicting Used Car Value with a Regression\nTree",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          60.4930419921875,
+          420.1729469873572
+        ],
+        [
+          479.8698843149038,
+          420.1729469873572
+        ],
+        [
+          479.8698843149038,
+          457.10850524902344
+        ],
+        [
+          60.4930419921875,
+          457.10850524902344
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          58.859134188565335,
+          420.8060298796623
+        ],
+        [
+          97.24990609975961,
+          420.8060298796623
+        ],
+        [
+          97.24990609975961,
+          437.455377000378
+        ],
+        [
+          58.859134188565335,
+          437.455377000378
+        ]
+      ]
+    },
+    {
+      "title": "Regression tree (CART) summary and discussion",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          110.9094743635271,
+          463.5681223223286
+        ],
+        [
+          315.90329333752186,
+          463.5681223223286
+        ],
+        [
+          315.90329333752186,
+          477.78118896484375
+        ],
+        [
+          110.9094743635271,
+          477.78118896484375
+        ]
+      ]
+    },
+    {
+      "title": "15.9 Main Takeaways",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          61.25703500600961,
+          232.89976668819304
+        ],
+        [
+          210.83135960718968,
+          232.89976668819304
+        ],
+        [
+          210.83135960718968,
+          250.98052978515625
+        ],
+        [
+          61.25703500600961,
+          250.98052978515625
+        ]
+      ]
+    },
+    {
+      "title": "PRACTICE QUESTIONS",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          105.5602313701923,
+          390.93738974294354
+        ],
+        [
+          254.95037841796875,
+          390.93738974294354
+        ],
+        [
+          254.95037841796875,
+          408.84552001953125
+        ],
+        [
+          105.5602313701923,
+          408.84552001953125
+        ]
+      ]
+    },
+    {
+      "title": "DATA EXERCISES",
+      "heading_level": null,
+      "page_id": 19,
+      "polygon": [
+        [
+          97.98365657779719,
+          325.39830788232945
+        ],
+        [
+          213.6929168701172,
+          325.39830788232945
+        ],
+        [
+          213.6929168701172,
+          344.08453369140625
+        ],
+        [
+          97.98365657779719,
+          344.08453369140625
+        ]
+      ]
+    },
+    {
+      "title": "REFERENCES AND FURTHER READING",
+      "heading_level": null,
+      "page_id": 20,
+      "polygon": [
+        [
+          105.56071179796766,
+          73.02108406969296
+        ],
+        [
+          362.922119140625,
+          73.02108406969296
+        ],
+        [
+          362.922119140625,
+          91.60955810546875
+        ],
+        [
+          105.56071179796766,
+          91.60955810546875
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          108
+        ],
+        [
+          "Line",
+          36
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          4
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          159
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          231
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          199
+        ],
+        [
+          "Line",
+          46
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          151
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          160
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          172
+        ],
+        [
+          "Line",
+          56
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          186
+        ],
+        [
+          "Line",
+          54
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          176
+        ],
+        [
+          "Line",
+          56
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          185
+        ],
+        [
+          "Line",
+          46
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          141
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          352
+        ],
+        [
+          "Line",
+          140
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          49
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "Text",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          207
+        ],
+        [
+          "Line",
+          72
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 14,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          178
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 15,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          134
+        ],
+        [
+          "Line",
+          47
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 16,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          172
+        ],
+        [
+          "Line",
+          50
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Table",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 17,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          194
+        ],
+        [
+          "Line",
+          38
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 18,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          172
+        ],
+        [
+          "Line",
+          39
+        ],
+        [
+          "ListItem",
+          13
+        ],
+        [
+          "Text",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 19,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          144
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "ListItem",
+          11
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Text",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 20,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          23
+        ],
+        [
+          "Line",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Text",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/15_Regression_Trees"
+}

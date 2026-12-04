@@ -1,0 +1,96 @@
+<<echo=FALSE, results=hide>>=
+## DATA GENERATION
+
+szovegek <- read.csv2(file.path(mywd, folder, "binom.csv"), fileEncoding="windows-1250")
+szovegek <- szovegek[sample(1:nrow(szovegek), 1), ]
+
+bin_pi <- round(runif(1,szovegek$pi_from,szovegek$pi_to), 0)/100
+n <- sample(as.numeric(strsplit(szovegek$n,",")[[1]]), 1)
+
+x <- qbinom(runif(1, .05, .95), n, bin_pi)
+x2 <- max(qbinom(runif(1, .05, .95), n, bin_pi), 2)
+x3 <- pmin(pmax(qbinom(runif(1, .05, .95), n, bin_pi), 1), n - 1)
+x4l <- qbinom(runif(1, .01, .5), n, bin_pi)
+x4h <- qbinom(runif(1, .6, .9), n, bin_pi)
+if(x4l == x4h){x4h <- x4h + 1}
+if(x4l >= n - 1){x4l <- x4l - 1}
+if(x4h >= n){x4h <- x4h - 1}
+
+## QUESTION/ANSWER GENERATION
+question_no <- 5
+questions <- solutions <- character(question_no)
+mytypes <- rep("verbatim", question_no)
+mypoints <- case_when(
+    myexamtype == "vizsga" ~ rep(1, question_no),
+    myexamtype == "vizsga_lev" ~ c(3, 2, 3, 4, 3),
+    myexamtype == "zh" ~ rep(1, question_no))
+
+if(runif(1) > 0.5) {
+  questions[1] <- paste0("több mint ", x2, "?")
+  solutions1 <- c(pbinom(x2, n, bin_pi, lower.tail=FALSE),
+                  pbinom(x2-1, n, bin_pi, lower.tail=FALSE))
+} else {
+  questions[1] <- paste0("kevesebb mint ", x2, "?")
+  solutions1 <- c(pbinom(x2-1, n, bin_pi),
+                  pbinom(x2, n, bin_pi))
+}
+
+solutions[1] <- multiple_solutions(solutions1, poi = c(100, 50), tol = 0.0001)
+
+questions[2] <- paste0("pontosan ", x, "?")
+solutions2 <- c(dbinom(x, n, bin_pi), 1- dbinom(x, n, bin_pi))
+
+solutions[2] <- multiple_solutions(solutions2, poi = c(100, 0), tol = 0.0001)
+
+if(runif(1) > 0.5) {
+  questions[3] <- paste0("legalább ", x3, "?")
+  solutions3 <- c(pbinom(x3-1, n, bin_pi, lower.tail=FALSE),
+                  pbinom(x3, n, bin_pi, lower.tail=FALSE))
+} else {
+  questions[3] <- paste0("legfeljebb ", x3, "?")
+  solutions3 <- c(pbinom(x3, n, bin_pi), 
+                  pbinom(x3-1, n, bin_pi))
+}
+
+solutions[3] <- multiple_solutions(solutions3, poi = c(100, 50), tol = 0.0001)
+
+questions[4] <- paste0(" ", x4l, " és ",x4h, " közötti ($\\mathbf{P}(", x4l, "\\leq X \\leq", x4h, ")$)?")
+solutions[4] <- multiple_solutions(pbinom(x4h, n, bin_pi) - pbinom(x4l - 1, n, bin_pi), poi = 100, tol = 0.0001)
+
+if(runif(1) > 0.5) {
+  questions[5] <- paste0("Mennyi ", szovegek$text2, " számának várható értéke?")
+  solutions[5] <- multiple_solutions(n * bin_pi, poi = 100)
+} else {
+  questions[5] <- paste0("Mennyi ", szovegek$text2, " számának szórása?")
+  solutions[5] <- multiple_solutions(sqrt(n * bin_pi * (1-bin_pi)), poi = 100)
+}
+
+## permute order of solutions/questions
+o <- c(sample(1:4, 4), 5)
+questions <- questions[o]
+solutions <- solutions[o]
+mypoints <- mypoints[o]
+mytypes <- mytypes[o]
+
+if(addpoints == TRUE){
+  questions <- questions %>% add_points(mypoints)
+}
+@
+
+\begin{question}
+
+<<echo=FALSE, results=tex>>= 
+szovegek$text <- gsub("pipipi", prettyNum(bin_pi*100, decimal.mark = ","), szovegek$text)
+szovegek$text <- gsub("nnn", n, szovegek$text)
+cat(szovegek$text)
+@
+
+<<echo=FALSE, results=tex>>=
+cat(create.questionlist(questions))
+@
+\end{question}
+
+%% META INFORMATION
+<<echo=FALSE>>=
+cat(create.metainfo("binom", solutions, types = mytypes, points = mypoints))
+@

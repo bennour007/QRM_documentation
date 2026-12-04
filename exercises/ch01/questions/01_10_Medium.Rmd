@@ -1,0 +1,36 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+n_units  <- pick(3:5)
+balanced <- pick(c(TRUE, FALSE))
+spans    <- draw_spans(n_units, balanced)
+
+options  <- c("Balanced panel", "Unbalanced panel", "Cross-sectional data", "Time series data")
+solution <- options == if (balanced) "Balanced panel" else "Unbalanced panel"
+
+verdict <- if (balanced) {
+  "Here all countries are observed over the same years, so the panel is balanced."
+} else {
+  "Here the countries are observed over different years, so the panel is unbalanced."
+}
+```
+
+Question
+========
+An xt data table covers the following countries and years. What kind of data is this?
+
+```{r, echo = FALSE, results = "asis"}
+spans_md(spans, "Country")
+answerlist(options, markup = "markdown")
+```
+
+Solution
+========
+xt data are balanced if all cross-sectional units are observed in the very same time periods, and unbalanced if some units are observed more times than others. `r verdict`
+
+Meta-information
+================
+exname: 01.10.Medium
+extype: schoice
+exsolution: `r mchoice2string(solution)`
+exshuffle: FALSE

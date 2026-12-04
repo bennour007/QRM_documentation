@@ -1,0 +1,27 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+unit_labels <- c(countries = "Country", firms = "Firm", regions = "Region")
+plural <- pick(names(unit_labels))
+spans  <- draw_spans(pick(3:5), balanced = FALSE)
+answer <- sum(spans$years)
+```
+
+Question
+========
+An xt data table contains annual observations for the following `r plural`, with one row per unit per year and no gaps within each span. How many rows does the data table have?
+
+```{r, echo = FALSE, results = "asis"}
+spans_md(spans, unit_labels[[plural]])
+```
+
+Solution
+========
+Each row is a unit in a year. Count the years per unit, including both the first and the last year (last - first + 1), then add them up: `r str_c(spans$years, collapse = " + ")` = `r answer` rows.
+
+Meta-information
+================
+exname: 01.11.Hard
+extype: num
+exsolution: `r answer`
+extol: 0

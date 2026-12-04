@@ -1,0 +1,2017 @@
+{
+  "table_of_contents": [
+    {
+      "title": "14 Model Building for\nPrediction",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          64.843017578125,
+          77.67289768342049
+        ],
+        [
+          353.92773335063373,
+          77.67289768342049
+        ],
+        [
+          353.92773335063373,
+          150.34259033203125
+        ],
+        [
+          64.843017578125,
+          150.34259033203125
+        ]
+      ]
+    },
+    {
+      "title": "Motivation",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          121.77552669498469,
+          233.76292619602654
+        ],
+        [
+          177.09198074874342,
+          233.76292619602654
+        ],
+        [
+          177.09198074874342,
+          248.0523681640625
+        ],
+        [
+          121.77552669498469,
+          248.0523681640625
+        ]
+      ]
+    },
+    {
+      "title": "Learning outcomes",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          98.04260049032997,
+          92.55629512007518
+        ],
+        [
+          190.69893073235357,
+          92.55629512007518
+        ],
+        [
+          190.69893073235357,
+          106.61334228515625
+        ],
+        [
+          98.04260049032997,
+          106.61334228515625
+        ]
+      ]
+    },
+    {
+      "title": "14.1 Steps of Prediction",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          56.506019592285156,
+          225.21202399141043
+        ],
+        [
+          219.471212576486,
+          225.21202399141043
+        ],
+        [
+          219.471212576486,
+          244.05560302734375
+        ],
+        [
+          56.506019592285156,
+          244.05560302734375
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          56.28809063251202,
+          226.42942590200772
+        ],
+        [
+          79.76422247186407,
+          226.42942590200772
+        ],
+        [
+          79.76422247186407,
+          239.97591099892892
+        ],
+        [
+          56.28809063251202,
+          239.97591099892892
+        ]
+      ]
+    },
+    {
+      "title": "14.2 Sample Design",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          62.61825847492351,
+          318.75570166803175
+        ],
+        [
+          200.7550275895979,
+          318.75570166803175
+        ],
+        [
+          200.7550275895979,
+          336.8916015625
+        ],
+        [
+          62.61825847492351,
+          336.8916015625
+        ]
+      ]
+    },
+    {
+      "title": "14.3 Label Engineering and Predicting Log y",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          56.506019592285156,
+          525.6312721826697
+        ],
+        [
+          344.35848141116696,
+          525.6312721826697
+        ],
+        [
+          344.35848141116696,
+          543.9476013183594
+        ],
+        [
+          56.506019592285156,
+          543.9476013183594
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 14.1 Predicting log versus level target variables",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          111.76144439057036,
+          428.4049027637769
+        ],
+        [
+          377.8292897044362,
+          428.4049027637769
+        ],
+        [
+          377.8292897044362,
+          442.89935302734375
+        ],
+        [
+          111.76144439057036,
+          442.89935302734375
+        ]
+      ]
+    },
+    {
+      "title": "14.A1 CASE STUDY \u2013 Predicting Used Car Value: Log Prices",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          60.493019104003906,
+          564.8608353809643
+        ],
+        [
+          434.3992713341346,
+          564.8608353809643
+        ],
+        [
+          434.3992713341346,
+          582.9425430297852
+        ],
+        [
+          60.493019104003906,
+          582.9425430297852
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          60.28397430206512,
+          565.0803529800907
+        ],
+        [
+          95.82512318004261,
+          565.0803529800907
+        ],
+        [
+          95.82512318004261,
+          580.6333947622647
+        ],
+        [
+          60.28397430206512,
+          580.6333947622647
+        ]
+      ]
+    },
+    {
+      "title": "Levels or logs",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          110.99329757156904,
+          592.1160158875167
+        ],
+        [
+          171.53527302775348,
+          592.1160158875167
+        ],
+        [
+          171.53527302775348,
+          605.358039855957
+        ],
+        [
+          110.99329757156904,
+          605.358039855957
+        ]
+      ]
+    },
+    {
+      "title": "14.4 Feature Engineering: Dealing with Missing Values",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          63.480018615722656,
+          344.18737897975467
+        ],
+        [
+          415.676040073208,
+          344.18737897975467
+        ],
+        [
+          415.676040073208,
+          362.902587890625
+        ],
+        [
+          63.480018615722656,
+          362.902587890625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          62.125825724568394,
+          345.6661909862231
+        ],
+        [
+          89.23919046041848,
+          345.6661909862231
+        ],
+        [
+          89.23919046041848,
+          359.01551336473034
+        ],
+        [
+          62.125825724568394,
+          359.01551336473034
+        ]
+      ]
+    },
+    {
+      "title": "14.5 Feature Engineering: What x Variables to Have and in What\nFunctional Form",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          56.506019592285156,
+          133.05651340279528
+        ],
+        [
+          470.2826964051573,
+          133.05651340279528
+        ],
+        [
+          470.2826964051573,
+          170.37457275390625
+        ],
+        [
+          56.506019592285156,
+          170.37457275390625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          55.15719224623033,
+          134.81592955230383
+        ],
+        [
+          83.71445978338068,
+          134.81592955230383
+        ],
+        [
+          83.71445978338068,
+          149.40694416005124
+        ],
+        [
+          55.15719224623033,
+          149.40694416005124
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 14.2 Feature engineering",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          112.29652654474431,
+          153.58380245085684
+        ],
+        [
+          282.58148193359375,
+          153.58380245085684
+        ],
+        [
+          282.58148193359375,
+          167.7623291015625
+        ],
+        [
+          112.29652654474431,
+          167.7623291015625
+        ]
+      ]
+    },
+    {
+      "title": "14.B1 CASE STUDY \u2013 Predicting Airbnb Apartment Prices:\nSelecting a Regression Model",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          61.219744659637236,
+          303.24567470755625
+        ],
+        [
+          429.25407288024473,
+          303.24567470755625
+        ],
+        [
+          429.25407288024473,
+          340.54559326171875
+        ],
+        [
+          61.219744659637236,
+          340.54559326171875
+        ]
+      ]
+    },
+    {
+      "title": "Question and data",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          111.55664489319274,
+          347.8122824392011
+        ],
+        [
+          192.543830583479,
+          347.8122824392011
+        ],
+        [
+          192.543830583479,
+          361.21807861328125
+        ],
+        [
+          111.55664489319274,
+          361.21807861328125
+        ]
+      ]
+    },
+    {
+      "title": "14.6 We Can't Try Out All Possible Models",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          56.506019592285156,
+          201.65453773416496
+        ],
+        [
+          329.07772105823864,
+          201.65453773416496
+        ],
+        [
+          329.07772105823864,
+          220.24966430664062
+        ],
+        [
+          56.506019592285156,
+          220.24966430664062
+        ]
+      ]
+    },
+    {
+      "title": "14.7 Evaluating the Prediction Using a Holdout Set",
+      "heading_level": null,
+      "page_id": 12,
+      "polygon": [
+        [
+          63.480018615722656,
+          64.79594240906418
+        ],
+        [
+          392.85553772399476,
+          64.79594240906418
+        ],
+        [
+          392.85553772399476,
+          83.47259521484375
+        ],
+        [
+          63.480018615722656,
+          83.47259521484375
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 12,
+      "polygon": [
+        [
+          62.00502673595935,
+          66.10416674870316
+        ],
+        [
+          88.06831933935204,
+          66.10416674870316
+        ],
+        [
+          88.06831933935204,
+          81.17455726541498
+        ],
+        [
+          62.00502673595935,
+          81.17455726541498
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 14.3 Cross-validation and holdout set procedure",
+      "heading_level": null,
+      "page_id": 12,
+      "polygon": [
+        [
+          111.60676952442088,
+          552.4464554981519
+        ],
+        [
+          379.968405812937,
+          552.4464554981519
+        ],
+        [
+          379.968405812937,
+          567.1963500976562
+        ],
+        [
+          111.60676952442088,
+          567.1963500976562
+        ]
+      ]
+    },
+    {
+      "title": "14.B2 CASE STUDY \u2013 Predicting Airbnb Apartment Prices:\nSelecting a Regression Model",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          52.78897500204873,
+          482.7705067624328
+        ],
+        [
+          422.43510981206293,
+          482.7705067624328
+        ],
+        [
+          422.43510981206293,
+          519.9285430908203
+        ],
+        [
+          52.78897500204873,
+          519.9285430908203
+        ]
+      ]
+    },
+    {
+      "title": "Building regression models and finding the best of them",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          103.88048428622159,
+          526.5914784421203
+        ],
+        [
+          345.553602696132,
+          526.5914784421203
+        ],
+        [
+          345.553602696132,
+          540.6010437011719
+        ],
+        [
+          103.88048428622159,
+          540.6010437011719
+        ]
+      ]
+    },
+    {
+      "title": "14.8 Selecting Variables in Regressions by LASSO",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          62.71055208219514,
+          318.86117730909774
+        ],
+        [
+          381.9218444824219,
+          318.86117730909774
+        ],
+        [
+          381.9218444824219,
+          336.8326110839844
+        ],
+        [
+          62.71055208219514,
+          336.8326110839844
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 14.4 LASSO",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          112.88022341428102,
+          247.77162593718498
+        ],
+        [
+          226.07757491531905,
+          247.77162593718498
+        ],
+        [
+          226.07757491531905,
+          262.975341796875
+        ],
+        [
+          112.88022341428102,
+          262.975341796875
+        ]
+      ]
+    },
+    {
+      "title": "14.B3 CASE STUDY \u2013 Predicting Airbnb Apartment Prices:\nSelecting a Regression Model",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          61.52501678466797,
+          379.21319389753444
+        ],
+        [
+          429.10363035402094,
+          379.21319389753444
+        ],
+        [
+          429.10363035402094,
+          416.3175354003906
+        ],
+        [
+          61.52501678466797,
+          416.3175354003906
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          59.45487606875546,
+          380.0964865407636
+        ],
+        [
+          96.89495004507211,
+          380.0964865407636
+        ],
+        [
+          96.89495004507211,
+          395.29384293094756
+        ],
+        [
+          59.45487606875546,
+          395.29384293094756
+        ]
+      ]
+    },
+    {
+      "title": "LASSO",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          111.17811356124344,
+          423.3991502331149
+        ],
+        [
+          142.61866839215472,
+          423.3991502331149
+        ],
+        [
+          142.61866839215472,
+          436.989013671875
+        ],
+        [
+          111.17811356124344,
+          436.989013671875
+        ]
+      ]
+    },
+    {
+      "title": "14.9 Diagnostics",
+      "heading_level": null,
+      "page_id": 19,
+      "polygon": [
+        [
+          54.970363035402094,
+          207.4298387096774
+        ],
+        [
+          173.25285951841127,
+          207.4298387096774
+        ],
+        [
+          173.25285951841127,
+          226.19564819335938
+        ],
+        [
+          54.970363035402094,
+          226.19564819335938
+        ]
+      ]
+    },
+    {
+      "title": "14.B4 CASE STUDY \u2013 Predicting Airbnb Apartment Prices:\nSelecting a Regression Model",
+      "heading_level": null,
+      "page_id": 20,
+      "polygon": [
+        [
+          61.361974158653844,
+          74.24326731363932
+        ],
+        [
+          429.428948590472,
+          74.24326731363932
+        ],
+        [
+          429.428948590472,
+          112.0546875
+        ],
+        [
+          61.361974158653844,
+          112.0546875
+        ]
+      ]
+    },
+    {
+      "title": "Diagnostics and summary",
+      "heading_level": null,
+      "page_id": 20,
+      "polygon": [
+        [
+          111.4593125136582,
+          118.41257773778771
+        ],
+        [
+          222.7167080965909,
+          118.41257773778771
+        ],
+        [
+          222.7167080965909,
+          132.7271728515625
+        ],
+        [
+          111.4593125136582,
+          132.7271728515625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 21,
+      "polygon": [
+        [
+          47.954075697251966,
+          383.419186827957
+        ],
+        [
+          83.95739037573753,
+          383.419186827957
+        ],
+        [
+          83.95739037573753,
+          398.63837129326276
+        ],
+        [
+          47.954075697251966,
+          398.63837129326276
+        ]
+      ]
+    },
+    {
+      "title": "14.10 Prediction with Big Data",
+      "heading_level": null,
+      "page_id": 21,
+      "polygon": [
+        [
+          49.25301742553711,
+          383.6442244334887
+        ],
+        [
+          253.34878305288458,
+          383.6442244334887
+        ],
+        [
+          253.34878305288458,
+          401.58966064453125
+        ],
+        [
+          49.25301742553711,
+          401.58966064453125
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 14.5 Prediction with Big Data",
+      "heading_level": null,
+      "page_id": 22,
+      "polygon": [
+        [
+          113.31359214515952,
+          519.5237630208333
+        ],
+        [
+          302.112385270979,
+          519.5237630208333
+        ],
+        [
+          302.112385270979,
+          534.1043548583984
+        ],
+        [
+          113.31359214515952,
+          534.1043548583984
+        ]
+      ]
+    },
+    {
+      "title": "14.11 Main Takeaways",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          48.15848055752841,
+          59.522326414046745
+        ],
+        [
+          203.59666637073863,
+          59.522326414046745
+        ],
+        [
+          203.59666637073863,
+          77.99267578125
+        ],
+        [
+          48.15848055752841,
+          77.99267578125
+        ]
+      ]
+    },
+    {
+      "title": "PRACTICE QUESTIONS",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          98.36772426791957,
+          203.21250800676242
+        ],
+        [
+          248.2329593258304,
+          203.21250800676242
+        ],
+        [
+          248.2329593258304,
+          221.253662109375
+        ],
+        [
+          98.36772426791957,
+          221.253662109375
+        ]
+      ]
+    },
+    {
+      "title": "DATA EXERCISES",
+      "heading_level": null,
+      "page_id": 24,
+      "polygon": [
+        [
+          105.39539888822115,
+          73.51417410245506
+        ],
+        [
+          220.8163417149257,
+          73.51417410245506
+        ],
+        [
+          220.8163417149257,
+          91.609619140625
+        ],
+        [
+          105.39539888822115,
+          91.609619140625
+        ]
+      ]
+    },
+    {
+      "title": "REFERENCES AND FURTHER READING",
+      "heading_level": null,
+      "page_id": 24,
+      "polygon": [
+        [
+          105.2157417777535,
+          462.06283260878695
+        ],
+        [
+          361.43279303704105,
+          462.06283260878695
+        ],
+        [
+          361.43279303704105,
+          480.1526184082031
+        ],
+        [
+          105.2157417777535,
+          480.1526184082031
+        ]
+      ]
+    },
+    {
+      "title": "14.U1 UNDER THE HOOD: TEXT PARSING",
+      "heading_level": null,
+      "page_id": 24,
+      "polygon": [
+        [
+          52.9023159213833,
+          551.5950460454469
+        ],
+        [
+          340.2566119427447,
+          551.5950460454469
+        ],
+        [
+          340.2566119427447,
+          569.8506011962891
+        ],
+        [
+          52.9023159213833,
+          569.8506011962891
+        ]
+      ]
+    },
+    {
+      "title": "14.U2 UNDER THE HOOD: LOG CORRECTION",
+      "heading_level": null,
+      "page_id": 25,
+      "polygon": [
+        [
+          47.719017028808594,
+          220.31848105153728
+        ],
+        [
+          355.0815378469187,
+          220.31848105153728
+        ],
+        [
+          355.0815378469187,
+          239.05459594726562
+        ],
+        [
+          47.719017028808594,
+          239.05459594726562
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 25,
+      "polygon": [
+        [
+          46.33058155833424,
+          221.82422885689684
+        ],
+        [
+          82.34813462904283,
+          221.82422885689684
+        ],
+        [
+          82.34813462904283,
+          235.06163940429687
+        ],
+        [
+          46.33058155833424,
+          235.06163940429687
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          590
+        ],
+        [
+          "Line",
+          34
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          131
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          149
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          173
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          281
+        ],
+        [
+          "Line",
+          49
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          166
+        ],
+        [
+          "Line",
+          48
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          782
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          158
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          107
+        ],
+        [
+          "Line",
+          37
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          115
+        ],
+        [
+          "Line",
+          39
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "FigureGroup",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          207
+        ],
+        [
+          "Line",
+          73
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          1064
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          141
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          190
+        ],
+        [
+          "Line",
+          63
+        ],
+        [
+          "Text",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 14,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          120
+        ],
+        [
+          "Line",
+          48
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 15,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          132
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 16,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          830
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 17,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          299
+        ],
+        [
+          "Line",
+          80
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "Equation",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 18,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          127
+        ],
+        [
+          "Line",
+          39
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 19,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          1025
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 20,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          149
+        ],
+        [
+          "Line",
+          48
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 21,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          689
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 22,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          117
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 23,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          141
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "ListItem",
+          18
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Text",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 24,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          352
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "ListItem",
+          9
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 25,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          178
+        ],
+        [
+          "Line",
+          48
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Equation",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/14_Model_Building_for_Prediction"
+}

@@ -1,0 +1,2746 @@
+{
+  "table_of_contents": [
+    {
+      "title": "19 A Framework for Causal\nAnalysis",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          64.84302520751953,
+          78.74234166299142
+        ],
+        [
+          419.95436380026223,
+          78.74234166299142
+        ],
+        [
+          419.95436380026223,
+          150.25262451171875
+        ],
+        [
+          64.84302520751953,
+          150.25262451171875
+        ]
+      ]
+    },
+    {
+      "title": "Motivation",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          121.61529259314904,
+          209.8589392877394
+        ],
+        [
+          176.93810659555288,
+          209.8589392877394
+        ],
+        [
+          176.93810659555288,
+          224.14227294921875
+        ],
+        [
+          121.61529259314904,
+          224.14227294921875
+        ]
+      ]
+    },
+    {
+      "title": "Learning outcomes",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          98.1438563633632,
+          222.04782347320227
+        ],
+        [
+          190.82456259560752,
+          222.04782347320227
+        ],
+        [
+          190.82456259560752,
+          236.12826538085938
+        ],
+        [
+          98.1438563633632,
+          236.12826538085938
+        ]
+      ]
+    },
+    {
+      "title": "19.1 Intervention, Treatment, Subjects, Outcomes",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          56.506019592285156,
+          435.00545614919355
+        ],
+        [
+          379.5349684495192,
+          435.00545614919355
+        ],
+        [
+          379.5349684495192,
+          452.29151916503906
+        ],
+        [
+          56.506019592285156,
+          452.29151916503906
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          55.34952921834025,
+          435.3084838867187
+        ],
+        [
+          77.29884442949628,
+          435.3084838867187
+        ],
+        [
+          77.29884442949628,
+          449.24633972824256
+        ],
+        [
+          55.34952921834025,
+          449.24633972824256
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.1 The most important elements of a precise causal question",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          104.63841629561844,
+          157.7103508077642
+        ],
+        [
+          434.3321029556381,
+          157.7103508077642
+        ],
+        [
+          434.3321029556381,
+          171.75628662109375
+        ],
+        [
+          104.63841629561844,
+          171.75628662109375
+        ]
+      ]
+    },
+    {
+      "title": "19.2 Potential Outcomes",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          56.506019592285156,
+          269.02108528383314
+        ],
+        [
+          223.819221208479,
+          269.02108528383314
+        ],
+        [
+          223.819221208479,
+          286.6715393066406
+        ],
+        [
+          56.506019592285156,
+          286.6715393066406
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          56.259413669826266,
+          269.1841659709971
+        ],
+        [
+          81.43256511554851,
+          269.1841659709971
+        ],
+        [
+          81.43256511554851,
+          283.9038013089087
+        ],
+        [
+          56.259413669826266,
+          283.9038013089087
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.2 Potential outcomes, individual treatment effects",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          110.8931398191652,
+          260.9185633505544
+        ],
+        [
+          401.35764518684437,
+          260.9185633505544
+        ],
+        [
+          401.35764518684437,
+          275.436279296875
+        ],
+        [
+          110.8931398191652,
+          275.436279296875
+        ]
+      ]
+    },
+    {
+      "title": "19.3 The Individual Treatment Effect",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          63.480018615722656,
+          446.47112787718413
+        ],
+        [
+          304.6283168979458,
+          446.47112787718413
+        ],
+        [
+          304.6283168979458,
+          464.6715850830078
+        ],
+        [
+          63.480018615722656,
+          464.6715850830078
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          61.607381241805065,
+          447.55433178973453
+        ],
+        [
+          89.34578823276333,
+          447.55433178973453
+        ],
+        [
+          89.34578823276333,
+          461.39704196068544
+        ],
+        [
+          61.607381241805065,
+          461.39704196068544
+        ]
+      ]
+    },
+    {
+      "title": "19.4 Heterogeneous Treatment Effects",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          56.506019592285156,
+          513.9697662025369
+        ],
+        [
+          310.18592828070365,
+          513.9697662025369
+        ],
+        [
+          310.18592828070365,
+          531.9925384521484
+        ],
+        [
+          56.506019592285156,
+          531.9925384521484
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          55.46092554906031,
+          514.5090776997228
+        ],
+        [
+          80.68852547598885,
+          514.5090776997228
+        ],
+        [
+          80.68852547598885,
+          529.8832804361979
+        ],
+        [
+          55.46092554906031,
+          529.8832804361979
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.3 The individual treatment effect",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          110.87291609757429,
+          274.41866665091567
+        ],
+        [
+          329.41770378059437,
+          274.41866665091567
+        ],
+        [
+          329.41770378059437,
+          288.58526611328125
+        ],
+        [
+          110.87291609757429,
+          288.58526611328125
+        ]
+      ]
+    },
+    {
+      "title": "19.5 ATE: The Average Treatment Effect",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          62.36198457304414,
+          379.79501631541916
+        ],
+        [
+          324.00289383468095,
+          379.79501631541916
+        ],
+        [
+          324.00289383468095,
+          396.7845458984375
+        ],
+        [
+          62.36198457304414,
+          396.7845458984375
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.4 The average treatment effect (ATE)",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          103.6165807337194,
+          532.283864798597
+        ],
+        [
+          338.4448959243881,
+          532.283864798597
+        ],
+        [
+          338.4448959243881,
+          546.5482635498047
+        ],
+        [
+          103.6165807337194,
+          546.5482635498047
+        ]
+      ]
+    },
+    {
+      "title": "19.6 Average Effects in Subgroups and ATET",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          63.480018615722656,
+          64.59403271418745
+        ],
+        [
+          350.9866231424825,
+          64.59403271418745
+        ],
+        [
+          350.9866231424825,
+          83.6395263671875
+        ],
+        [
+          63.480018615722656,
+          83.6395263671875
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.5 Average treatment effect in subgroups; average treatment effect on\nthe treated (ATET)",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          112.24438869236232,
+          305.76595846196653
+        ],
+        [
+          485.0298158872377,
+          305.76595846196653
+        ],
+        [
+          485.0298158872377,
+          333.0722961425781
+        ],
+        [
+          112.24438869236232,
+          333.0722961425781
+        ]
+      ]
+    },
+    {
+      "title": "19.7 Quantitative Causal Variables",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          61.111837149666734,
+          408.7045725176411
+        ],
+        [
+          292.0904788570804,
+          408.7045725176411
+        ],
+        [
+          292.0904788570804,
+          427.3845520019531
+        ],
+        [
+          61.111837149666734,
+          427.3845520019531
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.6 Quantitative causal variables",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          104.47135325611887,
+          422.0529099987399
+        ],
+        [
+          313.46372684932254,
+          422.0529099987399
+        ],
+        [
+          313.46372684932254,
+          436.9043273925781
+        ],
+        [
+          104.47135325611887,
+          436.9043273925781
+        ]
+      ]
+    },
+    {
+      "title": "19.A1 CASE STUDY \u2013 Food and Health",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          52.1219124747323,
+          573.7692095356603
+        ],
+        [
+          299.06784582604894,
+          573.7692095356603
+        ],
+        [
+          299.06784582604894,
+          591.7415618896484
+        ],
+        [
+          52.1219124747323,
+          591.7415618896484
+        ]
+      ]
+    },
+    {
+      "title": "Question and data",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          104.49103935615166,
+          599.9990889354418
+        ],
+        [
+          185.48281198781686,
+          599.9990889354418
+        ],
+        [
+          185.48281198781686,
+          614.3252182006836
+        ],
+        [
+          104.49103935615166,
+          614.3252182006836
+        ]
+      ]
+    },
+    {
+      "title": "19.8 Ceteris Paribus: Other Things Being the Same",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          56.50603485107422,
+          461.50295278897846
+        ],
+        [
+          382.235544484812,
+          461.50295278897846
+        ],
+        [
+          382.235544484812,
+          479.19053649902344
+        ],
+        [
+          56.50603485107422,
+          479.19053649902344
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          55.00185393220061,
+          462.20795609669017
+        ],
+        [
+          80.97555819424716,
+          462.20795609669017
+        ],
+        [
+          80.97555819424716,
+          477.2635559738323
+        ],
+        [
+          55.00185393220061,
+          477.2635559738323
+        ]
+      ]
+    },
+    {
+      "title": "19.9 Causal Maps",
+      "heading_level": null,
+      "page_id": 12,
+      "polygon": [
+        [
+          63.480018615722656,
+          513.8319263745379
+        ],
+        [
+          186.35442235986667,
+          513.8319263745379
+        ],
+        [
+          186.35442235986667,
+          530.9965362548828
+        ],
+        [
+          63.480018615722656,
+          530.9965362548828
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 12,
+      "polygon": [
+        [
+          61.47124860003277,
+          514.1384814190608
+        ],
+        [
+          88.30672590349103,
+          514.1384814190608
+        ],
+        [
+          88.30672590349103,
+          528.367042328209
+        ],
+        [
+          61.47124860003277,
+          528.367042328209
+        ]
+      ]
+    },
+    {
+      "title": "19.10 Comparing Different Observations to Uncover Average\nEffects",
+      "heading_level": null,
+      "page_id": 14,
+      "polygon": [
+        [
+          56.227020263671875,
+          418.1364081926243
+        ],
+        [
+          450.88521907779716,
+          418.1364081926243
+        ],
+        [
+          450.88521907779716,
+          455.30552673339844
+        ],
+        [
+          56.227020263671875,
+          455.30552673339844
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 14,
+      "polygon": [
+        [
+          55.38681384533435,
+          419.35287101499495
+        ],
+        [
+          89.86908846768465,
+          419.35287101499495
+        ],
+        [
+          89.86908846768465,
+          434.3571646085349
+        ],
+        [
+          55.38681384533435,
+          434.3571646085349
+        ]
+      ]
+    },
+    {
+      "title": "19.11 Random Assignment",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          54.983168723366475,
+          201.9189254268523
+        ],
+        [
+          237.07820421765732,
+          201.9189254268523
+        ],
+        [
+          237.07820421765732,
+          220.16156005859375
+        ],
+        [
+          54.983168723366475,
+          220.16156005859375
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.7 The random assignment condition",
+      "heading_level": null,
+      "page_id": 17,
+      "polygon": [
+        [
+          104.33800023218969,
+          105.99010108209424
+        ],
+        [
+          334.4002659937718,
+          105.99010108209424
+        ],
+        [
+          334.4002659937718,
+          120.2532958984375
+        ],
+        [
+          104.33800023218969,
+          120.2532958984375
+        ]
+      ]
+    },
+    {
+      "title": "19.12 Sources of Variation in the Causal Variable",
+      "heading_level": null,
+      "page_id": 17,
+      "polygon": [
+        [
+          49.25301742553711,
+          240.26212676673805
+        ],
+        [
+          365.395979020979,
+          240.26212676673805
+        ],
+        [
+          365.395979020979,
+          259.015625
+        ],
+        [
+          49.25301742553711,
+          259.015625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 17,
+      "polygon": [
+        [
+          47.936957598065995,
+          240.85114122616346
+        ],
+        [
+          82.58687291712194,
+          240.85114122616346
+        ],
+        [
+          82.58687291712194,
+          256.52475277480255
+        ],
+        [
+          47.936957598065995,
+          256.52475277480255
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.8 Exogenous and endogenous sources of variation in the causal vari-\nable",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          113.42953538161056,
+          419.8924115580897
+        ],
+        [
+          484.8753926737325,
+          419.8924115580897
+        ],
+        [
+          484.8753926737325,
+          447.4282684326172
+        ],
+        [
+          113.42953538161056,
+          447.4282684326172
+        ]
+      ]
+    },
+    {
+      "title": "19.A2 CASE STUDY \u2013 Food and Health",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          60.232986044716995,
+          527.1481974283854
+        ],
+        [
+          305.91458219514857,
+          527.1481974283854
+        ],
+        [
+          305.91458219514857,
+          544.5495758056641
+        ],
+        [
+          60.232986044716995,
+          544.5495758056641
+        ]
+      ]
+    },
+    {
+      "title": "Sources of variation in food and causal map",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          111.00687537560096,
+          553.752750126008
+        ],
+        [
+          299.42214987161276,
+          553.752750126008
+        ],
+        [
+          299.42214987161276,
+          567.2402648925781
+        ],
+        [
+          111.00687537560096,
+          567.2402648925781
+        ]
+      ]
+    },
+    {
+      "title": "19.13 Experimenting versus Conditioning",
+      "heading_level": null,
+      "page_id": 20,
+      "polygon": [
+        [
+          54.855294863827574,
+          236.09028458133818
+        ],
+        [
+          326.99918460445804,
+          236.09028458133818
+        ],
+        [
+          326.99918460445804,
+          254.81854248046875
+        ],
+        [
+          54.855294863827574,
+          254.81854248046875
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.9 Experimenting versus conditioning",
+      "heading_level": null,
+      "page_id": 22,
+      "polygon": [
+        [
+          112.3183402534965,
+          76.88803179340978
+        ],
+        [
+          343.7382491531905,
+          76.88803179340978
+        ],
+        [
+          343.7382491531905,
+          90.76727294921875
+        ],
+        [
+          112.3183402534965,
+          90.76727294921875
+        ]
+      ]
+    },
+    {
+      "title": "19.14 Confounders in Observational Data",
+      "heading_level": null,
+      "page_id": 22,
+      "polygon": [
+        [
+          55.82022833123907,
+          201.8415995279948
+        ],
+        [
+          327.0697846099213,
+          201.8415995279948
+        ],
+        [
+          327.0697846099213,
+          220.16156005859375
+        ],
+        [
+          55.82022833123907,
+          220.16156005859375
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.10 Confounders: endogenous sources of variation to condition on",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          106.83188937527316,
+          470.2829696163054
+        ],
+        [
+          459.5980741914335,
+          470.2829696163054
+        ],
+        [
+          459.5980741914335,
+          484.59031677246094
+        ],
+        [
+          106.83188937527316,
+          484.59031677246094
+        ]
+      ]
+    },
+    {
+      "title": "19.15 From Latent Variables to Measured Variables",
+      "heading_level": null,
+      "page_id": 24,
+      "polygon": [
+        [
+          56.227020263671875,
+          64.71182529900663
+        ],
+        [
+          388.1338477928321,
+          64.71182529900663
+        ],
+        [
+          388.1338477928321,
+          83.6395263671875
+        ],
+        [
+          56.227020263671875,
+          83.6395263671875
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 24,
+      "polygon": [
+        [
+          55.35861159104567,
+          65.64172878470471
+        ],
+        [
+          88.27605287778627,
+          65.64172878470471
+        ],
+        [
+          88.27605287778627,
+          80.87248006841187
+        ],
+        [
+          55.35861159104567,
+          80.87248006841187
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.11 From latent variables to measured variables",
+      "heading_level": null,
+      "page_id": 24,
+      "polygon": [
+        [
+          113.05759277343749,
+          547.1255816059728
+        ],
+        [
+          389.0355420946241,
+          547.1255816059728
+        ],
+        [
+          389.0355420946241,
+          561.6772308349609
+        ],
+        [
+          113.05759277343749,
+          561.6772308349609
+        ]
+      ]
+    },
+    {
+      "title": "19.16 Bad Conditioners: Variables Not to Condition On",
+      "heading_level": null,
+      "page_id": 25,
+      "polygon": [
+        [
+          49.25301742553711,
+          64.55694445538263
+        ],
+        [
+          401.3513767482517,
+          64.55694445538263
+        ],
+        [
+          401.3513767482517,
+          83.6395263671875
+        ],
+        [
+          49.25301742553711,
+          83.6395263671875
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 25,
+      "polygon": [
+        [
+          46.93556023444329,
+          65.29905320034231
+        ],
+        [
+          81.76804668719952,
+          65.29905320034231
+        ],
+        [
+          81.76804668719952,
+          81.19988974294354
+        ],
+        [
+          46.93556023444329,
+          81.19988974294354
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.12 Bad conditioning variables",
+      "heading_level": null,
+      "page_id": 26,
+      "polygon": [
+        [
+          111.39485512046546,
+          313.00591640677504
+        ],
+        [
+          316.01747500546327,
+          313.00591640677504
+        ],
+        [
+          316.01747500546327,
+          327.9112548828125
+        ],
+        [
+          111.39485512046546,
+          327.9112548828125
+        ]
+      ]
+    },
+    {
+      "title": "19.A3 CASE STUDY \u2013 Food and Health",
+      "heading_level": null,
+      "page_id": 26,
+      "polygon": [
+        [
+          60.4930419921875,
+          487.2150968161962
+        ],
+        [
+          306.1907137784091,
+          487.2150968161962
+        ],
+        [
+          306.1907137784091,
+          505.80250549316406
+        ],
+        [
+          60.4930419921875,
+          505.80250549316406
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 26,
+      "polygon": [
+        [
+          58.69378124317089,
+          487.6380529916414
+        ],
+        [
+          96.45863011500218,
+          487.6380529916414
+        ],
+        [
+          96.45863011500218,
+          503.00593406102985
+        ],
+        [
+          58.69378124317089,
+          503.00593406102985
+        ]
+      ]
+    },
+    {
+      "title": "Variables to condition on",
+      "heading_level": null,
+      "page_id": 26,
+      "polygon": [
+        [
+          111.62467117843093,
+          515.0062905588458
+        ],
+        [
+          220.2576957222465,
+          515.0062905588458
+        ],
+        [
+          220.2576957222465,
+          528.3851928710938
+        ],
+        [
+          111.62467117843093,
+          528.3851928710938
+        ]
+      ]
+    },
+    {
+      "title": "19.17 External Validity, Internal Validity",
+      "heading_level": null,
+      "page_id": 30,
+      "polygon": [
+        [
+          56.22703552246094,
+          512.8425396662886
+        ],
+        [
+          318.33789540537583,
+          512.8425396662886
+        ],
+        [
+          318.33789540537583,
+          530.9965362548828
+        ],
+        [
+          56.22703552246094,
+          530.9965362548828
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 30,
+      "polygon": [
+        [
+          54.88983990862653,
+          513.7340321530578
+        ],
+        [
+          88.22329161317198,
+          513.7340321530578
+        ],
+        [
+          88.22329161317198,
+          529.2959609164986
+        ],
+        [
+          54.88983990862653,
+          529.2959609164986
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 19.13 Internal validity and external validity of effect estimates",
+      "heading_level": null,
+      "page_id": 32,
+      "polygon": [
+        [
+          112.54805336265296,
+          105.53446005544355
+        ],
+        [
+          440.9240295836975,
+          105.53446005544355
+        ],
+        [
+          440.9240295836975,
+          120.50518798828125
+        ],
+        [
+          112.54805336265296,
+          120.50518798828125
+        ]
+      ]
+    },
+    {
+      "title": "19.18 Constructive Skepticism",
+      "heading_level": null,
+      "page_id": 32,
+      "polygon": [
+        [
+          56.227020263671875,
+          265.99032691217235
+        ],
+        [
+          257.369140625,
+          265.99032691217235
+        ],
+        [
+          257.369140625,
+          284.9184875488281
+        ],
+        [
+          56.227020263671875,
+          284.9184875488281
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 32,
+      "polygon": [
+        [
+          56.102851408845055,
+          267.2056674095892
+        ],
+        [
+          89.32306514286495,
+          267.2056674095892
+        ],
+        [
+          89.32306514286495,
+          281.7533579836609
+        ],
+        [
+          56.102851408845055,
+          281.7533579836609
+        ]
+      ]
+    },
+    {
+      "title": "19.19 Main Takeaways",
+      "heading_level": null,
+      "page_id": 33,
+      "polygon": [
+        [
+          47.757306206976615,
+          233.16765878328712
+        ],
+        [
+          204.4295222355769,
+          233.16765878328712
+        ],
+        [
+          204.4295222355769,
+          251.5765380859375
+        ],
+        [
+          47.757306206976615,
+          251.5765380859375
+        ]
+      ]
+    },
+    {
+      "title": "PRACTICE QUESTIONS",
+      "heading_level": null,
+      "page_id": 33,
+      "polygon": [
+        [
+          98.63316061380026,
+          416.50986157489075
+        ],
+        [
+          248.3768817608173,
+          416.50986157489075
+        ],
+        [
+          248.3768817608173,
+          434.74853515625
+        ],
+        [
+          98.63316061380026,
+          434.74853515625
+        ]
+      ]
+    },
+    {
+      "title": "DATA EXERCISES",
+      "heading_level": null,
+      "page_id": 34,
+      "polygon": [
+        [
+          105.1300311748798,
+          585.6677322223622
+        ],
+        [
+          221.24220662150347,
+          585.6677322223622
+        ],
+        [
+          221.24220662150347,
+          604.1055145263672
+        ],
+        [
+          105.1300311748798,
+          604.1055145263672
+        ]
+      ]
+    },
+    {
+      "title": "REFERENCES AND FURTHER READING",
+      "heading_level": null,
+      "page_id": 35,
+      "polygon": [
+        [
+          98.00645401961319,
+          430.218992171749
+        ],
+        [
+          354.99023369208913,
+          430.218992171749
+        ],
+        [
+          354.99023369208913,
+          448.6885223388672
+        ],
+        [
+          98.00645401961319,
+          448.6885223388672
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          82
+        ],
+        [
+          "Line",
+          35
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          124
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "ListItem",
+          8
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          134
+        ],
+        [
+          "Line",
+          46
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          161
+        ],
+        [
+          "Line",
+          47
+        ],
+        [
+          "Text",
+          11
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "Equation",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          144
+        ],
+        [
+          "Line",
+          49
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "ListItem",
+          7
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "Equation",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          116
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          165
+        ],
+        [
+          "Line",
+          48
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          140
+        ],
+        [
+          "Line",
+          46
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          99
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          95
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          112
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          99
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          97
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          280
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 14,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          156
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 15,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          234
+        ],
+        [
+          "Line",
+          67
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "ChemicalBlock",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 16,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          106
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 17,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          246
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 18,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          206
+        ],
+        [
+          "Line",
+          37
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 19,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          113
+        ],
+        [
+          "Line",
+          47
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 20,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          152
+        ],
+        [
+          "Line",
+          39
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 21,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          148
+        ],
+        [
+          "Line",
+          50
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 22,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          249
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 23,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          202
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 24,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          137
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 25,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          180
+        ],
+        [
+          "Line",
+          48
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Diagram",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 26,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          130
+        ],
+        [
+          "Line",
+          39
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 27,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          99
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 28,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          179
+        ],
+        [
+          "Line",
+          65
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 29,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          173
+        ],
+        [
+          "Line",
+          47
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "FigureGroup",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 30,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          97
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 31,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          112
+        ],
+        [
+          "Line",
+          46
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 32,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          98
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 33,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          124
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "ListItem",
+          12
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Text",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 34,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          97
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "ListItem",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Text",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 35,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          141
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/19_A_Framework_for_Causal_Analysis"
+}

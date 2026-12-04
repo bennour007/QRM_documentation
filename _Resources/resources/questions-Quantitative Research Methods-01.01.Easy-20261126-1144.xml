@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<!-- question: 5883307  -->
+  <question type="multichoice">
+    <name>
+      <text>01.01.Easy</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div><stimulus><div ></div></stimulus><prompt><div> <div>What are in the rows and columns of a data table?</div> </div></prompt></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <showstandardinstruction>1</showstandardinstruction>
+    <correctfeedback format="html">
+      <text></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text></text>
+    </incorrectfeedback>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<div><simpleChoice identifier="a"><div> Rows are ID variables, columns are other variables. </div></simpleChoice></div>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<div><simpleChoice identifier="b"><div> Rows are variables, columns are observations. </div></simpleChoice></div>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<div><simpleChoice identifier="c"><div> Rows are observations, columns are variables </div></simpleChoice></div>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<div><simpleChoice identifier="d"><div> Both rows and columns are observations. </div></simpleChoice></div>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+</quiz>

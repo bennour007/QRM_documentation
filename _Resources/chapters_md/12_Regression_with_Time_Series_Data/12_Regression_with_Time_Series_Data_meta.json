@@ -1,0 +1,2480 @@
+{
+  "table_of_contents": [
+    {
+      "title": "12 Regression with Time\nSeries Data",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          64.843017578125,
+          78.91363937213856
+        ],
+        [
+          387.71065955528843,
+          78.91363937213856
+        ],
+        [
+          387.71065955528843,
+          150.16259765625
+        ],
+        [
+          64.843017578125,
+          150.16259765625
+        ]
+      ]
+    },
+    {
+      "title": "Motivation",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          121.25695066652096,
+          217.36642285418765
+        ],
+        [
+          176.9213488171984,
+          217.36642285418765
+        ],
+        [
+          176.9213488171984,
+          232.11236572265625
+        ],
+        [
+          121.25695066652096,
+          232.11236572265625
+        ]
+      ]
+    },
+    {
+      "title": "Learning outcomes",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          98.20972072361232,
+          170.46878055039272
+        ],
+        [
+          191.20811554168486,
+          170.46878055039272
+        ],
+        [
+          191.20811554168486,
+          184.32232666015625
+        ],
+        [
+          98.20972072361232,
+          184.32232666015625
+        ]
+      ]
+    },
+    {
+      "title": "12.1 Preparation of Time Series Data",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          56.506019592285156,
+          292.41356686827953
+        ],
+        [
+          299.67970491422636,
+          292.41356686827953
+        ],
+        [
+          299.67970491422636,
+          310.9895935058594
+        ],
+        [
+          56.506019592285156,
+          310.9895935058594
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          55.52390162327906,
+          293.8766663253948
+        ],
+        [
+          79.44035695749562,
+          293.8766663253948
+        ],
+        [
+          79.44035695749562,
+          309.33376077631465
+        ],
+        [
+          55.52390162327906,
+          309.33376077631465
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 12.1 Time series data preparation",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          111.70110494973775,
+          546.9847183719758
+        ],
+        [
+          319.4666490248033,
+          546.9847183719758
+        ],
+        [
+          319.4666490248033,
+          561.6363525390625
+        ],
+        [
+          111.70110494973775,
+          561.6363525390625
+        ]
+      ]
+    },
+    {
+      "title": "12.2 Trend and Seasonality",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          56.50602340698242,
+          64.75101505402596
+        ],
+        [
+          238.53138385052446,
+          64.75101505402596
+        ],
+        [
+          238.53138385052446,
+          83.63958740234375
+        ],
+        [
+          56.50602340698242,
+          83.63958740234375
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          55.953987431026,
+          65.85235367641654
+        ],
+        [
+          81.84452621353256,
+          65.85235367641654
+        ],
+        [
+          81.84452621353256,
+          80.79923118673345
+        ],
+        [
+          55.953987431026,
+          80.79923118673345
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 12.2 Trend and seasonality in time series variables",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          113.0292132184222,
+          75.92247731198546
+        ],
+        [
+          389.0682569383741,
+          75.92247731198546
+        ],
+        [
+          389.0682569383741,
+          90.766357421875
+        ],
+        [
+          113.0292132184222,
+          90.766357421875
+        ]
+      ]
+    },
+    {
+      "title": "12.3 Stationarity, Non-stationarity, Random Walk",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          63.480018615722656,
+          222.08971596994706
+        ],
+        [
+          384.20243867460664,
+          222.08971596994706
+        ],
+        [
+          384.20243867460664,
+          240.902587890625
+        ],
+        [
+          63.480018615722656,
+          240.902587890625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          61.83265039403955,
+          223.7199960359963
+        ],
+        [
+          88.38752356042394,
+          223.7199960359963
+        ],
+        [
+          88.38752356042394,
+          237.2452943863407
+        ],
+        [
+          61.83265039403955,
+          237.2452943863407
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 12.3 Non-stationarity in time series variables",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          105.23937424879807,
+          542.4320186491935
+        ],
+        [
+          359.147216796875,
+          542.4320186491935
+        ],
+        [
+          359.147216796875,
+          557.5553588867188
+        ],
+        [
+          105.23937424879807,
+          557.5553588867188
+        ]
+      ]
+    },
+    {
+      "title": "12.A1 CASE STUDY \u2013 Returns on a Company Stock and Market\nReturns",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          60.493019104003906,
+          79.08173043856057
+        ],
+        [
+          459.7577592329545,
+          79.08173043856057
+        ],
+        [
+          459.7577592329545,
+          115.30963134765625
+        ],
+        [
+          60.493019104003906,
+          115.30963134765625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          58.23448085118007,
+          79.48017297560169
+        ],
+        [
+          95.69561357831621,
+          79.48017297560169
+        ],
+        [
+          95.69561357831621,
+          95.21245463381531
+        ],
+        [
+          58.23448085118007,
+          95.21245463381531
+        ]
+      ]
+    },
+    {
+      "title": "Question and data; preparation and exploration; visualization of time series",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          111.85128438456074,
+          121.73243785571026
+        ],
+        [
+          435.04002472137233,
+          121.73243785571026
+        ],
+        [
+          435.04002472137233,
+          135.982177734375
+        ],
+        [
+          111.85128438456074,
+          135.982177734375
+        ]
+      ]
+    },
+    {
+      "title": "12.4 Time Series Regression",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          55.14018281523164,
+          158.08646709483156
+        ],
+        [
+          243.6926880736451,
+          158.08646709483156
+        ],
+        [
+          243.6926880736451,
+          176.51193523406982
+        ],
+        [
+          55.14018281523164,
+          176.51193523406982
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 12.4 Linear regression with changes in time series data",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          112.24568127185314,
+          228.69698040049562
+        ],
+        [
+          408.7970921656468,
+          228.69698040049562
+        ],
+        [
+          408.7970921656468,
+          243.13669109344482
+        ],
+        [
+          112.24568127185314,
+          243.13669109344482
+        ]
+      ]
+    },
+    {
+      "title": "12.A2 CASE STUDY \u2013 Returns on a Company Stock and Market\nReturns",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          60.49506092071533,
+          419.2948765908518
+        ],
+        [
+          459.45133782233387,
+          419.2948765908518
+        ],
+        [
+          459.45133782233387,
+          455.2259244918823
+        ],
+        [
+          60.49506092071533,
+          455.2259244918823
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          59.13125076827469,
+          420.6866969611055
+        ],
+        [
+          96.69926723666957,
+          420.6866969611055
+        ],
+        [
+          96.69926723666957,
+          434.87059391801074
+        ],
+        [
+          59.13125076827469,
+          434.87059391801074
+        ]
+      ]
+    },
+    {
+      "title": "Time series regression with monthly returns",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          111.57571330037149,
+          463.0315135668682
+        ],
+        [
+          300.2491719706075,
+          463.0315135668682
+        ],
+        [
+          300.2491719706075,
+          475.8984251022339
+        ],
+        [
+          111.57571330037149,
+          475.8984251022339
+        ]
+      ]
+    },
+    {
+      "title": "12.5 Trends, Seasonality, Random Walks in a Regression",
+      "heading_level": null,
+      "page_id": 14,
+      "polygon": [
+        [
+          63.48002243041992,
+          550.8365376134072
+        ],
+        [
+          423.53405403190555,
+          550.8365376134072
+        ],
+        [
+          423.53405403190555,
+          569.8506011962891
+        ],
+        [
+          63.48002243041992,
+          569.8506011962891
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 12.5 Trends, seasonality, and random walks in time series\nregressions: problems and solutions",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          110.82787027425698,
+          432.3596552366851
+        ],
+        [
+          417.5330993225524,
+          432.3596552366851
+        ],
+        [
+          417.5330993225524,
+          460.2633514404297
+        ],
+        [
+          110.82787027425698,
+          460.2633514404297
+        ]
+      ]
+    },
+    {
+      "title": "Problems:",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          109.22423667640952,
+          467.5351058467742
+        ],
+        [
+          151.35067749023438,
+          467.5351058467742
+        ],
+        [
+          151.35067749023438,
+          481.59510803222656
+        ],
+        [
+          109.22423667640952,
+          481.59510803222656
+        ]
+      ]
+    },
+    {
+      "title": "Solutions:",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          111.12805756255463,
+          568.9684989026797
+        ],
+        [
+          151.5203094482422,
+          568.9684989026797
+        ],
+        [
+          151.5203094482422,
+          582.2171020507812
+        ],
+        [
+          111.12805756255463,
+          582.2171020507812
+        ]
+      ]
+    },
+    {
+      "title": "12.B1 CASE STUDY \u2013 Electricity Consumption and Temperature",
+      "heading_level": null,
+      "page_id": 17,
+      "polygon": [
+        [
+          53.670731551163676,
+          75.79081599738008
+        ],
+        [
+          455.3133905157342,
+          75.79081599738008
+        ],
+        [
+          455.3133905157342,
+          93.7916259765625
+        ],
+        [
+          53.670731551163676,
+          93.7916259765625
+        ]
+      ]
+    },
+    {
+      "title": "Question and data",
+      "heading_level": null,
+      "page_id": 17,
+      "polygon": [
+        [
+          104.46515345006556,
+          102.6615257673366
+        ],
+        [
+          185.48372708834134,
+          102.6615257673366
+        ],
+        [
+          185.48372708834134,
+          116.2081298828125
+        ],
+        [
+          104.46515345006556,
+          116.2081298828125
+        ]
+      ]
+    },
+    {
+      "title": "12.6 Serial Correlation",
+      "heading_level": null,
+      "page_id": 20,
+      "polygon": [
+        [
+          62.65564033134834,
+          65.0858629944504
+        ],
+        [
+          218.35721495301573,
+          65.0858629944504
+        ],
+        [
+          218.35721495301573,
+          83.63958740234375
+        ],
+        [
+          62.65564033134834,
+          83.63958740234375
+        ]
+      ]
+    },
+    {
+      "title": "12.7 Dealing with Serial Correlation in Time Series Regressions",
+      "heading_level": null,
+      "page_id": 21,
+      "polygon": [
+        [
+          56.506019592285156,
+          434.9374753234207
+        ],
+        [
+          462.6124153190559,
+          434.9374753234207
+        ],
+        [
+          462.6124153190559,
+          453.45458984375
+        ],
+        [
+          56.506019592285156,
+          453.45458984375
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 21,
+      "polygon": [
+        [
+          55.735324160702575,
+          435.5249780798471
+        ],
+        [
+          82.42402505941324,
+          435.5249780798471
+        ],
+        [
+          82.42402505941324,
+          450.9777893722698
+        ],
+        [
+          55.735324160702575,
+          450.9777893722698
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 12.6 Serial correlation",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          106.6152850811298,
+          147.08888503864247
+        ],
+        [
+          263.62200927734375,
+          147.08888503864247
+        ],
+        [
+          263.62200927734375,
+          162.02532958984375
+        ],
+        [
+          106.6152850811298,
+          162.02532958984375
+        ]
+      ]
+    },
+    {
+      "title": "12.B2 CASE STUDY \u2013 Electricity Consumption and Temperature",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          54.41098496230332,
+          374.0325190062164
+        ],
+        [
+          455.5752007757867,
+          374.0325190062164
+        ],
+        [
+          455.5752007757867,
+          391.4966125488281
+        ],
+        [
+          54.41098496230332,
+          391.4966125488281
+        ]
+      ]
+    },
+    {
+      "title": "Time series regression, seasonality, serial correlation",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          105.11918723366476,
+          400.40133765435985
+        ],
+        [
+          327.5522256064248,
+          400.40133765435985
+        ],
+        [
+          327.5522256064248,
+          413.9120788574219
+        ],
+        [
+          105.11918723366476,
+          413.9120788574219
+        ]
+      ]
+    },
+    {
+      "title": "12.8 Lags of x in a Time Series Regression",
+      "heading_level": null,
+      "page_id": 26,
+      "polygon": [
+        [
+          61.788022085336536,
+          603.4774259177588
+        ],
+        [
+          336.3638429441652,
+          603.4774259177588
+        ],
+        [
+          336.3638429441652,
+          621.6566619873047
+        ],
+        [
+          61.788022085336536,
+          621.6566619873047
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 12.7 Lags of x in a time series regression",
+      "heading_level": null,
+      "page_id": 28,
+      "polygon": [
+        [
+          111.65947931463067,
+          208.4460466938634
+        ],
+        [
+          349.0934631774475,
+          208.4460466938634
+        ],
+        [
+          349.0934631774475,
+          223.19134521484375
+        ],
+        [
+          111.65947931463067,
+          223.19134521484375
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 28,
+      "polygon": [
+        [
+          59.66715651292067,
+          510.7543739236811
+        ],
+        [
+          96.25735375464379,
+          510.7543739236811
+        ],
+        [
+          96.25735375464379,
+          525.7441918157762
+        ],
+        [
+          59.66715651292067,
+          525.7441918157762
+        ]
+      ]
+    },
+    {
+      "title": "12.B3 CASE STUDY \u2013 Electricity Consumption and Temperature",
+      "heading_level": null,
+      "page_id": 28,
+      "polygon": [
+        [
+          61.52501678466797,
+          510.8506190146169
+        ],
+        [
+          462.6591312008304,
+          510.8506190146169
+        ],
+        [
+          462.6591312008304,
+          528.0346069335938
+        ],
+        [
+          61.52501678466797,
+          528.0346069335938
+        ]
+      ]
+    },
+    {
+      "title": "Lagged associations",
+      "heading_level": null,
+      "page_id": 28,
+      "polygon": [
+        [
+          111.7102101999563,
+          537.7200404013356
+        ],
+        [
+          197.9808349609375,
+          537.7200404013356
+        ],
+        [
+          197.9808349609375,
+          550.6181030273438
+        ],
+        [
+          111.7102101999563,
+          550.6181030273438
+        ]
+      ]
+    },
+    {
+      "title": "12.9 The Process of Time Series Regression Analysis",
+      "heading_level": null,
+      "page_id": 30,
+      "polygon": [
+        [
+          63.48002243041992,
+          343.9038888582619
+        ],
+        [
+          398.5368478201486,
+          343.9038888582619
+        ],
+        [
+          398.5368478201486,
+          362.6275939941406
+        ],
+        [
+          63.48002243041992,
+          362.6275939941406
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 30,
+      "polygon": [
+        [
+          61.7271964973503,
+          345.4705170662172
+        ],
+        [
+          89.27928902152534,
+          345.4705170662172
+        ],
+        [
+          89.27928902152534,
+          359.30844017767134
+        ],
+        [
+          61.7271964973503,
+          359.30844017767134
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 12.8 Time series regressions step by step",
+      "heading_level": null,
+      "page_id": 31,
+      "polygon": [
+        [
+          103.87395275622814,
+          273.3724765572496
+        ],
+        [
+          342.9148874562937,
+          273.3724765572496
+        ],
+        [
+          342.9148874562937,
+          287.4313659667969
+        ],
+        [
+          103.87395275622814,
+          287.4313659667969
+        ]
+      ]
+    },
+    {
+      "title": "12.10 Main Takeaways",
+      "heading_level": null,
+      "page_id": 31,
+      "polygon": [
+        [
+          49.25301742553711,
+          412.4088403845346
+        ],
+        [
+          204.18603686352708,
+          412.4088403845346
+        ],
+        [
+          204.18603686352708,
+          430.3966064453125
+        ],
+        [
+          49.25301742553711,
+          430.3966064453125
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 31,
+      "polygon": [
+        [
+          47.81942151476453,
+          412.4335773426999
+        ],
+        [
+          81.99973298186188,
+          412.4335773426999
+        ],
+        [
+          81.99973298186188,
+          427.37676148773517
+        ],
+        [
+          47.81942151476453,
+          427.37676148773517
+        ]
+      ]
+    },
+    {
+      "title": "PRACTICE QUESTIONS",
+      "heading_level": null,
+      "page_id": 31,
+      "polygon": [
+        [
+          98.7130946446132,
+          559.0246540028561
+        ],
+        [
+          248.46605830692744,
+          559.0246540028561
+        ],
+        [
+          248.46605830692744,
+          577.214599609375
+        ],
+        [
+          98.7130946446132,
+          577.214599609375
+        ]
+      ]
+    },
+    {
+      "title": "DATA EXERCISES",
+      "heading_level": null,
+      "page_id": 32,
+      "polygon": [
+        [
+          105.27443403764204,
+          430.7445151052167
+        ],
+        [
+          220.94013193837412,
+          430.7445151052167
+        ],
+        [
+          220.94013193837412,
+          448.5816192626953
+        ],
+        [
+          105.27443403764204,
+          448.5816192626953
+        ]
+      ]
+    },
+    {
+      "title": "REFERENCES AND FURTHER READING",
+      "heading_level": null,
+      "page_id": 33,
+      "polygon": [
+        [
+          98.24581000054633,
+          158.13939960438717
+        ],
+        [
+          354.5991883604676,
+          158.13939960438717
+        ],
+        [
+          354.5991883604676,
+          176.60064697265625
+        ],
+        [
+          98.24581000054633,
+          176.60064697265625
+        ]
+      ]
+    },
+    {
+      "title": "12.U1 UNDER THE HOOD: TESTING FOR UNIT ROOT",
+      "heading_level": null,
+      "page_id": 33,
+      "polygon": [
+        [
+          47.719017028808594,
+          248.12112708963372
+        ],
+        [
+          405.7267011309003,
+          248.12112708963372
+        ],
+        [
+          405.7267011309003,
+          266.83758544921875
+        ],
+        [
+          47.719017028808594,
+          266.83758544921875
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 33,
+      "polygon": [
+        [
+          46.66998090410566,
+          249.34970644058717
+        ],
+        [
+          81.14822622445912,
+          249.34970644058717
+        ],
+        [
+          81.14822622445912,
+          263.4125755392095
+        ],
+        [
+          46.66998090410566,
+          263.4125755392095
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          483
+        ],
+        [
+          "Line",
+          36
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          171
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          138
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          176
+        ],
+        [
+          "Line",
+          39
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "Equation",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          923
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "Equation",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          113
+        ],
+        [
+          "Line",
+          35
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          124
+        ],
+        [
+          "Line",
+          56
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          138
+        ],
+        [
+          "Line",
+          50
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          111
+        ],
+        [
+          "Line",
+          28
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          294
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "Equation",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          264
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "Equation",
+          4
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "ListGroup",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          106
+        ],
+        [
+          "Line",
+          27
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          155
+        ],
+        [
+          "Line",
+          54
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          167
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 14,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          264
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 15,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          161
+        ],
+        [
+          "Line",
+          47
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 16,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          209
+        ],
+        [
+          "Line",
+          46
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 17,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          133
+        ],
+        [
+          "Line",
+          50
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 18,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          183
+        ],
+        [
+          "Line",
+          56
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 19,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          138
+        ],
+        [
+          "Line",
+          53
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 20,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          283
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Equation",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 21,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          155
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 22,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          193
+        ],
+        [
+          "Line",
+          49
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 23,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          222
+        ],
+        [
+          "Line",
+          34
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 24,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          302
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 25,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          128
+        ],
+        [
+          "Line",
+          45
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 26,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          349
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 27,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          364
+        ],
+        [
+          "Line",
+          52
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "Equation",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 28,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          236
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "ListItem",
+          8
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "ListGroup",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 29,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          229
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Table",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 30,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          730
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 31,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          294
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "ListItem",
+          14
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "ListGroup",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 32,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          166
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "ListItem",
+          15
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Text",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 33,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          382
+        ],
+        [
+          "Line",
+          21
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Equation",
+          1
+        ],
+        [
+          "ListItem",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/12_Regression_with_Time_Series_Data"
+}

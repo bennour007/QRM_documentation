@@ -1,0 +1,2017 @@
+{
+  "table_of_contents": [
+    {
+      "title": "22 Difference-in-Differences",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          57.86902618408203,
+          77.68339371219757
+        ],
+        [
+          426.46388562609263,
+          77.68339371219757
+        ],
+        [
+          426.46388562609263,
+          113.78662109375
+        ],
+        [
+          57.86902618408203,
+          113.78662109375
+        ]
+      ]
+    },
+    {
+      "title": "Motivation",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          114.22744584517045,
+          181.18819780247185
+        ],
+        [
+          170.3823607544799,
+          181.18819780247185
+        ],
+        [
+          170.3823607544799,
+          195.74923706054688
+        ],
+        [
+          114.22744584517045,
+          195.74923706054688
+        ]
+      ]
+    },
+    {
+      "title": "Learning outcomes",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          105.27998183457167,
+          92.71703381282026
+        ],
+        [
+          197.78733371121066,
+          92.71703381282026
+        ],
+        [
+          197.78733371121066,
+          106.61328125
+        ],
+        [
+          105.27998183457167,
+          106.61328125
+        ]
+      ]
+    },
+    {
+      "title": "22.1 Conditioning on Pre-intervention Outcomes",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          63.480018615722656,
+          246.21395342426914
+        ],
+        [
+          380.1071350524475,
+          246.21395342426914
+        ],
+        [
+          380.1071350524475,
+          264.16455078125
+        ],
+        [
+          63.480018615722656,
+          264.16455078125
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          61.1611267516663,
+          246.87440730269236
+        ],
+        [
+          87.40604965103256,
+          246.87440730269236
+        ],
+        [
+          87.40604965103256,
+          260.80094827631467
+        ],
+        [
+          61.1611267516663,
+          260.80094827631467
+        ]
+      ]
+    },
+    {
+      "title": "22.2 Basic Difference-in-Differences Analysis: Comparing\nAverage Changes",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          56.506019592285156,
+          590.0790648101478
+        ],
+        [
+          424.43867665537584,
+          590.0790648101478
+        ],
+        [
+          424.43867665537584,
+          626.6635589599609
+        ],
+        [
+          56.506019592285156,
+          626.6635589599609
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          54.35341941993553,
+          590.2246921990507
+        ],
+        [
+          81.64359301587085,
+          590.2246921990507
+        ],
+        [
+          81.64359301587085,
+          606.122173219086
+        ],
+        [
+          54.35341941993553,
+          606.122173219086
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 22.1 Basic difference-in-differences analysis",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          110.60095966045672,
+          279.90795799993697
+        ],
+        [
+          361.8832970252404,
+          279.90795799993697
+        ],
+        [
+          361.8832970252404,
+          293.8582458496094
+        ],
+        [
+          110.60095966045672,
+          293.8582458496094
+        ]
+      ]
+    },
+    {
+      "title": "22.A1 CASE STUDY \u2013 How Does a Merger between Airlines\nAffect Prices?",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          60.4930419921875,
+          522.1943467006888
+        ],
+        [
+          436.770571323208,
+          522.1943467006888
+        ],
+        [
+          436.770571323208,
+          558.7824859619141
+        ],
+        [
+          60.4930419921875,
+          558.7824859619141
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          58.40411761090472,
+          522.5263716502856
+        ],
+        [
+          96.64826182118662,
+          522.5263716502856
+        ],
+        [
+          96.64826182118662,
+          537.8340136456233
+        ],
+        [
+          58.40411761090472,
+          537.8340136456233
+        ]
+      ]
+    },
+    {
+      "title": "Question, data, and basic diff-in-diffs analysis",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          111.40714034500655,
+          565.503950484081
+        ],
+        [
+          308.05717568564245,
+          565.503950484081
+        ],
+        [
+          308.05717568564245,
+          579.4551620483398
+        ],
+        [
+          111.40714034500655,
+          579.4551620483398
+        ]
+      ]
+    },
+    {
+      "title": "22.3 The Parallel Trends Assumption",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          60.8128680889423,
+          577.4467706495716
+        ],
+        [
+          302.000331211757,
+          577.4467706495716
+        ],
+        [
+          302.000331211757,
+          595.7535247802734
+        ],
+        [
+          60.8128680889423,
+          595.7535247802734
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 22.2 The parallel trends assumption",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          103.65398546765734,
+          571.1031609648018
+        ],
+        [
+          321.1980420946241,
+          571.1031609648018
+        ],
+        [
+          321.1980420946241,
+          585.7362518310547
+        ],
+        [
+          103.65398546765734,
+          585.7362518310547
+        ]
+      ]
+    },
+    {
+      "title": "22.A2 CASE STUDY \u2013 How Does a Merger between Airlines\nAffect Prices?",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          60.4930419921875,
+          183.15537004368278
+        ],
+        [
+          436.9650759396853,
+          183.15537004368278
+        ],
+        [
+          436.9650759396853,
+          220.99359130859375
+        ],
+        [
+          60.4930419921875,
+          220.99359130859375
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          58.12884393438592,
+          183.92479251328334
+        ],
+        [
+          96.99402111560315,
+          183.92479251328334
+        ],
+        [
+          96.99402111560315,
+          198.92767747448335
+        ],
+        [
+          58.12884393438592,
+          198.92767747448335
+        ]
+      ]
+    },
+    {
+      "title": "Pre-intervention trends",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          110.99980622404938,
+          227.64208656228996
+        ],
+        [
+          212.88207700502622,
+          227.64208656228996
+        ],
+        [
+          212.88207700502622,
+          241.66622924804688
+        ],
+        [
+          110.99980622404938,
+          241.66622924804688
+        ]
+      ]
+    },
+    {
+      "title": "22.4 Conditioning on Additional Confounders in Diff-in-Diffs\nRegressions",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          63.48003387451172,
+          336.549270531439
+        ],
+        [
+          453.88336292613633,
+          336.549270531439
+        ],
+        [
+          453.88336292613633,
+          374.11553955078125
+        ],
+        [
+          63.48003387451172,
+          374.11553955078125
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          61.39262430684549,
+          339.1005441973286
+        ],
+        [
+          86.87721305793815,
+          339.1005441973286
+        ],
+        [
+          86.87721305793815,
+          352.63915011498233
+        ],
+        [
+          61.39262430684549,
+          352.63915011498233
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 22.3 Conditioning on potentially endogenous sources of variation in a diff-\nin-diffs regression",
+      "heading_level": null,
+      "page_id": 15,
+      "polygon": [
+        [
+          113.25311543924825,
+          159.00438002719673
+        ],
+        [
+          484.1812438964844,
+          159.00438002719673
+        ],
+        [
+          484.1812438964844,
+          187.2022705078125
+        ],
+        [
+          113.25311543924825,
+          187.2022705078125
+        ]
+      ]
+    },
+    {
+      "title": "22.A3 CASE STUDY \u2013 How Does a Merger between Airlines\nAffect Prices?",
+      "heading_level": null,
+      "page_id": 15,
+      "polygon": [
+        [
+          60.4930419921875,
+          340.6619272539692
+        ],
+        [
+          437.09625559986887,
+          340.6619272539692
+        ],
+        [
+          437.09625559986887,
+          378.4595642089844
+        ],
+        [
+          60.4930419921875,
+          378.4595642089844
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 15,
+      "polygon": [
+        [
+          57.67908346536276,
+          341.48805003832746
+        ],
+        [
+          96.21817601343967,
+          341.48805003832746
+        ],
+        [
+          96.21817601343967,
+          356.6894147319178
+        ],
+        [
+          57.67908346536276,
+          356.6894147319178
+        ]
+      ]
+    },
+    {
+      "title": "Conditioning on potentially endogenous sources of variation",
+      "heading_level": null,
+      "page_id": 15,
+      "polygon": [
+        [
+          111.39353966346152,
+          385.38444653582826
+        ],
+        [
+          371.3524827223557,
+          385.38444653582826
+        ],
+        [
+          371.3524827223557,
+          399.1312255859375
+        ],
+        [
+          111.39353966346152,
+          399.1312255859375
+        ]
+      ]
+    },
+    {
+      "title": "22.5 Quantitative Causal Variable",
+      "heading_level": null,
+      "page_id": 17,
+      "polygon": [
+        [
+          63.48003387451172,
+          415.85758463541663
+        ],
+        [
+          285.94310806381117,
+          415.85758463541663
+        ],
+        [
+          285.94310806381117,
+          434.4295349121094
+        ],
+        [
+          63.48003387451172,
+          434.4295349121094
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 17,
+      "polygon": [
+        [
+          60.98116079477163,
+          416.46167031565017
+        ],
+        [
+          89.69815912846919,
+          416.46167031565017
+        ],
+        [
+          89.69815912846919,
+          431.0916570848034
+        ],
+        [
+          60.98116079477163,
+          431.0916570848034
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 22.4 Difference-in-differences analysis with quantitative x",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          105.15917712658435,
+          203.28113016108028
+        ],
+        [
+          413.9459228515625,
+          203.28113016108028
+        ],
+        [
+          413.9459228515625,
+          217.9462890625
+        ],
+        [
+          105.15917712658435,
+          217.9462890625
+        ]
+      ]
+    },
+    {
+      "title": "22.A4 CASE STUDY \u2013 How Does a Merger between Airlines\nAffect Prices?",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          51.55247401524257,
+          386.3540894867271
+        ],
+        [
+          429.1213833041958,
+          386.3540894867271
+        ],
+        [
+          429.1213833041958,
+          423.2905578613281
+        ],
+        [
+          51.55247401524257,
+          423.2905578613281
+        ]
+      ]
+    },
+    {
+      "title": "Quantitative causal variable",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          104.79115801190996,
+          430.3693837155578
+        ],
+        [
+          225.54796048677883,
+          430.3693837155578
+        ],
+        [
+          225.54796048677883,
+          443.9632263183594
+        ],
+        [
+          104.79115801190996,
+          443.9632263183594
+        ]
+      ]
+    },
+    {
+      "title": "22.6 Difference-in-Differences with Pooled Cross-Sections",
+      "heading_level": null,
+      "page_id": 20,
+      "polygon": [
+        [
+          55.00509110030594,
+          447.08698651713706
+        ],
+        [
+          430.97281468531463,
+          447.08698651713706
+        ],
+        [
+          430.97281468531463,
+          466.23854064941406
+        ],
+        [
+          55.00509110030594,
+          466.23854064941406
+        ]
+      ]
+    },
+    {
+      "title": "Review Box 22.5 Difference-in-differences analysis with pooled cross-sections",
+      "heading_level": null,
+      "page_id": 22,
+      "polygon": [
+        [
+          105.24478478064903,
+          402.5665086315524
+        ],
+        [
+          446.2003161877185,
+          402.5665086315524
+        ],
+        [
+          446.2003161877185,
+          416.66229248046875
+        ],
+        [
+          105.24478478064903,
+          416.66229248046875
+        ]
+      ]
+    },
+    {
+      "title": "22.A5 CASE STUDY \u2013 How Does a Merger between Airlines\nAffect Prices?",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          60.4930419921875,
+          75.17318225163285
+        ],
+        [
+          436.5030416848776,
+          75.17318225163285
+        ],
+        [
+          436.5030416848776,
+          112.55755615234375
+        ],
+        [
+          60.4930419921875,
+          112.55755615234375
+        ]
+      ]
+    },
+    {
+      "title": "Using the entire unbalanced panel and diff-in-diffs with pooled cross-sections",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          111.94668361423732,
+          119.02668417653729
+        ],
+        [
+          443.5155942690122,
+          119.02668417653729
+        ],
+        [
+          443.5155942690122,
+          133.230224609375
+        ],
+        [
+          111.94668361423732,
+          133.230224609375
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 24,
+      "polygon": [
+        [
+          109.45144469788023,
+          564.6423255838373
+        ],
+        [
+          245.4575967001748,
+          564.6423255838373
+        ],
+        [
+          245.4575967001748,
+          576.5953153876848
+        ],
+        [
+          109.45144469788023,
+          576.5953153876848
+        ]
+      ]
+    },
+    {
+      "title": "22.7 Main Takeaways",
+      "heading_level": null,
+      "page_id": 25,
+      "polygon": [
+        [
+          60.72582487092985,
+          553.2964906754032
+        ],
+        [
+          210.66789977600524,
+          553.2964906754032
+        ],
+        [
+          210.66789977600524,
+          571.0135345458984
+        ],
+        [
+          60.72582487092985,
+          571.0135345458984
+        ]
+      ]
+    },
+    {
+      "title": "PRACTICE QUESTIONS",
+      "heading_level": null,
+      "page_id": 26,
+      "polygon": [
+        [
+          97.69275755982298,
+          118.57700979581442
+        ],
+        [
+          248.36143943946678,
+          118.57700979581442
+        ],
+        [
+          248.36143943946678,
+          136.86553955078125
+        ],
+        [
+          97.69275755982298,
+          136.86553955078125
+        ]
+      ]
+    },
+    {
+      "title": "DATA EXERCISES",
+      "heading_level": null,
+      "page_id": 27,
+      "polygon": [
+        [
+          105.39188718995847,
+          378.9183430989583
+        ],
+        [
+          220.9052666083916,
+          378.9183430989583
+        ],
+        [
+          220.9052666083916,
+          396.88360595703125
+        ],
+        [
+          105.39188718995847,
+          396.88360595703125
+        ]
+      ]
+    },
+    {
+      "title": "REFERENCES AND FURTHER READING",
+      "heading_level": null,
+      "page_id": 28,
+      "polygon": [
+        [
+          98.11651773519449,
+          236.24411181378107
+        ],
+        [
+          355.137221713833,
+          236.24411181378107
+        ],
+        [
+          355.137221713833,
+          254.41656494140625
+        ],
+        [
+          98.11651773519449,
+          254.41656494140625
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          88
+        ],
+        [
+          "Line",
+          36
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          127
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          97
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          351
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          10
+        ],
+        [
+          "Equation",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          83
+        ],
+        [
+          "Line",
+          31
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          139
+        ],
+        [
+          "Line",
+          34
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          89
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          91
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          115
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          209
+        ],
+        [
+          "Line",
+          39
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "TableGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          100
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          93
+        ],
+        [
+          "Line",
+          37
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          85
+        ],
+        [
+          "Line",
+          36
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          175
+        ],
+        [
+          "Line",
+          50
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Equation",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 14,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          113
+        ],
+        [
+          "Line",
+          47
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 15,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          115
+        ],
+        [
+          "Line",
+          38
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 16,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          143
+        ],
+        [
+          "Line",
+          49
+        ],
+        [
+          "Text",
+          10
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 17,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          266
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Equation",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 18,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          207
+        ],
+        [
+          "Line",
+          38
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "Equation",
+          3
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "ListItem",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 19,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          145
+        ],
+        [
+          "Line",
+          44
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 20,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          198
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 21,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          235
+        ],
+        [
+          "Line",
+          47
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 22,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          176
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "ListGroup",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 23,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          135
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Equation",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 24,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          285
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 25,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          90
+        ],
+        [
+          "Line",
+          42
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 26,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          120
+        ],
+        [
+          "Line",
+          43
+        ],
+        [
+          "ListItem",
+          12
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 27,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          137
+        ],
+        [
+          "Line",
+          41
+        ],
+        [
+          "ListItem",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Text",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 28,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          65
+        ],
+        [
+          "Line",
+          21
+        ],
+        [
+          "Text",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListItem",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/22_Difference_in_Differences"
+}

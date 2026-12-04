@@ -1,0 +1,41 @@
+```{r, include = FALSE}
+source(getOption("qrm_helpers"))
+
+stem <- pick(c(
+  "What is an ID variable in a data table?",
+  "What role does an ID variable play in a data table?"
+))
+
+q <- draw_sc(
+  correct = c(
+    "A variable that identifies each observation (row) of the data table.",
+    "A variable whose values tell us which observation a row refers to."
+  ),
+  distractors = c(
+    "Any variable that takes numeric values.",
+    "The variable whose values the analysis aims to explain.",
+    "A column that lists the names of the other variables.",
+    "A variable that takes the same value for all observations.",
+    "The variable that stores the file name of the data table."
+  )
+)
+```
+
+Question
+========
+`r stem`
+
+```{r, echo = FALSE, results = "asis"}
+answerlist(q$options, markup = "markdown")
+```
+
+Solution
+========
+An ID variable identifies observations; for example, `hotel_id` in the hotels-vienna data. In xt (panel) data, observations are identified by two ID variables: one for the cross-sectional unit and one for time.
+
+Meta-information
+================
+exname: 01.02.Easy
+extype: schoice
+exsolution: `r mchoice2string(q$solution)`
+exshuffle: TRUE
