@@ -1,0 +1,15 @@
+# Separate Quarto project: keeps the presentations out of the book in the repo root.
+project:
+  type: default
+  output-dir: _render
+
+format:
+  revealjs:
+    theme: [default, theme/brand.scss]
+    # LOGO PLACEHOLDER: point this at the faculty logo once the identity files are added
+    # logo: theme/logo.png
+    footer: "Quantitative Research Methods · PTE KTK"
+    slide-number: true
+    progress: true
+    html-math-method: mathjax
+    embed-resources: false
