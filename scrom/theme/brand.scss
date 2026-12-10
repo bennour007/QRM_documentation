@@ -1,0 +1,25 @@
+/*-- scss:defaults --*/
+
+// VISUAL IDENTITY PLACEHOLDER
+// Replace these values with the faculty's colours and fonts.
+$brand-primary: #2c3e50;
+$brand-accent: #c0392b;
+$brand-bg: #ffffff;
+$brand-surface: #f4f4f4;
+
+$body-bg: $brand-bg;
+$link-color: $brand-accent;
+$presentation-heading-color: $brand-primary;
+$presentation-font-size-root: 26px;
+
+/*-- scss:rules --*/
+
+// Placeholder box for a self-check question.
+// The build replaces each box with the question pulled from the bank by its ID.
+.selfcheck {
+  border: 2px dashed $brand-accent;
+  background: $brand-surface;
+  padding: 1em;
+  margin-top: 1em;
+  font-size: 0.8em;
+}
