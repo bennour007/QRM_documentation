@@ -1,0 +1,333 @@
+---
+title: "Chapter 2: Preparing Data for Analysis"
+subtitle: "Summary and self-check"
+format: revealjs
+---
+
+## What this chapter is about
+
+[Raw data is rarely ready for analysis. **Data wrangling** turns it into clean, documented tables you can trust.]{.lead}
+
+::: {.roadmap}
+- **A** Types of variables & stocks vs flows
+- **B** Observations and tidy data
+- **C** Relational data and linking tables
+- **D** Entity resolution
+- **E** Missing values
+- **F** Cleaning workflow and documentation
+:::
+
+[After each topic there are two short self-check questions. They are **not graded** — use them to test your understanding as you go.]{.muted .small}
+
+# A. Types of variables
+
+Knowing what kind of variable you have decides what you can compute with it.
+
+## A. Quantitative and qualitative variables {.smaller}
+
+| Type | Scale | Meaning | Examples |
+|:--|:--|:--|:--|
+| **Quantitative** | **Ratio** | Differences *and* ratios make sense; meaningful zero | Price, distance, revenue, age |
+| **Quantitative** | **Interval** | Differences mean the same everywhere; arbitrary zero | Temperature (°C), calendar year, IQ |
+| **Qualitative** | **Ordinal** | Categories with an unambiguous order | Hotel stars, self-rated health (1–5) |
+| **Qualitative** | **Nominal** | Categories with no natural order | Country, accommodation type, `hotel_id` |
+| **Binary** *(special qualitative)* | **0 / 1** | Yes/no (also called a **dummy** or **indicator**; a **flag** marks an issue) | Manufactured (0/1), `missing_flag` |
+
+::: {.callout-warning title="Storage format does not decide the type"}
+`hotel_id` is stored as a number, but it is **nominal** — averaging hotel IDs is meaningless.
+:::
+
+::: notes
+Sources: S4–S6, Bk 2.1, Bk 2.A1.
+:::
+
+## A. Stock and flow variables
+
+Many quantitative variables measured over time are either **stocks** or **flows**:
+
+| | **Stock variable** | **Flow variable** |
+|:--|:--|:--|
+| **What it measures** | A quantity **at a point in time** | A process **over a period of time** |
+| **Examples** | Inventory on 31 Dec; government debt; bank balance | Monthly sales; annual deficit; yearly income |
+| **Aggregating to a year** | **Average** (or take end-of-year) — never sum! | **Sum** over the periods |
+
+- **Linking stocks and flows:** $\text{Stock}_t = \text{Stock}_{t-1} + \text{Inflows}_t - \text{Outflows}_t$.
+- Not every quantitative variable is a stock or a flow (e.g. **prices**, **distances**, **exchange rates** are neither).
+
+::: notes
+Sources: Bk 2.2, PQ6.
+:::
+
+## A. Self-check (1/2)
+
+::: {.selfcheck qid="02.04.Medium"}
+Self-check **02.04.Medium**: interval or ratio scale?
+:::
+
+## A. Self-check (2/2)
+
+::: {.selfcheck qid="02.09.Medium"}
+Self-check **02.09.Medium**: linking stocks and flows.
+:::
+
+# B. Observations and tidy data
+
+Structuring tables so they are transparent, easy to work with, and easy to extend.
+
+## B. Tidy data principles
+
+A **tidy data table** follows four simple rules:
+
+1. Each **observation** forms a row.
+2. Each **variable** forms a column.
+3. Each **kind of observation** forms its own data table.
+4. Each observation has a **unique identifier (ID)**.
+
+- **Multi-dimensional data** can be **xt (panel)** (unit × time, two IDs) or other dimensions (e.g. product × store, country pairs).
+- **Time series frequency** is higher when observations are closer together: *hourly > daily > weekly > monthly > quarterly > yearly*.
+- A **dataset** may hold several tidy tables; for analysis we build a single **workfile** pulling the variables we need via IDs.
+
+::: notes
+Sources: S10, S12, Bk 2.3–2.4.
+:::
+
+## B. Long vs wide format
+
+For panel (**xt**) data, the same information can be stored in two ways:
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Long format *(tidy)*
+
+| country | year | gdppc |
+|:--|---:|---:|
+| Austria | 2018 | 51,461 |
+| Austria | 2019 | 52,137 |
+| Hungary | 2018 | 16,162 |
+
+- One row = one unit in one period (2 IDs).
+- Adding a variable = adding 1 column.
+- **Store data long**; reshape only when needed.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Wide format *(not tidy)*
+
+| country | gdppc2018 | gdppc2019 |
+|:--|---:|---:|
+| Austria | 51,461 | 52,137 |
+| Hungary | 16,162 | 16,731 |
+
+- One row = one unit (1 ID).
+- Every variable gets one column per period: $1 + K \times T$ columns.
+- Handy for display, harder to manage.
+:::
+
+::::
+
+::: notes
+Sources: S12–S15, Bk 2.5, PQ7.
+:::
+
+## B. Self-check (1/2)
+
+::: {.selfcheck qid="02.13.Medium"}
+Self-check **02.13.Medium**: is this data table tidy?
+:::
+
+## B. Self-check (2/2)
+
+::: {.selfcheck qid="02.17.Medium"}
+Self-check **02.17.Medium**: rows and columns in long and wide tables.
+:::
+
+# C. Relational data and linking
+
+Combining separate tidy tables into one workfile using shared IDs.
+
+## C. Linking (merging) data tables
+
+**Linking** (joining / merging / matching) pulls variables from different tables for the same entities via shared **ID variables**.
+
+| Match type | How rows relate | Example |
+|:--|:--|:--|
+| **1:1** | One row in Table 1 ↔ one row in Table 2 | Hotels' prices + hotels' ratings |
+| **m:1** | Many rows in Table 1 → one row in Table 2 | Country–year data + country area |
+| **1:m** | One row in Table 1 → many rows in Table 2 | Same as m:1, tables reversed |
+| **m:m** | Many on both sides | Football teams + all managers who coached them *(best split into 1:m and m:1 steps)* |
+
+- Merges often leave **unmatched observations** — decide consciously whether to keep or drop them.
+
+::: notes
+Sources: S16, S28–S29, Bk 2.6, PQ12.
+:::
+
+## C. Self-check (1/2)
+
+::: {.selfcheck qid="02.21.Medium"}
+Self-check **02.21.Medium**: type of matching.
+:::
+
+## C. Self-check (2/2)
+
+::: {.selfcheck qid="02.23.Medium"}
+Self-check **02.23.Medium**: statements about merging.
+:::
+
+# D. Entity resolution
+
+Making sure every real-world entity appears once, with one unambiguous ID.
+
+## D. Three entity problems — and good IDs {.smaller}
+
+| Issue | What goes wrong | What to do |
+|:--|:--|:--|
+| **Duplicates** | Same entity appears twice (e.g. 430 rows vs 428 IDs in *hotels-vienna*) | Drop exact duplicates; if values conflict, investigate, choose (one value or average) and **document** |
+| **Ambiguous ID** | "Man City" vs "Manchester City F.C."; "Arsene" vs "Arsène" | Disambiguate into one consistent ID across all tables |
+| **Non-entity rows** | Summary rows ("Total", "World", "Sub-Saharan Africa") or header notes | Drop them so every row is the right kind of entity |
+
+::: {.callout-tip title="Good practice for ID variables"}
+Use **numerical IDs** (not names). Give each kind of entity one unique ID and carry that same ID in every table that mentions it.
+:::
+
+::: notes
+Sources: S34–S36, Bk 2.7, Bk 2.A2.
+:::
+
+## D. Self-check (1/2)
+
+::: {.selfcheck qid="02.25.Medium"}
+Self-check **02.25.Medium**: which data issue is this?
+:::
+
+## D. Self-check (2/2)
+
+::: {.selfcheck qid="02.27.Medium"}
+Self-check **02.27.Medium**: good practice for ID variables.
+:::
+
+# E. Missing values
+
+Spotting them, checking whether they cause bias, and handling them cleanly.
+
+## E. Finding missing values and checking for bias
+
+- **Coded missing values:** raw data often hides missing values as `9`, `9999` or `-1`. Convert them to a proper missing marker (`NA`) so software does not treat them as real numbers.
+- **Compounding:** small missing rates across many variables add up fast — 2% missing independently across 50 variables leaves only $0.98^{50} \approx 36\%$ complete observations!
+- **Missing at random** means observations with missing values resemble those with valid values (no selection bias).
+- Check with **benchmarking**: compare missing rates across groups. In *hotels-vienna*, customer rating is missing for 34/164 apartments vs only 1/264 hotels — **not** missing at random.
+
+::: notes
+Sources: S40–S41, Bk 2.8, Bk 2.A2.
+:::
+
+## E. Managing missing values
+
+Two main options: **drop** observations with missing values (most common) or **impute** them.
+
+| Variable type | If you impute… |
+|:--|:--|
+| **Meaning is zero** (e.g. export revenue of non-exporters) | Replace with `0` |
+| **Nominal** (e.g. city district) | Add `"missing"` as a new category |
+| **Ordinal** (e.g. self-rated health) | Impute the **median** category + binary flag |
+| **Quantitative** (e.g. income) | Impute the **mean or median** + binary flag |
+
+::: {.callout-important title="Golden rules"}
+Imputation **adds no new information** and is not advised for your key variables. Whenever you replace missing values, add a **binary flag** and document your choice.
+:::
+
+::: notes
+Sources: S41–S44, Bk 2.9, PQ8.
+:::
+
+## E. Self-check (1/2)
+
+::: {.selfcheck qid="02.30.Medium"}
+Self-check **02.30.Medium**: missing rate in percent.
+:::
+
+## E. Self-check (2/2)
+
+::: {.selfcheck qid="02.33.Medium"}
+Self-check **02.33.Medium**: handling missing values by variable type.
+:::
+
+# F. The cleaning process and documentation
+
+Making data wrangling repeatable, reproducible and easy to revisit.
+
+## F. Three levels of data files
+
+Data wrangling is **iterative**: issues discovered during analysis send you back to cleaning. Organize your project in three levels:
+
+::: {.flow}
+- **1. Raw data** Untouched original files — never overwrite
+- **2. Clean & tidy tables** One kind of observation per table, proper formats & labels
+- **3. Workfile(s)** Single table built for a specific analysis
+:::
+
+- **Clean what you need:** check admissible ranges, record units, attach value labels, and keep tidy tables lean.
+- **Robustness check:** if a cleaning decision has no single best answer, try alternatives and check whether your results change.
+
+::: notes
+Sources: S9, S45, S49, Bk 2.10, Bk 2.12.
+:::
+
+## F. Code, documentation, file names & AI {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Write code & document
+
+- **Code** lets you change one step, re-run from start to end, and lets others reproduce your work.
+- **Documentation (README)** records how the data was born, what an observation is, variable definitions & ranges, missing rates, and cleaning steps.
+- **Good file names** are lowercase, no spaces or accents, left-padded numbers, ISO dates:
+  `ch02_tidy-data_hotels_2019-03-15.csv`
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Generative AI in wrangling
+
+- Helpful for inspecting structure, merging, summarizing, and spotting potential problems.
+- Does **not** know your research question.
+- Always **review** its output and **copy & re-run** the code so the workflow stays reproducible.
+:::
+
+::::
+
+::: notes
+Sources: S46–S48, Bk 2.11, Bk 2.U1.
+:::
+
+## F. Self-check (1/2)
+
+::: {.selfcheck qid="02.42.Easy"}
+Self-check **02.42.Easy**: three levels of data files.
+:::
+
+## F. Self-check (2/2)
+
+::: {.selfcheck qid="02.40.Easy"}
+Self-check **02.40.Easy**: benefits of writing code.
+:::
+
+## Key takeaways
+
+1. Know your **variable types** (nominal, ordinal, interval, ratio; stock vs flow) — storage format alone does not decide.
+2. **Tidy tables** (one observation per row, one variable per column, long format for panels) make all later work easier.
+3. Link tables via unique, numerical **IDs**, and resolve duplicates, ambiguous IDs and non-entity rows first.
+4. Spot coded **missing values**, benchmark for selection bias, and always add a **flag** when imputing.
+5. Keep **raw data** untouched, **write code**, and **document** every decision.
+
+## How did you do?
+
+::: {.selfcheck-summary}
+:::

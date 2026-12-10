@@ -1,21 +1,26 @@
 ---
 title: "Chapter 1: Origins of Data"
 subtitle: "Summary and self-check"
+format: revealjs
 ---
 
 ## What this chapter is about
 
-Before any analysis, ask: **where did this data come from, and what can it answer?**
+[Before any analysis, ask: **where did this data come from, and what can it answer?**]{.lead}
 
-- **A.** How data is organised: tables and structures
-- **B.** What makes data good or bad: data quality
-- **C.** How data is collected
-- **D.** Surveys and sampling
-- **E.** Big Data, selection bias and ethics
+::: {.roadmap}
+- **A** Data tables and data structures
+- **B** Data quality and its six dimensions
+- **C** How data is collected
+- **D** Surveys and sampling
+- **E** Big Data, selection bias and ethics
+:::
 
-After each topic there are two short questions. They are not graded: they are for you to check your understanding.
+[After each topic there are two or three short self-check questions. They are **not graded** — use them to test your understanding as you go.]{.muted .small}
 
 # A. Data tables and data structures
+
+How raw information is organised into rows, columns and structures.
 
 ## A. Data tables
 
@@ -30,7 +35,7 @@ A **data table** has one row per **observation** and one column per **variable**
 - Observations are also called **cases**; variables are also called **features** or **covariates**.
 - An **ID variable** (here `hotel_id`) tells us which observation each row is.
 - A **dataset** is a collection of related data tables, e.g. one table per year.
-- The simplest way to store a table is a **.csv** file: values separated by a delimiter (comma, semicolon, `|`).
+- The simplest storage format is a **.csv** file: values separated by a delimiter (comma, semicolon, `|`).
 
 ::: notes
 Sources: S3, S6, S8.
@@ -46,7 +51,7 @@ What is *one observation*? That depends on the structure.
 | Time series (**tseries**) | one | many | a period | Germany's monthly unemployment |
 | Panel (**xt**) | many | many | a unit in a period | 150 countries, every year |
 
-- In xt data, two ID variables identify a row: one for the unit, one for the time.
+- In **xt** data, two ID variables identify a row: one for the unit, one for time.
 - **Balanced** panel: every unit is observed in the same periods, so rows $= N \times T$.
 - **Unbalanced** panel: some units are observed more often than others.
 
@@ -54,17 +59,27 @@ What is *one observation*? That depends on the structure.
 Sources: S5, S6.
 :::
 
-## A. Self-check
+## A. Self-check (1/3)
 
 ::: {.selfcheck qid="01.01.Easy"}
-Self-check **01.01.Easy**: rows and columns of a data table (inserted by the build).
+Self-check **01.01.Easy**: rows and columns of a data table.
 :::
 
+## A. Self-check (2/3)
+
 ::: {.selfcheck qid="01.07.Medium"}
-Self-check **01.07.Medium**: identify the data structure (inserted by the build).
+Self-check **01.07.Medium**: identify the data structure.
+:::
+
+## A. Self-check (3/3)
+
+::: {.selfcheck qid="01.09.Medium"}
+Self-check **01.09.Medium**: rows in a balanced panel.
 :::
 
 # B. Data quality
+
+What makes data good or bad for a given question.
 
 ## B. Garbage in, garbage out
 
@@ -72,7 +87,9 @@ Self-check **01.07.Medium**: identify the data structure (inserted by the build)
 - Data quality is not a fixed property of the data. It depends on **the question** we ask.
 - Quality is mostly decided by **how the data was born**: how, by whom and for what purpose it was collected.
 
-So the first job of an analyst is to understand the data's origins, before touching any method.
+::: {.callout-important title="First job of an analyst"}
+Understand the data's origins *before* touching any statistical method.
+:::
 
 ::: notes
 Sources: S9, S10, S12.
@@ -89,25 +106,37 @@ Sources: S9, S10, S12.
 | **Coverage** | What share of the intended observations is in the data? | 7,000 of 10,000 firms |
 | **Unbiased selection** | Do the included observations resemble all intended ones? | The missing firms are mostly the small ones |
 
-A common trap: **reliable does not mean valid**. A measure can give the same answer every time and still measure the wrong thing.
+::: {.callout-warning title="A common trap"}
+**Reliable does not mean valid.** A measure can give the same answer every time and still measure the wrong thing.
+:::
 
 ::: notes
 Sources: S11. Billion Prices Project example (S21–23) is a good illustration of all six.
 :::
 
-## B. Self-check
+## B. Self-check (1/3)
 
 ::: {.selfcheck qid="01.15.Medium"}
-Self-check **01.15.Medium**: validity or reliability? (inserted by the build).
+Self-check **01.15.Medium**: validity or reliability?
 :::
 
+## B. Self-check (2/3)
+
+::: {.selfcheck qid="01.17.Medium"}
+Self-check **01.17.Medium**: coverage in percent.
+:::
+
+## B. Self-check (3/3)
+
 ::: {.selfcheck qid="01.18.Hard"}
-Self-check **01.18.Hard**: true statements about data-quality dimensions (inserted by the build).
+Self-check **01.18.Hard**: true statements about data-quality dimensions.
 :::
 
 # C. Data collection
 
-## C. Using data that already exists
+Where existing data comes from — and two classic case studies.
+
+## C. Using data that already exists {.smaller}
 
 Most data we analyse was collected by someone else, for another purpose.
 
@@ -129,31 +158,50 @@ Sources: S15–S19.
 
 ## C. Two case studies
 
-**hotels-vienna**
+:::: {.columns}
+
+::: {.column width="48%"}
+### hotels-vienna
 
 - Scraped from a price comparison website, for one weekday in November 2017.
 - Coverage is good but not full: hotels that do not advertise on the site are missing, and they are unlikely to be a random subset.
+- Because the site was not built for analysis, the data needed extensive cleaning.
+:::
 
-**World Management Survey**
+::: {.column width="4%"}
+:::
 
-- Phone interviews with managers, scored on management practices.
-- Designed to get unbiased, comparable answers: interviewers did not know the firm's performance, managers did not know they were being scored, and all interviewers used the same training and scoring rules.
+::: {.column width="48%"}
+### World Management Survey
+
+- Phone interviews with plant managers, scored on management practices.
+- Designed to get **unbiased, comparable** answers ("double-blind"):
+  - interviewers did not know the firm's performance;
+  - managers did not know they were being scored;
+  - all interviewers used the same training and scoring rules.
+:::
+
+::::
 
 ::: notes
 Sources: S7, S20, S31–S34.
 :::
 
-## C. Self-check
+## C. Self-check (1/2)
 
 ::: {.selfcheck qid="01.24.Medium"}
-Self-check **01.24.Medium**: identify the data collection method (inserted by the build).
+Self-check **01.24.Medium**: identify the data collection method.
 :::
 
+## C. Self-check (2/2)
+
 ::: {.selfcheck qid="01.25.Medium"}
-Self-check **01.25.Medium**: the hotels-vienna data (inserted by the build).
+Self-check **01.25.Medium**: the hotels-vienna data.
 :::
 
 # D. Surveys and sampling
+
+Asking respondents directly, and drawing a representative sample.
 
 ## D. Surveys
 
@@ -181,26 +229,31 @@ Sources: S25.
 Sources: S26, S28–S30.
 :::
 
-## D. Self-check
+## D. Self-check (1/2)
 
 ::: {.selfcheck qid="01.29.Easy"}
-Self-check **01.29.Easy**: population vs sample (inserted by the build).
+Self-check **01.29.Easy**: population vs sample.
 :::
 
+## D. Self-check (2/2)
+
 ::: {.selfcheck qid="01.33.Hard"}
-Self-check **01.33.Hard**: sample size vs sampling fraction (inserted by the build).
+Self-check **01.33.Hard**: sample size vs sampling fraction.
 :::
 
 # E. Big Data, selection bias and ethics
+
+Why massive data is not automatically good data, and how to handle data responsibly.
 
 ## E. Big Data and selection bias
 
 Big Data is **massive**, **collected automatically and continuously** (apps, sensors), often **complex** (text, images, networks), and collected for some purpose other than our analysis.
 
-**Big is not the same as representative.**
+::: {.callout-warning title="Big is not the same as representative"}
+**Selection bias** occurs when the observations in the data differ from the population in ways that matter for the question.
+:::
 
-- **Selection bias**: the observations in the data differ from the population in ways that matter for the question.
-- 1936: the *Literary Digest* got 2 million replies and still predicted the wrong winner.
+- **1936:** the *Literary Digest* got 2 million replies and still predicted the wrong winner.
 - An app used by 75% of adults can give a worse estimate than a 1% random sample, if app users differ from everyone else.
 
 ::: notes
@@ -209,32 +262,56 @@ Sources: S35–S37.
 
 ## E. Ethics and AI
 
-**Confidentiality.** Data collection has ethical and legal limits (e.g. GDPR).
+:::: {.columns}
+
+::: {.column width="48%"}
+### Confidentiality
+
+Data collection has ethical and legal limits (e.g. GDPR).
 
 - Do not record names, or replace them with codes.
 - Keep identities separate from answers, and restrict access.
 - Publish only aggregated results.
+:::
 
-**AI as an assistant.** It can help write code (e.g. for scraping), give a first look at a dataset, and discuss sampling ideas. It needs context and supervision, and it does not replace knowing how your data was born.
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### AI as an assistant
+
+- Can help write code (e.g. for scraping), give a first look at a dataset, and discuss sampling ideas.
+- Needs context and supervision.
+- Does **not** replace knowing how your data was born.
+:::
+
+::::
 
 ::: notes
 Sources: S38, S40.
 :::
 
-## E. Self-check
+## E. Self-check (1/2)
 
 ::: {.selfcheck qid="01.37.Medium"}
-Self-check **01.37.Medium**: is there selection bias? (inserted by the build).
+Self-check **01.37.Medium**: is there selection bias?
 :::
 
+## E. Self-check (2/2)
+
 ::: {.selfcheck qid="01.36.Hard"}
-Self-check **01.36.Hard**: big biased data vs a small random sample (inserted by the build).
+Self-check **01.36.Hard**: big biased data vs a small random sample.
 :::
 
 ## Key takeaways
 
-1. A data table: rows are observations, columns are variables; the structure (xsec, tseries, xt) defines what one observation is.
-2. Data quality depends on the question and on how the data was born.
-3. Existing data is cheap and large but was made for someone else's purpose.
-4. Random sampling makes small samples representative; size matters, not the fraction.
+1. A data table: rows are observations, columns are variables; the structure (**xsec**, **tseries**, **xt**) defines what one observation is.
+2. Data quality depends on **the question** and on **how the data was born**.
+3. Existing data is cheap and large, but was made for someone else's purpose.
+4. Random sampling makes small samples representative; **size matters**, not the fraction.
 5. A huge dataset with selection bias can be worse than a small random sample.
+
+## How did you do?
+
+::: {.selfcheck-summary}
+:::

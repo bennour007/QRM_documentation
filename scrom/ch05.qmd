@@ -1,0 +1,303 @@
+---
+title: "Chapter 5: Generalizing from Data"
+subtitle: "Summary and self-check"
+format: revealjs
+---
+
+## What this chapter is about
+
+[Most data analysis aims beyond the dataset at hand. **Generalizing** means inferring a broader pattern and judging how uncertain that leap is.]{.lead}
+
+::: {.roadmap}
+- **A** Inference and what the data represents
+- **B** Repeated samples and the sampling distribution
+- **C** Confidence intervals
+- **D** Estimating the standard error
+- **E** External validity and Big Data
+:::
+
+[After each topic there are two short self-check questions. They are **not graded** — use them to test your understanding as you go.]{.muted .small}
+
+# A. Inference and what the data represents
+
+Breaking generalization into two distinct steps: statistical inference and external validity.
+
+## A. Two steps of inference
+
+**Inference** means conjecturing the **true value** of a statistic (in a population or general pattern) from its **estimated value** (computed in our data).
+
+::: {.flow}
+- **1. Our data** Estimated value of the statistic
+- **2. Statistical inference** Quantifies uncertainty to the pattern the data represents
+- **3. External validity** Judges whether that pattern fits the situation we care about
+:::
+
+- **Step 1 (Statistical inference):** uses statistical tools (standard errors, confidence intervals) to quantify uncertainty.
+- **Step 2 (External validity):** uses domain knowledge, not formulas, to compare the represented pattern with our target situation.
+
+::: notes
+Sources: S3–S4, S9, Bk 5.1, PQ2.
+:::
+
+## A. What does our data represent? {.smaller}
+
+| Type of data | What it represents | Example |
+|:--|:--|:--|
+| **Random sample** | A well-defined **population** — representative if joint & conditional distributions match | Random sample of market analysts in a country last year |
+| **Time series** | A **general pattern** behind that history, which could have turned out differently | Daily S&P500 returns, 2006–2016 (2,519 days; 13 days with >5% loss = 0.5%) |
+| **Full population** | Still one realization of a **general pattern** (e.g. a country like India in a year like 2016) | All firms in India in 2016; cross-country data on all countries |
+
+::: {.callout-tip title="Why compute a CI on all countries?"}
+Even when data covers an entire population, those outcomes could have turned out differently. Statistical inference still makes sense for the **general pattern** behind them.
+:::
+
+::: notes
+Sources: S6–S7, S10–S12, Bk 5.1, Bk 5.A1, PQ1, PQ4–PQ6.
+:::
+
+## A. Self-check (1/2)
+
+::: {.selfcheck qid="05.02.Medium"}
+Self-check **05.02.Medium**: statistical inference or external validity?
+:::
+
+## A. Self-check (2/2)
+
+::: {.selfcheck qid="05.04.Medium"}
+Self-check **05.04.Medium**: what does this data represent?
+:::
+
+# B. Repeated samples and the sampling distribution
+
+How much would our estimate vary if we could draw another sample — or re-run history?
+
+## B. Repeated samples, sampling distribution, and SE
+
+Statistical inference rests on the thought experiment of **repeated samples**: our dataset is one of many datasets of the same size that could have been observed.
+
+- **Sampling distribution:** the distribution of the estimated statistic across many repeated samples of the same size.
+- **Standard error (SE):** the standard deviation of the sampling distribution — the typical size of the estimation error relative to the true value.
+- **Simulation exercise:** we cannot re-run history, so we create an artificial world where the true value is known (e.g. treating 11 years of S&P500 data as the population and drawing many 1,000-day random samples) to see how estimates vary.
+
+::: notes
+Sources: S13–S15, S18–S21, Bk 5.2, Bk 5.A2.
+:::
+
+## B. Properties of the sampling distribution
+
+For an **average** in a sufficiently large sample, the sampling distribution has three key properties:
+
+1. **Unbiasedness:** its mean is approximately equal to the true value *(Law of Large Numbers: sample averages get close to the true mean)*.
+2. **Asymptotic normality:** its shape is approximately normal *(Central Limit Theorem)* — even if the underlying variable is **not** normal.
+3. **Root-$n$ convergence:** the SE shrinks inversely with $\sqrt{n}$.
+
+::: {.callout-important title="The root-n rule"}
+To cut the standard error in **half**, you need **four times** ($2^2$) as many observations — not twice as many!
+:::
+
+::: notes
+Sources: S16, Bk 5.3, Bk 5.A3, Bk 5.U1.
+:::
+
+## B. Self-check (1/2)
+
+::: {.selfcheck qid="05.08.Medium"}
+Self-check **05.08.Medium**: properties of the sampling distribution.
+:::
+
+## B. Self-check (2/2)
+
+::: {.selfcheck qid="05.09.Medium"}
+Self-check **05.09.Medium**: root-n convergence.
+:::
+
+# C. Confidence intervals
+
+Turning an estimate and its standard error into a plausible range for the true value.
+
+## C. Building a confidence interval
+
+A **confidence interval (CI)** is a symmetric range around the estimated value where we expect the true value to lie, with a chosen level of confidence:
+
+$$\text{CI} = \text{estimate} \pm m \times SE$$
+
+| Confidence level | Multiplier $m$ | Trade-off |
+|:--|:--|:--|
+| **90%** | $\approx 1.6$ | Narrower interval, lower confidence |
+| **95%** *(most common)* | $\approx 2$ *(1.96)* | Standard balance of precision and confidence |
+| **99%** | $\approx 2.6$ | Wider interval, higher confidence |
+
+- **S&P500 example:** estimated share of 5%+ daily losses = $0.5\%$, $SE = 0.14\% \Rightarrow$ 95% CI is $0.5\% \pm 2 \times 0.14\% = [0.22\%,\, 0.78\%]$.
+
+::: notes
+Sources: S24–S26, S30, Bk 5.4, PQ7, PQ13, PQ15.
+:::
+
+## C. Interpreting a CI — and common traps {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### What a 95% CI **does** say
+
+- Speaks about the **true value** in the population or general pattern that the data represents.
+- Across repeated samples, 95% of such intervals contain the true value.
+- For our single interval, we speak of **95% confidence** (a subjective degree of belief, assuming no prior idea about the true value) rather than a frequency probability.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### What a 95% CI **does NOT** say
+
+- It does **not** contain 95% of the individual observations in the data.
+- It is **not** the range of the variable.
+- It is centred on the **estimate**, not on the true value.
+- It does **not** guarantee where next year's value will fall if the general pattern changes.
+:::
+
+::::
+
+::: notes
+Sources: S24–S26, Bk 5.5, PQ8–PQ9.
+:::
+
+## C. Self-check (1/2)
+
+::: {.selfcheck qid="05.12.Medium"}
+Self-check **05.12.Medium**: CI bounds from estimate and SE.
+:::
+
+## C. Self-check (2/2)
+
+::: {.selfcheck qid="05.13.Medium"}
+Self-check **05.13.Medium**: interpreting a confidence interval.
+:::
+
+# D. Estimating the standard error
+
+Two ways to estimate the SE from a single dataset: the bootstrap and the SE formula.
+
+## D. The bootstrap
+
+The **bootstrap** mimics repeated samples by resampling from our own dataset:
+
+::: {.flow}
+- **1. Resample** Draw $n$ observations *with replacement*
+- **2. Estimate** Compute the statistic in the bootstrap sample
+- **3. Repeat** Do this many times (e.g. 1,000+)
+- **4. Take SD** Bootstrap SE = SD across bootstrap estimates
+:::
+
+::: {.callout-warning title="Strengths and limits of the bootstrap"}
+**Strength:** works for statistics with no simple SE formula (e.g. quantiles in large samples).
+**Limits:** requires **independent** observations (fails on dependent time series), gives too-small SEs with very **extreme values**, and can perform poorly for **small-sample quantiles**.
+:::
+
+::: notes
+Sources: S37–S41, Bk 5.6, PQ11.
+:::
+
+## D. The standard error formula
+
+For an **average** of $n$ independent observations:
+
+$$SE(\bar{x}) = \frac{Std[x]}{\sqrt{n}}$$
+
+- **Larger spread ($Std[x]$)** $\rightarrow$ larger SE (wider CI).
+- **Larger sample ($n$)** $\rightarrow$ smaller SE (narrower CI), at rate $\sqrt{n}$: making the SE $k$ times smaller requires $k^2 n$ observations.
+- **Compare $Std[x]/\sqrt{n}$, not $n$ alone:** a larger sample can still have a larger SE if the variable is much more spread out.
+- **Proportions:** a proportion $p$ is the average of a 0/1 binary variable, with $Std = \sqrt{p(1-p)}$ (e.g. S&P500: $p = 0.005$, $Std \approx 0.07$, $n = 2519 \Rightarrow SE = 0.14\%$).
+
+::: notes
+Sources: S28–S30, Bk 5.7, Bk 5.A6, PQ12.
+:::
+
+## D. Self-check (1/2)
+
+::: {.selfcheck qid="05.15.Medium"}
+Self-check **05.15.Medium**: the bootstrap procedure.
+:::
+
+## D. Self-check (2/2)
+
+::: {.selfcheck qid="05.18.Medium"}
+Self-check **05.18.Medium**: SE of a mean from the formula.
+:::
+
+# E. External validity and Big Data
+
+Statistical inference is only half the story: does the pattern hold where you need it?
+
+## E. Assessing external validity {.smaller}
+
+**External validity** sits on a continuum from high to low. It cannot be measured by a formula — it requires **domain knowledge** (benchmarking helps, but cannot prove it).
+
+| Challenge | What differs from the data? | Example |
+|:--|:--|:--|
+| **Stability in time** | Past data used for the future | 2006–2016 S&P500 returns used for next year |
+| **Stability in space** | One country or region used for another | Mexican firm survey applied to Germany |
+| **Stability across subgroups** | One group of people or firms used for another | Call-centre experiment applied to programmers |
+
+::: {.callout-warning title="Effect on uncertainty"}
+When external validity is **low**, the confidence interval **understates** true uncertainty — it is **too narrow**.
+:::
+
+::: notes
+Sources: S8, S32–S33, Bk 5.8, PQ3, PQ10, PQ14.
+:::
+
+## E. Big Data, case study limits & generative AI {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Big Data & S&P500 limits
+
+- With huge $n$, root-$n$ convergence makes CIs **very narrow**, so statistical inference matters little.
+- Big Data does **not** improve external validity — a smaller representative dataset can beat a huge biased one.
+- **S&P500 lesson:** largest observed loss was 9% (so data cannot tell the chance of a 20% loss), and 2006–2016 misses the 2000 crash — treat the CI $[0.22\%, 0.78\%]$ as **too narrow** for next year.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Generative AI in generalization
+
+- Helpful for **explaining** SEs and CIs, **calculating** them with data, and **brainstorming** threats to external validity.
+- Cannot quantify external validity or know what your data represents without being told.
+- Always **review** its calculations and make the external-validity judgment yourself.
+:::
+
+::::
+
+::: notes
+Sources: S34, S36, S45, Bk 5.9.
+:::
+
+## E. Self-check (1/2)
+
+::: {.selfcheck qid="05.23.Medium"}
+Self-check **05.23.Medium**: time, space or subgroups?
+:::
+
+## E. Self-check (2/2)
+
+::: {.selfcheck qid="05.24.Medium"}
+Self-check **05.24.Medium**: statements about external validity.
+:::
+
+## Key takeaways
+
+1. Split generalization into **statistical inference** (data $\rightarrow$ pattern it represents) and **external validity** (that pattern $\rightarrow$ situation you care about).
+2. The **sampling distribution** of an average is centred on the true value, approximately normal, and its **SE** shrinks at rate $1/\sqrt{n}$.
+3. A **confidence interval** ($\text{estimate} \pm m \times SE$) gives a range for the **true value**, not for individual observations.
+4. Estimate the SE via the **bootstrap** (resampling with replacement) or the **formula** ($Std[x]/\sqrt{n}$) when observations are independent.
+5. **External validity** (time, space, subgroups) cannot be solved by Big Data — when it is low, your CI is **too narrow**.
+
+## How did you do?
+
+::: {.selfcheck-summary}
+:::

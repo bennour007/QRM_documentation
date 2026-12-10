@@ -1,0 +1,232 @@
+# =============================================================================
+# Chapter 8 self-check questions: one fixed version of each bank question.
+#
+# Source of record: chapters/ch08.qmd (the question bank). The ID must match the
+# bank. These are NOT randomised: each entry is one concrete version, written out.
+# =============================================================================
+
+# ---- A. Nonlinear patterns and log transformations --------------------------
+
+08.06.Medium:
+  title: Features of the log transformation
+  type: mc
+  question: Which statements about taking the natural log of a variable are correct?
+  options:
+    - text: Log differences do not depend on the unit of measurement, as long as the units are multiples of each other (dollars, euros, thousand dollars).
+      correct: true
+    - text: Taking logs keeps the ordering of the observations.
+      correct: true
+    - text: The average of $\ln x$ equals $\ln \bar{x}$.
+    - text: Logs can be taken of positive values only.
+      correct: true
+    - text: "A 10% difference is the same whether temperature is measured in Fahrenheit or in Celsius."
+  feedback: >-
+    The log is monotonic, so ordering and quantiles are preserved, but averages
+    are not: $\overline{\ln x} \neq \ln \bar{x}$. Logs require positive values,
+    and units that differ by an additive constant (like Celsius and Fahrenheit)
+    do not give the same relative differences.
+
+08.04.Medium:
+  title: Log differences vs exact percent differences
+  type: num
+  question: >-
+    Suppose $\ln x_2 - \ln x_1 = 1$. By exactly what percent is $x_2$ larger
+    than $x_1$? Round to one decimal.
+  answer: 171.8
+  tolerance: 0.1
+  unit: "%"
+  feedback: >-
+    The exact relation is $x_2 / x_1 = e^d$, so the exact percent difference is
+    $100(e^1 - 1) \approx 171.8\%$. For large differences, log differences
+    diverge substantially from percent differences, which is why we speak of
+    "log points" there.
+
+# ---- B. Regressions with logs and ratios ------------------------------------
+
+08.13.Medium:
+  title: "Quantify a 10% difference"
+  type: num
+  question: >-
+    In a log–log regression of $\ln(\text{price})$ on $\ln(\text{distance})$ for
+    Vienna hotels, the slope is $-0.225$. Using the usual log approximation, by
+    how many percent is price higher, on average, for hotels that are 10%
+    farther from the center? (Use a negative number for lower.) Round to two
+    decimals.
+  answer: -2.25
+  tolerance: 0.01
+  unit: "%"
+  feedback: >-
+    A 10% difference in distance is about $0.1$ in $\ln(\text{distance})$.
+    Multiplying by the log–log slope gives $10 \times (-0.225) = -2.25\%$,
+    meaning prices are about 2.25% lower, on average.
+
+08.16.Medium:
+  title: Life expectancy and log GDP per capita
+  type: sc
+  question: |
+    In data on 182 countries in 2017, life expectancy is regressed on:
+
+    - GDP per capita ($R^2 = 0.44$)
+    - $\ln(\text{GDP per capita})$ (slope $5.3$, $R^2 = 0.68$)
+    - $\ln(\text{total GDP})$ ($R^2 = 0.14$)
+
+    Which statement is correct?
+  options:
+    - text: "Countries with 1% higher GDP per capita have 5.3 years higher life expectancy, on average."
+    - text: "Countries with 10% higher GDP per capita have about half a year higher life expectancy, on average."
+      correct: true
+    - text: The $R^2$ values of the level and the log GDP per capita regressions cannot be compared.
+    - text: The regression on $\ln(\text{total GDP})$ fits the scatterplot well enough to answer the same question.
+  feedback: >-
+    GDP was transformed twice: per capita to remove country size, and logs to
+    address skewness. In a level–log regression, a 10% difference in GDP per
+    capita goes with $5.3 / 10 = 0.53$ years (about half a year). Comparing
+    $R^2$ across different transformations of $x$ is fair because $y$ is the
+    same.
+
+# ---- C. Splines, quadratics and functional form -----------------------------
+
+08.22.Medium:
+  title: Slope of a quadratic at a given x
+  type: num
+  question: >-
+    A quadratic regression of $y$ on $x$ has coefficients $\beta_1 = 2$ on $x$
+    and $\beta_2 = -0.1$ on $x^2$. Comparing two observations at $x_0 = 5$ and
+    $x_0 + 1$, by how much is $y$ expected to differ, using the slope at
+    $x_0 = 5$? Round to two decimals.
+  answer: 1
+  tolerance: 0.01
+  feedback: >-
+    The slope of a quadratic $y^E = \alpha + \beta_1 x + \beta_2 x^2$ changes
+    with $x$: it is $\beta_1 + 2\beta_2 x$. At $x_0 = 5$, the slope is
+    $2 + 2(-0.1)(5) = 1.00$.
+
+08.26.Medium:
+  title: Choosing a functional form
+  type: mc
+  question: Which statements about choosing a functional form are correct?
+  options:
+    - text: The choice should be guided by the goal of the analysis.
+      correct: true
+    - text: Always choose the specification with the highest $R^2$.
+    - text: Start by examining the scatterplot or a non-parametric regression such as lowess.
+      correct: true
+    - text: Robustness checks compare results across several reasonable specifications.
+      correct: true
+    - text: $R^2$ can be compared across regressions with different dependent variables.
+  feedback: >-
+    There is rarely a single best choice. Let the research goal guide you,
+    inspect the scatterplot or lowess curve, try a few sensible specifications,
+    and check whether your main conclusions are robust. Never compare $R^2$
+    across different dependent variables.
+
+# ---- D. Extreme values and influential observations -------------------------
+
+08.28.Medium:
+  title: Should extreme values be discarded?
+  type: sc
+  question: >-
+    Observations with extreme values are often called outliers and discarded
+    before the analysis. Which statement is correct?
+  options:
+    - text: "It is good practice: extreme values always distort results."
+    - text: It is good practice, as long as observations are dropped based on the value of $y$.
+    - text: "This is not good practice: drop extreme values if they are errors; otherwise they belong to the distribution."
+      correct: true
+    - text: It is good practice, because it increases the $R^2$.
+  feedback: >-
+    Drop extreme values if they are errors; keep them if they are genuine.
+    Restricting the range of $x$ for the research question can be fine, but
+    dropping based on $y$ "explains" variation in $y$ without analysis. Always
+    be transparent and run robustness checks.
+
+08.29.Medium:
+  title: Drop or keep these observations?
+  type: sc
+  question: >-
+    In a regression of hotel prices on distance from the center, you notice
+    several hotels with prices above 250 dollars that lie far above the
+    regression line. Is it fine to drop these observations?
+  options:
+    - text: Fine to drop
+    - text: Should be kept
+      correct: true
+  feedback: >-
+    Errors should be dropped and restricting the range of $x$ to match the
+    question is fine, but dropping genuine observations based on $y$ (price) or
+    large residuals is not — they are part of the variation you are trying to
+    understand.
+
+# ---- E. Measurement error ---------------------------------------------------
+
+08.32.Hard:
+  title: "Classical error in x: effect on the slope"
+  type: sc
+  question: >-
+    Log hotel price is regressed on average customer rating, and average
+    customer rating is measured with classical measurement error. Compared with
+    an error-free measure, the slope is expected to be...
+  options:
+    - text: The same
+    - text: Closer to zero
+      correct: true
+    - text: Further from zero
+    - text: Of the opposite sign
+  feedback: >-
+    Average customer rating is the explanatory variable ($x$). Classical error
+    in $x$ inflates $\text{Var}[x]$ in the denominator of the slope, causing
+    **attenuation bias**: the slope keeps its sign but shrinks closer to zero.
+
+08.33.Medium:
+  title: Size of the attenuation bias
+  type: num
+  question: >-
+    Suppose $x$ is measured with classical measurement error. The slope with an
+    error-free $x$ would be $\beta^* = 0.55$, and the noise-to-signal ratio is
+    $r = \text{Var}[e] / \text{Var}[x^*] = 0.5$. What slope do we expect with
+    the error-ridden $x$? Round to two decimals.
+  answer: 0.37
+  tolerance: 0.01
+  feedback: >-
+    With classical measurement error in $x$, the expected slope is
+    $\beta = \beta^* / (1 + r) = 0.55 / (1 + 0.5) \approx 0.37$. The larger the
+    noise-to-signal ratio $r$, the stronger the attenuation toward zero.
+
+# ---- F. Weighted regressions ------------------------------------------------
+
+08.37.Medium:
+  title: Interpret a weighted slope
+  type: sc
+  question: >-
+    In data on firms, the percent of employees leaving within a year is
+    regressed on the average number of paid holidays. The slope is $-0.1$
+    without weights and $-0.2$ when weighted by the number of employees. Which
+    interpretation of the **weighted** slope is correct?
+  options:
+    - text: Comparing firms, the share of employees leaving is 0.1 percentage points lower, on average, in firms with one more paid holiday.
+    - text: Comparing employees, the share leaving their firm is 0.2 percentage points lower, on average, for those in firms with one more paid holiday.
+      correct: true
+    - text: The weighted slope is wrong, since the unweighted slope is the true one.
+    - text: The difference shows that paid holidays cause lower turnover.
+  feedback: >-
+    Without weights, the regression compares firms equally regardless of size.
+    Weighting by the number of employees approximates comparing **employees**
+    across firms; here the steeper weighted slope ($-0.2$ vs $-0.1$) suggests
+    the association is stronger in larger firms.
+
+08.38.Medium:
+  title: Should the regression use size weights?
+  type: sc
+  question: >-
+    Using aggregate country data, your question is: "How long do people live in
+    relation to the average income where they live?" Should the regression be
+    weighted by country population?
+  options:
+    - text: "Yes: the question is about the individuals in the units"
+      correct: true
+    - text: "No: the question is about the units themselves"
+  feedback: >-
+    Use size weights when the outcome makes sense for individuals and the
+    question is about comparing people (here, how long *people* live). Do not
+    weight when each aggregate unit (e.g. country or firm) is the object of
+    interest.

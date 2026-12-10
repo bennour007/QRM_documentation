@@ -1,0 +1,229 @@
+# =============================================================================
+# Chapter 3 self-check questions: one fixed version of each bank question.
+#
+# Source of record: chapters/ch03.qmd (the question bank). The ID must match the
+# bank. These are NOT randomised: each entry is one concrete version, written out.
+# =============================================================================
+
+# ---- A. Why do EDA and frequencies ------------------------------------------
+
+03.02.Medium:
+  title: Steps of EDA
+  type: mc
+  question: Which statements describe the recommended steps of EDA?
+  options:
+    - text: Start with the most important variables, and come back to others later if needed.
+      correct: true
+    - text: Give all variables equal attention from the start.
+    - text: For qualitative variables, list relative frequencies.
+      correct: true
+    - text: Drop all extreme values before looking at any graph.
+    - text: For quantitative variables, look at histograms, check extreme values, and examine summary statistics.
+      correct: true
+  feedback: >-
+    EDA starts with the key variables: relative frequencies for qualitative
+    variables, histograms for quantitative ones, then extreme values and summary
+    statistics. It is iterative and may send you back to data cleaning.
+
+03.04.Medium:
+  title: Relative frequency with missing values
+  type: num
+  question: >-
+    A data table has 270 hotels. The variable *stars* is missing for 6 of them,
+    and 88 hotels have 3 stars. What percentage of the hotels with non-missing
+    stars have 3 stars? Round to one decimal.
+  answer: 33.3
+  tolerance: 0.1
+  unit: "%"
+  feedback: >-
+    Relative frequencies are usually computed among observations with
+    non-missing values ($270 - 6 = 264$ hotels):
+    $100 \times 88 / 264 = 33.3\%$.
+
+# ---- B. Distributions and histograms ----------------------------------------
+
+03.08.Medium:
+  title: Shape of a distribution
+  type: sc
+  question: |
+    The table shows the number of hotels in each price bin (100 hotels in total):
+
+    | Price bin ($) | 50–70 | 70–90 | 90–110 | 110–130 | 130–150 | 150–170 | 170–190 | 190–210 |
+    |:--|---:|---:|---:|---:|---:|---:|---:|---:|
+    | **Hotels** | 5 | 25 | 30 | 18 | 10 | 6 | 4 | 2 |
+
+    Which best describes the shape of the distribution?
+  options:
+    - text: Skewed with a long right tail
+      correct: true
+    - text: Skewed with a long left tail
+    - text: Roughly symmetric with one mode
+    - text: Two modes
+  feedback: >-
+    Most hotels cluster in the lower-to-middle bins (peaking at 90–110), while
+    frequencies taper off slowly toward higher prices — a classic **long right
+    tail**.
+
+03.10.Medium:
+  title: Histogram vs density plot
+  type: mc
+  question: Which statements about histograms and density plots are correct?
+  options:
+    - text: Density plots are continuous curves that can be thought of as wrapped around a histogram.
+      correct: true
+    - text: Density plots show the exact range of the data more precisely than histograms.
+    - text: The bandwidth of a density plot plays a role similar to the bin size of a histogram.
+      correct: true
+    - text: Histograms cannot show relative frequencies.
+    - text: Density plots make it easier to compare several distributions on one graph.
+      correct: true
+  feedback: >-
+    **Histograms** are more precise and show the range and extreme values
+    clearly (and can show absolute or relative frequencies). **Density plots**
+    are smooth curves controlled by a bandwidth, making it easy to overlay
+    groups on one graph.
+
+# ---- C. Extreme values ------------------------------------------------------
+
+03.13.Medium:
+  title: What to do with an extreme value
+  type: sc
+  question: >-
+    A 3-star hotel costs 1,012 dollars on one night, but around 100 dollars on
+    all other dates. What should be done with this extreme value?
+  options:
+    - text: "Treat it as an error: correct it or set it to missing."
+      correct: true
+    - text: "It is genuine, but outside the scope of the question: drop it and state the restriction."
+    - text: "It is genuine and relevant: keep it."
+    - text: Replace it with the mean of the variable.
+  feedback: >-
+    A price ten times higher than the same hotel's price on every other date is
+    almost certainly a data error (such as a misplaced decimal or typo). Errors
+    should be corrected if possible or set to missing — never blindly replaced
+    with the mean.
+
+03.14.Hard:
+  title: Extreme values of y vs x
+  type: sc
+  question: >-
+    An analysis studies how **hotel price** ($y$) differs by **distance to the
+    city centre** ($x$). A few observations have genuine (not erroneous) extreme
+    values of **hotel price** ($y$). What does the textbook recommend?
+  options:
+    - text: Keep them, because dropping them would change the results of the comparisons.
+      correct: true
+    - text: They may be dropped to narrow the scope of the comparisons, stating this explicitly.
+    - text: Drop them in every case, because extreme values distort any analysis.
+    - text: Replace them with the mean of the variable.
+  feedback: >-
+    Dropping genuine extreme values of **$x$** simply narrows the scope of the
+    comparison (a transparent choice). Dropping genuine extreme values of
+    **$y$** changes the results of the comparison itself, so analysts keep them
+    unless they are errors.
+
+# ---- D. Summary statistics and box plots ------------------------------------
+
+03.25.Medium:
+  title: Standardized value (z-score)
+  type: num
+  question: >-
+    Hotel prices have mean $\bar{x} = 110$ dollars and standard deviation
+    $s = 42$ dollars. One hotel costs $x = 194$ dollars. What is its
+    standardized value (z-score)? Round to two decimals.
+  answer: 2
+  tolerance: 0.01
+  feedback: >-
+    The standardized value expresses the difference from the mean in units of
+    the standard deviation: $z = (x - \bar{x}) / s = (194 - 110) / 42 = 2.00$,
+    meaning this hotel is 2 standard deviations above the mean.
+
+03.32.Medium:
+  title: Box plots and violin plots
+  type: mc
+  question: Which statements about box plots and violin plots are correct?
+  options:
+    - text: The line inside the box of a box plot is at the median.
+      correct: true
+    - text: The box of a box plot spans from the 25th to the 75th percentile.
+      correct: true
+    - text: The line inside the box of a box plot is at the mean.
+    - text: A violin plot overlays a density plot on a box plot, giving a better feel for the shape of the distribution.
+      correct: true
+    - text: The two sides of a violin plot show two different groups.
+  feedback: >-
+    A **box plot** shows the median, the quartiles ($q_{25}$ to $q_{75}$),
+    whiskers to the adjacent values ($1.5 \times \text{IQR}$), and separate
+    dots beyond them. A **violin plot** adds the density shape, mirrored on both
+    sides purely for looks.
+
+# ---- E. Theoretical distributions -------------------------------------------
+
+03.44.Medium:
+  title: Which theoretical distribution fits?
+  type: sc
+  question: >-
+    Which theoretical distribution is likely to approximate **hotel room
+    prices** well?
+  options:
+    - text: Normal
+    - text: Lognormal
+      correct: true
+    - text: Power-law
+    - text: Binomial
+  feedback: >-
+    Hotel room prices are strictly positive and skewed with a **long right
+    tail**, making the **lognormal** distribution a good approximation (just
+    like household income).
+
+03.46.Hard:
+  title: Standard deviation of a binomial variable
+  type: num
+  question: >-
+    Over $n = 100$ independent trading days, a portfolio has a large loss on
+    each day with probability $p = 0.2$. The number of large-loss days is
+    binomial. What is its standard deviation? Round to two decimals.
+  answer: 4
+  tolerance: 0.01
+  unit: days
+  feedback: >-
+    A binomial variable is the sum of $n$ independent Bernoulli trials with
+    probability $p$. Its variance is $np(1 - p) = 100 \times 0.2 \times 0.8 = 16$,
+    so its standard deviation is $\sqrt{16} = 4.00$ days.
+
+# ---- F. Good graphs, tables and AI ------------------------------------------
+
+03.38.Medium:
+  title: "Usage, encoding, scaffolding or annotation?"
+  type: sc
+  question: >-
+    Adding axis titles with units, such as "Distance to city center (miles)".
+    Which layer of graph design does this decision belong to?
+  options:
+    - text: Usage
+    - text: Geometric object and encoding
+    - text: Scaffolding
+      correct: true
+    - text: Annotation
+  feedback: >-
+    **Scaffolding** covers the elements that help the reader interpret the
+    encoding: axis titles with units, tick marks, gridlines, legends, and
+    readable font sizes.
+
+03.41.Medium:
+  title: Principles of good tables
+  type: mc
+  question: Which statements reflect good practice for tables?
+  options:
+    - text: "Show totals together with their components, e.g. 100% at the bottom of a column of percentages."
+      correct: true
+    - text: Show as many decimals as possible, to be precise.
+    - text: Include the number of observations.
+      correct: true
+    - text: Leave out the number of observations, to keep the table simple.
+    - text: Titles and headings should be short; the details go in the notes.
+      correct: true
+  feedback: >-
+    Good tables match their usage: keep titles and headings short, put data
+    sources and definitions in the notes, always report $N$ and totals, and use
+    only as many decimals as the audience needs.

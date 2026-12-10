@@ -3,13 +3,35 @@ project:
   type: default
   output-dir: _render
 
+# Turns every `::: {.selfcheck qid="..."}` placeholder into an interactive question,
+# using the fixed questions in questions/chNN.yml.
+filters:
+  - assets/selfcheck.lua
+
+# Full-screen slide backgrounds (keep in sync with theme/brand.scss).
+section-background: "#1e3a5f"   # "# Topic" divider slides
+check-background: "#eef2f7"     # slides that hold a self-check question
+title-slide-attributes:
+  data-background-color: "#1e3a5f"
+
 format:
   revealjs:
     theme: [default, theme/brand.scss]
     # LOGO PLACEHOLDER: point this at the faculty logo once the identity files are added
     # logo: theme/logo.png
     footer: "Quantitative Research Methods · PTE KTK"
-    slide-number: true
+    slide-number: c/t
     progress: true
+    controls: true
+    controls-layout: edges
+    transition: fade
+    transition-speed: fast
+    background-transition: fade
+    center: false
+    hash-type: number
+    menu:
+      side: left
+      numbers: true
+    preview-links: false
     html-math-method: mathjax
     embed-resources: false

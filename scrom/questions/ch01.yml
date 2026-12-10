@@ -1,0 +1,281 @@
+# =============================================================================
+# Chapter 1 self-check questions: one fixed version of each bank question.
+#
+# Source of record: chapters/ch01.qmd (the question bank). The ID must match the
+# bank. These are NOT randomised: each entry is one concrete version, written out.
+#
+# Fields
+#   title     short name, shown on the results slide
+#   type      sc  = single choice (exactly one correct option)
+#             mc  = select all that apply (one or more correct options)
+#             num = numeric answer (give answer, optionally tolerance and unit)
+#   question  the question text (Markdown; use | for several lines or a table)
+#   options   list of {text, correct}; options appear in the order written here
+#   feedback  explanation shown after answering
+#
+# All text is Markdown: **bold**, *italic*, `code`, $math$ all work.
+# =============================================================================
+
+# ---- A. Data tables and data structures ------------------------------------
+
+01.01.Easy:
+  title: Rows and columns of a data table
+  type: sc
+  question: In a data table, what do the rows and the columns represent?
+  options:
+    - text: Rows are variables, columns are observations.
+    - text: Rows are ID variables, columns are other variables.
+    - text: Rows are observations, columns are variables.
+      correct: true
+    - text: Rows are data tables, columns are datasets.
+  feedback: >-
+    In a data table, each row is an **observation** (also called a case) and each
+    column is a **variable** (also called a feature or covariate). ID variables are
+    columns: they identify the rows.
+
+01.07.Medium:
+  title: Identify the data structure
+  type: sc
+  question: >-
+    A data table contains the quarterly sales of 200 stores over three years.
+    What is the structure of this data?
+  options:
+    - text: Cross-sectional (xsec) data
+    - text: Time series (tseries) data
+    - text: Multi-dimensional / panel (xt) data
+      correct: true
+  feedback: >-
+    Cross-sectional data observe many units at the same time; time series data
+    observe a single unit many times; xt (panel) data observe **many units many
+    times**. Here: 200 stores × 12 quarters.
+
+01.09.Medium:
+  title: Rows in a balanced panel
+  type: num
+  question: >-
+    A researcher collects xt data on 32 regions, each observed once per year over
+    9 consecutive years. The data table is balanced and has one row per
+    observation. How many rows does the data table have?
+  answer: 288
+  tolerance: 0
+  unit: rows
+  feedback: >-
+    In xt data each observation is a unit in a period. A balanced panel observes
+    every unit in every period, so rows = units × periods = $32 \times 9 = 288$.
+
+# ---- B. Data quality --------------------------------------------------------
+
+01.15.Medium:
+  title: Validity or reliability?
+  type: sc
+  question: >-
+    Hotel stars are used to measure customer satisfaction with the hotel. Is this
+    mainly a problem of validity or of reliability?
+  options:
+    - text: Validity
+      correct: true
+    - text: Reliability
+  feedback: >-
+    **Validity** is how close the actual content of a variable is to the intended
+    content: stars record the facilities a hotel offers, not how satisfied its
+    guests are. **Reliability** means that measuring the same thing again gives
+    the same result.
+
+01.17.Medium:
+  title: Coverage in percent
+  type: num
+  question: >-
+    The analysis targets all 5,400 manufacturing firms in a region. The data
+    contains 4,230 of them. What is the coverage of the data, in percent? Round
+    to one decimal.
+  answer: 78.3
+  tolerance: 0.1
+  unit: "%"
+  feedback: >-
+    Coverage is the proportion of the observations in focus that are in the data:
+    $100 \times 4230 / 5400 = 78.3$%. Complete coverage is rare; incomplete
+    coverage is almost always the case.
+
+01.18.Hard:
+  title: True statements about data-quality dimensions
+  type: mc
+  question: Which of the following statements are correct?
+  options:
+    - text: Reliability means that measuring the same variable several times for the same observation gives the same result.
+      correct: true
+    - text: A reliable variable is necessarily valid.
+    - text: Coverage is the proportion of the observations in focus that are in the data.
+      correct: true
+    - text: Unbiased selection means that no variable has missing values.
+    - text: A variable's name does not guarantee what it actually measures.
+      correct: true
+  feedback: >-
+    Reliability, coverage and the warning about variable names are all correct.
+    Reliability does **not** imply validity: a measure can give the same result
+    every time and still measure the wrong thing. Unbiased selection is about
+    whether the included observations resemble all intended ones, not about
+    missing values.
+
+# ---- C. Data collection -----------------------------------------------------
+
+01.24.Medium:
+  title: Identify the data collection method
+  type: sc
+  question: >-
+    Code reads used-car ads from the pages of a classified-ads website. Which data
+    collection method is this?
+  options:
+    - text: API
+    - text: Web scraping
+      correct: true
+    - text: Survey
+    - text: Administrative data
+  feedback: >-
+    **Web scraping** collects data from the html of web pages. APIs let scripts
+    load data directly from a provider; surveys ask respondents; administrative
+    data come from business or government records.
+
+01.22.Medium:
+  title: Administrative data, advantages
+  type: mc
+  question: Which of the following are typical **advantages** of administrative data?
+  options:
+    - text: Often great coverage.
+      correct: true
+    - text: Variables are defined for business or government purposes and may not fit the analysis.
+    - text: Few missing values.
+      correct: true
+    - text: Respondents can be asked exactly what the analyst wants to know.
+    - text: Access is often very limited.
+  feedback: >-
+    Administrative data (business transactions, government records, censuses)
+    often have great coverage, few missing values and well-documented variables.
+    Their variables serve administrative purposes, may lack detail, and access is
+    often the biggest problem. Asking exactly what you want is an advantage of
+    surveys.
+
+01.25.Medium:
+  title: Case study, hotels-vienna data
+  type: sc
+  question: Which statement about the hotels-vienna data is correct?
+  options:
+    - text: It is a census of all hotels in Vienna, taken from an official register.
+    - text: Because the website lists hotels, its coverage of Vienna's hotels is complete.
+    - text: It was collected through a survey of hotel managers.
+    - text: Its coverage is good but not full, because hotels that do not advertise on the website are missing.
+      correct: true
+  feedback: >-
+    The data were scraped from a price comparison website for one November 2017
+    weekday. Coverage is good but not full, and hotels advertising on such sites
+    are unlikely to be a random subset of all hotels.
+
+# ---- D. Surveys and sampling ------------------------------------------------
+
+01.29.Easy:
+  title: Population vs sample
+  type: sc
+  question: >-
+    800 households are randomly selected from all households in a city. What is
+    the **sample**?
+  options:
+    - text: All households in the city
+    - text: The 800 selected households
+      correct: true
+    - text: The random selection procedure
+    - text: All households in the country
+  feedback: >-
+    The **population** is all the observations we are interested in (all
+    households in the city). A **sample** is the subset we observe (the 800
+    households), and sampling is the process that selects that subset.
+
+01.31.Medium:
+  title: Does this sampling rule give a representative sample?
+  type: sc
+  question: >-
+    You want a representative sample of the employees of a large firm. Would this
+    sampling rule likely lead to a representative sample? *Stand at the main
+    entrance and select every fifth person who enters.*
+  options:
+    - text: "Yes"
+    - text: "No"
+      correct: true
+  feedback: >-
+    Random sampling is a selection rule unrelated to any important variable. Who
+    uses the main entrance, and when, may be related to the job, the department
+    or the schedule, so this rule risks biased selection. Selecting by a
+    computer-generated random number, or by odd-numbered birth dates, would work.
+
+01.33.Hard:
+  title: Sample size vs sampling fraction
+  type: sc
+  question: >-
+    Two random samples of 2,000 people each are drawn: one from a town of 50,000
+    and one from a large country of 300 million. Which sample is likely to
+    represent its population better?
+  options:
+    - text: The sample from the town, because it covers a much larger fraction of it.
+    - text: The sample from the country, because a larger population is more diverse.
+    - text: Both about equally well, because what matters is the sample size, not the fraction of the population it covers.
+      correct: true
+    - text: Neither, because a sample must cover at least 10% of its population.
+  feedback: >-
+    It is the **sample size** that matters, not its fraction of the population. A
+    random sample of a few thousand can represent populations of fifty thousand,
+    ten million or three hundred million equally well.
+
+# ---- E. Big Data, selection bias and ethics ---------------------------------
+
+01.35.Medium:
+  title: Features of Big Data
+  type: mc
+  question: Which of the following are common features of Big Data?
+  options:
+    - text: It is always representative because it is so large.
+    - text: Automatic and continuous collection and storage, e.g. by apps and sensors.
+      correct: true
+    - text: "Complex nature: text, video, sound, networks, maps."
+      correct: true
+    - text: It is collected for the purpose of your analysis, like a survey.
+    - text: It is usually collected for purposes other than your analysis.
+      correct: true
+  feedback: >-
+    Big Data are massive, collected automatically and continuously, often complex,
+    and usually collected for some other purpose. A large dataset is not
+    necessarily representative.
+
+01.37.Medium:
+  title: Is there selection bias?
+  type: sc
+  question: >-
+    A study wants to measure how satisfied a restaurant's customers are, using the
+    voluntary online reviews posted about it. Is this data likely to suffer from
+    selection bias for the stated purpose?
+  options:
+    - text: "Yes"
+      correct: true
+    - text: "No"
+  feedback: >-
+    Selection bias occurs when the observations differ from the population in ways
+    that matter for the question. People who choose to write reviews tend to be
+    the very satisfied or the very unhappy, so they are not like all customers.
+
+01.36.Hard:
+  title: Big biased data vs a small random sample
+  type: sc
+  question: |
+    You want to estimate the average weekly spending of the 20 million adults in a country.
+
+    - **Option 1:** data from a popular app covering 75% of adults. App users chose to install it and are younger and more urban than average.
+    - **Option 2:** a random sample of 1% of all adults (200,000 people).
+
+    Which data is more likely to give an estimate close to the population average?
+  options:
+    - text: The app data, because they cover many more people.
+    - text: Both are equally good, because both are large.
+    - text: The random sample, because it is representative, while the app data suffer from selection bias.
+      correct: true
+    - text: The app data, because they are collected automatically and continuously.
+  feedback: >-
+    With incomplete coverage, Big Data still need to represent the population.
+    App data covering 75% with selection bias give biased results, while a 1%
+    random sample gives a good estimate. **Big is not the same as representative.**

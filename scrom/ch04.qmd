@@ -1,0 +1,358 @@
+---
+title: "Chapter 4: Comparison and Correlation"
+subtitle: "Summary and self-check"
+format: revealjs
+---
+
+## What this chapter is about
+
+[Data analysis is built on **comparison**: examining how an outcome $y$ varies across values of a conditioning variable $x$.]{.lead}
+
+::: {.roadmap}
+- **A** The $y$ and the $x$, and conditioning
+- **B** Conditional probabilities & independence
+- **C** Conditional means, graphs & logs
+- **D** Dependence, covariance & correlation
+- **E** Latent variables and proxies
+- **F** Variation in $x$, case study & AI
+:::
+
+[After each topic there are two short self-check questions. They are **not graded** — use them to test your understanding as you go.]{.muted .small}
+
+# A. The y and the x, and conditioning
+
+Deciding what to compare — and what to hold similar — is the first step of every analysis.
+
+## A. Roles of y and x: prediction vs causal analysis {.smaller}
+
+| | **Prediction** | **Causal analysis** |
+|:--|:--|:--|
+| **Goal** | What value of $y$ to expect for given values of $x$ variables | What value of $y$ to expect if we **changed** $x$ |
+| **Role of $y$** | Outcome (target) we want to predict | Outcome we want to see affected |
+| **Role of $x$** | Predictors we observe | Causal variable we imagine changing |
+| **Examples** | Expected price of a used car; will a loan be repaid? | Would cutting price raise sales? Does training raise employment? |
+
+::: {.callout-warning title="The roles of y and x are asymmetric"}
+$y$ is the variable whose values we care about; $x$ is what we compare by. Swapping $y$ and $x$ changes the question completely.
+:::
+
+::: notes
+Sources: S3–S4, Bk 4.1, PQ14.
+:::
+
+## A. Conditioning and further conditioning
+
+- **Conditioning** is the statistical word for comparison: comparing values of $y$ across observations with different values of $x$.
+- **Further conditioning** compares $y$ by $x$ among observations that have similar values of a third variable $z$.
+- **Running case study (*wms-management-survey*):** 300 Mexican manufacturing firms (100–5,000 employees).
+  - $y$ = management quality score (average of 18 practices, 1–5 scale)
+  - $x$ = firm size (number of employees)
+  - $z$ = industry (to compare firms of different sizes *within* the same industry)
+
+::: notes
+Sources: S6, S9–S11, Bk 4.2, Bk 4.A1.
+:::
+
+## A. Self-check (1/2)
+
+::: {.selfcheck qid="04.02.Medium"}
+Self-check **04.02.Medium**: identify $y$ and $x$ in a question.
+:::
+
+## A. Self-check (2/2)
+
+::: {.selfcheck qid="04.03.Medium"}
+Self-check **04.03.Medium**: prediction or causal question?
+:::
+
+# B. Conditional probabilities and independence
+
+Comparing probabilities across groups — and telling independence apart from mutual exclusivity.
+
+## B. Joint, conditional, and "or" probabilities
+
+- **Conditional probability** of $A$ given $B$ (probability of $A$ if $B$ happens):
+  $$P(A \mid B) = \frac{P(A \,\&\, B)}{P(B)}$$
+  Use **only** the observations where $B$ holds as the denominator.
+- **Probability of $A$ or $B$:** $P(A \text{ or } B) = P(A) + P(B) - P(A \,\&\, B)$ (subtract the overlap so it is not double-counted).
+- **Asymmetry & base rates:** in general, $P(A \mid B) \ne P(B \mid A)$.
+  - Example: $P(\text{doped} \mid \text{positive test})$ depends heavily on the **base rate** of doping — thinking in frequencies (out of 1,000) prevents mistakes.
+
+::: notes
+Sources: S15–S16, Bk 4.3, Bk 4.U1, PQ3.
+:::
+
+## B. Independent vs mutually exclusive events {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Independent events
+- Knowing $B$ does **not** change $P(A)$:
+  $$P(A \mid B) = P(A) \iff P(A \,\&\, B) = P(A) \times P(B)$$
+- Independent events **can** happen together.
+- *Example:* two flips of a fair coin both showing heads.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Mutually exclusive events
+- The events **cannot** happen together:
+  $$P(A \,\&\, B) = 0$$
+- Knowing $A$ happened forces $P(B \mid A) = 0$.
+- *Example:* a single die roll showing 1 and showing 6.
+:::
+
+::::
+
+::: {.callout-important title="Do not confuse the two"}
+Two events with positive probability that are **mutually exclusive** can **never** be independent: $P(A \,\&\, B) = 0 \ne P(A) \times P(B) > 0$. Most real-world pairs (e.g. rain and umbrella) are **neither**.
+:::
+
+::: notes
+Sources: Bk 4.3, PQ1, PQ2.
+:::
+
+## B. Self-check (1/2)
+
+::: {.selfcheck qid="04.06.Medium"}
+Self-check **04.06.Medium**: conditional probability from a count table.
+:::
+
+## B. Self-check (2/2)
+
+::: {.selfcheck qid="04.11.Hard"}
+Self-check **04.11.Hard**: can mutually exclusive events be independent?
+:::
+
+# C. Conditional means, graphs & logs
+
+Summarizing and visualizing how the distribution and mean of $y$ vary with $x$.
+
+## C. Conditional means and visual comparisons {.smaller}
+
+- The **conditional mean** $E[y \mid x]$ is a **function**: for each value of $x$, it gives the average of $y$ among observations with that $x$.
+
+| Graph | Best used when… | Key rule |
+|:--|:--|:--|
+| **Stacked bar chart** | Both $y$ and $x$ have few values | Each bar shows conditional shares of $y$ and sums to **100%** |
+| **Conditional histograms** | Quantitative $y$, few-valued $x$ | Use the **same bins** and **same vertical scale** across groups |
+| **Scatterplot** | Two quantitative variables, small/moderate $n$ | Visualizes the **joint distribution** (one dot per observation); looks like a cloud if $n$ is very large |
+| **Bin scatter** | Quantitative $y$ and many-valued $x$ | Plots the **mean of $y$** for each bin of $x$ (placed at midpoint/median) |
+
+::: notes
+Sources: S8, S15, S18, S21–S23, Bk 4.4–4.5, PQ4, PQ9–PQ11.
+:::
+
+## C. Bin scatters and log transformations
+
+- **What a bin scatter shows — and hides:**
+  - Shows the **direction and shape** of $E[y \mid x]$ (positive, negative, flat, or non-monotonic).
+  - Does **not** show correlation **strength**, because it hides the spread of $y$ within each bin.
+- **Plotting against $\ln(x)$:** when $x$ is right-skewed (like firm size), raw $x$ crowds dots on the left. Taking $\ln(x)$ stretches low values and compresses high values, revealing the pattern without changing its direction.
+- **Log differences:** for small differences ($\lesssim 0.3$), $\ln(x + \Delta x) - \ln(x) \approx \Delta x / x$ (e.g. $0.1 \approx 10\%$).
+  - Fails for large differences (a log difference of $1.0$ is $\approx 170\%$), and $\ln(x)$ only exists for $x > 0$.
+
+::: notes
+Sources: S21–S26, S55–S60, Bk 4.5, Bk 4.A3, PQ15.
+:::
+
+## C. Self-check (1/2)
+
+::: {.selfcheck qid="04.20.Hard"}
+Self-check **04.20.Hard**: what a bin scatter can and cannot show.
+:::
+
+## C. Self-check (2/2)
+
+::: {.selfcheck qid="04.41.Medium"}
+Self-check **04.41.Medium**: log differences and relative differences.
+:::
+
+# D. Dependence, covariance & correlation
+
+Measuring mean-dependence with a single number — and knowing what it misses.
+
+## D. Dependence, covariance and correlation {.smaller}
+
+- **Dependence:** conditional distributions of $y$ differ across $x$. **Independence:** distribution of $y$ is identical for every $x$. **Mean-dependence:** $E[y \mid x]$ varies with $x$.
+
+$$\text{Cov}[x, y] = \frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y}) \qquad\qquad \text{Corr}[x, y] = \frac{\text{Cov}[x, y]}{\text{Std}[x]\,\text{Std}[y]}$$
+
+- **Properties of correlation ($r$):**
+  - Always between **$-1$ and $+1$**, **unit-free**, and has the **same sign** as the covariance.
+  - **Strength convention:** $|r| \le 0.2$ weak, $0.2 < |r| \le 0.7$ moderate, $|r| > 0.7$ strong (magnitude, not sign).
+  - Can be computed for binary and ordered qualitative variables too, though deviations from the mean are most meaningful for quantitative variables.
+
+::: notes
+Sources: S30–S34, S37–S38, Bk 4.6, Bk 4.A4, PQ5.
+:::
+
+## D. What correlation does — and does not — tell you
+
+::: {.flow}
+- **Independence** Distribution of $y$ same for all $x$
+- **Mean-independence** $E[y \mid x]$ constant across $x$
+- **Zero correlation** $\text{Corr}[x, y] = 0$
+:::
+
+- The arrows only go **left to right** — **zero correlation does NOT imply independence**:
+  - A **symmetric U-shaped** $E[y \mid x]$ averages out to $r = 0$.
+  - Differences in **spread** across $x$ are completely invisible to correlation.
+- **Interpreting $r < 0$:** higher $x$ goes with lower $y$ **on average** — it is *not* true for every observation, *not* a slope in units, and *not* proof of causation.
+
+::: notes
+Sources: S35–S36, Bk 4.6, PQ6.
+:::
+
+## D. Self-check (1/2)
+
+::: {.selfcheck qid="04.27.Medium"}
+Self-check **04.27.Medium**: correlation from covariance and SDs.
+:::
+
+## D. Self-check (2/2)
+
+::: {.selfcheck qid="04.30.Hard"}
+Self-check **04.30.Hard**: independence vs zero correlation.
+:::
+
+# E. Latent variables and proxies
+
+Measuring abstract concepts through observed indicators.
+
+## E. Latent concepts vs observed proxies
+
+- A **latent variable** is an abstract concept that is not directly in the data.
+- A **proxy variable** is an observed variable that substitutes for a latent concept.
+
+| Latent concept | Observed proxy in data |
+|:--|:--|
+| Management quality of a firm | Average of 18 interviewer practice scores (1–5) |
+| Skills of an employee | Highest educational qualification |
+| Wealth of a country | GDP per capita |
+| Risk tolerance of an investor | Share of savings held in stocks |
+
+::: {.callout-tip title="Measurement defines the variable"}
+The content of a variable is determined by **how it is measured**, not by what we name it.
+:::
+
+::: notes
+Sources: S40, Bk 4.7, PQ12.
+:::
+
+## E. Combining multiple proxies {.smaller}
+
+When you have several proxies for the same latent concept, there are three main options:
+
+| Method | Pros | Cons |
+|:--|:--|:--|
+| **Single variable** | Easy to interpret; sensible starting point | Discards information in the other proxies |
+| **Simple / standardized average** *(recommended)* | Uses all proxies transparently with equal weights | Requires a **common scale** (standardize via z-scores if scales differ) |
+| **Principal component analysis (PCA)** | Gives higher weight to better-measuring proxies | Harder to explain to non-expert audiences |
+
+- **Rule of thumb:** use the **simple average** (after standardizing if needed); use **PCA as a robustness check**, and if they disagree, re-examine what the variables measure.
+
+::: notes
+Sources: S41–S46, Bk 4.7, PQ13.
+:::
+
+## E. Self-check (1/2)
+
+::: {.selfcheck qid="04.35.Medium"}
+Self-check **04.35.Medium**: recommended way to combine proxies.
+:::
+
+## E. Self-check (2/2)
+
+::: {.selfcheck qid="04.36.Easy"}
+Self-check **04.36.Easy**: management score as an average.
+:::
+
+# F. Variation in x, case study & AI
+
+Why the source of variation in $x$ determines what we can learn — plus case study takeaways and AI.
+
+## F. Variation in x: experimental vs observational {.smaller}
+
+Comparing $y$ across values of $x$ requires **variation in $x$** — if $x$ never changes, there is nothing to compare. *Where* that variation comes from matters:
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Experimental (controlled)
+- Someone sets $x$ by a rule (e.g. **random assignment**: drug vs placebo, A/B web ad test, lottery).
+- Nothing else systematically moves with $x$.
+- Directly reveals the **causal** effect of changing $x$.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Observational
+- $x$ results from people's own decisions (e.g. managers setting prices, employees volunteering for training).
+- Other factors (costs, expected demand, competitors) move **together with $x$**.
+- Simple comparison can mislead for causal questions.
+:::
+
+::::
+
+::: notes
+Sources: S48, S50–S52, Bk 4.8, PQ7, PQ8.
+:::
+
+## F. Case study takeaways & generative AI {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Case study: Mexican firms
+- **300** manufacturing firms (100–5,000 employees).
+- Mean management score rises with size: **2.68** (small) → **2.94** (medium) → **3.19** (large).
+- **Correlation = 0.30** (moderate, positive).
+- Large spread at every size (slightly larger among big firms), and correlation strength varies across **industries**.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Generative AI & patterns
+- Useful for a **quick first review** of patterns and explaining measures of dependence.
+- Its judgement of **weak vs strong correlation** is often wrong — always verify.
+- **You** must decide which pattern matters and which question to answer.
+:::
+
+::::
+
+::: notes
+Sources: S9–S28, S38, S53, Bk 4.A1–A4.
+:::
+
+## F. Self-check (1/2)
+
+::: {.selfcheck qid="04.39.Hard"}
+Self-check **04.39.Hard**: why observational price variation misleads.
+:::
+
+## F. Self-check (2/2)
+
+::: {.selfcheck qid="04.42.Easy"}
+Self-check **04.42.Easy**: generative AI and patterns.
+:::
+
+## Key takeaways
+
+1. Start by defining **$y$ and $x$** (and $z$ for further conditioning) based on whether your goal is **prediction** or **causal analysis**.
+2. Compute **conditional probabilities** within the conditioning group, remember $P(A \mid B) \ne P(B \mid A)$, and never confuse **independence** with **mutual exclusivity**.
+3. Use **bin scatters** and **$\ln(x)$** to see conditional means clearly, knowing that bin scatters hide within-bin spread.
+4. **Correlation** measures linear mean-dependence in $[-1, 1]$: independence implies $r = 0$, but $r = 0$ does **not** imply independence.
+5. Measure **latent** concepts with **proxies** (combine via standardized averages), and check whether variation in $x$ is **experimental** or **observational**.
+
+## How did you do?
+
+::: {.selfcheck-summary}
+:::

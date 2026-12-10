@@ -1,0 +1,226 @@
+# =============================================================================
+# Chapter 7 self-check questions: one fixed version of each bank question.
+#
+# Source of record: chapters/ch07.qmd (the question bank). The ID must match the
+# bank. These are NOT randomised: each entry is one concrete version, written out.
+# =============================================================================
+
+# ---- A. Regression basics & non-parametric regression -----------------------
+
+07.01.Easy:
+  title: What regression is
+  type: sc
+  question: Which statement about regression is correct?
+  options:
+    - text: "Regression is a model for the conditional mean: it shows the average value of $y$ for different values of $x$."
+      correct: true
+    - text: Regression shows the average value of $x$ for different values of $y$.
+    - text: Regression always shows the causal effect of $x$ on $y$.
+    - text: In regression, $y$ and $x$ are interchangeable.
+  feedback: >-
+    $y^E = f(x)$ is shorthand for $E[y \mid x]$: the average value of $y$ for
+    given values of $x$. Regression uncovers patterns of association by
+    comparing observations that differ in $x$, so which variable is $y$ and
+    which is $x$ matters.
+
+07.07.Easy:
+  title: What lowess is and what it is good for
+  type: sc
+  question: Which statement about lowess is correct?
+  options:
+    - text: Lowess produces an intercept and a slope that summarize the pattern.
+    - text: A wider bandwidth produces a more rugged-looking curve.
+    - text: Lowess is a non-parametric regression good for visualizing the shape of a pattern, such as steeper and flatter parts.
+      correct: true
+    - text: Lowess imposes a quadratic functional form on $f(x)$.
+  feedback: >-
+    **Lowess** (locally weighted scatterplot smoothing) gives a smooth curve
+    without imposing a functional form or producing summary coefficients. A
+    wider bandwidth makes the curve smoother (potentially missing details),
+    while a narrower bandwidth makes it more rugged.
+
+# ---- B. Linear regression and interpretation --------------------------------
+
+07.12.Medium:
+  title: Interpret a slope
+  type: sc
+  question: >-
+    In a simple linear regression of used-car price (in dollars) on age (in
+    years), the estimated slope is $-700$. Which interpretation is correct?
+  options:
+    - text: Comparing two cars that differ by one year in age, the price is 700 dollars lower, on average, for the older one.
+      correct: true
+    - text: Comparing two cars whose price differs by 700 dollars, the cheaper one is one year older, on average.
+    - text: Making a car one year older would cause its price to drop by 700 dollars.
+    - text: "Comparing two cars that differ by one year in age, the price is 700% lower, on average, for the older one."
+  feedback: >-
+    The slope compares average $y$ across observations that differ by one unit
+    in $x$, measured in the **units of $y$** (dollars, not percent). A causal
+    reading needs additional assumptions, and the reversed comparison belongs to
+    the reverse regression.
+
+07.16.Medium:
+  title: "Binary x: coefficients and group means"
+  type: num
+  question: >-
+    In a regression of hourly wage (in dollars) on a binary variable equal to 1
+    for women and 0 for men, the average wage for women ($x = 1$) is 22 dollars
+    and the slope is $-3$. What is the intercept? Round to two decimals.
+  answer: 25
+  tolerance: 0.01
+  unit: dollars
+  feedback: >-
+    With a binary $x$, the regression line passes through the two group
+    averages: $\alpha$ at $x = 0$ and $\alpha + \beta$ at $x = 1$. Since
+    $\alpha + (-3) = 22$, the intercept is $\alpha = 22 - (-3) = 25$ dollars
+    (the average wage for men).
+
+# ---- C. Ordinary Least Squares (OLS) ----------------------------------------
+
+07.19.Medium:
+  title: Properties of OLS
+  type: mc
+  question: Which statements about a simple linear regression estimated by OLS are correct?
+  options:
+    - text: OLS chooses the intercept and slope that minimize the sum of squared residuals.
+      correct: true
+    - text: The regression line passes through the point of average $x$ and average $y$.
+      correct: true
+    - text: OLS minimizes the sum of the horizontal distances between the points and the line.
+    - text: The residuals sum to zero.
+      correct: true
+    - text: The regression line passes through the point of median $x$ and median $y$.
+  feedback: >-
+    OLS minimizes $\sum (y_i - \alpha - \beta x_i)^2$ — the sum of squared
+    **vertical** distances. Because $\hat\alpha = \bar{y} - \hat\beta\bar{x}$,
+    the line always passes through $(\bar{x}, \bar{y})$, the residuals sum (and
+    average) to zero, and the average predicted value equals $\bar{y}$.
+
+07.20.Medium:
+  title: Intercept from the slope and the means
+  type: num
+  question: >-
+    In a hotel dataset, average price is $\bar{y} = 110$ dollars and average
+    distance to the city center is $\bar{x} = 1.6$ miles. The OLS slope of price
+    on distance is $\hat\beta = -14$. What is the OLS intercept? Round to two
+    decimals.
+  answer: 132.4
+  tolerance: 0.01
+  unit: dollars
+  feedback: >-
+    Since the OLS line passes through $(\bar{x}, \bar{y})$,
+    $\hat\alpha = \bar{y} - \hat\beta\bar{x} = 110 - (-14)(1.6) = 110 + 22.4 = 132.40$
+    dollars. Watch the sign: subtracting a negative product increases the
+    intercept above $\bar{y}$.
+
+# ---- D. Predicted values and residuals --------------------------------------
+
+07.23.Medium:
+  title: Compute a residual
+  type: num
+  question: >-
+    A linear regression of hotel price (in dollars) on distance to the center
+    (in miles) gives $\hat\alpha = 133$ and $\hat\beta = -14$. A hotel is $1.1$
+    miles from the center and costs $54$ dollars. What is its **residual**?
+    Round to two decimals.
+  answer: -63.6
+  tolerance: 0.01
+  unit: dollars
+  feedback: >-
+    First compute the predicted price:
+    $\hat{y} = 133 + (-14)(1.1) = 133 - 15.4 = 117.60$ dollars. Then subtract
+    predicted from actual: $e = y - \hat{y} = 54 - 117.60 = -63.60$ dollars.
+    The negative residual means this hotel is cheaper than predicted for its
+    distance.
+
+07.25.Medium:
+  title: Interpolation or extrapolation?
+  type: sc
+  question: >-
+    Your dataset has hotels at these distances from the center (in miles):
+    0.2, 0.5, 1.1, 1.8, 2.4, 3.9. You compute the predicted price at $5.0$
+    miles. This is...
+  options:
+    - text: Interpolation
+    - text: Extrapolation
+      correct: true
+    - text: "Neither: 5.0 is a value in the data"
+  feedback: >-
+    **Extrapolation** predicts for an $x$ value outside the observed range
+    (here $5.0 > 3.9$). It assumes the linear pattern continues beyond the data,
+    which the data cannot verify. **Interpolation** predicts between observed
+    values and is usually benign.
+
+# ---- E. Goodness of fit and correlation -------------------------------------
+
+07.31.Medium:
+  title: Covariance, correlation and slope
+  type: mc
+  question: >-
+    Which statements about the covariance, the correlation coefficient, and the
+    slope of a simple linear regression are correct?
+  options:
+    - text: They always have the same sign.
+      correct: true
+    - text: The slope is always between $-1$ and $+1$.
+    - text: "$x$ and $y$ are interchangeable in the correlation, but not in the slope."
+      correct: true
+    - text: The correlation depends on the units of measurement of $x$ and $y$.
+    - text: The slope equals the correlation times $Std[y] / Std[x]$.
+      correct: true
+  feedback: >-
+    All three are based on $Cov[x, y]$, so they always share the same sign. The
+    correlation is unit-free, symmetric, and bounded between $-1$ and $+1$; the
+    slope $\hat\beta = Corr[x, y]\cdot Std[y]/Std[x]$ depends on the units and
+    order of $x$ and $y$ and can take any value.
+
+07.33.Medium:
+  title: Correlation from R-squared
+  type: num
+  question: >-
+    The $R^2$ of a simple linear regression of $y$ on $x$ is $0.16$, and the
+    estimated slope is **negative**. What is the correlation coefficient between
+    $x$ and $y$? Round to two decimals.
+  answer: -0.4
+  tolerance: 0.01
+  feedback: >-
+    In simple linear regression, $R^2 = (Corr[x, y])^2$, so
+    $|Corr[x, y]| = \sqrt{0.16} = 0.40$. Because the slope is negative, the
+    correlation is also negative: $Corr[x, y] = -0.40$.
+
+# ---- F. Regression and causation --------------------------------------------
+
+07.37.Hard:
+  title: "\"Correlation is not causation\" is about the data"
+  type: sc
+  question: >-
+    Why should "correlation does not imply causation" be understood as a
+    statement about the data rather than about the method?
+  options:
+    - text: Regression can never show a causal effect, whatever the data.
+    - text: Whether a slope shows a causal effect depends on the source of variation in $x$, which is a feature of the data, not of the method.
+      correct: true
+    - text: In observational data, the slope shows the causal effect of $x$ as long as it is estimated by OLS.
+    - text: Causation can be inferred from observational data whenever the $R^2$ is high.
+  feedback: >-
+    Regression compares observations that differ in $x$. In **observational**
+    data, they may differ for many confounding reasons; in a well-designed
+    **experiment**, variation in $x$ is controlled, so the very same regression
+    can uncover the causal effect of $x$ on $y$.
+
+07.38.Medium:
+  title: Is variation in x controlled?
+  type: sc
+  question: >-
+    A web shop randomly shows half of its visitors a new page design and
+    regresses purchases on a new-design dummy. Is the variation in $x$
+    controlled, so that the slope can show the causal effect of $x$ on $y$?
+  options:
+    - text: "Yes: $x$ is varied in a controlled way"
+      correct: true
+    - text: "No: the data is observational"
+  feedback: >-
+    Random assignment manipulates $x$ in a controlled way that rules out
+    systematic differences between the two groups. In observational data (such
+    as comparing hotels at different distances), $x$ is not controlled and the
+    slope alone does not establish cause and effect.

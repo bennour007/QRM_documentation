@@ -1,0 +1,221 @@
+# =============================================================================
+# Chapter 6 self-check questions: one fixed version of each bank question.
+#
+# Source of record: chapters/ch06.qmd (the question bank). The ID must match the
+# bank. These are NOT randomised: each entry is one concrete version, written out.
+# =============================================================================
+
+# ---- A. Hypotheses ----------------------------------------------------------
+
+06.02.Medium:
+  title: Write the null and the alternative
+  type: sc
+  question: >-
+    Did the advertising campaign increase average spending? Let $s$ be exposed
+    minus non-exposed customers' average spending. Which pair of hypotheses fits
+    the question?
+  options:
+    - text: "$H_0: s_{true} = 0$, $H_A: s_{true} \\neq 0$"
+    - text: "$H_0: s_{true} \\le 0$, $H_A: s_{true} > 0$"
+      correct: true
+    - text: "$H_0: s_{true} \\ge 0$, $H_A: s_{true} < 0$"
+    - text: "$H_0: s_{true} > 0$, $H_A: s_{true} \\le 0$"
+  feedback: >-
+    The hypotheses are about the **true** value of the statistic. What we want
+    to show ("increase", i.e. $s_{true} > 0$) goes into the alternative $H_A$,
+    and the equality always goes into the null ($H_0: s_{true} \le 0$).
+
+06.04.Easy:
+  title: The null is protected
+  type: sc
+  question: Which statement about the null hypothesis is correct?
+  options:
+    - text: In the criminal court analogy, the null is that the accused is guilty.
+    - text: >-
+        Like an accused person who is presumed innocent, the null is maintained
+        unless there is enough evidence against it.
+      correct: true
+    - text: The null is the hypothesis we want to prove.
+    - text: Protecting the null means that false negatives are treated as the bigger mistake.
+  feedback: >-
+    Testing asks whether the evidence is strong enough to reject the null. As at
+    court, a person is judged guilty only with enough evidence. Wrongly
+    rejecting the null (a **false positive**) is treated as the bigger mistake.
+
+# ---- B. The t-statistic and decision rule -----------------------------------
+
+06.06.Medium:
+  title: Computing a t-statistic
+  type: num
+  question: >-
+    The average hotel price in the data is $\bar{x} = 103.5$ euros, with
+    standard error $SE = 1.4$. Compute the t-statistic for $H_0$: the true
+    average equals $100$ euros. Round to two decimals.
+  answer: 2.5
+  tolerance: 0.01
+  feedback: >-
+    The t-statistic is the distance between the estimate and its value under the
+    null, divided by the standard error:
+    $t = (103.5 - 100) / 1.4 = 3.5 / 1.4 = 2.50$.
+
+06.07.Medium:
+  title: Decision from the t-statistic
+  type: sc
+  question: >-
+    You test $H_0: s_{true} = 0$ against $H_A: s_{true} \neq 0$ at the 5% level
+    of significance. The t-statistic is $t = -2.70$. What is your decision?
+  options:
+    - text: "Reject $H_0$"
+      correct: true
+    - text: "Do not reject $H_0$"
+    - text: "Accept that $H_0$ is true"
+    - text: "Reject $H_A$"
+  feedback: >-
+    With a two-sided alternative at 5%, reject the null if $t$ is below $-2$ or
+    above $+2$; the sign does not matter. Here $|t| = 2.70 > 2$, so we **reject
+    $H_0$**. Not rejecting never proves $H_0$, and $H_A$ is never "rejected".
+
+# ---- C. Errors, significance level, and power -------------------------------
+
+06.09.Medium:
+  title: False positive in context
+  type: sc
+  question: >-
+    An advertising campaign is tested with $H_0$: the campaign does not increase
+    average spending, against $H_A$: it increases average spending. What would a
+    **false positive** be in this test?
+  options:
+    - text: We conclude that it increases average spending, but in fact the campaign does not increase average spending.
+      correct: true
+    - text: We conclude that the campaign does not increase average spending, but in fact it increases average spending.
+    - text: We conclude that it increases average spending, and in fact it increases average spending.
+    - text: We conclude that the campaign does not increase average spending, and in fact it does not increase average spending.
+  feedback: >-
+    A **false positive** (Type-I error) rejects a true null: we claim an effect
+    that is not there. Missing a real effect is a **false negative** (Type-II
+    error).
+
+06.11.Medium:
+  title: What increases the power of a test
+  type: mc
+  question: Holding everything else fixed, which changes increase the power of a test?
+  options:
+    - text: More observations in the data.
+      correct: true
+    - text: A true value further away from the value stated in the null.
+      correct: true
+    - text: "A stricter level of significance, such as 1% instead of 5%."
+    - text: A smaller spread (standard deviation) of the variable.
+      correct: true
+    - text: Power does not depend on the number of observations.
+  feedback: >-
+    Power is the chance of rejecting a false null. It is higher when the
+    estimate is precise (more observations, smaller spread, smaller SE) and when
+    the truth is far from the null. A stricter significance level makes
+    rejecting harder, so it **lowers** power.
+
+# ---- D. p-values, one-sided tests, and confidence intervals -----------------
+
+06.15.Hard:
+  title: Reading a small p-value
+  type: sc
+  question: >-
+    A test of $H_0: s_{true} = 0$ against $H_A: s_{true} \neq 0$ gives a p-value
+    of $p = 0.005$. Which statement is correct?
+  options:
+    - text: The probability that the null is true is 0.005.
+    - text: "If the null were true, a test statistic at least as large as ours would occur with probability 0.005."
+      correct: true
+    - text: The true value of the statistic must be large and economically important.
+    - text: "Only 0.5% of the observations are consistent with the null."
+  feedback: >-
+    The p-value is computed **assuming the null is true**, so it is not the
+    probability that the null is true. A small p-value means the estimate is far
+    from the null in SE units, not that the effect is economically large.
+
+06.16.Medium:
+  title: One-sided p-value
+  type: num
+  question: >-
+    You test whether a new ad leads to more follow-ups than an old one, with
+    $H_0: s_{true} \le 0$ against $H_A: s_{true} > 0$. The estimate is positive.
+    The software reports a p-value of $0.070$ for the two-sided test of
+    $s_{true} = 0$. What is the p-value of the one-sided test? Round to three
+    decimals.
+  answer: 0.035
+  tolerance: 0.001
+  feedback: >-
+    When the estimate is in the region of the alternative, a false positive can
+    happen only on one side, so the one-sided p-value is half the two-sided one:
+    $0.070 / 2 = 0.035$.
+
+# ---- E. Multiple testing and p-hacking --------------------------------------
+
+06.23.Medium:
+  title: Bonferroni threshold
+  type: num
+  question: >-
+    You test 20 hypotheses and aim for an overall level of significance of 5%.
+    With the Bonferroni correction, what p-value threshold do you use for each
+    test? Give the answer in percent.
+  answer: 0.25
+  tolerance: 0
+  unit: "%"
+  feedback: >-
+    The Bonferroni correction divides the overall level of significance by the
+    number of hypotheses: $5\% / 20 = 0.25\%$. It is a very strict rule.
+
+06.24.Medium:
+  title: Why testing multiple hypotheses is a problem
+  type: mc
+  question: Which statements about testing multiple hypotheses are correct?
+  options:
+    - text: The p-value is designed for a single null hypothesis tested by itself.
+      correct: true
+    - text: "If many nulls are all true, some will be rejected by chance alone."
+      correct: true
+    - text: Each p-value automatically takes the other tests into account.
+    - text: "It is good practice to use a stricter level of significance, such as 1% or lower."
+      correct: true
+    - text: "If all the nulls are true, no test will reject them at 5%."
+  feedback: >-
+    With 20 true nulls tested at 5%, we expect about one false positive by
+    chance. Single-test p-values do not adjust for other tests, so multiple
+    testing calls for more conservative criteria.
+
+# ---- F. Big Data and generative AI ------------------------------------------
+
+06.28.Medium:
+  title: Testing with Big Data
+  type: sc
+  question: Which statement about testing hypotheses with Big Data is correct?
+  options:
+    - text: "With many observations, external validity is automatically high."
+    - text: "With very many variables, the conventional 5% level works well."
+    - text: "With rare events, such as tiny follow-up rates, small differences still need proper testing, even with millions of observations."
+      correct: true
+    - text: "With Big Data, p-values are always above 5%."
+  feedback: >-
+    Large samples make SEs tiny, so the null is almost always rejected — unless
+    the event is **rare**, which makes the effective sample small. Big Data does
+    not improve external validity, and many variables worsen multiple testing.
+
+06.30.Easy:
+  title: Generative AI and test formulas
+  type: mc
+  question: >-
+    You ask a generative AI for the formula of a t-test for the difference of
+    two means. Which statements are correct?
+  options:
+    - text: "The denominator is the SE of the difference, which has its own formula."
+      correct: true
+    - text: The SE of the difference is the SE of one of the two group means.
+    - text: "The AI's formula combines the standard deviations and sample sizes of both groups."
+      correct: true
+    - text: "The AI's formula can be used without checking."
+    - text: AI answers are mostly correct but need checking.
+      correct: true
+  feedback: >-
+    The t-statistic for $\bar{x}_A - \bar{x}_B$ divides by
+    $SE(\bar{x}_A - \bar{x}_B)$, which uses both groups' spread and sample size.
+    Generative AI can supply it quickly, but you must always verify it.

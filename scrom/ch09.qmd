@@ -1,0 +1,284 @@
+---
+title: "Chapter 9: Generalizing Results of a Regression"
+subtitle: "Summary and self-check"
+format: revealjs
+---
+
+## What this chapter is about
+
+[A regression describes a pattern in **our data**. Generalizing it means quantifying sampling uncertainty and judging whether the pattern holds where we care about it.]{.lead}
+
+::: {.roadmap}
+- **A** Generalizing regression results
+- **B** Standard errors & CIs of coefficients
+- **C** Intervals for predicted values
+- **D** Testing hypotheses about coefficients
+- **E** Presenting regression results
+- **F** External validity
+:::
+
+[After each topic there are two short self-check questions. They are **not graded** — use them to test your understanding as you go.]{.muted .small}
+
+# A. Generalizing regression results
+
+Moving from the pattern in our data to the real-world situation we care about takes two distinct steps.
+
+## A. Two steps of generalization
+
+We generalize both **coefficients** ($\hat\beta$) and **predicted values** ($\hat{y}$) in two steps:
+
+::: {.flow}
+- **1. Statistical inference** From our data to the **general pattern** (population) it represents — measured with **SEs, CIs, and tests**
+- **2. External validity** From that general pattern to the **situation we care about** — across **time**, **space**, or **other groups**
+:::
+
+::: {.callout-warning title="CIs only capture step 1"}
+A confidence interval reflects **sampling uncertainty** alone. When external validity is lower, true uncertainty is **larger** than the CI suggests — check external validity early!
+:::
+
+::: notes
+Sources: S3–S4, S25, Bk 9.1, Bk 9.A1.
+:::
+
+## A. Self-check (1/2)
+
+::: {.selfcheck qid="09.01.Easy"}
+Self-check **09.01.Easy**: two steps of generalizing regression results.
+:::
+
+## A. Self-check (2/2)
+
+::: {.selfcheck qid="09.02.Medium"}
+Self-check **09.02.Medium**: statistical inference or external validity?
+:::
+
+# B. Standard errors and confidence intervals
+
+Quantifying how much the estimated slope $\hat\beta$ would vary across repeated samples.
+
+## B. The SE and CI of the slope
+
+The **standard error** $SE(\hat\beta)$ is the standard deviation of $\hat\beta$ across repeated samples (estimated by **bootstrap** or **formula**):
+
+$$SE(\hat\beta) = \frac{Std[e]}{\sqrt{n}\,Std[x]}$$
+
+- **Smaller $SE(\hat\beta)$** (more precise slope, narrower CI) when:
+  1. The regression **fits better** (smaller $Std[e]$, higher $R^2$),
+  2. There are **more observations** ($n$ larger),
+  3. $x$ is **more spread out** (larger $Std[x]$).
+- **Confidence interval:** $\hat\beta \pm m \times SE(\hat\beta)$, with $m = 1.6$ (90%), $2$ (95%), $2.6$ (99%).
+- *Example (281 US market analysts, 2014):* log wage on female gives $\hat\beta = -0.11$, $SE = 0.06$ → 95% CI $[-0.23, 0.01]$ (23% less to 1% more on average in the population).
+
+::: notes
+Sources: S5–S6, S8–S9, S38–S41, Bk 9.2, Bk 9.A1, PQ1–PQ4.
+:::
+
+## B. Heteroskedasticity and robust SE {.smaller}
+
+Does the spread of $y$ around the regression line stay the same across all values of $x$?
+
+| | **Homoskedasticity** | **Heteroskedasticity** |
+|:--|:--|:--|
+| **Meaning** | Spread of residuals is **constant** across $x$ | Spread of residuals **varies** with $x$ |
+| **Example** | Test scores vs study hours with equal scatter everywhere | High-income households' restaurant spending varies much more than low-income |
+| **Simple SE formula** | Valid | Can be wrong |
+| **Robust SE (White/Huber)** | Valid | **Valid** |
+
+::: {.callout-tip title="Default in practice"}
+In reasonably large samples, use the **robust SE** by default. It leaves $\hat\beta$ and $R^2$ unchanged and depends on the same three ingredients ($Std[e]$, $n$, $Std[x]$).
+:::
+
+::: notes
+Sources: S7–S8, Bk 9.2, Bk 9.U1–9.U4.
+:::
+
+## B. Self-check (1/2)
+
+::: {.selfcheck qid="09.04.Medium"}
+Self-check **09.04.Medium**: what makes the SE of the slope larger or smaller.
+:::
+
+## B. Self-check (2/2)
+
+::: {.selfcheck qid="09.09.Medium"}
+Self-check **09.09.Medium**: CI bounds for the slope.
+:::
+
+# C. Intervals for predicted values
+
+Distinguishing uncertainty about the **average** $y$ from uncertainty about an **individual** $y_j$.
+
+## C. CI of $\hat{y}$ vs prediction interval {.smaller}
+
+| | **CI of the predicted value ($\hat{y}_j$)** | **Prediction interval ($y_j$)** |
+|:--|:--|:--|
+| **Target** | **Average** $y$ at $x = x_j$ in the population | One **individual** observation $y_j$ at $x = x_j$ |
+| **Uncertainty** | Uncertainty in $\hat\alpha$ and $\hat\beta$ | Uncertainty in $\hat\alpha$, $\hat\beta$ **plus** individual spread $Std[e]$ |
+| **Formula (simple)** | $SE(\hat{y}_j) = Std[e]\sqrt{\frac{1}{n} + \frac{(x_j - \bar{x})^2}{n\,Var[x]}}$ | $SPE(\hat{y}_j) = Std[e]\sqrt{1 + \frac{1}{n} + \frac{(x_j - \bar{x})^2}{n\,Var[x]}}$ |
+| **As $n \to \infty$** | Shrinks toward zero | **Never vanishes** (dominated by $Std[e]$) |
+
+- Both intervals are **narrowest near $\bar{x}$** because the line pivots around $(\bar{x}, \bar{y})$ — predictions at extreme $x$ are less precise.
+- **Comparing functional forms:** if two curves (e.g. a spline and a quadratic) lie within each other's 95% CI bands, they are **statistically indistinguishable**.
+
+::: notes
+Sources: S17–S23, S43–S44, Bk 9.3, Bk 9.A2, PQ5–PQ6.
+:::
+
+## C. Self-check (1/2)
+
+::: {.selfcheck qid="09.15.Medium"}
+Self-check **09.15.Medium**: CI of the predicted value or prediction interval?
+:::
+
+## C. Self-check (2/2)
+
+::: {.selfcheck qid="09.14.Hard"}
+Self-check **09.14.Hard**: standard prediction error.
+:::
+
+# D. Testing hypotheses about coefficients
+
+Using $t$-statistics, $p$-values, and CIs to test whether slopes are zero or equal.
+
+## D. t-statistics, p-values & significance levels {.smaller}
+
+- **Test statistic** for $H_0: \beta_{\text{true}} = c$ (most often $c = 0$):
+  $$t = \frac{\hat\beta - c}{SE(\hat\beta)}$$
+- **Rule of thumb:** reject $H_0: \beta_{\text{true}} = 0$ at **5%** if $|t| \ge 2$ (zero outside 95% CI), or at **1%** if $|t| \ge 2.6$.
+- **False positive** = concluding $y$ relates to $x$ when $\beta_{\text{true}} = 0$; **false negative** = missing a true relationship.
+- **Choosing the significance level** (always in advance):
+  - **More lenient (10%):** exploratory work or proof of concept (avoid false negatives).
+  - **More conservative (1% or lower):** proof beyond reasonable doubt (e.g. court) or multiple testing (avoid false positives).
+- **`p = 0.000`** means $p < 0.0005$ (never exactly zero) — it tells us $\hat\beta$ is far from zero in SE units, **not** that the effect is large or externally valid.
+
+::: notes
+Sources: S9–S14, Bk 9.4, PQ7–PQ12.
+:::
+
+## D. One-sided tests & comparing coefficients {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### One-sided tests
+
+- Put the directional claim in $H_A$ (e.g. $H_A: \beta < 0$).
+- If $\hat\beta$ is in the **$H_0$ region**, do **not** reject.
+- If $\hat\beta$ is in the **$H_A$ direction**, **halve** the two-sided $p$-value.
+- *Example:* $\hat\beta = -0.11$, two-sided $p = 0.07$ → one-sided $p = 0.035$ (rejects at 5%).
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Comparing two coefficients
+
+- Test $H_0: \beta_1 - \beta_2 = 0$; for independent samples, $SE = \sqrt{s_1^2 + s_2^2}$.
+- **CI shortcut:**
+  - Non-overlapping CIs → **different**.
+  - Each estimate inside the other's CI → **cannot reject** equality.
+  - Overlapping CIs, estimates outside → **run a formal test**.
+- **Joint null** ($\beta_1 = 0$ and $\beta_2 = 0$): rejected if **at least one** is non-zero (use software $p$-value).
+:::
+
+::::
+
+::: notes
+Sources: Bk 9.5, Bk 9.A3, PQ14–PQ15.
+:::
+
+## D. Self-check (1/2)
+
+::: {.selfcheck qid="09.19.Medium"}
+Self-check **09.19.Medium**: t-statistic of a slope.
+:::
+
+## D. Self-check (2/2)
+
+::: {.selfcheck qid="09.22.Medium"}
+Self-check **09.22.Medium**: 1% vs 5%; exploring vs proving.
+:::
+
+# E. Presenting regression results
+
+Communicating estimates, precision, and model comparisons clearly in standard tables.
+
+## E. Anatomy of a regression table {.smaller}
+
+Log hourly wage on age (281 US market analysts, 2014):
+
+| | (1) linear | (2) quadratic | (3) spline |
+|:--|:--|:--|:--|
+| age | 0.014\*\* (0.003) | 0.096\*\* (0.018) | |
+| age squared | | $-0.001$\*\* (0.000) | |
+| age spline <30 / 30–40 / 40< | | | 0.062\*\* (0.014) / 0.017 (0.010) / $-0.003$ (0.006) |
+| Constant | 2.732\*\* (0.101) | 1.193\*\* (0.341) | 1.383\*\* (0.369) |
+| $n$ / $R^2$ | 281 / 0.098 | 281 / 0.168 | 281 / 0.173 |
+
+- **Columns** = specifications (headed by the dependent variable); **rows** = explanatory variables & constant.
+- **Standard errors** appear in parentheses below coefficients (not CIs, so readers can compute any CI or $t$-stat).
+- **Stars** (`*` 5%, `**` 1%) mark **statistical**, not economic, significance; round sensibly and state SE type in notes.
+
+::: notes
+Sources: S46–S47, Bk 9.6, Bk 9.A4.
+:::
+
+## E. Self-check (1/2)
+
+::: {.selfcheck qid="09.28.Easy"}
+Self-check **09.28.Easy**: presenting regression tables.
+:::
+
+## E. Self-check (2/2)
+
+::: {.selfcheck qid="09.29.Medium"}
+Self-check **09.29.Medium**: reading a table of three specifications.
+:::
+
+# F. External validity
+
+Checking whether a regression pattern holds across **time**, **space**, and **other groups**.
+
+## F. Assessing external validity with other data {.smaller}
+
+External validity cannot be tested with your own dataset alone — **other data** helps check stability across three dimensions:
+
+| Dimension | Hotel price–distance (<2 miles) evidence | Lesson |
+|:--|:--|:--|
+| **Time** | Nov weekday $-0.31$ vs weekend $-0.44$ ($p = 0.035$); higher weekend intercept | Fairly stable, not identical; compare the **same 98 hotels** to avoid selection bias |
+| **Space** | Vienna $-0.31$ ≈ Amsterdam $-0.27$, but Barcelona $-0.06$ | External validity can be **weakest across places** (different city structures) |
+| **Groups** | Vienna hotels $-0.31$ (0.038) vs apartments $-0.26$ (0.069) | Similar slope; wider SE for apartments due to smaller sample ($n = 92$) |
+
+::: {.callout-important title="Cross-sections and future careers"}
+A 2014 cross-sectional age–earnings pattern mixes **ageing** with **birth-cohort differences**. Take away the qualitative shape rather than exact numbers; panel data helps separate the two.
+:::
+
+::: notes
+Sources: S25–S32, Bk 9.7, Bk 9.B1, Bk 9.A2, PQ13–PQ15.
+:::
+
+## F. Self-check (1/2)
+
+::: {.selfcheck qid="09.30.Easy"}
+Self-check **09.30.Easy**: assessing external validity.
+:::
+
+## F. Self-check (2/2)
+
+::: {.selfcheck qid="09.32.Medium"}
+Self-check **09.32.Medium**: across cities and accommodation types.
+:::
+
+## Key takeaways
+
+1. Generalizing a regression takes **two steps**: **statistical inference** (captured by CIs) and **external validity** (across time, space, and groups).
+2. Slope precision improves with better fit, larger $n$, and wider spread in $x$; use **robust SEs** by default.
+3. Use the **CI of $\hat{y}$** for averages and the wider **prediction interval** for individual observations; both are narrowest near $\bar{x}$.
+4. Choose significance levels in advance to balance false positives and false negatives, and use formal tests when CIs overlap.
+5. Present regressions in clean tables (SEs in parentheses, $n$, $R^2$, clear notes) and test **external validity** with other datasets whenever possible.
+
+## How did you do?
+
+::: {.selfcheck-summary}
+:::

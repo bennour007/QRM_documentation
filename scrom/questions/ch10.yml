@@ -1,0 +1,233 @@
+# =============================================================================
+# Chapter 10 self-check questions: one fixed version of each bank question.
+#
+# Source of record: chapters/ch10.qmd (the question bank). The ID must match the
+# bank. These are NOT randomised: each entry is one concrete version, written out.
+# =============================================================================
+
+# ---- A. Multiple regression & omitted variable bias -------------------------
+
+10.04.Medium:
+  title: Interpret slopes with units
+  type: sc
+  question: >-
+    For the most popular US airline routes in 2018,
+    $(\ln\text{price})^E = 4.4 + 0.30\,\text{distance} - 0.06\,\text{passengers}$,
+    where `distance` is in thousand miles and `passengers` is in thousand
+    passengers per day. Which interpretation of the coefficient on `passengers`
+    ($-0.06$) is correct?
+  options:
+    - text: "Comparing routes of the same distance, those with 1,000 more daily passengers are about 6% cheaper, on average."
+      correct: true
+    - text: "Comparing routes of the same distance, those with 1 more daily passenger are about 6% cheaper, on average."
+    - text: "Comparing routes of the same distance, those with 1,000 more daily passengers are 0.06 dollars cheaper, on average."
+    - text: "Adding 1,000 daily passengers to a route would make its price 6% lower."
+  feedback: >-
+    Always check the units and the conditioning: one unit of `passengers` is
+    1,000 daily passengers, log price turns $-0.06$ into roughly a 6%
+    difference, and multiple regression compares routes with the same distance
+    (not a causal effect).
+
+10.06.Hard:
+  title: Simple vs multiple slope (OVB)
+  type: num
+  question: >-
+    In a multiple regression of product sales on own price ($x_1$) and
+    competitor price ($x_2$), the slopes are $\beta_1 = -3.00$ and
+    $\beta_2 = 3.00$. In a simple regression of competitor price ($x_2$) on own
+    price ($x_1$), the slope is $\delta = 0.83$. What is the slope on own price
+    in a simple regression of sales on own price alone? Round to two decimals.
+  answer: -0.51
+  tolerance: 0.01
+  feedback: >-
+    By the omitted variable bias formula,
+    $\beta = \beta_1 + \delta\beta_2 = -3.00 + 0.83 \times 3.00 = -0.51$. The
+    simple slope mixes the direct comparison ($\beta_1$) with what typically
+    moves alongside own price ($\delta\beta_2$).
+
+# ---- B. Inference, multicollinearity & joint tests --------------------------
+
+10.11.Medium:
+  title: What makes a CI wider or narrower
+  type: mc
+  question: >-
+    Which statements about the 95% confidence interval of a slope coefficient
+    $\hat\beta_k$ in a multiple regression are correct?
+  options:
+    - text: A larger $R^2$ means smaller residuals, which makes the SE smaller and the CI narrower.
+      correct: true
+    - text: The more $x_k$ is correlated with the other right-hand-side variables, the wider its CI.
+      correct: true
+    - text: Strong correlation among the right-hand-side variables biases the coefficient estimates.
+    - text: More observations make the CI narrower.
+      correct: true
+    - text: The width of the CI does not depend on the other right-hand-side variables.
+  feedback: >-
+    $\text{SE}(\hat\beta_k) = \text{Std}[e] / (\sqrt{n}\,\text{Std}[x_k]\sqrt{1 - R_k^2})$,
+    where $R_k^2$ is the $R^2$ of $x_k$ on the other $x$ variables. Correlation
+    among regressors widens the CI (less precision) but does not bias the
+    estimates.
+
+10.12.Medium:
+  title: SE with correlated regressors
+  type: num
+  question: >-
+    In a multiple regression with $n = 100$ observations, $\text{Std}[e] = 0.5$
+    and $\text{Std}[x_1] = 2$. The $R^2$ of $x_1$ regressed on the other $x$
+    variables is $R_1^2 = 0.75$. Using the simple formula, what is
+    $\text{SE}(\hat\beta_1)$? Round to three decimals.
+  answer: 0.05
+  tolerance: 0.001
+  feedback: >-
+    $\text{SE}(\hat\beta_1) = 0.5 / (\sqrt{100} \times 2 \times \sqrt{1 - 0.75}) = 0.5 / (10 \times 2 \times 0.5) = 0.050$.
+    With $R_1^2 = 0.75$, the factor $\sqrt{1 - R_1^2} = 0.5$ doubles the SE
+    compared with an uncorrelated regressor.
+
+# ---- C. Nonlinear patterns & qualitative variables --------------------------
+
+10.17.Easy:
+  title: Qualitative right-hand-side variables
+  type: sc
+  question: Which statement about qualitative right-hand-side variables is correct?
+  options:
+    - text: A qualitative variable with $k$ categories enters as $k - 1$ binary (dummy) variables, with the left-out category as the reference.
+      correct: true
+    - text: A qualitative variable with $k$ categories enters as $k$ dummies plus the intercept.
+    - text: A qualitative variable is entered as a single variable coded 1, 2, 3, and so on.
+    - text: Each dummy's coefficient compares its category with the average of all categories.
+  feedback: >-
+    Including all $k$ dummies with an intercept causes perfect collinearity.
+    Leaving one category out as the reference lets each dummy compare its
+    category with that reference; choosing a large reference category gives
+    smaller SEs.
+
+10.18.Medium:
+  title: Changing the reference category
+  type: num
+  question: >-
+    In a log wage regression for employees with a graduate degree (MA is the
+    reference category), the dummy coefficients are $0.134$ for professional
+    degree and $0.136$ for PhD. If **PhD** were the reference category instead,
+    what would the coefficient on **MA** be? Round to three decimals.
+  answer: -0.136
+  tolerance: 0.001
+  feedback: >-
+    All dummy coefficients compare with the reference category. With MA as
+    reference, PhD minus MA is $+0.136$, so with PhD as reference, MA minus PhD
+    is $-0.136$.
+
+# ---- D. Interactions --------------------------------------------------------
+
+10.22.Medium:
+  title: Binary × continuous interaction
+  type: num
+  question: >-
+    Consider the estimated log wage regression
+    $(\ln w)^E = 3.117 + 0.009\,\text{age} - 0.036\,\text{female} - 0.003\,\text{female} \times \text{age}$.
+    What is the average gender difference in $\ln w$ (women minus men) at age
+    45? Round to three decimals.
+  answer: -0.171
+  tolerance: 0.001
+  feedback: >-
+    With the interaction, the gender difference at age $a$ is
+    $-0.036 - 0.003 \times a$. At age 45, that is
+    $-0.036 - 0.003 \times 45 = -0.036 - 0.135 = -0.171$.
+
+10.24.Hard:
+  title: Non-significant main effect with interaction
+  type: sc
+  question: >-
+    In the regression
+    $(\ln w)^E = 3.117 + 0.009\,\text{age} - 0.036\,\text{female} - 0.003\,\text{female} \times \text{age}$,
+    the SE of the `female` coefficient is $0.035$, so $-0.036$ is small and not
+    statistically significant. Does this mean there is no gender wage gap?
+  options:
+    - text: "No: $-0.036$ is the gender gap at age zero, which is meaningless; the gap at a given age is $-0.036 - 0.003 \\times \\text{age}$."
+      correct: true
+    - text: "Yes: the `female` coefficient is the average gender gap."
+    - text: "Yes: once age is interacted with gender, gender does not matter."
+    - text: "No: the gap is $-0.036$ at every age."
+  feedback: >-
+    With an interaction, a main-effect coefficient applies when the other
+    variable equals zero. Here the implied gap is about $-0.11$ at age 25 and
+    $-0.17$ at age 45 — the gender gap widens with age.
+
+# ---- E. Multiple regression and causality -----------------------------------
+
+10.27.Medium:
+  title: Good or bad control variable?
+  type: sc
+  question: >-
+    We want to estimate the effect of a **training program** on **employee
+    performance**. Should we condition on *how much participants learned in the
+    program*?
+  options:
+    - text: "Yes: it is a confounder."
+    - text: "No: it is part of the causal mechanism (bad control)."
+      correct: true
+  feedback: >-
+    Condition on confounders that affect both $x$ and $y$ (such as prior
+    skills). How much participants learned is a channel *through which* the
+    training affects performance — conditioning on it hides part of the effect
+    we want to measure.
+
+10.29.Hard:
+  title: More controls and interactions
+  type: sc
+  question: >-
+    To estimate the effect of $x$ on $y$, we condition on 10 $z$ variables and
+    get a coefficient on $x$ of $0.40$ ($\text{SE} = 0.05$). Adding many
+    interactions among the $z$ variables gives $0.35$ ($\text{SE} = 0.10$).
+    Which statement is correct?
+  options:
+    - text: The richer regression may compare more similar observations, getting closer to the effect, but its estimate is much less precise.
+      correct: true
+    - text: The richer regression must be better, since it includes more variables.
+    - text: The simpler regression must be better, since its SE is smaller.
+    - text: The doubled SE shows that the richer regression is biased.
+  feedback: >-
+    Adding many correlated controls can reduce omitted variable bias at the
+    cost of larger SEs. Because $0.40$ and $0.35$ are close relative to their
+    SEs, the result is robust: present one specification and report the other
+    as a robustness check.
+
+# ---- F. Prediction & overfitting --------------------------------------------
+
+10.33.Medium:
+  title: Reading a point on the ŷ–y plot
+  type: sc
+  question: >-
+    In the $\hat{y}$–$y$ plot of a log hotel price regression, a hotel has
+    predicted log price $\hat{y} = 4.66$ and actual log price $y = 4.09$. Where
+    is this hotel on the plot, and what does it mean?
+  options:
+    - text: "Below the 45-degree line: cheaper than predicted, a candidate good deal."
+      correct: true
+    - text: "Above the 45-degree line: more expensive than predicted."
+    - text: "On the 45-degree line: priced as predicted."
+    - text: "It cannot be told without the $R^2$."
+  feedback: >-
+    The vertical distance from the 45-degree line is the residual
+    $e = y - \hat{y} = 4.09 - 4.66 = -0.57$. Points far below the line have
+    large negative residuals and are candidate good deals.
+
+10.31.Medium:
+  title: 10 or 100 variables for prediction?
+  type: mc
+  question: >-
+    To predict $y$, a regression with 10 $x$ variables gives $R^2 = 0.40$.
+    Adding many interactions, a regression with 100 variables gives
+    $R^2 = 0.43$. Which statements are correct?
+  options:
+    - text: Adding variables never lowers $R^2$, so $0.43$ vs $0.40$ is not enough to prefer the 100-variable model.
+      correct: true
+    - text: The 100-variable regression has a higher risk of overfitting (capturing patterns not present in the general pattern).
+      correct: true
+    - text: The 100-variable regression will predict better outside the data, since its $R^2$ is higher.
+    - text: A systematic choice needs measures beyond $R^2$ that take the number of variables into account.
+      correct: true
+    - text: The 10-variable regression cannot overfit.
+  feedback: >-
+    What matters for prediction is fit in the general pattern, not in-sample
+    $R^2$. A tiny $R^2$ gain from 90 extra variables is a classic warning sign
+    of overfitting.

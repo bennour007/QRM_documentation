@@ -1,0 +1,358 @@
+---
+title: "Chapter 10: Multiple Linear Regression"
+subtitle: "Summary and self-check"
+format: revealjs
+---
+
+## What this chapter is about
+
+[Multiple linear regression includes **more than one $x$ variable** on the right-hand side — letting us compare observations that are **similar in other characteristics**.]{.lead}
+
+::: {.roadmap}
+- **A** Multiple regression & omitted variable bias
+- **B** Inference, multicollinearity & joint tests
+- **C** Nonlinear patterns & qualitative variables
+- **D** Interactions
+- **E** Multiple regression and causality
+- **F** Prediction & overfitting
+:::
+
+[After each topic there are two short self-check questions. They are **not graded** — use them to test your understanding as you go.]{.muted .small}
+
+# A. Multiple regression & omitted variable bias
+
+Comparing observations that differ in one variable while holding others fixed.
+
+## A. Why multiple regression — and how to read it {.smaller}
+
+$$y^E = \beta_0 + \beta_1 x_1 + \beta_2 x_2$$
+
+- **Three reasons to use it:** (1) uncover richer **associations**, (2) make better **predictions**, and (3) get **closer to causality** by comparing like with like.
+- **Conditional interpretation:** $\beta_1$ shows how much larger $y$ is, on average, for observations with **one unit larger $x_1$** and **the same $x_2$**.
+- **Terminology:** when $x_1$ is the focus, $x_2$ is a **covariate** (control variable); if omitting $x_2$ changes the slope on $x_1$, $x_2$ is a **confounder**.
+- **Units & logs matter:** in $(\ln\text{price})^E = 4.4 + 0.30\,\text{distance} - 0.06\,\text{passengers}$ (units in thousands), routes of the same distance with 1,000 more daily passengers are about **6% cheaper**, on average.
+
+::: {.callout-warning title="Comparison, not causation"}
+In observational data, multiple regression shows **conditional differences** — avoid saying that changing $x_1$ *causes* $y$ to change.
+:::
+
+::: notes
+Sources: S2, S6–S7, S13–S14, S19, Bk 10.1–10.2, Bk 10.4, Bk 10.7.
+:::
+
+## A. Omitted variable bias (OVB) {.smaller}
+
+Comparing simple regression ($y^E = \alpha + \beta x_1$) with multiple regression ($y^E = \beta_0 + \beta_1 x_1 + \beta_2 x_2$):
+
+$$\beta - \beta_1 = \delta\,\beta_2 \qquad (\text{where } x_2^E = \gamma + \delta x_1)$$
+
+| Sign of $\delta$ ($\text{corr}(x_1, x_2)$) | Sign of $\beta_2$ | Bias $\beta - \beta_1$ | Simple slope $\beta$ vs $\beta_1$ |
+|:--|:--|:--|:--|
+| Same sign ($+,+$ or $-,-$) | | Positive ($> 0$) | **Larger** (more positive / less negative) |
+| Opposite signs ($+,-$ or $-,+$) | | Negative ($< 0$) | **Smaller** (more negative / less positive) |
+| Either $\delta = 0$ or $\beta_2 = 0$ | | Zero ($= 0$) | **Same** |
+
+- **Case study (US graduate degrees, $N = 18{,}241$):** unconditional gender gap is $-0.195$; conditioning on age gives $-0.185$ (age slope $0.007$, women $1.48$ years younger on average: $-1.48 \times 0.007 \approx -0.010$).
+
+::: notes
+Sources: S8–S12, S25–S30, Bk 10.3, Bk 10.A1–10.A2.
+:::
+
+## A. Self-check (1/2)
+
+::: {.selfcheck qid="10.04.Medium"}
+Self-check **10.04.Medium**: interpret slopes with units.
+:::
+
+## A. Self-check (2/2)
+
+::: {.selfcheck qid="10.06.Hard"}
+Self-check **10.06.Hard**: simple vs multiple slope (OVB).
+:::
+
+# B. Inference, multicollinearity & joint tests
+
+Measuring uncertainty when right-hand-side variables move together.
+
+## B. Standard errors, CIs & multicollinearity {.smaller}
+
+$$\text{SE}(\hat\beta_k) = \frac{\text{Std}[e]}{\sqrt{n}\,\text{Std}[x_k]\sqrt{1 - R_k^2}}$$
+
+where $R_k^2$ is the $R^2$ from regressing $x_k$ on **all other $x$ variables**.
+
+- **Narrower CI:** larger $n$, larger $\text{Std}[x_k]$, larger overall $R^2$ (smaller $\text{Std}[e]$), **lower** $R_k^2$.
+- **95% CI:** $\hat\beta_k \pm 2\,\text{SE}(\hat\beta_k)$ — interpreted **conditionally** on the other regressors (use heteroskedasticity-robust SEs in cross-sectional data).
+
+| Issue | What it means | Consequence |
+|:--|:--|:--|
+| **Perfect collinearity** | One $x$ is an exact linear function of others ($R_k^2 = 1$) | Coefficients **cannot be computed** |
+| **Multicollinearity** | Strong but imperfect correlation among $x$'s (high $R_k^2$) | Unbiased, but **large SEs** (like having few observations) |
+
+::: notes
+Sources: S15–S17, S19–S20, Bk 10.5, Bk 10.7.
+:::
+
+## B. Joint hypotheses and the F-test
+
+Sometimes we want to test **several coefficients at once** — e.g. whether all regional dummies equal zero:
+
+$$H_0: \beta_1 = 0 \text{ and } \beta_2 = 0 \qquad \text{vs.} \qquad H_A: \text{at least one } \neq 0$$
+
+- Tested with an **F-test** (not a series of separate $t$-tests).
+- **Global F-test:** tests whether **all slope coefficients** are jointly zero.
+- Coefficients can be **individually insignificant** (e.g. due to multicollinearity) yet **jointly significant**.
+- In practice, check the **p-value** reported by software using **robust SEs** in cross-sectional data.
+
+::: notes
+Sources: S18, Bk 10.6.
+:::
+
+## B. Self-check (1/2)
+
+::: {.selfcheck qid="10.11.Medium"}
+Self-check **10.11.Medium**: what makes a CI wider or narrower.
+:::
+
+## B. Self-check (2/2)
+
+::: {.selfcheck qid="10.12.Medium"}
+Self-check **10.12.Medium**: SE with correlated regressors.
+:::
+
+# C. Nonlinear patterns & qualitative variables
+
+Capturing curves and categories inside linear regression.
+
+## C. Nonlinear patterns in multiple regression
+
+- **Splines and polynomials** ($x, x^2, x^3$) are **technically** multiple regressions: OLS computes coefficients, SEs and F-tests the exact same way.
+- **Substantively** they are not separate variables — you cannot hold $x$ fixed while changing $x^2$ (and $x, x^2$ are *not* perfectly collinear, though often strongly correlated $\Rightarrow$ large SEs).
+- **Covariate functional form:** if a variable is only a control, its nonlinear form matters only if it changes the coefficient of interest.
+  - In the gender gap case study, the `female` slope stays between $-0.185$ and $-0.183$ whether age is linear, spline, or a fourth-order polynomial.
+
+::: notes
+Sources: S21, S31–S32, Bk 10.8, Bk 10.A3.
+:::
+
+## C. Qualitative right-hand-side variables {.smaller}
+
+A qualitative variable with **$k$ categories** enters as **$k - 1$ binary (dummy) variables**. The left-out category is the **reference category**.
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Key rules
+
+- Including all $k$ dummies + intercept causes **perfect collinearity**.
+- Each dummy coefficient compares its category with the **reference**.
+- Difference between two non-reference categories: $\beta_C - \beta_B$.
+- Choose a reference that makes substantive sense and has **many observations** (smaller SEs).
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Case study: graduate degrees
+
+| Variable | (2) Ref: MA | (3) Ref: PhD |
+|:--|---:|---:|
+| `female` | $-0.182$ | $-0.182$ |
+| `ed_Profess` | $0.134$ | $-0.002$ |
+| `ed_PhD` | $0.136$ | — |
+| `ed_MA` | — | $-0.136$ |
+
+[Same regression, different reference — `female` is unchanged.]{.muted .small}
+:::
+
+::::
+
+::: notes
+Sources: S34–S41, Bk 10.9, Bk 10.A4.
+:::
+
+## C. Self-check (1/2)
+
+::: {.selfcheck qid="10.17.Easy"}
+Self-check **10.17.Easy**: qualitative right-hand-side variables.
+:::
+
+## C. Self-check (2/2)
+
+::: {.selfcheck qid="10.18.Medium"}
+Self-check **10.18.Medium**: changing the reference category.
+:::
+
+# D. Interactions
+
+Allowing the slope of one variable to depend on another.
+
+## D. What interactions do {.smaller}
+
+Without an interaction, $y^E = \beta_0 + \beta_1 x_1 + \beta_2 D$ forces **parallel lines** (same slope $\beta_1$, different intercepts). Adding the product $D \times x_1$ lets the slope differ across groups:
+
+$$y^E = \beta_0 + \beta_1 x_1 + \beta_2 D + \beta_3 (D \times x_1)$$
+
+- **Moderator:** a variable that changes how $x$ relates to $y$ (e.g. age moderating the gender wage gap).
+- **Binary $\times$ binary ($D_1, D_2$):** four group averages — $\beta_0$, $\beta_0 + \beta_1$, $\beta_0 + \beta_2$, and $\beta_0 + \beta_1 + \beta_2 + \beta_3$.
+- **Pooled with interaction vs separate regressions:** give **identical lines**, but the pooled regression directly provides $\hat\beta_3$ and its SE to test $H_0: \beta_3 = 0$.
+
+::: notes
+Sources: S42–S47, Bk 10.10.
+:::
+
+## D. Reading an interaction: gender gap & age {.smaller}
+
+Case study (US employees with a graduate degree):
+
+$$(\ln w)^E = 3.117 + 0.009\,\text{age} - 0.036\,\text{female} - 0.003\,(\text{female} \times \text{age})$$
+
+| Group / comparison | Implied formula | Value |
+|:--|:--|:--|
+| Age slope for **men** (`female = 0`) | $\beta_1$ | $+0.009$ per year |
+| Age slope for **women** (`female = 1`) | $\beta_1 + \beta_3$ | $+0.006$ per year |
+| Gender gap at **age 25** | $-0.036 - 0.003 \times 25$ | $-0.111$ ($\approx -11\%$) |
+| Gender gap at **age 45** | $-0.036 - 0.003 \times 45$ | $-0.171$ ($\approx -17\%$) |
+
+::: {.callout-warning title="Watch out for main-effect coefficients"}
+Here `female` ($-0.036$, $\text{SE} = 0.035$) is insignificant — **not** because there is no gender gap, but because it measures the gap at **age zero**!
+:::
+
+::: notes
+Sources: S48, S50, Bk 10.10, Bk 10.A5.
+:::
+
+## D. Self-check (1/2)
+
+::: {.selfcheck qid="10.22.Medium"}
+Self-check **10.22.Medium**: binary × continuous interaction.
+:::
+
+## D. Self-check (2/2)
+
+::: {.selfcheck qid="10.24.Hard"}
+Self-check **10.24.Hard**: non-significant main effect with interaction.
+:::
+
+# E. Multiple regression and causality
+
+Getting closer to comparing like with like — and knowing which controls to avoid.
+
+## E. Ceteris paribus, confounders & bad controls {.smaller}
+
+- **Not *ceteris paribus*:** multiple regression conditions only on the variables **included and measured** in the data — getting closer to causality is not getting there.
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Good controls (confounders)
+
+- Affect **both** $x$ and $y$, and are **not** caused by $x$.
+- *Examples:* prior skills (training $\to$ performance); holiday season (TV ads $\to$ sales); hotel stars (distance $\to$ price).
+- **Include them** to reduce omitted variable bias.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Bad controls (mechanisms)
+
+- Variables **through which** $x$ affects $y$ (affected by $x$).
+- *Examples:* what trainees learned (training $\to$ performance); ad views (TV ads $\to$ sales); units sold (price cut $\to$ revenue).
+- **Do not include them** — they hide part of the effect!
+:::
+
+::::
+
+::: notes
+Sources: S55–S58, Bk 10.11.
+:::
+
+## E. Choosing controls & the precision tradeoff {.smaller}
+
+Case study: gender wage gap among US graduate-degree employees aged 40–60 ($N = 9{,}816$, $\text{SE} \approx 0.012$):
+
+| Model | Controls added | `female` coeff. | $R^2$ |
+|:--|:--|---:|---:|
+| (1) | None | $-0.224$ | $0.036$ |
+| (2) | Age & education | $-0.212$ | — |
+| (3) | + Family, demographics & job characteristics | $-0.151$ | — |
+| (4) | + Age & hours polynomials | $-0.141$ | $0.195$ |
+
+- **Question decides controls:** condition on occupation for *narrow* labor-market discrimination, not for *broad* gender inequality — and $-14.1\%$ still cannot be attributed purely to discrimination (unmeasured productivity, preferences).
+- **Bias vs precision:** adding many controls/interactions can narrow comparisons but inflates SEs; if the main coefficient barely moves, report both as a **robustness check**.
+
+::: notes
+Sources: S60–S64, S72, Bk 10.11, Bk 10.A6.
+:::
+
+## E. Self-check (1/2)
+
+::: {.selfcheck qid="10.27.Medium"}
+Self-check **10.27.Medium**: good or bad control variable?
+:::
+
+## E. Self-check (2/2)
+
+::: {.selfcheck qid="10.29.Hard"}
+Self-check **10.29.Hard**: more controls and interactions.
+:::
+
+# F. Prediction & overfitting
+
+Using multiple regression to predict $y$ — without chasing noise.
+
+## F. The $\hat{y}$–$y$ plot & finding good deals
+
+With many $x$ variables, a single $x$–$y$ scatterplot cannot show model fit. Instead, plot **actual $y$** (vertical) against **predicted $\hat{y}$** (horizontal) with the **45-degree line**:
+
+- **Above the 45° line ($y > \hat{y}$):** positive residual — underprediction (more expensive than predicted).
+- **Below the 45° line ($y < \hat{y}$):** negative residual — overprediction (cheaper than predicted).
+- **Case study (Vienna hotels):** adding distance spline, rating spline, and star dummies raises $R^2$ from $0.37$ to $0.55$. The most negative residuals (e.g. $e = -0.565$, ~43% cheaper than predicted) form a **shortlist** of good deals — still inspect photos and details!
+
+::: notes
+Sources: S66, S68–S70, Bk 10.12, Bk 10.B1.
+:::
+
+## F. $R^2$, complexity and overfitting
+
+$$R^2 = \frac{\text{Var}[\hat{y}]}{\text{Var}[y]}$$
+
+::: {.flow}
+- **1. Add variables** In-sample $R^2$ **never decreases** (even for noise)
+- **2. Overfitting** Model captures sample quirks not in the general pattern
+- **3. Poor prediction** Worse accuracy on new target observations
+:::
+
+- **Extreme case:** one dummy per observation gives $R^2 = 1$, but is **useless** for prediction.
+- **Practical takeaway:** a tiny jump in $R^2$ (e.g. $0.40 \to 0.43$ from adding 90 interactions) warns of overfitting — prefer simpler models or use selection criteria beyond $R^2$.
+
+::: notes
+Sources: S67, S74, Bk 10.12.
+:::
+
+## F. Self-check (1/2)
+
+::: {.selfcheck qid="10.33.Medium"}
+Self-check **10.33.Medium**: reading a point on the ŷ–y plot.
+:::
+
+## F. Self-check (2/2)
+
+::: {.selfcheck qid="10.31.Medium"}
+Self-check **10.31.Medium**: 10 or 100 variables for prediction?
+:::
+
+## Key takeaways
+
+1. Multiple regression estimates **conditional differences** — holding the other included $x$ variables fixed.
+2. **Omitted variable bias** ($\beta - \beta_1 = \delta\beta_2$) arises when an omitted variable correlates with $x_1$ and relates to $y$.
+3. Correlated regressors (**multicollinearity**) do not bias estimates, but inflate SEs via $\sqrt{1 - R_k^2}$; test groups of slopes with an **F-test**.
+4. Enter $k$-category qualitative variables as **$k - 1$ dummies**; add **interactions** when slopes differ across groups (and read main effects carefully).
+5. For causality, control for **confounders** and avoid **bad controls**; for prediction, evaluate fit with the **$\hat{y}$–$y$ plot** and guard against **overfitting**.
+
+## How did you do?
+
+::: {.selfcheck-summary}
+:::

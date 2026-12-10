@@ -1,0 +1,359 @@
+---
+title: "Chapter 7: Simple Regression"
+subtitle: "Summary and self-check"
+format: revealjs
+---
+
+## What this chapter is about
+
+[**Simple regression** models how the average value of an outcome $y$ varies with a single explanatory variable $x$.]{.lead}
+
+::: {.roadmap}
+- **A** Regression basics & non-parametric methods
+- **B** Linear regression and interpretation
+- **C** Ordinary Least Squares (OLS)
+- **D** Predicted values and residuals
+- **E** Goodness of fit and correlation
+- **F** Regression and causation
+:::
+
+[After each topic there are two short self-check questions. They are **not graded** — use them to test your understanding as you go.]{.muted .small}
+
+# A. Regression basics & non-parametric methods
+
+Uncovering the conditional mean $y^E = E[y \mid x]$ — without or with a formula.
+
+## A. What regression is {.smaller}
+
+A **regression** models the **conditional mean**: the average value of $y$ for different values of $x$, written $y^E = E[y \mid x] = f(x)$.
+
+| Role | Common names | In "regress $y$ on $x$" |
+|:--|:--|:--|
+| **$y$** | Dependent, left-hand-side (LHS), explained, outcome, predicted | Comes **first** |
+| **$x$** | Explanatory, right-hand-side (RHS), independent, regressor, predictor | Comes **second** |
+
+- Regression requires **variation in $x$** in the data, and $y$ and $x$ are **not interchangeable**.
+- **Parametric** regressions impose a functional form (e.g. $y^E = \alpha + \beta x$) → restrictive, but yield **readily interpretable numbers**.
+- **Non-parametric** regressions impose no formula → flexible for **spotting shapes**, but give no single summary slope.
+
+::: notes
+Sources: S3, S5, S7, S9, Bk 7.1–7.3.
+:::
+
+## A. Non-parametric regression: bins and lowess {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Group means & bin scatters
+
+- **Few $x$ values** (or binary $x$): simply compute average $y$ for each value of $x$.
+- **Continuous $x$**: split $x$ into disjoint **bins** spanning its range, and plot average $y$ at each bin's **midpoint**.
+- *Vienna hotels (207 obs):*
+  - 2 bins ($<2$ vs $\ge 2$ mi): \$116 vs \$90.
+  - 4 bins: \$133, \$99, \$98, \$84 (steeper near center).
+  - 7 bins: last two bins have 1 hotel each → unreliable!
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Lowess
+
+- **Locally weighted scatterplot smoothing** fits a smooth curve around a bin scatter.
+- Great for **visualizing shape** (steeper/flatter or non-monotonic parts) alongside a scatterplot.
+- **Bandwidth** trade-off:
+  - *Wider* → smoother, may miss details.
+  - *Narrower* → more rugged, shows more local detail.
+:::
+
+::::
+
+::: notes
+Sources: S10–S18, Bk 7.3, Bk 7.A1–7.A2.
+:::
+
+## A. Self-check (1/2)
+
+::: {.selfcheck qid="07.01.Easy"}
+Self-check **07.01.Easy**: what regression is.
+:::
+
+## A. Self-check (2/2)
+
+::: {.selfcheck qid="07.07.Easy"}
+Self-check **07.07.Easy**: what lowess is and what it is good for.
+:::
+
+# B. Linear regression and interpretation
+
+The simplest parametric regression: summarizing a pattern with an intercept and a slope.
+
+## B. The linear regression model {.smaller}
+
+$$y^E = \alpha + \beta x$$
+
+- **Linear in coefficients**: $\alpha$ (intercept) and $\beta$ (slope). Even when the true pattern is nonlinear, the line approximates its **average slope** across the range of $x$.
+- **Intercept ($\alpha = E[y \mid x = 0]$):** average $y$ when $x = 0$. May be outside the data or meaningless (no hotel sits at $0$ miles from the square's center).
+- **Slope ($\beta$):** comparing two observations that differ by **1 unit in $x$**, $y$ is $|\beta|$ units of $y$ higher (if $\beta > 0$) or lower (if $\beta < 0$), **on average**.
+
+::: {.callout-warning title="Comparison vs 'increase' vs 'effect'"}
+The **comparison** wording is always valid. Saying "$y$ *increases* by $\beta$" belongs to changes over time, and saying "$x$ *causes* $y$ to change" requires extra assumptions beyond the regression itself.
+:::
+
+::: notes
+Sources: S20–S23, S31–S32, Bk 7.4–7.5.
+:::
+
+## B. Linear regression with a binary $x$
+
+When $x \in \{0, 1\}$ (a dummy variable), linear regression is **identical** to non-parametric regression:
+
+| Group | Value of $x$ | Conditional mean $y^E$ |
+|:--|:--|:--|
+| Reference group | $x = 0$ | $\alpha = E[y \mid x = 0]$ |
+| Comparison group | $x = 1$ | $\alpha + \beta = E[y \mid x = 1]$ |
+| **Difference** | $1 - 0$ | $\beta = E[y \mid x = 1] - E[y \mid x = 0]$ |
+
+- **Example:** regressing hourly wage on `female` ($1$ = women, $0$ = men) gives $\hat\alpha = 25$, $\hat\beta = -3$ → average wage is **\$25** for men and **$25 - 3 = \$22$** for women.
+
+::: notes
+Sources: S25, Bk 7.6, PQ4.
+:::
+
+## B. Self-check (1/2)
+
+::: {.selfcheck qid="07.12.Medium"}
+Self-check **07.12.Medium**: interpret a slope.
+:::
+
+## B. Self-check (2/2)
+
+::: {.selfcheck qid="07.16.Medium"}
+Self-check **07.16.Medium**: binary x — coefficients and group means.
+:::
+
+# C. Ordinary Least Squares (OLS)
+
+Finding the best-fitting straight line through a scatterplot.
+
+## C. Estimator, estimate, and OLS formulae
+
+::: {.flow}
+- **OLS (method)** Minimizes the sum of squared vertical distances $\sum (y_i - \alpha - \beta x_i)^2$
+- **Estimator (formula)** $\hat\beta = \dfrac{Cov[x, y]}{Var[x]}$, $\quad \hat\alpha = \bar{y} - \hat\beta\bar{x}$
+- **Estimate (number)** Values computed from data (with hats): e.g. $\hat\alpha = 133$, $\hat\beta = -14$
+:::
+
+- In the *Vienna hotels* dataset (207 hotels), OLS gives $\widehat{\text{price}} = 133 - 14 \times \text{distance}$: hotels 1 mile further from the center cost **\$14 less on average**.
+- Watch the denominator of $\hat\beta$: it is **$Var[x]$** (not $Var[y]$).
+
+::: notes
+Sources: S26–S27, Bk 7.7, PQ3.
+:::
+
+## C. Key algebraic properties of OLS
+
+Every simple linear regression estimated by OLS automatically satisfies:
+
+1. **Passes through the means:** the line always goes through $(\bar{x}, \bar{y})$, because $\hat\alpha = \bar{y} - \hat\beta\bar{x}$.
+2. **Zero-mean residuals:** residuals sum (and average) to **zero** ($\sum e_i = 0$).
+3. **Unbiased average prediction:** the average of the predicted values equals the average of $y$ ($\overline{\hat{y}} = \bar{y}$).
+4. **Best-fitting line:** no other straight line has a smaller sum of squared vertical residuals.
+
+::: {.callout-tip title="Mind the sign when finding the intercept"}
+If $\hat\beta < 0$ and $\bar{x} > 0$, then $\hat\alpha = \bar{y} - \hat\beta\bar{x} > \bar{y}$ — the intercept sits **above** the sample mean of $y$.
+:::
+
+::: notes
+Sources: S27–S29, S36, Bk 7.7–7.8.
+:::
+
+## C. Self-check (1/2)
+
+::: {.selfcheck qid="07.19.Medium"}
+Self-check **07.19.Medium**: properties of OLS.
+:::
+
+## C. Self-check (2/2)
+
+::: {.selfcheck qid="07.20.Medium"}
+Self-check **07.20.Medium**: intercept from the slope and the means.
+:::
+
+# D. Predicted values and residuals
+
+Comparing each observation to what the regression line expects.
+
+## D. Predicted values, residuals & extrapolation {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Predicted values ($\hat{y}_i$)
+
+$$\hat{y}_i = \hat\alpha + \hat\beta x_i$$
+
+- Best guess of average $y$ for a given $x$.
+- Can be computed for **any** value of $x$.
+- **Interpolation:** predicting between observed $x$ values (usually benign).
+- **Extrapolation:** predicting *outside* the observed range of $x$ — assumes the pattern continues, which the data cannot check.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Residuals ($e_i$)
+
+$$e_i = y_i - \hat{y}_i$$
+
+- **Actual minus predicted** (vertical distance from the line).
+- Exist **only** for observations in the data (need an actual $y_i$).
+- $e_i > 0$: point lies **above** the line.
+- $e_i < 0$: point lies **below** the line.
+:::
+
+::::
+
+::: notes
+Sources: S33–S35, Bk 7.8.
+:::
+
+## D. Using residuals: finding good hotel deals
+
+In *Vienna hotels* ($\widehat{\text{price}} = 133 - 14 \times \text{distance}$):
+
+- **Negative residual** ($y_i < \hat{y}_i$): cheaper than expected for its distance → candidate for a **good deal** (underpriced).
+- **Positive residual** ($y_i > \hat{y}_i$): more expensive than expected → overpriced.
+- **Warning when the pattern is nonlinear:** OLS residuals still average zero, but they bunch with the **same sign** in parts of $x$.
+  - The 5 most negative residuals ($-\$51$ to $-\$62$) are *all* $0.9$–$1.4$ miles from the center — a sign that a straight line misses the convex curve!
+
+::: notes
+Sources: S35, S39–S40, Bk 7.A3, PQ7.
+:::
+
+## D. Self-check (1/2)
+
+::: {.selfcheck qid="07.23.Medium"}
+Self-check **07.23.Medium**: compute a residual.
+:::
+
+## D. Self-check (2/2)
+
+::: {.selfcheck qid="07.25.Medium"}
+Self-check **07.25.Medium**: interpolation or extrapolation?
+:::
+
+# E. Goodness of fit and correlation
+
+Measuring how much variation in $y$ the regression captures, and how slope links to correlation.
+
+## E. Goodness of fit: $R^2$ {.smaller}
+
+Total variation in $y$ splits into explained and residual parts: $Var[y] = Var[\hat{y}] + Var[e]$.
+
+$$R^2 = \frac{Var[\hat{y}]}{Var[y]} = 1 - \frac{Var[e]}{Var[y]} \in [0, 1]$$
+
+- **$R^2 = 1$:** all points lie on the regression line ($Var[e] = 0$).
+- **$R^2 = 0$:** flat line, $\hat{y}_i = \bar{y}$ for all $i$ ($Var[\hat{y}] = 0$).
+- Fit depends on **(1)** how well the model captures $f(x)$ (analyst's choice) and **(2)** how widely $y$ spreads around $f(x)$ (nature of the data).
+- A "low" $R^2$ can still be a good fit: in *Vienna hotels*, $R^2 = 0.16$ (16% of price variation explained by distance alone).
+- Use $R^2$ to compare regressions predicting the **same $y$** in the **same data** (defined for non-parametric regressions too).
+
+::: notes
+Sources: S42–S46, S55, Bk 7.9, Bk 7.A4, PQ6.
+:::
+
+## E. Covariance, correlation, slope & reverse regression {.smaller}
+
+| Measure | Formula | Scale / bounds | Symmetric in $x, y$? |
+|:--|:--|:--|:--|
+| **Covariance** | $Cov[x, y]$ | Units of $x \times y$ | Yes |
+| **Correlation** | $Corr[x, y] = \dfrac{Cov[x,y]}{Std[x]\,Std[y]}$ | Unit-free, $[-1, +1]$ | Yes |
+| **OLS slope** | $\hat\beta = \dfrac{Cov[x,y]}{Var[x]} = Corr[x,y]\dfrac{Std[y]}{Std[x]}$ | Units of $y$ per unit of $x$ | **No** |
+
+- All three always have the **same sign**, and in simple linear regression **$R^2 = (Corr[x, y])^2$**.
+- **Reverse regression** ($x^E = \gamma + \delta y$): $\hat\delta = Cov[x,y]/Var[y] \neq 1/\hat\beta$ (unless $|r|=1$); same sign and **same $R^2$**, different interpretation.
+
+::: {.callout-note title="Origin of the name 'regression' (Galton)"}
+When $Std[x] = Std[y]$, $\hat\beta = Corr[x, y] \in [-1, 1]$. Extreme values tend to be followed by values closer to the mean (**mean reversion**).
+:::
+
+::: notes
+Sources: S47–S51, Bk 7.10–7.11, PQ8–PQ9.
+:::
+
+## E. Self-check (1/2)
+
+::: {.selfcheck qid="07.31.Medium"}
+Self-check **07.31.Medium**: covariance, correlation and slope.
+:::
+
+## E. Self-check (2/2)
+
+::: {.selfcheck qid="07.33.Medium"}
+Self-check **07.33.Medium**: correlation from R-squared.
+:::
+
+# F. Regression and causation
+
+Why a non-zero slope is a comparison first — and only sometimes a causal effect.
+
+## F. Three causal stories behind a non-zero slope
+
+Suppose a simple regression of $y$ on $x$ yields $\hat\beta \neq 0$. Four possibilities exist:
+
+1. **$x$ causes $y$** — changing $x$ changes $y$.
+2. **$y$ causes $x$** — reverse causality (the left-hand-side variable drives $x$).
+3. **A third variable $z$ causes both $x$ and $y$** — confounding.
+4. **A mix of these** at the same time (typical in observational data).
+
+- *Vienna hotels* ($\hat\beta = -14$, $R^2 = 0.16$): we compare **different** hotels, not the same hotel moved 1 mile out. Hotels further away may also differ in quality or amenities — so the slope is *consistent* with a causal effect of distance, but does not establish it.
+
+::: notes
+Sources: S53, S56, Bk 7.12, Bk 7.A4, PQ10.
+:::
+
+## F. Observational data vs controlled experiments
+
+::: {.callout-important title="'Correlation is not causation' is about the data"}
+Whether a regression slope shows a causal effect depends on **how $x$ varies in the data**, not on the statistical method.
+:::
+
+| Data type | How $x$ varies | What $\hat\beta$ shows |
+|:--|:--|:--|
+| **Observational data** *(surveys, listings, history)* | Units differ in $x$ for many uncontrolled reasons | A valid **comparison** of averages — not cause and effect by itself |
+| **Controlled experiment** *(random assignment)* | Experimenter manipulates $x$, ruling out confounders | The very same OLS regression can uncover the **causal effect** of $x$ on $y$ |
+
+- **Good practice:** always state the **comparison** interpretation first; add a causal interpretation only when the data design and assumptions justify it.
+
+::: notes
+Sources: S52, S54, Bk 7.12, PQ11.
+:::
+
+## F. Self-check (1/2)
+
+::: {.selfcheck qid="07.37.Hard"}
+Self-check **07.37.Hard**: "correlation is not causation" is about the data.
+:::
+
+## F. Self-check (2/2)
+
+::: {.selfcheck qid="07.38.Medium"}
+Self-check **07.38.Medium**: is variation in x controlled?
+:::
+
+## Key takeaways
+
+1. **Regression** models the conditional mean $E[y \mid x]$: non-parametric methods (bins, lowess) reveal shape, while linear regression summarizes the average slope with $\alpha$ and $\beta$.
+2. **Interpret $\hat\beta$ as a comparison** of average $y$ across observations differing by 1 unit in $x$; with a binary $x$, $\hat\alpha$ and $\hat\alpha + \hat\beta$ are simply the two group means.
+3. **OLS** minimizes squared vertical residuals, passes through $(\bar{x}, \bar{y})$, and produces zero-mean residuals ($e_i = y_i - \hat{y}_i$).
+4. **$R^2 = Var[\hat{y}]/Var[y] = (Corr[x, y])^2$** measures explained variation; $\hat\beta = Corr[x, y]\cdot Std[y]/Std[x]$ shares the sign of correlation but depends on units and variable order.
+5. **Causation depends on the data**, not the method: without controlled variation in $x$, a slope reflects association that may mix $x \to y$, $y \to x$, and confounders.
+
+## How did you do?
+
+::: {.selfcheck-summary}
+:::

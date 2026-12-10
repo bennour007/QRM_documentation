@@ -1,0 +1,279 @@
+# =============================================================================
+# Chapter 2 self-check questions: one fixed version of each bank question.
+#
+# Source of record: chapters/ch02.qmd (the question bank). The ID must match the
+# bank. These are NOT randomised: each entry is one concrete version, written out.
+# =============================================================================
+
+# ---- A. Types of variables --------------------------------------------------
+
+02.03.Medium:
+  title: Classify the variable
+  type: sc
+  question: >-
+    What type of variable is *self-rated health* (poor, fair, good, very good,
+    excellent)?
+  options:
+    - text: Quantitative
+    - text: Qualitative, nominal (more than two values)
+    - text: Qualitative, ordinal (more than two values)
+      correct: true
+    - text: Binary
+  feedback: >-
+    Self-rated health denotes categories with an **unambiguous order** (poor <
+    fair < good < very good < excellent), so it is a **qualitative, ordinal**
+    variable — even if it is stored as numbers 1–5.
+
+02.04.Medium:
+  title: Interval or ratio scale?
+  type: sc
+  question: On which scale is *temperature in degrees Celsius* measured?
+  options:
+    - text: Interval, but not ratio
+      correct: true
+    - text: Ratio
+  feedback: >-
+    On an **interval** scale, a difference means the same at any magnitude. A
+    **ratio** scale also has a meaningful zero so ratios make sense. Zero
+    degrees Celsius is arbitrary — 20 °C is not twice as warm as 10 °C — so it
+    is interval, not ratio.
+
+02.07.Medium:
+  title: Stock, flow, or neither?
+  type: sc
+  question: >-
+    Is *the inventory of chocolate in a shop at the end of last month* a stock
+    variable, a flow variable, or neither?
+  options:
+    - text: Stock
+      correct: true
+    - text: Flow
+    - text: Neither
+  feedback: >-
+    **Stock** variables measure a quantity at a specific point in time (here:
+    end of last month). **Flow** variables result from processes over a period
+    of time (such as monthly sales). Prices and distances are neither.
+
+02.09.Medium:
+  title: Linking stocks and flows
+  type: num
+  question: >-
+    A chocolate factory had 300 kg of chocolate in stock at the end of last
+    month. This month it produced 450 kg and sold 520 kg. How much chocolate is
+    in stock at the end of this month?
+  answer: 230
+  tolerance: 0
+  unit: kg
+  feedback: >-
+    The change in a stock between two points in time equals the related flows
+    during that period: $300 + 450 - 520 = 230\text{ kg}$.
+
+# ---- B. Observations and tidy data ------------------------------------------
+
+02.13.Medium:
+  title: Is this data table tidy?
+  type: sc
+  question: >-
+    A data table has one row per country, with columns `gdppc2015`, `gdppc2016`
+    and `gdppc2017`. Is this data table tidy?
+  options:
+    - text: Tidy
+    - text: Not tidy
+      correct: true
+  feedback: >-
+    A tidy table has one observation per row and one variable per column. Putting
+    different years into separate columns is **wide format**, not tidy. The tidy
+    version is **long format**: one row per country–year with columns `country`,
+    `year` and `gdppc`.
+
+02.17.Medium:
+  title: Rows and columns in long and wide tables
+  type: num
+  question: >-
+    A balanced xt dataset covers 50 countries over 4 years, with 2 variables
+    besides the IDs. How many **columns** does the **wide-format** table have,
+    counting the unit ID column?
+  answer: 9
+  tolerance: 0
+  unit: columns
+  feedback: >-
+    In wide format each country is one row, and each of the $K = 2$ variables
+    gets one column per year ($T = 4$), plus the 1 unit ID column:
+    $1 + 2 \times 4 = 9$ columns.
+
+# ---- C. Relational data and linking -----------------------------------------
+
+02.21.Medium:
+  title: Type of matching
+  type: sc
+  question: >-
+    You start with Table 1 (country–year macro data) and merge Table 2
+    (countries with their area) into it by country ID. What type of matching is
+    this?
+  options:
+    - text: "1:1"
+    - text: "m:1"
+      correct: true
+    - text: "1:m"
+    - text: "m:m"
+  feedback: >-
+    Many rows in Table 1 (several years per country) match **one** row in
+    Table 2 (one row per country). That is **m:1** matching — attaching
+    information on a more aggregated unit to many observations.
+
+02.23.Medium:
+  title: Statements about merging
+  type: mc
+  question: Which statements about merging data tables are correct?
+  options:
+    - text: After a merge, some observations may remain unmatched in either table.
+      correct: true
+    - text: A merge always links every observation in both tables.
+    - text: Linking requires ID variables that identify the same entities in both tables.
+      correct: true
+    - text: Names are the most reliable IDs for linking tables.
+    - text: "m:m problems are often best rephrased as a set of 1:m and m:1 matches."
+      correct: true
+  feedback: >-
+    Merges often leave unmatched rows, and keeping or dropping them is the
+    analyst's choice. Reliable, preferably **numeric** IDs (not names) make
+    linking work, and complex m:m matches are usually best broken into 1:m and
+    m:1 steps.
+
+# ---- D. Entity resolution ---------------------------------------------------
+
+02.25.Medium:
+  title: Which data issue is this?
+  type: sc
+  question: >-
+    A country table downloaded from the World Bank includes a row for
+    "Sub-Saharan Africa". Which issue is this?
+  options:
+    - text: Duplicates
+    - text: Ambiguous identification
+    - text: Non-entity row
+      correct: true
+    - text: Missing value
+  feedback: >-
+    **Non-entity rows** are rows such as regional aggregates or "Total" rows
+    that are not the kind of entity the table is about (countries). They must be
+    dropped before analysing countries.
+
+02.27.Medium:
+  title: Good practice for ID variables
+  type: mc
+  question: Which statements describe good practice for ID variables?
+  options:
+    - text: Each kind of entity should have its own ID variable.
+      correct: true
+    - text: Names are the best IDs, because they are easy to read.
+    - text: An entity's ID should be stored in every data table that has information on that entity.
+      correct: true
+    - text: Each data table should use its own ID for the same entity.
+    - text: Numerical IDs are good practice.
+      correct: true
+  feedback: >-
+    Each entity should carry the **same, unique ID** across every table so
+    tables can be linked cleanly. Names are not unique and come in many
+    spellings, so numerical IDs are preferred.
+
+# ---- E. Missing values ------------------------------------------------------
+
+02.29.Easy:
+  title: Spotting a coded missing value
+  type: sc
+  question: >-
+    Annual income in dollars takes the values `3500`, `42000`, `87000`,
+    `9999999999`. Which value most likely codes a missing value?
+  options:
+    - text: "3500"
+    - text: "42000"
+    - text: "87000"
+    - text: "9999999999"
+      correct: true
+  feedback: >-
+    Missing values are often stored as numbers outside the admissible range
+    (`9`, `9999`, `9999999999`). They must be replaced with a proper missing
+    marker (`NA`), otherwise software treats them as real, extreme values.
+
+02.30.Medium:
+  title: Missing rate in percent
+  type: num
+  question: >-
+    In the hotels-vienna dataset, average customer rating is missing for 35 of
+    the 428 observations. What is the missing rate, in percent? Round to one
+    decimal.
+  answer: 8.2
+  tolerance: 0.1
+  unit: "%"
+  feedback: >-
+    The missing rate is the share of observations without a valid value:
+    $100 \times 35 / 428 = 8.2\%$.
+
+02.33.Medium:
+  title: Handling missing values by variable type
+  type: sc
+  question: >-
+    *Household income* (quantitative) is missing for respondents who refused to
+    answer. If you decide to impute it, what is the appropriate way?
+  options:
+    - text: Replace it with zero.
+    - text: Add a new category "missing".
+    - text: Impute the mean or median and add a flag variable marking the imputed values.
+      correct: true
+    - text: Impute the mean without recording which values were imputed.
+  feedback: >-
+    For a quantitative variable, replacing missing values with zero would distort
+    the data (refusal does not mean zero income). If you impute the mean or
+    median, **always add a binary flag** marking which values were originally
+    missing.
+
+# ---- F. The cleaning process and documentation ------------------------------
+
+02.40.Easy:
+  title: Benefits of writing code
+  type: mc
+  question: What are benefits of writing code for data cleaning?
+  options:
+    - text: Part of the procedure can be changed and the whole procedure re-run from start to end.
+      correct: true
+    - text: Writing code is always faster than editing a spreadsheet.
+    - text: Others can reproduce the procedure, which makes the analysis more credible.
+      correct: true
+    - text: Code removes the need for any written documentation.
+    - text: The code becomes the skeleton of the documentation.
+      correct: true
+  feedback: >-
+    Code takes more time upfront than editing a spreadsheet, and it still needs
+    written documentation. Its payoff is huge because cleaning is iterative:
+    code makes it **repeatable, reproducible and transparent**.
+
+02.42.Easy:
+  title: Three levels of data files
+  type: sc
+  question: How should the data files of a project be organized?
+  options:
+    - text: Only the workfile needs to be kept; raw data can be deleted after cleaning.
+    - text: Raw data should be edited in place, so only one version exists.
+    - text: "At three levels: raw data, clean and tidy data tables, and workfile(s) for analysis."
+      correct: true
+    - text: All tidy tables should be merged into one table and the originals deleted.
+  feedback: >-
+    Keep **raw data** untouched so you can always redo cleaning, build clean
+    **tidy tables** (one kind of observation per table), and assemble a
+    **workfile** from them for each specific analysis.
+
+02.43.Medium:
+  title: Naming files
+  type: sc
+  question: Which file name follows the textbook's naming guidelines?
+  options:
+    - text: "`Chapter 2 Tidy Data.csv`"
+    - text: "`ch02_tidy-data_hotels_2019-03-15.csv`"
+      correct: true
+    - text: "`ch2_tidy-data_15.03.2019.csv`"
+    - text: "`CH02_TidyData.csv`"
+  feedback: >-
+    Good file names are **machine readable** (no spaces, capitals or accents),
+    **human readable** (say what is inside), and **sort sensibly** (left-padded
+    numbers like `02` and ISO dates `YYYY-MM-DD`).

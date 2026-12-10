@@ -1,25 +1,532 @@
 /*-- scss:defaults --*/
 
-// VISUAL IDENTITY PLACEHOLDER
-// Replace these values with the faculty's colours and fonts.
-$brand-primary: #2c3e50;
-$brand-accent: #c0392b;
-$brand-bg: #ffffff;
-$brand-surface: #f4f4f4;
+// ---------------------------------------------------------------------------
+// VISUAL IDENTITY
+// Change the colours here. If you change $brand-primary or $brand-surface, also
+// update section-background / check-background / title-slide-attributes in
+// _quarto.yml (those paint the full-screen slide backgrounds).
+// ---------------------------------------------------------------------------
+$brand-primary: #1e3a5f;     // headings, title and section slides
+$brand-accent: #e4572e;      // highlights, self-check badge
+$brand-ink: #1f2933;         // body text
+$brand-muted: #64748b;       // secondary text
+$brand-surface: #eef2f7;     // light panels, self-check slide background
+$brand-line: #d8dee8;        // borders
+$brand-good: #1a8a5a;        // correct answers
+$brand-bad: #c2362b;         // wrong answers
+$brand-info: #2f6db5;        // "answer shown"
 
-$body-bg: $brand-bg;
+// Fonts: system fonts only (no external font requests, works offline / GDPR-friendly)
+$font-family-sans-serif: "Segoe UI", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif;
+$presentation-heading-font: $font-family-sans-serif;
+
+$body-bg: #ffffff;
+$body-color: $brand-ink;
 $link-color: $brand-accent;
 $presentation-heading-color: $brand-primary;
+$presentation-heading-font-weight: 700;
 $presentation-font-size-root: 26px;
+$presentation-h2-font-size: 1.45em;
+$presentation-h3-font-size: 1.1em;
+$presentation-line-height: 1.35;
+$code-color: $brand-primary;
+$code-bg: $brand-surface;
+$selection-bg: lighten($brand-accent, 30%);
 
 /*-- scss:rules --*/
 
-// Placeholder box for a self-check question.
-// The build replaces each box with the question pulled from the bank by its ID.
-.selfcheck {
-  border: 2px dashed $brand-accent;
-  background: $brand-surface;
-  padding: 1em;
-  margin-top: 1em;
-  font-size: 0.8em;
+// ---------- general typography ----------
+.reveal {
+  .slides section { text-align: left; }
+
+  h2 {
+    margin-bottom: 0.7em;
+    letter-spacing: -0.01em;
+    &::after {
+      content: "";
+      display: block;
+      width: 2.2em;
+      height: 0.14em;
+      margin-top: 0.25em;
+      border-radius: 2px;
+      background: $brand-accent;
+    }
+  }
+
+  strong { color: $brand-primary; }
+  em { color: inherit; }
+
+  ul, ol { margin-left: 1.1em; }
+  li { margin-bottom: 0.3em; }
+  li::marker { color: $brand-accent; }
+
+  .slide-number, .footer { color: $brand-muted; }
+  .footer { font-size: 0.42em; }
+  .progress { color: $brand-accent; height: 4px; }
+
+  code { padding: 0.05em 0.3em; border-radius: 4px; }
 }
+
+// ---------- tables ----------
+.reveal table {
+  font-size: 0.78em;
+  border-collapse: collapse;
+  margin: 0.4em 0 0.8em;
+  thead th {
+    color: $brand-primary;
+    font-weight: 700;
+    border-bottom: 2px solid $brand-primary;
+    padding: 0.35em 0.6em;
+  }
+  tbody td { padding: 0.32em 0.6em; border-bottom: 1px solid $brand-line; }
+  tbody tr:nth-child(even) td { background: rgba($brand-surface, 0.6); }
+}
+
+// ---------- title slide ----------
+#title-slide {
+  text-align: left;
+  .title { color: #fff; font-size: 2.1em; line-height: 1.1; margin-top: 1.4em; }
+  .subtitle { color: lighten($brand-accent, 18%); font-size: 1.1em; font-weight: 600; margin-top: 0.4em; }
+  .title::before {
+    content: "QRM · Self-study module";
+    display: block;
+    font-size: 0.32em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 1.2em;
+  }
+  .author, .date, .institute { color: rgba(255, 255, 255, 0.8); }
+}
+
+// ---------- "# Topic" divider slides ----------
+.reveal .slides section.section-slide {
+  h1 {
+    color: #fff;
+    font-size: 2em;
+    line-height: 1.15;
+    margin-top: 2.2em;
+    &::before {
+      content: "Topic";
+      display: block;
+      font-size: 0.3em;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: lighten($brand-accent, 18%);
+      margin-bottom: 0.8em;
+    }
+    &::after {
+      content: "";
+      display: block;
+      width: 2.2em;
+      height: 0.09em;
+      margin-top: 0.4em;
+      background: $brand-accent;
+    }
+  }
+  p { color: rgba(255, 255, 255, 0.82); font-size: 0.95em; max-width: 30em; }
+}
+.reveal .has-dark-background .slide-number,
+.reveal .has-dark-background .footer { color: rgba(255, 255, 255, 0.72); }
+
+// ---------- callouts (Quarto callouts restyled for slides) ----------
+.reveal div.callout {
+  border-radius: 10px;
+  border-left-width: 6px !important;
+  box-shadow: none;
+  font-size: 0.85em;
+  margin: 0.7em 0;
+  .callout-title-container { font-weight: 700; }
+}
+
+// ---------- roadmap: a list shown as topic cards ----------
+.reveal .roadmap ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65em;
+  list-style: none;
+  margin: 0.4em 0 0.6em;
+  padding: 0;
+  li {
+    margin: 0;
+    padding: 0.7em 0.8em;
+    border-radius: 12px;
+    background: $brand-surface;
+    border-top: 5px solid $brand-primary;
+    font-size: 0.72em;
+    line-height: 1.3;
+    strong { display: block; font-size: 1.5em; color: $brand-accent; margin-bottom: 0.2em; }
+  }
+  li::marker { content: none; }
+}
+
+// ---------- flow: a list shown as boxes connected by arrows ----------
+.reveal .flow ul {
+  display: flex;
+  align-items: stretch;
+  gap: 1.6em;
+  list-style: none;
+  margin: 0.5em 0 0.8em;
+  padding: 0;
+  li {
+    position: relative;
+    flex: 1;
+    margin: 0;
+    padding: 0.6em 0.8em;
+    border-radius: 12px;
+    background: #fff;
+    border: 2px solid $brand-primary;
+    font-size: 0.72em;
+    text-align: center;
+    strong { display: block; font-size: 1.15em; }
+  }
+  li + li::before {
+    content: "\2192";
+    position: absolute;
+    left: -1.45em;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $brand-accent;
+    font-weight: 700;
+    font-size: 1.4em;
+  }
+  li::marker { content: none; }
+}
+
+// ---------- small helpers ----------
+.reveal .lead { font-size: 1.1em; color: $brand-primary; font-weight: 600; }
+.reveal .muted { color: $brand-muted; }
+.reveal .small { font-size: 0.8em; }
+
+// ===========================================================================
+// SELF-CHECK QUESTIONS (built by assets/selfcheck.lua + assets/selfcheck.js)
+// ===========================================================================
+.reveal .sc-card {
+  background: #fff;
+  border: 1px solid $brand-line;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  padding: 0.9em 1.1em 1em;
+  font-size: 0.7em;
+  line-height: 1.35;
+  margin: 0.2em 0 0.6em;
+
+  p { margin: 0; }
+  p + p { margin-top: 0.5em; }
+  table { font-size: 0.95em; margin: 0.5em 0; }
+}
+
+.reveal .sc-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin-bottom: 0.7em;
+  font-size: 0.78em;
+}
+.reveal .sc-badge {
+  background: $brand-accent;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.15em 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85em;
+}
+.reveal .sc-meta { color: $brand-muted; font-weight: 600; }
+.reveal .sc-level {
+  margin-left: auto;
+  color: $brand-muted;
+  font-size: 0.9em;
+  &::before { content: "\25CF"; margin-right: 0.35em; }
+}
+.reveal .sc-level-easy::before { color: $brand-good; }
+.reveal .sc-level-medium::before { color: #d69e2e; }
+.reveal .sc-level-hard::before { color: $brand-bad; }
+
+.reveal .sc-stem {
+  font-size: 1.08em;
+  font-weight: 600;
+  color: $brand-ink;
+  margin-bottom: 0.8em;
+}
+
+// options
+.reveal .sc-options {
+  display: grid;
+  gap: 0.45em;
+  counter-reset: sc-opt;
+}
+.reveal .sc-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.5em 0.85em;
+  border: 2px solid $brand-line;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s;
+
+  &::before {
+    counter-increment: sc-opt;
+    content: counter(sc-opt, upper-alpha);
+    flex: 0 0 1.75em;
+    height: 1.75em;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: $brand-surface;
+    color: $brand-primary;
+    font-weight: 700;
+    font-size: 0.85em;
+    transition: background 0.15s, color 0.15s;
+  }
+  &:hover { border-color: lighten($brand-primary, 35%); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
+  &:focus-visible { outline: 3px solid rgba($brand-accent, 0.45); outline-offset: 2px; }
+}
+.reveal .sc-card[data-type="mc"] .sc-opt::before { border-radius: 6px; }
+
+.reveal .sc-opt.is-selected {
+  border-color: $brand-primary;
+  background: lighten($brand-primary, 68%);
+  &::before { background: $brand-primary; color: #fff; content: "\2713"; }
+}
+.reveal .sc-opt.is-correct {
+  border-color: $brand-good;
+  background: lighten($brand-good, 58%);
+  &::before { background: $brand-good; color: #fff; content: "\2713"; }
+}
+.reveal .sc-opt.is-missed {
+  border-color: $brand-good;
+  border-style: dashed;
+  &::before { background: lighten($brand-good, 45%); color: $brand-good; content: "\2713"; }
+}
+.reveal .sc-opt.is-wrong {
+  border-color: $brand-bad;
+  background: lighten($brand-bad, 47%);
+  color: darken($brand-bad, 10%);
+  &::before { background: $brand-bad; color: #fff; content: "\2715"; }
+}
+.reveal .sc-card.is-locked .sc-opt,
+.reveal .sc-card.is-checked .sc-opt,
+.reveal .sc-opt.is-wrong { cursor: default; transform: none; box-shadow: none; }
+.reveal .sc-card.is-locked .sc-opt:not(.is-correct):not(.is-missed) { opacity: 0.55; }
+
+// numeric input
+.reveal .sc-num { display: flex; align-items: center; gap: 0.6em; }
+.reveal .sc-input {
+  font: inherit;
+  font-size: 1.05em;
+  width: 9em;
+  padding: 0.4em 0.7em;
+  border: 2px solid $brand-line;
+  border-radius: 10px;
+  color: $brand-ink;
+  background: #fff;
+  &:focus { outline: none; border-color: $brand-primary; box-shadow: 0 0 0 3px rgba($brand-primary, 0.15); }
+  &.is-wrong { border-color: $brand-bad; background: lighten($brand-bad, 47%); }
+  &.is-correct { border-color: $brand-good; background: lighten($brand-good, 58%); }
+  &.is-revealed { border-color: $brand-info; background: lighten($brand-info, 48%); }
+}
+.reveal .sc-unit { color: $brand-muted; font-weight: 600; }
+
+// buttons + status
+.reveal .sc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 0.8em;
+  min-height: 1.9em;
+}
+.reveal .sc-btn {
+  font: inherit;
+  font-size: 0.88em;
+  font-weight: 700;
+  border: 2px solid $brand-primary;
+  border-radius: 999px;
+  padding: 0.3em 1.2em;
+  background: $brand-primary;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+  &:hover { background: lighten($brand-primary, 8%); }
+  &:active { transform: scale(0.97); }
+  &[hidden] { display: none; }
+}
+.reveal .sc-btn-ghost {
+  background: transparent;
+  color: $brand-primary;
+  border-color: $brand-line;
+  &:hover { background: $brand-surface; }
+}
+.reveal .sc-status { font-weight: 700; font-size: 0.92em; }
+.reveal .sc-status.is-good { color: $brand-good; }
+.reveal .sc-status.is-bad { color: $brand-bad; }
+.reveal .sc-status.is-info { color: $brand-info; }
+
+// feedback
+.reveal .sc-feedback {
+  display: none;
+  margin-top: 0.8em;
+  padding: 0.6em 0.9em;
+  border-left: 5px solid $brand-good;
+  border-radius: 0 10px 10px 0;
+  background: lighten($brand-good, 60%);
+  font-size: 0.92em;
+  ul { margin: 0.2em 0 0 1em; }
+  li { margin-bottom: 0.1em; }
+}
+.reveal .sc-card.show-feedback .sc-feedback { display: block; animation: sc-fade-in 0.35s ease-out; }
+.reveal .sc-feedback-label {
+  font-weight: 800;
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $brand-good;
+  margin-bottom: 0.2em;
+}
+
+.reveal .sc-missing {
+  border: 2px dashed $brand-bad;
+  border-radius: 12px;
+  padding: 0.8em 1em;
+  font-size: 0.7em;
+  color: $brand-bad;
+  background: lighten($brand-bad, 48%);
+}
+
+// animations
+.reveal .sc-card.shake { animation: sc-shake 0.35s; }
+.reveal .sc-card.pop { animation: sc-pop 0.35s; }
+@keyframes sc-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+}
+@keyframes sc-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+@keyframes sc-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .sc-card.shake, .reveal .sc-card.pop, .reveal .sc-card.show-feedback .sc-feedback { animation: none; }
+}
+
+// progress pill (bottom left, clear of the menu button)
+.sc-progress {
+  position: fixed;
+  left: 52px;
+  bottom: 10px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid $brand-line;
+  font: 600 12px/1.4 $font-family-sans-serif;
+  color: $brand-primary;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+.sc-progress-bar { width: 60px; height: 6px; border-radius: 3px; background: $brand-surface; overflow: hidden; }
+.sc-progress-fill { display: block; height: 100%; background: $brand-accent; transition: width 0.4s; }
+.sc-progress.is-complete .sc-progress-fill { background: $brand-good; }
+
+// toast (resume message)
+.sc-toast {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 16px;
+  border-radius: 12px;
+  background: $brand-primary;
+  color: #fff;
+  font: 500 14px/1.4 $font-family-sans-serif;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+  transition: opacity 0.8s;
+  &.is-fading { opacity: 0; }
+  .sc-btn-small {
+    font: 700 12px/1 $font-family-sans-serif;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 0;
+    background: #fff;
+    color: $brand-primary;
+    cursor: pointer;
+  }
+  .sc-toast-close { background: none; border: 0; color: #fff; font-size: 18px; cursor: pointer; padding: 0 4px; }
+}
+
+// results slide
+.reveal .sc-summary { font-size: 0.72em; }
+.reveal .sc-summary-top { display: flex; align-items: center; gap: 1.4em; margin-bottom: 0.9em; }
+.reveal .sc-ring {
+  --pct: 0;
+  flex: 0 0 6.5em;
+  height: 6.5em;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(closest-side, #fff 79%, transparent 80% 100%),
+    conic-gradient($brand-accent calc(var(--pct) * 1%), $brand-surface 0);
+}
+.reveal .sc-ring-value { font-size: 1.6em; font-weight: 800; color: $brand-primary; line-height: 1; }
+.reveal .sc-ring-label { font-size: 0.75em; color: $brand-muted; margin-top: 0.2em; }
+.reveal .sc-summary-msg p { margin: 0 0 0.3em; }
+.reveal .sc-summary-head { font-size: 1.25em; font-weight: 700; color: $brand-primary; }
+.reveal .sc-summary-sub { color: $brand-ink; }
+.reveal .sc-summary-note { color: $brand-muted; font-size: 0.9em; }
+.reveal .sc-summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4em 0.8em;
+}
+.reveal .sc-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0.35em 0.7em;
+  border-radius: 10px;
+  background: $brand-surface;
+  cursor: pointer;
+  font-size: 0.9em;
+  &:hover { background: darken($brand-surface, 4%); }
+  &::marker { content: none; }
+}
+.reveal .sc-chip-icon {
+  flex: 0 0 1.5em;
+  height: 1.5em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 0.85em;
+  background: #fff;
+  color: $brand-muted;
+}
+.reveal .sc-chip.is-first .sc-chip-icon { background: $brand-good; color: #fff; }
+.reveal .sc-chip.is-retry .sc-chip-icon { background: #d69e2e; color: #fff; }
+.reveal .sc-chip.is-shown .sc-chip-icon { background: $brand-info; color: #fff; }
+.reveal .sc-reset { margin-top: 0.9em; font-size: 0.8em; }

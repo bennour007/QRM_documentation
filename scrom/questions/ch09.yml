@@ -1,0 +1,233 @@
+# =============================================================================
+# Chapter 9 self-check questions: one fixed version of each bank question.
+#
+# Source of record: chapters/ch09.qmd (the question bank). The ID must match the
+# bank. These are NOT randomised: each entry is one concrete version, written out.
+# =============================================================================
+
+# ---- A. Generalizing regression results -------------------------------------
+
+09.01.Easy:
+  title: Two steps of generalizing regression results
+  type: sc
+  question: Which statement about generalizing the results of a regression is correct?
+  options:
+    - text: "It has two steps: statistical inference to the general pattern the data represents, and external validity to the situation we care about."
+      correct: true
+    - text: The CI of a coefficient also captures the uncertainty from external validity.
+    - text: Statistical inference tells us whether the results hold in another country.
+    - text: External validity is assessed with the robust SE.
+  feedback: >-
+    We generalize both coefficients and predicted values. The CI is the main
+    tool of **statistical inference**; **external validity** needs thinking
+    about how the general pattern we care about compares to the one the data
+    represents.
+
+09.02.Medium:
+  title: Statistical inference or external validity?
+  type: sc
+  question: >-
+    A hotel price–distance regression is estimated for a November weekday, but
+    we want to predict June weekend prices. Is this a question of statistical
+    inference or of external validity?
+  options:
+    - text: Statistical inference
+    - text: External validity
+      correct: true
+  feedback: >-
+    **Statistical inference** deals with sampling uncertainty about the general
+    pattern behind the data. **External validity** deals with differences
+    between that pattern and the one we care about — in time, space, or groups.
+
+# ---- B. Standard errors and confidence intervals of coefficients ------------
+
+09.04.Medium:
+  title: "What makes SE of the slope larger or smaller"
+  type: mc
+  question: >-
+    Which statements about the standard error of the slope, $SE(\hat\beta)$,
+    in a simple linear regression are correct?
+  options:
+    - text: "It is smaller when $x$ is more spread out, since there is more variation in $x$ to compare."
+      correct: true
+    - text: "It is larger when the $R^2$ is smaller, since the residuals are more spread out."
+      correct: true
+    - text: It is larger when there are more observations.
+    - text: It does not depend on the fit of the regression.
+    - text: The robust SE depends on the same three ingredients as the simple formula.
+      correct: true
+  feedback: >-
+    From $SE(\hat\beta) = Std[e]/(\sqrt{n}\,Std[x])$, a better fit (smaller
+    $Std[e]$), more variation in $x$, and more observations all make the slope
+    estimate more precise. The robust SE depends on the same three ingredients.
+
+09.09.Medium:
+  title: CI bounds for the slope
+  type: num
+  question: >-
+    In a regression of log hourly wage on a female dummy, the slope estimate is
+    $\hat\beta = -0.11$ with robust SE $0.06$. What is the **lower bound** of
+    its 95% confidence interval? Use the multiplier $2$ and round to two
+    decimals.
+  answer: -0.23
+  tolerance: 0.01
+  feedback: >-
+    The 95% CI is symmetric around the estimate:
+    $\hat\beta \pm 2 \times SE(\hat\beta) = -0.11 \pm 2 \times 0.06$, giving
+    a lower bound of $-0.11 - 0.12 = -0.23$ (and an upper bound of $0.01$).
+
+# ---- C. Intervals for predicted values --------------------------------------
+
+09.15.Medium:
+  title: CI of the predicted value or prediction interval?
+  type: sc
+  question: >-
+    You want to know what price range to expect for a **specific new hotel**
+    1 mile from the city center. Which interval answers this question?
+  options:
+    - text: CI of the predicted value
+    - text: Prediction interval
+      correct: true
+  feedback: >-
+    The **CI of the predicted value** is about where *average* $y$ is for a
+    given $x$; the **prediction interval** is about where an *individual*
+    observation $y_j$ will fall, so it adds the spread of residuals around the
+    line and is always wider.
+
+09.14.Hard:
+  title: Standard prediction error
+  type: num
+  question: >-
+    A simple linear regression has $n = 100$ observations, residual standard
+    deviation $s_e = 0.5$, $\bar{x} = 40$, and $Var[x] = 100$. For an
+    observation with $x_j = 50$, compute the **standard prediction error**
+    ($SPE$) using the simple formula. Round to three decimals.
+  answer: 0.505
+  tolerance: 0.001
+  feedback: >-
+    $SPE(\hat{y}_j) = s_e \sqrt{1 + \frac{1}{n} + \frac{(x_j - \bar{x})^2}{n\,Var[x]}} = 0.5 \sqrt{1 + 0.01 + \frac{100}{10000}} = 0.5\sqrt{1.02} = 0.505$.
+    Notice that $SPE$ is dominated by $s_e$ because of the extra $1$ under the
+    square root.
+
+# ---- D. Testing hypotheses about coefficients -------------------------------
+
+09.19.Medium:
+  title: t-statistic of a slope
+  type: num
+  question: >-
+    In a regression of log hourly wage on a female dummy, the slope estimate is
+    $\hat\beta = -0.11$ with robust SE $0.06$. Compute the $t$-statistic for
+    $H_0: \beta_{\text{true}} = 0$. Round to two decimals.
+  answer: -1.83
+  tolerance: 0.01
+  feedback: >-
+    The $t$-statistic measures the distance of the estimate from the
+    hypothesized value in SE units: $t = \hat\beta / SE(\hat\beta) = -0.11 / 0.06 = -1.83$.
+
+09.22.Medium:
+  title: "1% vs 5%; exploring vs proving"
+  type: sc
+  question: >-
+    Which statement about choosing the level of significance for
+    $H_0: \beta = 0$ is correct?
+  options:
+    - text: "A 1% level is more conservative than 5%: it needs stronger evidence to reject, making false positives rarer."
+      correct: true
+    - text: "A 5% level is more conservative than 1%."
+    - text: A more conservative level makes false negatives less likely.
+    - text: The level of significance should be chosen after seeing the p-value.
+  feedback: >-
+    Stricter (smaller) significance levels trade fewer false positives for more
+    false negatives. The convention is 5%, but exploring (proof of concept) can
+    justify a more lenient 10% level while proof beyond reasonable doubt or
+    multiple testing calls for 1% or lower — always stated in advance.
+
+# ---- E. Presenting regression results ---------------------------------------
+
+09.28.Easy:
+  title: Presenting regression tables
+  type: mc
+  question: Which statements about standard regression tables are correct?
+  options:
+    - text: Standard errors are usually shown in parentheses below the coefficients.
+      correct: true
+    - text: The number of observations and the R-squared are usually shown at the bottom.
+      correct: true
+    - text: Stars show that a coefficient is economically important.
+    - text: Notes should say whether the SEs are robust and what the stars mean.
+      correct: true
+    - text: The column heading shows the name of the explanatory variable.
+  feedback: >-
+    The column heading names the **dependent variable**; rows list the
+    explanatory variables and constant, with SEs in parentheses below. Stars
+    mark **statistical** (not economic) significance, and notes explain the SE
+    type and star thresholds.
+
+09.29.Medium:
+  title: Reading a table of three specifications
+  type: sc
+  question: |
+    Log hourly wage on age for 281 US market analysts (robust SE in parentheses; `*` 5%, `**` 1%):
+
+    | | (1) linear | (2) quadratic | (3) spline |
+    |:--|:--|:--|:--|
+    | age | 0.014** (0.003) | 0.096** (0.018) | |
+    | age squared | | -0.001** (0.000) | |
+    | age spline <30 | | | 0.062** (0.014) |
+    | age spline 30–40 | | | 0.017 (0.010) |
+    | age spline 40< | | | -0.003 (0.006) |
+    | Constant | 2.732** (0.101) | 1.193** (0.341) | 1.383** (0.369) |
+    | R-squared | 0.098 | 0.168 | 0.173 |
+
+    Which statement is correct?
+  options:
+    - text: "In column (2), analysts one year older earn 9.6% more at every age."
+    - text: "In column (3), among analysts below 30, one year older goes with about 6% higher earnings, significant at 1%."
+      correct: true
+    - text: "In column (3), the slope above 40 shows that earnings fall significantly with age."
+    - text: "The SE of age squared is shown as 0.000, so the coefficient cannot be significant."
+  feedback: >-
+    In column (3), the spline slope below 30 is $0.062$ with SE $0.014$
+    ($t = 4.43$, significant at 1%). The quadratic's linear term cannot be
+    interpreted on its own, the slope above 40 is not statistically significant,
+    and an SE printed as `0.000` is simply smaller than `0.0005`.
+
+# ---- F. External validity ---------------------------------------------------
+
+09.30.Easy:
+  title: Assessing external validity
+  type: sc
+  question: Which statement about assessing external validity is correct?
+  options:
+    - text: External validity can be measured exactly with robust SEs.
+    - text: More observations from the same city and date show whether results hold in other cities.
+    - text: We can estimate the same regression in other years, places, or groups to see whether the slope is stable.
+      correct: true
+    - text: If the slope is statistically significant, external validity is high.
+  feedback: >-
+    External validity cannot be checked using your own dataset alone, but
+    re-estimating the same regression on **other data** (other times, places,
+    or groups) shows whether the pattern is stable.
+
+09.32.Medium:
+  title: Across cities and accommodation types
+  type: sc
+  question: |
+    November 2017 weekday, slope of log hotel/apartment price on distance below 2 miles (robust SE in parentheses):
+
+    | Vienna hotels | Amsterdam hotels | Barcelona hotels | Vienna apartments |
+    |:--|:--|:--|:--|
+    | -0.31 (0.038) | -0.27 (0.040) | -0.06 (0.034) | -0.26 (0.069) |
+
+    Which statement is correct?
+  options:
+    - text: "Vienna and Amsterdam have similar slopes, but Barcelona's is close to zero, and its CI does not overlap with Vienna's."
+      correct: true
+    - text: "Since all three cities are in Europe, the Vienna slope applies to all of them."
+    - text: "The Vienna–Amsterdam difference is statistically significant because the two estimates differ."
+    - text: "The apartment slope has a larger SE because apartments are more expensive."
+  feedback: >-
+    The Vienna–Amsterdam difference is small relative to its SE ($t \approx -0.7$),
+    and Vienna apartments have a similar slope (larger SE mainly because there
+    are only 92 apartments). Barcelona is clearly different, showing weaker
+    external validity across cities than across accommodation types.

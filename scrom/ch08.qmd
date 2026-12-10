@@ -1,0 +1,353 @@
+---
+title: "Chapter 8: Complicated Patterns and Messy Data"
+subtitle: "Summary and self-check"
+format: revealjs
+---
+
+## What this chapter is about
+
+[Real-world patterns are often **nonlinear** and real data are **messy** — learning to handle both makes regression far more useful.]{.lead}
+
+::: {.roadmap}
+- **A** Nonlinear patterns & log transformations
+- **B** Regressions with logs & ratios
+- **C** Splines, quadratics & functional form
+- **D** Extreme values & influential observations
+- **E** Measurement error
+- **F** Weighted regressions
+:::
+
+[After each topic there are two short self-check questions. They are **not graded** — use them to test your understanding as you go.]{.muted .small}
+
+# A. Nonlinear patterns & log transformations
+
+Deciding when the shape of a pattern matters, and using natural logs for relative comparisons.
+
+## A. When shape matters & why take logs {.smaller}
+
+- **Let the goal decide:** nonlinear shapes matter for **prediction**, **residuals**, and **how associations vary** across $x$. They can be ignored if we only want the average association and a straight line approximates it well.
+- **Two aligned reasons to take natural logs ($\ln$):**
+  1. **Substantive:** relative (%) differences are unit-free and natural for prices, incomes, sales, or size — especially when effects are **multiplicative**.
+  2. **Statistical:** logging right-skewed variables makes them closer to symmetric/normal, so a linear regression approximates the pattern better.
+- **Key properties:** $\ln x$ is monotonic (keeps ordering & quantiles), requires **positive values only**, and $\overline{\ln x} \neq \ln \bar{x}$.
+- **Zeros or negatives:** no one-size-fits-all fix — replace rounded zeros with a small value (e.g. `0.05`), drop tiny shares, or for $x$ add a binary $x = 0$ indicator alongside $\ln x$ (set to 0 when $x = 0$).
+
+::: notes
+Sources: S5, S8, S13, S16–S17, Bk 8.1–8.3, PQ1.
+:::
+
+## A. Log differences as percent differences
+
+For **small** differences (up to about 30%), $\ln x_2 - \ln x_1 \approx (x_2 - x_1) / x_1$:
+
+| Log difference ($d$) | Approximation | Exact % difference: $100(e^d - 1)$ |
+|---:|---:|---:|
+| $0.10$ | $+10\%$ | $+10.5\%$ |
+| $-0.10$ | $-10\%$ | $-9.5\%$ |
+| $0.30$ | $+30\%$ | $+35.0\%$ |
+| $1.00$ | *100 log points* | **$+171.8\%$** |
+| $-1.00$ | *$-100$ log points* | **$-63.2\%$** |
+
+::: {.callout-tip title="Log points vs percent"}
+For large differences the approximation breaks down: compute the exact percent change $100(e^d - 1)$, or report **log points** (e.g. $0.1 = 10$ log points).
+:::
+
+::: notes
+Sources: S9–S12, Bk 8.2, Bk 8.U1.
+:::
+
+## A. Self-check (1/2)
+
+::: {.selfcheck qid="08.06.Medium"}
+Self-check **08.06.Medium**: features of the log transformation.
+:::
+
+## A. Self-check (2/2)
+
+::: {.selfcheck qid="08.04.Medium"}
+Self-check **08.04.Medium**: log differences vs exact percent differences.
+:::
+
+# B. Regressions with logs & ratios
+
+Interpreting log specifications and removing size effects with per capita measures.
+
+## B. Interpreting regressions with logs {.smaller}
+
+| Specification | Model | Slope ($\beta$) interpretation | Intercept ($\alpha$) |
+|:--|:--|:--|:--|
+| **Level–level** | $y^E = \alpha + \beta x$ | $\beta$ units of $y$ per 1 unit of $x$ | Average $y$ at $x = 0$ |
+| **Log–level** | $(\ln y)^E = \alpha + \beta x$ | $\approx 100\beta\%$ in $y$ per 1 unit of $x$ | Average $\ln y$ at $x = 0$ |
+| **Level–log** | $y^E = \alpha + \beta \ln x$ | $\approx \beta / 100$ units of $y$ per 1% in $x$ ($\beta/10$ per 10%) | Average $y$ at $x = 1$ |
+| **Log–log** | $(\ln y)^E = \alpha + \beta \ln x$ | $\approx \beta\%$ in $y$ per 1% in $x$ (**elasticity**) | Average $\ln y$ at $x = 1$ |
+
+::: {.callout-warning title="Comparing R-squared across specifications"}
+Never compare $R^2$ between regressions with **different dependent variables** (e.g. `price` vs `ln(price)`). Comparing $R^2$ is fair only when $y$ is identical (e.g. `price` on `distance` vs `price` on `ln(distance)`).
+:::
+
+::: notes
+Sources: S14–S15, S18–S25, Bk 8.4, Bk 8.A1, PQ2–PQ4.
+:::
+
+## B. Ratios, per capita measures & case studies {.smaller}
+
+Totals of two sum-like variables correlate simply through **size** (large countries have both higher GDP and higher emissions). Dividing by population, area, or GDP removes size.
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Vienna hotels ($N = 207$)
+
+| | `price` | `ln(price)` | `price` | `ln(price)` |
+|:--|---:|---:|---:|---:|
+| `distance` | $-14.4$ | **$-0.13$** | | |
+| `ln(dist)` | | | $-24.8$ | $-0.22$ |
+| $R^2$ | 0.16 | 0.21 | 0.28 | 0.33 |
+
+- Book prefers **log–level**: price is skewed, while travel cost grows with miles.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Life expectancy ($N = 182$)
+
+- On **GDP per capita**: $R^2 = 0.44$ (curved).
+- On **$\ln(\text{GDP per capita})$**: slope $= 5.3$, $R^2 = 0.68$ — 10% higher income goes with $+0.53$ years.
+- On **$\ln(\text{total GDP})$**: $R^2 = 0.14$ — mixes income with country size.
+:::
+
+::::
+
+::: notes
+Sources: S18–S25, S35–S42, Bk 8.5, Bk 8.A1, Bk 8.B1.
+:::
+
+## B. Self-check (1/2)
+
+::: {.selfcheck qid="08.13.Medium"}
+Self-check **08.13.Medium**: quantify a 10% difference.
+:::
+
+## B. Self-check (2/2)
+
+::: {.selfcheck qid="08.16.Medium"}
+Self-check **08.16.Medium**: life expectancy and log GDP per capita.
+:::
+
+# C. Splines, quadratics & functional form
+
+Flexible ways to model nonlinear patterns within OLS, and how to choose among them.
+
+## C. Piecewise linear splines vs quadratics {.smaller}
+
+Both are **linear in their coefficients** and estimated by standard OLS:
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Piecewise linear spline
+
+- **Connected** line segments joined at $m - 1$ **knots** (for $m$ segments).
+- Analyst chooses the knots; OLS estimates each segment's slope.
+- **Easy to interpret:** each slope reads like a simple regression slope in its range.
+- Predicted values chain from $x = 0$: each segment starts where the previous one ends.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Quadratic regression
+
+- $y^E = \alpha + \beta_1 x + \beta_2 x^2$ fits a smooth **parabola** (no knots needed).
+- $\beta_2 > 0$: U-shaped (**convex**); $\beta_2 < 0$: inverted U (**concave**).
+- $\beta_1$ alone has no direct meaning; the **slope at $x$** is $\beta_1 + 2\beta_2 x$.
+- **Turning point** where slope $= 0$: $x^* = -\beta_1 / (2\beta_2)$ (check if inside the data!).
+:::
+
+::::
+
+::: notes
+Sources: S26–S34, Bk 8.6–8.7, PQ5–PQ8.
+:::
+
+## C. Choosing a functional form
+
+There is rarely one "right" functional form — combine data inspection with your research goal:
+
+::: {.flow}
+- **1. Define goal** Does shape matter, or just average slope?
+- **2. Inspect data** Plot scatterplot & non-parametric curve (lowess)
+- **3. Fit & compare** Prefer simpler, interpretable models when fit is close
+- **4. Check robustness** Verify whether key conclusions hold across specs
+:::
+
+- **Life expectancy example:** linear ($R^2 = 0.68$), spline with knot at \$50k ($R^2 = 0.69$; slopes $5.5$ and $-0.3$), and quadratic ($R^2 = 0.69$; turning point far beyond the data) all flag the same countries with unusually long or short lives.
+
+::: notes
+Sources: S43–S47, Bk 8.8, Bk 8.B2.
+:::
+
+## C. Self-check (1/2)
+
+::: {.selfcheck qid="08.22.Medium"}
+Self-check **08.22.Medium**: slope of a quadratic at a given x.
+:::
+
+## C. Self-check (2/2)
+
+::: {.selfcheck qid="08.26.Medium"}
+Self-check **08.26.Medium**: choosing a functional form.
+:::
+
+# D. Extreme values & influential observations
+
+Distinguishing genuine extreme values from errors, and knowing when to keep or drop them.
+
+## D. Extreme values vs influential observations {.smaller}
+
+- **Extreme values** are very small or very large values separated from the rest; **influential observations** are those whose inclusion or exclusion changes the regression line. Not every extreme value is influential.
+- Avoid calling them **"outliers"** — the label implies they do not belong and should be discarded.
+
+| Situation | What to do |
+|:--|:--|
+| **Measurement or typing error** (e.g. age = 250, price = \$10,000 typo) | **Drop** (or fix if verifiable) |
+| **Domain restriction on $x$** matching the question (e.g. central hotels < 8 miles) | **Fine to drop** — state scope clearly |
+| **Genuine extreme value** or large residual / extreme $y$ | **Keep** — dropping by $y$ biases results |
+
+::: {.callout-important title="Transform first, then check robustness"}
+Taking **logs** or **ratios** (like GDP per capita) often makes extreme values no longer extreme. When unsure, run a **robustness check** with and without the influential observations and report both.
+:::
+
+::: notes
+Sources: S50–S52, Bk 8.9, PQ9.
+:::
+
+## D. Self-check (1/2)
+
+::: {.selfcheck qid="08.28.Medium"}
+Self-check **08.28.Medium**: should extreme values be discarded?
+:::
+
+## D. Self-check (2/2)
+
+::: {.selfcheck qid="08.29.Medium"}
+Self-check **08.29.Medium**: drop or keep these observations?
+:::
+
+# E. Measurement error
+
+How noisy variables affect regression slopes, intercepts, and fit.
+
+## E. Classical measurement error & attenuation bias {.smaller}
+
+**Classical measurement error** ($e$) is pure random noise: zero mean, independent of the true value ($x^*$ or $y^*$) and all other variables. It leaves the mean unchanged but inflates variance: $\text{Var}[x] = \text{Var}[x^*] + \text{Var}[e]$.
+
+| Where is the classical error? | Effect on slope ($\beta$) | Effect on intercept ($\alpha$) | Effect on $R^2$ |
+|:--|:--|:--|:--|
+| **In $y$** (dependent variable) | **Unbiased** (same on average) | Unbiased | **Lower** (worse fit) |
+| **In $x$** (explanatory variable) | **Attenuation bias** (closer to 0) | Biased in the **opposite** direction | **Lower** (worse fit) |
+
+- **Attenuation formula** (with noise-to-signal ratio $r = \text{Var}[e] / \text{Var}[x^*]$):
+  $$\beta = \beta^* \cdot \frac{\text{Var}[x^*]}{\text{Var}[x^*] + \text{Var}[e]} = \frac{\beta^*}{1 + r}$$
+- The line pivots around $(\bar{x}, \bar{y})$: a flatter slope pushes the intercept the other way.
+
+::: notes
+Sources: S54–S63, Bk 8.11, Bk 8.U2, PQ10–PQ13, PQ15.
+:::
+
+## E. Hotel ratings, proxies & non-classical error {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Case study: Vienna hotel ratings
+
+`ln(price)` on average customer rating:
+
+| Group | $N$ | Std(rating) | Slope | Intercept |
+|:--|---:|---:|---:|---:|
+| < 100 ratings | 77 | 0.42 | **0.35** | 3.14 |
+| > 200 ratings | 72 | 0.26 | **0.55** | 2.39 |
+
+- Fewer ratings → noisier average → larger spread, flatter slope, higher intercept.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Proxies & non-classical error
+
+- **Latent variable:** concept we want but cannot observe (e.g. skills, productivity).
+- **Proxy variable:** observed imperfect stand-in (e.g. test scores for skills).
+- **Validity** = measures intended content; **reliability** = consistent across repetitions.
+- **Non-classical error** (e.g. heavy drinkers underreporting) is common in real data and has no simple bias formula.
+:::
+
+::::
+
+::: notes
+Sources: S65–S72, Bk 8.10, Bk 8.12, Bk 8.C1.
+:::
+
+## E. Self-check (1/2)
+
+::: {.selfcheck qid="08.32.Hard"}
+Self-check **08.32.Hard**: classical error in x — effect on the slope.
+:::
+
+## E. Self-check (2/2)
+
+::: {.selfcheck qid="08.33.Medium"}
+Self-check **08.33.Medium**: size of the attenuation bias.
+:::
+
+# F. Weighted regressions
+
+Deciding whether aggregate units count equally or in proportion to their size.
+
+## F. Unweighted vs size-weighted regressions
+
+When data consist of **aggregate units** (countries, firms, schools), weighting by size (population, employees, students) changes *what* the regression compares:
+
+| | **Unweighted regression** | **Size-weighted regression** |
+|:--|:--|:--|
+| **What it compares** | Aggregate **units** (each unit counts equally) | **Individuals** within those units |
+| **Use when…** | The question is about the units themselves (e.g. national trade policy) | The outcome makes sense for people and the question is about individuals |
+| **Life expectancy vs $\ln(\text{GDP pc})$** | Slope $= 5.3$ ($R^2 = 0.68$) — compares countries | Slope $= 5.8$ ($R^2 = 0.66$) — compares people |
+
+::: {.callout-tip title="When unsure, report both"}
+Neither specification is automatically "right" or "wrong". Comparing weighted and unweighted slopes also reveals whether the association differs in larger vs smaller units.
+:::
+
+::: notes
+Sources: S73–S74, Bk 8.13, Bk 8.B3, PQ14.
+:::
+
+## F. Self-check (1/2)
+
+::: {.selfcheck qid="08.37.Medium"}
+Self-check **08.37.Medium**: interpret a weighted slope.
+:::
+
+## F. Self-check (2/2)
+
+::: {.selfcheck qid="08.38.Medium"}
+Self-check **08.38.Medium**: should the regression use size weights?
+:::
+
+## Key takeaways
+
+1. Let your **research goal** decide whether nonlinear shapes matter; use **logs** for relative comparisons and right-skewed variables, and **per capita ratios** to remove size effects.
+2. Match the **slope interpretation** to the log specification, and never compare $R^2$ across different dependent variables.
+3. **Splines** give interpretable segment slopes (with chosen knots) while **quadratics** fit smooth parabolas (with slope $\beta_1 + 2\beta_2 x$); always run **robustness checks**.
+4. Drop extreme values only when they are **errors** or outside the $x$-scope of your question — never drop genuine observations based on $y$ or residuals.
+5. **Classical measurement error** in $y$ only hurts fit, while classical error in $x$ causes **attenuation bias** toward zero; use **size weights** when the question is about individuals rather than aggregate units.
+
+## How did you do?
+
+::: {.selfcheck-summary}
+:::

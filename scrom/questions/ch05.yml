@@ -1,0 +1,183 @@
+# =============================================================================
+# Chapter 5 self-check questions: one fixed version of each bank question.
+#
+# Source of record: chapters/ch05.qmd (the question bank). The ID must match the
+# bank. These are NOT randomised: each entry is one concrete version, written out.
+# =============================================================================
+
+# ---- A. Inference and what the data represents ------------------------------
+
+05.02.Medium:
+  title: Statistical inference or external validity?
+  type: sc
+  question: >-
+    Our data is from 2006–2016, but we care about next year. Is this a question
+    of statistical inference or of external validity?
+  options:
+    - text: Statistical inference
+    - text: External validity
+      correct: true
+  feedback: >-
+    **Statistical inference** deals with the uncertainty from having one sample
+    of the general pattern the data represents. **External validity** deals with
+    differences between that pattern and the one we care about: in time, in
+    space, or across subgroups.
+
+05.04.Medium:
+  title: What does this data represent?
+  type: sc
+  question: >-
+    What population, or general pattern, does *daily returns on the S&P500,
+    2006–2016* represent?
+  options:
+    - text: The returns of every stock in the world.
+    - text: The general pattern that determined daily returns in those 11 years.
+      correct: true
+    - text: Returns in the coming year, with certainty.
+    - text: "Nothing: past returns represent nothing beyond themselves."
+  feedback: >-
+    A random sample represents a population. Without a well-defined population
+    (such as a time series, or data covering everyone), the data is one
+    realization of a **general pattern** that could have turned out differently.
+
+# ---- B. Repeated samples and the sampling distribution ----------------------
+
+05.08.Medium:
+  title: Properties of the sampling distribution
+  type: mc
+  question: >-
+    Which statements about the sampling distribution of an average are correct?
+  options:
+    - text: Its mean is approximately equal to the true value (unbiasedness).
+      correct: true
+    - text: It has the same shape as the distribution of the variable itself.
+    - text: It is approximately normal (asymptotic normality).
+      correct: true
+    - text: The standard error is inversely proportional to the sample size itself.
+    - text: Its standard deviation shrinks in proportion to the square root of the sample size (root-n convergence).
+      correct: true
+  feedback: >-
+    For averages, the sampling distribution is centred on the true value,
+    approximately normal, and shrinks with $\sqrt{n}$ — regardless of the shape
+    of the variable itself, as long as the sample is large enough.
+
+05.09.Medium:
+  title: Root-n convergence
+  type: num
+  question: >-
+    In samples of 1,000 observations, the standard error of an average is 0.20.
+    What is the standard error in samples of 4,000 observations? Round to two
+    decimals.
+  answer: 0.1
+  tolerance: 0.01
+  feedback: >-
+    The standard error is inversely proportional to $\sqrt{n}$:
+    $0.20 \times \sqrt{1000 / 4000} = 0.20 \times 0.5 = 0.10$. Four times as
+    many observations halve the standard error.
+
+# ---- C. Confidence intervals ------------------------------------------------
+
+05.12.Medium:
+  title: CI bounds from estimate and SE
+  type: num
+  question: >-
+    The estimated correlation coefficient is 0.70, with a standard error of
+    0.05. What is the **lower** bound of its 95% confidence interval? Use the
+    multiplier 2 and round to two decimals.
+  answer: 0.6
+  tolerance: 0.01
+  feedback: >-
+    A confidence interval is symmetric around the estimate:
+    $\text{estimate} \pm \text{multiplier} \times SE$. Here,
+    $0.70 - 2 \times 0.05 = 0.60$ (so the 95% CI is $[0.60, 0.80]$).
+
+05.13.Medium:
+  title: Interpreting a confidence interval
+  type: sc
+  question: >-
+    The proportion of daily losses above 2% on a portfolio is 5% in the data,
+    and its 95% confidence interval is [4%, 6%]. Which interpretation is
+    correct?
+  options:
+    - text: "95% of the daily observations lie between 4% and 6%."
+    - text: "In the general pattern behind the data, the true proportion is between 4% and 6% with 95% confidence."
+      correct: true
+    - text: "The interval contains next year's proportion with 95% probability, whatever changes."
+    - text: "The estimate of 5% is wrong because it differs from the interval bounds."
+  feedback: >-
+    A confidence interval speaks about the **true value** in the population or
+    general pattern that the data represents — not about individual
+    observations. Whether it also holds next year is a question of external
+    validity.
+
+# ---- D. Estimating the standard error ---------------------------------------
+
+05.15.Medium:
+  title: The bootstrap procedure
+  type: mc
+  question: >-
+    Which statements describe how to estimate the bootstrap SE of an average
+    from cross-sectional data?
+  options:
+    - text: Draw observations from the original data with replacement until the sample has the same size as the original.
+      correct: true
+    - text: Draw observations without replacement, so each appears exactly once.
+    - text: Repeat the resampling many times and compute the statistic in each bootstrap sample.
+      correct: true
+    - text: The bootstrap SE is the mean of the statistic across the bootstrap samples.
+    - text: The bootstrap SE is the standard deviation of the statistic across the bootstrap samples.
+      correct: true
+  feedback: >-
+    The bootstrap draws samples **with replacement** at the original sample
+    size, repeats this many times, and takes the **standard deviation** of the
+    statistic across bootstrap samples to estimate the SE.
+
+05.18.Medium:
+  title: SE of a mean from the formula
+  type: num
+  question: >-
+    A variable has a standard deviation of 15 in a sample of 400 independent
+    observations. What is the standard error of its average? Round to two
+    decimals.
+  answer: 0.75
+  tolerance: 0.005
+  feedback: >-
+    Using the standard error formula for an average of independent observations:
+    $SE(\bar{x}) = Std[x] / \sqrt{n} = 15 / \sqrt{400} = 15 / 20 = 0.75$.
+
+# ---- E. External validity and Big Data --------------------------------------
+
+05.23.Medium:
+  title: Time, space or subgroups?
+  type: sc
+  question: >-
+    An experiment on working from home with call-centre employees is applied to
+    software programmers. Which kind of stability is the main challenge to
+    external validity here?
+  options:
+    - text: Stability in time
+    - text: Stability in space
+    - text: Stability across subgroups
+      correct: true
+  feedback: >-
+    External validity can be challenged by differences in **time** (past vs
+    future), **space** (different countries or regions), or **subgroups** (other
+    kinds of people or firms, such as call-centre staff vs programmers).
+
+05.24.Medium:
+  title: Statements about external validity
+  type: mc
+  question: Which statements about external validity are correct?
+  options:
+    - text: It is not a statistical question; it requires knowledge about the situations.
+      correct: true
+    - text: It improves automatically when the dataset is larger.
+    - text: With low external validity, the true uncertainty is larger than the CI suggests.
+      correct: true
+    - text: It can be quantified exactly with standard errors.
+    - text: Benchmarking can help assess it, but cannot fully establish it.
+      correct: true
+  feedback: >-
+    No statistical formula measures external validity directly, and larger
+    samples do not fix it. We assess it with domain knowledge and benchmarking,
+    and when external validity is low we should treat the CI as **too narrow**.

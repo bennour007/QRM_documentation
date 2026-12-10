@@ -1,0 +1,362 @@
+---
+title: "Chapter 6: Testing Hypotheses"
+subtitle: "Summary and self-check"
+format: revealjs
+---
+
+## What this chapter is about
+
+[**Hypothesis testing** uses data to decide whether there is enough evidence to reject a claim about the general pattern behind the data.]{.lead}
+
+::: {.roadmap}
+- **A** Logic of testing & hypotheses
+- **B** The t-statistic and decision rule
+- **C** Errors, significance level & power
+- **D** p-values, one-sided tests & CIs
+- **E** Multiple testing & p-hacking
+- **F** Big Data & generative AI
+:::
+
+[After each topic there are two short self-check questions. They are **not graded** — use them to test your understanding as you go.]{.muted .small}
+
+# A. Logic of testing & hypotheses
+
+Turning a research question into a null and an alternative hypothesis about the true pattern.
+
+## A. What hypothesis testing is
+
+Hypothesis testing is a form of **statistical inference**: we analyze data to decide between two outcomes about the population or general pattern:
+
+- **Reject $H_0$:** strong evidence in the data against the null hypothesis *(the conclusive decision)*.
+- **Do not reject $H_0$:** not enough evidence to reject *(the weaker decision)*.
+
+::: {.callout-warning title="The null is protected (court analogy)"}
+Just as an accused person is presumed innocent ($H_0$) until proven guilty ($H_A$) beyond reasonable doubt, $H_0$ is maintained unless the evidence against it is strong. **Not rejecting $H_0$ never proves $H_0$ is true** — either $H_0$ is true, or the evidence is too weak.
+:::
+
+::: notes
+Sources: S4–S5, S9–S10, S12, Bk 6.1–6.2.
+:::
+
+## A. Formulating $H_0$ and $H_A$ {.smaller}
+
+Hypotheses are always about the **true value** of a statistic ($s_{\text{true}}$), never about the sample estimate $\hat{s}$.
+
+| Test type | Null ($H_0$) | Alternative ($H_A$) | When to use |
+|:--|:--|:--|:--|
+| **Two-sided** | $s_{\text{true}} = 0$ | $s_{\text{true}} \neq 0$ | We care about **any** difference (higher or lower) |
+| **One-sided (upper)** | $s_{\text{true}} \le 0$ | $s_{\text{true}} > 0$ | Question asks if $s_{\text{true}}$ is **greater / above / faster** |
+| **One-sided (lower)** | $s_{\text{true}} \ge 0$ | $s_{\text{true}} < 0$ | Question asks if $s_{\text{true}}$ is **smaller / below / rarer** |
+
+- **Two rules:** what you want to show goes into **$H_A$**; the **equality** ($=, \le, \ge$) always goes into **$H_0$**.
+- **Testing probabilities:** a proportion (e.g. share of days with a 5%+ loss) is the **mean of a 0/1 binary variable**, so the same t-test framework applies.
+
+::: notes
+Sources: S11, S64, Bk 6.2, Bk 6.B1, PQ1–PQ2.
+:::
+
+## A. Self-check (1/2)
+
+::: {.selfcheck qid="06.02.Medium"}
+Self-check **06.02.Medium**: write the null and the alternative.
+:::
+
+## A. Self-check (2/2)
+
+::: {.selfcheck qid="06.04.Easy"}
+Self-check **06.04.Easy**: the null is protected.
+:::
+
+# B. The t-statistic and decision rule
+
+Standardizing the distance from the null so we can make a clear, pre-set decision.
+
+## B. The t-statistic
+
+The **t-statistic** measures how far our estimate $\hat{s}$ is from the value $c$ stated in $H_0$, in **units of standard error**:
+
+$$t = \frac{\hat{s} - c}{SE(\hat{s})}$$
+
+*(For a difference of two averages, $c = 0$ and the denominator is $SE(\bar{x}_A - \bar{x}_B)$.)*
+
+- **Under $H_0$ (if true):** $t$ follows approximately a **standard normal** distribution $N(0, 1)$ — mean $0$, standard deviation $1$.
+- **Critical values (two-sided):**
+
+| Significance level ($\alpha$) | **10%** | **5%** | **1%** |
+|:--|---:|---:|---:|
+| Critical value | $\pm 1.6$ | $\pm 2$ | $\pm 2.6$ |
+
+- At **5%** (two-sided), reject $H_0$ if $|t| > 2$ (about 2.5% probability in each tail).
+
+::: notes
+Sources: S21–S23, S27, S31–S35, Bk 6.3–6.4.
+:::
+
+## B. Steps of hypothesis testing
+
+Follow a disciplined sequence — set your decision rule **before** looking at the test statistic:
+
+::: {.flow}
+- **1. Define & check** Pick statistic $s$; check external validity
+- **2. Set up test** State $H_0$, $H_A$; fix $\alpha$ (or critical value)
+- **3. Compute & decide** Calculate $t$ (or $p$-value); reject or not
+- **4. Interpret** State conclusion; reassess external validity
+:::
+
+- External validity is assessed **twice**: at the start (is the data relevant?) and at the end (does the decision hold where we care?).
+
+::: notes
+Sources: Bk 6.6, PQ13.
+:::
+
+## B. Self-check (1/2)
+
+::: {.selfcheck qid="06.06.Medium"}
+Self-check **06.06.Medium**: computing a t-statistic.
+:::
+
+## B. Self-check (2/2)
+
+::: {.selfcheck qid="06.07.Medium"}
+Self-check **06.07.Medium**: decision from the t-statistic.
+:::
+
+# C. Errors, significance level & power
+
+Every test risks two kinds of mistakes — understanding how they trade off.
+
+## C. Four possible outcomes
+
+| | **$H_0$ is true** *(no effect)* | **$H_0$ is false** *(real effect)* |
+|:--|:--|:--|
+| **Do not reject $H_0$** | **True Negative (TN)** — correct | **False Negative (FN)** — Type-II error |
+| **Reject $H_0$** | **False Positive (FP)** — Type-I error | **True Positive (TP)** — correct |
+
+- **Size / level of significance ($\alpha$):** probability of a **false positive** (rejecting a true $H_0$), fixed before testing (usually 5%).
+- **Power:** probability of avoiding a **false negative** (rejecting a false $H_0$).
+
+::: notes
+Sources: S27–S29, S37, Table 6.1, Bk 6.4, PQ3–PQ4.
+:::
+
+## C. Trade-off and what increases power
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### The FP–FN trade-off
+
+- Choosing a **stricter** $\alpha$ (e.g. 1% instead of 5%, larger critical value) makes false positives rarer.
+- But it makes rejecting $H_0$ harder, which **lowers power** (more false negatives).
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### What increases power?
+
+Holding everything else fixed:
+
+- **More observations** ($n \uparrow$)
+- **Larger true effect** ($s_{\text{true}}$ further from $H_0$)
+- **Smaller spread** (SD $\downarrow$, so $SE \downarrow$)
+- **Less strict** critical value ($\alpha \uparrow$)
+:::
+
+::::
+
+::: {.callout-tip title="Reading a non-rejection with high power"}
+If a test has **high power** (e.g. thousands of observations) and still does not reject $H_0$, the true value is likely zero or very close to it.
+:::
+
+::: notes
+Sources: S36–S37, S47, Bk 6.4, Bk 6.A2, PQ5.
+:::
+
+## C. Self-check (1/2)
+
+::: {.selfcheck qid="06.09.Medium"}
+Self-check **06.09.Medium**: false positive in context.
+:::
+
+## C. Self-check (2/2)
+
+::: {.selfcheck qid="06.11.Medium"}
+Self-check **06.11.Medium**: what increases the power of a test.
+:::
+
+# D. p-values, one-sided tests & CIs
+
+Using p-values and confidence intervals to reach and enrich test decisions.
+
+## D. The p-value
+
+The **p-value** is the probability of obtaining a test statistic at least as extreme as ours **if $H_0$ were true** — equivalently, the **smallest significance level** at which we can reject $H_0$.
+
+- **Decision rule:** reject $H_0$ if $p < \alpha$ (where $\alpha$ was chosen **before** the test).
+
+::: {.callout-warning title="Common misconceptions about p-values"}
+- The p-value is **not** the probability that $H_0$ is true (nor is $1 - p$ the probability that $H_A$ is true).
+- A tiny p-value means $\hat{s}$ is many SEs away from $H_0$ — **not** that the effect is large or economically important.
+:::
+
+::: notes
+Sources: S40–S42, Bk 6.5, PQ6, PQ12.
+:::
+
+## D. One-sided tests and confidence intervals {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### One-sided test from two-sided $p$
+
+1. **Check direction first:** if $\hat{s}$ falls in the region of $H_0$, **do not reject** — no matter how small $p$ is.
+2. **Otherwise:** halve the two-sided p-value:
+   $$p_{\text{one-sided}} = \frac{p_{\text{two-sided}}}{2}$$
+   and compare with $\alpha$.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Testing with a 95% CI
+
+- A **95% CI** contains all values we **cannot reject** at $\alpha = 5\%$ (two-sided).
+- If the null value $c$ lies **outside** the 95% CI $\Rightarrow$ **reject $H_0$**.
+- *Case study (online vs offline prices, $n = 6{,}439$):* $\hat{s} = -\$0.054$, $SE = 0.124$, $t = -0.44$, $p = 0.66$, 95% CI $[-0.30, 0.19]$ $\Rightarrow$ do not reject $H_0$.
+:::
+
+::::
+
+::: notes
+Sources: S45–S48, S66, Bk 6.7, Bk 6.A2, Bk 6.B1, PQ15.
+:::
+
+## D. Self-check (1/2)
+
+::: {.selfcheck qid="06.15.Hard"}
+Self-check **06.15.Hard**: reading a small p-value.
+:::
+
+## D. Self-check (2/2)
+
+::: {.selfcheck qid="06.16.Medium"}
+Self-check **06.16.Medium**: one-sided p-value.
+:::
+
+# E. Multiple testing & p-hacking
+
+Why running many tests changes the rules — and how selective reporting misleads.
+
+## E. Testing multiple hypotheses
+
+A p-value is designed for a **single** hypothesis tested by itself.
+
+- If you test $m$ **true** nulls at level $\alpha$, you expect **$m \times \alpha$ false positives** by chance alone (e.g. 20 true nulls at 5% $\Rightarrow$ 1 expected rejection).
+- **Bonferroni correction:** to keep an overall significance level $\alpha$ across $m$ tests, use threshold **$\alpha / m$** for each test *(very strict, lowers power)*.
+- *Case study (16 retailers):* pooled test gives $p = 0.66$, yet 8 of 16 retailers have $p < 0.05$ (expected by chance: $16 \times 0.05 = 0.8$). Positive and negative retailer differences cancel out in the pooled average.
+
+::: notes
+Sources: S51, S56, S58, Bk 6.8, Bk 6.A3, PQ7.
+:::
+
+## E. p-hacking and publication bias {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### p-hacking
+
+- Running tests across many subsets, outcomes, or cleaning choices and **reporting only the results that reject $H_0$**.
+- The statistical formulas are valid — the deception is **hiding the other tests**.
+- **Remedy:** pre-specify choices and report **robustness checks** alongside the main result.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Publication bias
+
+- If journals mostly publish significant results, the literature can show an effect that **does not exist**.
+- Suppose 100 tests of a zero effect run at 5%: ~5 reject by chance. If only those 5 are published, 100% of published studies claim an effect.
+- **Takeaway:** read published findings with healthy skepticism.
+:::
+
+::::
+
+::: notes
+Sources: S57, Bk 6.9, PQ8–PQ9.
+:::
+
+## E. Self-check (1/2)
+
+::: {.selfcheck qid="06.23.Medium"}
+Self-check **06.23.Medium**: Bonferroni threshold.
+:::
+
+## E. Self-check (2/2)
+
+::: {.selfcheck qid="06.24.Medium"}
+Self-check **06.24.Medium**: why testing multiple hypotheses is a problem.
+:::
+
+# F. Big Data & generative AI
+
+How huge datasets change hypothesis testing — and where AI helps (with verification).
+
+## F. Testing with Big Data
+
+With millions of observations, standard errors become **tiny**, so almost any non-zero difference rejects $H_0$.
+
+- **Statistical vs practical significance:** rejecting $H_0$ does not mean an effect matters — inspect the **magnitude** and **CI**.
+- **Caveat 1 — Rare events:** when the outcome is very rare (e.g. 80 vs 120 ad follow-ups out of 1 million impressions each), the effective event count is small and proper testing still matters.
+- **Caveat 2 — Many variables:** testing hundreds of hypotheses creates a severe multiple-testing problem — use very conservative $\alpha$.
+- **External validity:** Big Data does **not** automatically make results externally valid.
+
+::: notes
+Sources: S59, Bk 6.10, PQ14.
+:::
+
+## F. Generative AI for test formulas
+
+Generative AI can help you look up test formulas and write statistical software code — for example, the t-statistic for a **difference of two means**:
+
+- The denominator is $SE(\bar{x}_A - \bar{x}_B)$, which combines the **standard deviations and sample sizes of both groups**.
+- Statistical software already has these tests built in.
+
+::: {.callout-important title="Verify AI output"}
+AI answers for formulas and code are mostly correct, **not** guaranteed. Always check the formula against your understanding and run it in statistical software.
+:::
+
+::: notes
+Sources: S60–S61, Bk 6.3.
+:::
+
+## F. Self-check (1/2)
+
+::: {.selfcheck qid="06.28.Medium"}
+Self-check **06.28.Medium**: testing with Big Data.
+:::
+
+## F. Self-check (2/2)
+
+::: {.selfcheck qid="06.30.Easy"}
+Self-check **06.30.Easy**: generative AI and test formulas.
+:::
+
+## Key takeaways
+
+1. **Protect the null:** put what you want to show in $H_A$, equality in $H_0$; never claim that not rejecting proves $H_0$.
+2. **Standardize & pre-set:** the t-statistic measures distance from $H_0$ in SE units; fix $\alpha$ (or critical value) *before* seeing results.
+3. **Know the errors:** $\alpha$ controls false positives (Type-I); power avoids false negatives (Type-II) and rises with $n$, effect size, and precision.
+4. **Read p-values & CIs right:** $p$ is computed *assuming $H_0$ is true*; halve two-sided $p$ for one-sided tests only when $\hat{s}$ matches $H_A$'s direction; CIs add magnitude.
+5. **Beware many tests & Big Data:** adjust for multiple testing (e.g. Bonferroni $\alpha/m$), avoid p-hacking with robustness checks, and never confuse statistical significance with practical importance or external validity.
+
+## How did you do?
+
+::: {.selfcheck-summary}
+:::

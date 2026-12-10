@@ -1,0 +1,386 @@
+---
+title: "Chapter 3: Exploratory Data Analysis"
+subtitle: "Summary and self-check"
+format: revealjs
+---
+
+## What this chapter is about
+
+[Before modelling, **exploratory data analysis (EDA)** describes your key variables through frequencies, distributions, summary statistics and clean visuals.]{.lead}
+
+::: {.roadmap}
+- **A** Why do EDA & frequencies
+- **B** Distributions and histograms
+- **C** Extreme values
+- **D** Summary statistics & box plots
+- **E** Theoretical distributions
+- **F** Good graphs, tables and AI
+:::
+
+[After each topic there are two short self-check questions. They are **not graded** — use them to test your understanding as you go.]{.muted .small}
+
+# A. Why do EDA & frequencies
+
+Understanding your variables before modelling — starting with counts, shares and probabilities.
+
+## A. Why and how to do EDA
+
+EDA describes the most important variables in your data to serve **five purposes**:
+
+1. **Check cleaning** — verify the data is ready for analysis.
+2. **Guide subsequent analysis** — spot patterns, skew, or groups.
+3. **Give context** to later results.
+4. **Answer simple questions** directly.
+5. **Raise new questions** for further investigation.
+
+::: {.flow}
+- **1. Key variables** Start with the most important variables first
+- **2. Visuals** Relative frequencies (qualitative) & histograms (quantitative)
+- **3. Extremes & stats** Inspect extreme values and summary statistics
+- **4. Iterate** Fix issues uncovered during EDA back in cleaning
+:::
+
+::: notes
+Sources: S3, S57, Bk 3.1, Bk 3.10.
+:::
+
+## A. Frequencies and probabilities
+
+| Concept | Meaning | Note |
+|:--|:--|:--|
+| **Absolute frequency** | Count of observations with a given value | Depends on sample size $N$ |
+| **Relative frequency** | Share (proportion or %) of observations with that value | Usually computed among **non-missing** observations |
+| **Probability** | Likelihood of an event, always $0 \le P \le 1$ | Equals relative frequency in data; can also be **subjective** when no data exists |
+
+- The probability that an event both happens and does not happen is **0**.
+- With missing values, watch the denominator: divide by $N - m$ (non-missing observations), not $N$.
+
+::: notes
+Sources: S6–S7, Bk 3.2, Bk 3.A1.
+:::
+
+## A. Self-check (1/2)
+
+::: {.selfcheck qid="03.02.Medium"}
+Self-check **03.02.Medium**: recommended steps of EDA.
+:::
+
+## A. Self-check (2/2)
+
+::: {.selfcheck qid="03.04.Medium"}
+Self-check **03.04.Medium**: relative frequency excluding missing values.
+:::
+
+# B. Distributions and histograms
+
+Visualizing how often a variable takes each of its values — and comparing distributions fairly.
+
+## B. Distributions, histograms and shapes
+
+- A **distribution** lists the frequency (absolute or relative) of every value, completely describing a single variable.
+- A **histogram** shows that distribution with bars — one bar per value (qualitative / few discrete values) or per **bin** (quantitative).
+- **Bin width is a trade-off:**
+  - **Too wide:** hides details and can merge separate modes into one bar.
+  - **Too narrow:** shows random ups and downs (noise) that blur the main pattern.
+- **Common shapes:** roughly **symmetric** (one mode), **skewed with a long right tail** (few very large values), **long left tail**, or **bimodal** (two peaks).
+
+::: notes
+Sources: S8–S9, S13, S23, Bk 3.3.
+:::
+
+## B. Density plots and comparing distributions
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Histogram
+- Bars show exact bin counts or shares.
+- **More precise:** shows range and extreme values clearly.
+- Preferable when showing a single distribution.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Kernel density plot
+- Smooth curve wrapped around a histogram.
+- Controlled by **bandwidth** (analogous to bin width).
+- Easier to **overlay** several groups on one graph.
+:::
+
+::::
+
+::: {.callout-tip title="Making two histograms comparable"}
+When comparing groups side by side (e.g. Vienna vs London hotel prices), use the **same bin width**, the **same axis ranges**, and **relative frequencies** whenever group sizes differ.
+:::
+
+::: notes
+Sources: S33, S35–S36, Bk 3.B1, PQ1.
+:::
+
+## B. Self-check (1/2)
+
+::: {.selfcheck qid="03.08.Medium"}
+Self-check **03.08.Medium**: shape of a distribution from a frequency table.
+:::
+
+## B. Self-check (2/2)
+
+::: {.selfcheck qid="03.10.Medium"}
+Self-check **03.10.Medium**: histograms vs density plots.
+:::
+
+# C. Extreme values
+
+Values far from the rest of the distribution — why they matter and how to handle them.
+
+## C. Spotting and handling extreme values {.smaller}
+
+**Extreme values** are observations substantially larger or smaller than the rest. We avoid calling them *"outliers"*, which implies they do not belong — they may be **errors** or **genuine**.
+
+| Case | Example | What to do |
+|:--|:--|:--|
+| **Data error** | Age = 340 years; 3-star hotel at $1,012 on one night only | **Correct** it if verifiable, or set to **missing** |
+| **Genuine, out of scope** | CEO salaries in a study of regular employees; hotels > 8 miles out | **Drop** it and **state the scope restriction** explicitly |
+| **Genuine & relevant** | Largest daily trading losses; biggest flood damages | **Keep** it — it is part of the phenomenon |
+
+::: {.callout-warning title="Extreme x vs extreme y"}
+In a comparison of $y$ by $x$: dropping genuine extreme values of **$x$** narrows the scope transparently; dropping genuine extreme values of **$y$** changes the results themselves, so keep them unless they are errors.
+:::
+
+::: notes
+Sources: S10, Bk 3.4, Bk 3.A2.
+:::
+
+## C. Why extreme values are a challenge
+
+- **Rare yet decisive:** extreme events (market crashes, major floods) can dominate total gains or losses, yet may be absent from a finite dataset simply because they are rare.
+- **Pull on statistics:** a handful of extreme values can pull the **mean** far away from the **median** and inflate the range and standard deviation.
+- **EDA and cleaning work together:** document how many observations remain after each step. In *hotels-vienna*:
+
+::: {.flow}
+- **428** All listings
+- **264** Hotels only (−164)
+- **218** 3–4 stars (−46)
+- **207** Clean sample (−1 error, −3 distance, −7 outside city)
+:::
+
+::: notes
+Sources: S17, Bk 3.4, Bk 3.A2, PQ7.
+:::
+
+## C. Self-check (1/2)
+
+::: {.selfcheck qid="03.13.Medium"}
+Self-check **03.13.Medium**: what to do with an extreme value.
+:::
+
+## C. Self-check (2/2)
+
+::: {.selfcheck qid="03.14.Hard"}
+Self-check **03.14.Hard**: extreme values of $y$ vs $x$.
+:::
+
+# D. Summary statistics & box plots
+
+Summarizing location, spread and skewness with numbers — and visualizing them compactly.
+
+## D. Location, spread and skewness {.smaller}
+
+| Feature | Statistics | Formula / Meaning |
+|:--|:--|:--|
+| **Location** | **Mean** ($\bar{x}$), **Median** ($q_{50}$), **Mode** | Average ($\sum x_i / n$), middle value, most frequent value/bin |
+| **Quantiles** | **Percentiles**, **Quartiles** ($q_{25}, q_{50}, q_{75}$), **Quintiles** | Divide ordered observations into 100, 4, or 5 equal parts |
+| **Spread** | **Range**, **IQR**, **Variance**, **Std. dev.** ($s$) | $\max - \min$; $q_{75} - q_{25}$; $\sum(x_i - \bar{x})^2 / n$; $s = \sqrt{\text{Var}}$ (same unit as $x$) |
+| **Position** | **Standardized value (z-score)** | $z = (x - \bar{x}) / s$ — distance from mean in SD units |
+| **Skewness** | **Mean–median skewness** | $(\bar{x} - \text{median}) / s$ — positive $\Rightarrow$ long right tail |
+
+- **Which statistics make sense?** Nominal: **mode** only · Ordinal: **median & mode** · Quantitative & **0/1 binary**: **all three** (mean of a 0/1 variable = share of 1s).
+- Deviations $(x_i - \bar{x})$ always sum to **0** — squaring prevents cancellation and gives extra weight to large deviations.
+
+::: notes
+Sources: S20–S30, Bk 3.6, PQ2–PQ6, PQ10.
+:::
+
+## D. Box plots, violin plots and comparisons {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Box plot & violin plot
+- **Box:** $q_{25}$ to $q_{75}$ (IQR), with a line at the **median**.
+- **Whiskers:** extend to the **adjacent values** ($q_{25} - 1.5\,\text{IQR}$ and $q_{75} + 1.5\,\text{IQR}$); observations beyond appear as **separate dots**.
+- **Violin plot:** overlays a mirrored density curve on a box plot for a better feel of the shape.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Example: 3–4 star hotel prices
+
+| City | N | Mean | Med. | SD | Skew |
+|:--|---:|---:|---:|---:|---:|
+| London | 435 | 202.4 | 186 | 88.1 | 0.186 |
+| Vienna | 207 | 110.0 | 100 | 42.2 | 0.236 |
+
+- London prices are higher and more spread out.
+- Both cities have mean > median (right-skewed), with higher standardized skewness in Vienna.
+:::
+
+::::
+
+::: notes
+Sources: S31–S32, S37–S38, Bk 3.7, Bk 3.B1, PQ9.
+:::
+
+## D. Self-check (1/2)
+
+::: {.selfcheck qid="03.25.Medium"}
+Self-check **03.25.Medium**: computing a standardized value (z-score).
+:::
+
+## D. Self-check (2/2)
+
+::: {.selfcheck qid="03.32.Medium"}
+Self-check **03.32.Medium**: box plots and violin plots.
+:::
+
+# E. Theoretical distributions
+
+Benchmark shapes that approximate real-world variables and tell us when extremes are likely.
+
+## E. Normal, lognormal and power-law {.smaller}
+
+| Distribution | Shape & properties | Typical mechanism & examples |
+|:--|:--|:--|
+| **Normal** *(Gaussian)* | Bell-shaped, **symmetric** ($\text{mean} = \text{median} = \text{mode}$); parameters $\mu, \sigma$; extremes very rare | **Sums** of many small independent factors (adult height, IQ scores) |
+| **Lognormal** | Strictly **positive**, **long right tail**; if $x$ is normal, $e^x$ is lognormal ($\ln y$ is normal) | **Products** of many factors (household income, hotel prices) |
+| **Power-law** *(Pareto)* | Continuously decreasing histogram, **very fat right tail**; **scale invariance**; log rank vs log value is a straight line | Extreme concentration (large city sizes, top wealth, word frequencies) |
+
+- **Standard normal:** normal distribution with $\mu = 0$ and $\sigma = 1$.
+- **Scale invariance:** the ratio of observations around $2B$ vs $B$ is the same everywhere in the distribution.
+
+::: notes
+Sources: S42–S46, Bk 3.9, Bk 3.U1, PQ8, PQ15.
+:::
+
+## E. Bernoulli and binomial distributions
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Bernoulli distribution
+- Describes any **0/1 (binary)** variable with probability $p$ of value 1.
+- Example: whether a customer makes a purchase, or whether a CEO is young.
+- Mean = $p$; variance = $p(1 - p)$.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Binomial distribution
+- Sum of $n$ **independent** Bernoulli trials with the same probability $p$.
+- Example: number of large-loss days over $n$ trading days.
+- Mean = $np$; variance = $np(1 - p)$;
+  **SD = $\sqrt{np(1 - p)}$**.
+:::
+
+::::
+
+::: {.callout-important title="Why theoretical distributions matter"}
+They offer concise benchmarks for real data — and warn you when the **normal** is a poor fit (e.g. whenever extreme values drive the outcome).
+:::
+
+::: notes
+Sources: S42–S46, Bk 3.9, Bk 3.U1, PQ13–PQ14.
+:::
+
+## E. Self-check (1/2)
+
+::: {.selfcheck qid="03.44.Medium"}
+Self-check **03.44.Medium**: matching a variable to a theoretical distribution.
+:::
+
+## E. Self-check (2/2)
+
+::: {.selfcheck qid="03.46.Hard"}
+Self-check **03.46.Hard**: standard deviation of a binomial variable.
+:::
+
+# F. Good graphs, tables and AI
+
+Communicating EDA clearly through deliberate design — and using generative AI wisely.
+
+## F. Designing good graphs and tables {.smaller}
+
+Both graphs and tables are built in **four layers**:
+
+| Layer | What it decides | Examples |
+|:--|:--|:--|
+| **1. Usage** | Purpose, focus, audience | Decision makers vs fellow analysts; one clear message |
+| **2. Encoding** | Geometric object & how info is mapped | Bar heights for shares; bin width; chosen summary stats |
+| **3. Scaffolding** | Context for reading the encoding | Axis titles with units, gridlines, legends, headings, font size |
+| **4. Annotation** | Extra notes and visual emphasis | Data source, $N$, arrows, shaded highlight regions |
+
+- **Results (communication) tables:** simple, focused, few decimals — built for decision makers.
+- **Documentation tables:** larger and detailed (cleaning counts, missing rates, ranges) — built for analysts and reproducibility.
+
+::: notes
+Sources: S48–S53, Bk 3.5, Bk 3.8, PQ11–PQ12.
+:::
+
+## F. Good practice and generative AI in EDA {.smaller}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Good graphs & tables
+- **One graph, one message** — and **one encoding** per piece of information.
+- Make **conscious choices** instead of accepting software defaults.
+- In tables: always include **$N$** and **totals** (e.g. 100%), keep titles/headings short, and put sources & definitions in the **notes**.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Generative AI in EDA
+- Helpful for building histograms with scaffolding, iterating bin widths/colours/fonts, simulating theoretical distributions, and generating code.
+- **Does not know** your data context or research question.
+- Usage, extreme-value decisions, review, and interpretation remain **yours**.
+:::
+
+::::
+
+::: notes
+Sources: S48–S50, S55–S56, Bk 3.5, Bk 3.8, DE4.
+:::
+
+## F. Self-check (1/2)
+
+::: {.selfcheck qid="03.38.Medium"}
+Self-check **03.38.Medium**: usage, encoding, scaffolding or annotation?
+:::
+
+## F. Self-check (2/2)
+
+::: {.selfcheck qid="03.41.Medium"}
+Self-check **03.41.Medium**: principles of good tables.
+:::
+
+## Key takeaways
+
+1. **EDA** checks cleaning, guides analysis and gives context — start with key variables, relative frequencies (over non-missing values), histograms and summary statistics.
+2. Choose **histogram bin widths** deliberately, use **density plots** to overlay groups, and match bin widths, axis ranges and relative frequencies when comparing histograms.
+3. Handle **extreme values** by cause and scope: fix/flag errors, state scope restrictions for genuine extreme $x$, and keep genuine extreme $y$.
+4. Pair **location** (mean, median, mode), **spread** (IQR, SD) and **skewness** with **box/violin plots** — matching statistics to variable types.
+5. Know benchmark **theoretical distributions** (normal, lognormal, power-law, Bernoulli, binomial) to anticipate skew and extreme values.
+6. Design **graphs and tables** deliberately across usage, encoding, scaffolding and annotation — and always review AI-generated code and visuals.
+
+## How did you do?
+
+::: {.selfcheck-summary}
+:::

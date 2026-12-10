@@ -1,0 +1,233 @@
+# =============================================================================
+# Chapter 4 self-check questions: one fixed version of each bank question.
+#
+# Source of record: chapters/ch04.qmd (the question bank). The ID must match the
+# bank. These are NOT randomised: each entry is one concrete version, written out.
+# =============================================================================
+
+# ---- A. The y and the x, and conditioning -----------------------------------
+
+04.02.Medium:
+  title: Identify y and x
+  type: sc
+  question: >-
+    You want to answer the question: *Does working on case studies in groups
+    help students learn coding in R better than working alone?* What are the
+    $y$ and the $x$ variables?
+  options:
+    - text: $y$ = score on an R coding test, $x$ = group vs individual work
+      correct: true
+    - text: $y$ = group vs individual work, $x$ = score on an R coding test
+    - text: $y$ = score on an R coding test, $x$ = prior programming experience
+    - text: $y$ = number of case studies in the course, $x$ = group vs individual work
+  feedback: >-
+    $y$ is what the question is about (the outcome: test score); $x$ is what
+    we compare by (group vs individual work). Prior programming experience is
+    a $z$ variable to keep similar, not $x$.
+
+04.03.Medium:
+  title: Prediction or causal question?
+  type: sc
+  question: >-
+    *Would sales rise if we cut the price?* Is this a prediction question or a
+    causal question?
+  options:
+    - text: Prediction
+    - text: Causal analysis
+      correct: true
+  feedback: >-
+    **Prediction** asks what $y$ to expect when we know $x$ but not $y$.
+    **Causal analysis** asks what would happen to $y$ if we intervened and
+    changed $x$ (here, cutting the price).
+
+# ---- B. Conditional probabilities and independence --------------------------
+
+04.06.Medium:
+  title: Conditional probability from counts
+  type: num
+  question: |
+    The table shows Mexican manufacturing firms by size and by whether their
+    lean management score is high (4 or 5):
+
+    | | High score | Not high | Total |
+    |:--|---:|---:|---:|
+    | Small firms | 18 | 82 | 100 |
+    | Large firms | 26 | 46 | 72 |
+
+    What is $P(\text{high score} \mid \text{large firm})$ in percent? Round to
+    one decimal.
+  answer: 36.1
+  tolerance: 0.1
+  unit: "%"
+  feedback: >-
+    A conditional probability uses only the observations with the conditioning
+    value (the **large firms** row): $100 \times 26 / 72 = 36.1\%$. Dividing
+    by all 172 firms or by the column total is a common trap.
+
+04.11.Hard:
+  title: Mutually exclusive and independent?
+  type: sc
+  question: >-
+    Two events $A$ and $B$ both have positive probability and are mutually
+    exclusive. Can they be independent?
+  options:
+    - text: 'No: $P(A \,\&\, B) = 0$, but $P(A) \times P(B) > 0$, so the condition for independence fails.'
+      correct: true
+    - text: 'Yes: mutually exclusive events never influence each other.'
+    - text: 'Yes: "mutually exclusive" and "independent" mean the same thing.'
+    - text: 'No, because independent events can never happen at the same time.'
+  feedback: >-
+    **Mutually exclusive** is the opposite of **independent**: if $A$ happens,
+    $B$ cannot happen, so knowing $A$ changes $P(B)$ to zero. Independent
+    events can, and often do, happen together.
+
+# ---- C. Conditional distributions, means & graphs ---------------------------
+
+04.20.Hard:
+  title: What a bin scatter can and cannot show
+  type: sc
+  question: >-
+    Can you tell from the shape of a bin scatter whether $y$ and $x$ are
+    positively correlated? Can you tell how strong their correlation is?
+  options:
+    - text: >-
+        It shows the direction of the association (whether mean $y$ tends to
+        rise with $x$), but not its strength, because it hides the spread of
+        $y$ around the bin means.
+      correct: true
+    - text: 'Yes to both: the steeper the bin scatter, the stronger the correlation.'
+    - text: 'No to both: a bin scatter shows nothing about correlation.'
+    - text: It shows the strength of the correlation, but not its sign.
+  feedback: >-
+    A rising bin scatter shows a positive association in **means**.
+    Correlation also depends on how much $y$ varies around those bin means: a
+    steep bin scatter can still have a weak correlation if within-bin spread
+    is large.
+
+04.41.Medium:
+  title: Log differences
+  type: sc
+  question: Which statement about natural log differences is correct?
+  options:
+    - text: For small differences, the difference in natural logs approximates the relative (percentage) difference.
+      correct: true
+    - text: A log difference of 1.0 corresponds to about a 100% difference.
+    - text: Logs can be taken of any number, including zero.
+    - text: A log difference measures the absolute difference in units of the variable.
+  feedback: >-
+    $\ln(x + \Delta x) - \ln(x) \approx \Delta x / x$ for small differences
+    (e.g. a log difference of 0.1 is about 10%). For large differences (above
+    about 0.3) the approximation fails: a log difference of 1.0 is about a
+    170% difference. Logs only exist for strictly positive numbers.
+
+# ---- D. Dependence, covariance and correlation ------------------------------
+
+04.27.Medium:
+  title: Correlation from covariance and SDs
+  type: num
+  question: >-
+    In the Mexican manufacturing firms dataset, the covariance between
+    employment ($x$) and the management score ($y$) is 177. The standard
+    deviation of employment is 977 and that of the management score is 0.6.
+    What is the correlation coefficient? Round to two decimals.
+  answer: 0.30
+  tolerance: 0.01
+  feedback: >-
+    The correlation coefficient standardizes the covariance by the two
+    standard deviations: $177 / (977 \times 0.6) = 0.30$. It is unit-free and
+    always lies between $-1$ and $1$.
+
+04.30.Hard:
+  title: Independence vs zero correlation
+  type: mc
+  question: Which statements about independence and zero correlation are correct?
+  options:
+    - text: If $y$ and $x$ are independent, their correlation is zero.
+      correct: true
+    - text: Zero correlation implies that $y$ and $x$ are independent.
+    - text: A symmetric U-shaped $E[y \mid x]$ can come with zero correlation.
+      correct: true
+    - text: Mean-independence implies full independence.
+    - text: The spread of $y$ may differ across values of $x$ even when $E[y \mid x]$ is constant.
+      correct: true
+  feedback: >-
+    **Independence** is the strongest condition: it implies mean-independence
+    and zero correlation, but the reverse does not hold. A symmetric U-shape
+    averages out to zero correlation, and differences in spread are not
+    captured by correlation at all.
+
+# ---- E. Latent variables and proxies ----------------------------------------
+
+04.35.Medium:
+  title: Recommended way to combine proxies
+  type: sc
+  question: >-
+    Which way of combining several proxies for the same latent variable does
+    the textbook recommend?
+  options:
+    - text: Take the simple average of the observed variables, after making sure they are on the same scale.
+      correct: true
+    - text: Always use PCA, because simple averages are misleading.
+    - text: Average variables measured on different scales directly, without standardizing.
+    - text: Keep only the single variable with the highest values.
+  feedback: >-
+    A **simple average** of proxies on a common scale (standardizing via
+    z-scores if scales differ) is simple, transparent, and usually close to
+    PCA. Use PCA, if at all, as a **robustness check**.
+
+04.36.Easy:
+  title: Management score as an average
+  type: num
+  question: >-
+    A firm's scores on 5 management practices (each rated from 1 to 5) are 3,
+    2, 4, 3, and 5. Its management score is the simple average of these
+    scores. What is it? Round to two decimals.
+  answer: 3.40
+  tolerance: 0.01
+  feedback: >-
+    The simple average is $(3 + 2 + 4 + 3 + 5) / 5 = 17 / 5 = 3.40$. Averaging
+    keeps the composite score on the same 1–5 scale as the individual items.
+
+# ---- F. Variation in x, case study & AI -------------------------------------
+
+04.39.Hard:
+  title: Why observational price variation misleads
+  type: sc
+  question: >-
+    A retailer's price varied over time, and weeks with higher prices had
+    lower sales. Why does this comparison not tell what would happen if the
+    retailer raised its price?
+  options:
+    - text: >-
+        In the data, price changed together with other things (costs, expected
+        demand, competitors' prices) that may also affect sales.
+      correct: true
+    - text: Because the number of weeks is too small to compute a mean.
+    - text: Because the comparison would only work if prices never changed.
+    - text: Because a negative association can never be causal.
+  feedback: >-
+    The price variation is **observational**: managers changed prices in
+    response to costs, demand, or competitors' moves that also affect sales.
+    Only **experimental** (controlled) variation isolates the autonomous
+    effect of changing price.
+
+04.42.Easy:
+  title: Generative AI and patterns
+  type: mc
+  question: >-
+    Which statements about using generative AI to explore patterns in data are
+    correct?
+  options:
+    - text: It can give a quick first review of patterns in the data.
+      correct: true
+    - text: Its judgement of correlation strength can be accepted without checking.
+    - text: Its judgement of whether a correlation is weak or strong is often wrong.
+      correct: true
+    - text: It decides which question your analysis should answer.
+    - text: You need to know which pattern you want to pursue.
+      correct: true
+  feedback: >-
+    Generative AI is helpful for a quick first look and for explaining
+    measures of dependence, but its judgements of correlation strength often
+    miss the mark. The analyst must decide which pattern matters and verify
+    every claim.
